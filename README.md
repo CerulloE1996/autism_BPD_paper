@@ -15,9 +15,11 @@ the archive file `apms07arch.dta` from the paper's folder.
 Data and model fits:
 
 - `R_bridge_APMS_2007.R`: reads the APMS 2007 archive and builds the data, covariates and priors of the latent class
-  models.
+  models. It sources `R_bridge_covariates_v2.R` (the accuracy and prevalence covariates and their missing indicators),
+  which sources `R_covariates_expanded.R` (the expanded covariate set).
 - `R_run_APMS_CLC_real_data_BayesMVP.R`: fits each CLC-MVOP model to the APMS 2007 data and computes its marginal LOO.
-- `R_run_APMS_CLC_prior_only_check.R`: prior-only fits, to check the marginal Se / Sp priors.
+- `R_run_APMS_CLC_prior_only_check.R`: prior-only fits, to check the marginal Se / Sp priors. Its six settings are given
+  in one environment variable: `APMS_PRIOR_CHECK_ARGS="<config_name> <corr_mode> <output_dir> <n_burnin> <n_iter> <seed>"`.
 - `R_fn_build_locked_APMS_4_prior_sets.R`: the prior sets.
 - `R_fn_sim_4class_joint_LC_MVOP_data.R`, `R_fn_put_a_CLC_fit_in_the_original_test_order.R`,
   `R_locked_APMS_middle_bands.R`, `R_min_ESS_over_the_clinical_bands_and_the_prevalences.R`: functions used by the
