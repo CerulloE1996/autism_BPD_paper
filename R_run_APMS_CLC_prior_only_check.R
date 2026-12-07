@@ -8,8 +8,8 @@
 #### and all 42 locked middle-band thresholds.
 ####
 #### Usage:
-####   Rscript --vanilla R_run_APMS_CLC_prior_only_check.R \
-####     <config_name> <corr_mode> <output_dir> <n_burnin> <n_iter> <seed>
+####   APMS_PRIOR_CHECK_ARGS="<config_name> <corr_mode> <output_dir> <n_burnin> <n_iter> <seed>" \
+####     Rscript --vanilla R_run_APMS_CLC_prior_only_check.R
 #### -------------------------------------------------------------------------------------
 
 library(NicoStan)
@@ -122,8 +122,8 @@ fn_build_prior_only_inits <- function( stan_data,
 
 }
 
-cli_args <- character(0)
-if (!(length(cli_args) == 6L)) stop("length(cli_args) == 6L is not TRUE")
+cli_args <- strsplit(x = Sys.getenv("APMS_PRIOR_CHECK_ARGS"), split = " ")[[1L]]
+if (!(length(cli_args) == 6L)) stop("APMS_PRIOR_CHECK_ARGS must hold 6 values: config_name corr_mode output_dir n_burnin n_iter seed")
 
 config_name <- as.character(cli_args[1L])
 corr_mode   <- as.character(cli_args[2L])
@@ -143,8 +143,8 @@ stan_data <- fn_build_APMS_4LC_real_data_spec( config_name          = config_nam
                                                free_corr            = free_corr_flag,
                                                use_label_constraint = 0L)
 stan_data$prior_only <- 1L
-cat(sprintf("[%s] built stan_data in %.2fs (N=%d, n_std=%d)\n",
-            run_tag, proc.time()[["elapsed"]] - t_script_start, stan_data$N, stan_data$n_std))
+cat(sprintf("[%s] built stan_data (N=%d, n_std=%d)\n",
+            run_tag, stan_data$N, stan_data$n_standardisation))
 flush.console()
 
 vector_support <- BayesMVP:::detect_vectorization_support()
