@@ -190,7 +190,7 @@ fn_apms_phase_one_groups <-  function(raw) {
         as.integer( x = !is.na(x = fn_get_archive_variable(variable_name = "PD109")) & fn_get_archive_variable(variable_name = "PD109") ==
                     2L)  ## NO remorse: reverse scored
     ##
-    ## This SIX-criterion selection score reproduces every recorded dvstrat in the supplied
+    ## This SIX-criterion selection score reproduces every recorded dvstrat in the APMS 2007
     ## archive after applying the age-16/17 rule. YInAct = 6 appears in the diagnostic table,
     ## but adding it to this selection score does not reproduce archived dvstrat.
     aspd_stratum_lookup <-  rbind( c(1, 1, 1, 3, 4, 6, 7),
@@ -227,7 +227,7 @@ fn_apms_phase_one_groups <-  function(raw) {
         stop("Reconstructed ASPD strata disagree with archived dvstrat; resolve the archive version / scoring before fitting.")
     ##
     ## Keep respondents with no answered SCID-PQ items in an explicit unknown group.
-    ## The supplied archive has reference observations in this group too.
+    ## The APMS 2007 archive has reference observations in this group too.
     has_no_answered_items <-  n_items_answered == 0L
     ##
     aspd_band <-  ifelse( test = aspd_stratum == 1L,
