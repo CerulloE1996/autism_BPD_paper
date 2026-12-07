@@ -1,0 +1,4 @@
+## Only the paper's own scripts, figures and tables are tracked (added by name): never the APMS 2007 data, the fits,
+## the draws or any other output.
+*
+!.gitignore

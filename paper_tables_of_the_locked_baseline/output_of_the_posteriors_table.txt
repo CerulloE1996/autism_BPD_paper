@@ -1,0 +1,459 @@
+Warning message:
+Difference in performance potentially due to chance.See McLatchie and Vehtari (2023) for details. 
+the top set (rank 1 and every fit within 1.96 SE of it): 1 2 3 4 6 
+==== ROWS FOR THE PAPER, THE LOO TABLE ====
+$1$ & clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates all but ethnicity and marital status, accuracy covariates all (32 chains $\times$ 1250) & $1868$ / $1.002$ & $-28294.9$ $(150.4)$ & $0.0$ & $0.0$ & $414.4$ & $56589.8$ \\
+$2$ & weak priors, modern autism definition, free correlations, elicited Se priors, Se/Sp mult $\times 1.5$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates all but ethnicity and marital status, accuracy covariates all (16 chains $\times$ 2500) & $673$ / $1.005$ & $-28298.1$ $(150.5)$ & $-3.2$ & $3.3$ & $432.8$ & $56596.2$ \\
+$3$ & weak priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1.5$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates all but ethnicity and marital status, accuracy covariates all (16 chains $\times$ 2500) & $768$ / $1.002$ & $-28298.2$ $(150.6)$ & $-3.2$ & $3.0$ & $430.0$ & $56596.3$ \\
+$4$ & clinical priors, modern autism definition, free correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes (16 chains $\times$ 2500) & $1921$ / $1.002$ & $-28298.8$ $(150.4)$ & $-3.9$ & $2.1$ & $426.5$ & $56597.6$ \\
+$5$ & clinical priors, modern autism definition, free correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates all but ethnicity and marital status, accuracy covariates all (16 chains $\times$ 2500) & $1835$ / $1.004$ & $-28298.9$ $(150.5)$ & $-4.0$$^{*}$ & $1.9$ & $419.3$ & $56597.9$ \\
+$6$ & clinical priors, modern autism definition, pooled correlations, rate-informed Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes (16 chains $\times$ 2500) & $835$ / $1.003$ & $-28299.6$ $(150.6)$ & $-4.6$ & $3.1$ & $447.3$ & $56599.1$ \\
+$7$ & clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes (16 chains $\times$ 2500) & $1077$ / $1.003$ & $-28301.6$ $(150.5)$ & $-6.7$$^{*}$ & $2.2$ & $429.3$ & $56603.1$ \\
+$8$ & weak priors, modern autism definition, free correlations, elicited Se priors, Se/Sp mult $\times 1.5$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes (32 chains $\times$ 1500) & $542$ / $1.003$ & $-28303.9$ $(150.7)$ & $-9.0$$^{*}$ & $3.7$ & $445.6$ & $56607.9$ \\
+$9$ & weak priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1.5$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes (16 chains $\times$ 2500) & $874$ / $1.012$ & $-28304.7$ $(150.9)$ & $-9.8$$^{*}$ & $3.7$ & $445.3$ & $56609.5$ \\
+$10$ & clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points not pooled, prevalence covariates all but ethnicity and marital status, accuracy covariates all (16 chains $\times$ 2500) & $2221$ / $1.002$ & $-28306.4$ $(150.3)$ & $-11.5$$^{*}$ & $5.4$ & $423.5$ & $56612.9$ \\
+$11$ & clinical priors, modern autism definition, free correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points not pooled, prevalence covariates all but ethnicity and marital status, accuracy covariates all (16 chains $\times$ 2500) & $2422$ / $1.001$ & $-28306.6$ $(150.4)$ & $-11.7$$^{*}$ & $5.2$ & $428.9$ & $56613.2$ \\
+$12$ & weak priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1.5$, Pr(autism) prior 2--10\%, cut-points not pooled, prevalence covariates all but ethnicity and marital status, accuracy covariates all (16 chains $\times$ 2500) & $1202$ / $1.002$ & $-28310.5$ $(150.7)$ & $-15.5$$^{*}$ & $5.8$ & $441.6$ & $56620.9$ \\
+$13$ & clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates core, accuracy covariates all (16 chains $\times$ 2500) & $573$ / $1.005$ & $-28311.0$ $(150.4)$ & $-16.1$$^{*}$ & $6.9$ & $371.9$ & $56622.0$ \\
+$14$ & weak priors, modern autism definition, free correlations, elicited Se priors, Se/Sp mult $\times 1.5$, Pr(autism) prior 2--10\%, cut-points not pooled, prevalence covariates all but ethnicity and marital status, accuracy covariates all (16 chains $\times$ 2500) & $1312$ / $1.004$ & $-28311.3$ $(150.8)$ & $-16.4$$^{*}$ & $5.7$ & $447.3$ & $56622.7$ \\
+$15$ & weak priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1.5$, Pr(autism) prior 2--10\%, cut-points not pooled (16 chains $\times$ 2500) & $1643$ / $1.003$ & $-28311.9$ $(150.6)$ & $-17.0$$^{*}$ & $6.1$ & $448.5$ & $56623.9$ \\
+$16$ & clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points not pooled (16 chains $\times$ 2500) & $1796$ / $1.003$ & $-28312.0$ $(150.4)$ & $-17.1$$^{*}$ & $5.7$ & $436.2$ & $56624.0$ \\
+$17$ & clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates IQ and qualification, accuracy covariates all (16 chains $\times$ 2500) & $779$ / $1.001$ & $-28312.1$ $(150.5)$ & $-17.1$$^{*}$ & $6.0$ & $388.6$ & $56624.1$ \\
+$18$ & clinical priors, modern autism definition, free correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points not pooled (16 chains $\times$ 2500) & $1382$ / $1.003$ & $-28312.3$ $(150.5)$ & $-17.4$$^{*}$ & $5.6$ & $438.3$ & $56624.6$ \\
+$19$ & weak priors, modern autism definition, free correlations, elicited Se priors, Se/Sp mult $\times 1.5$, Pr(autism) prior 2--10\%, cut-points not pooled (16 chains $\times$ 2500) & $1520$ / $1.002$ & $-28314.8$ $(150.8)$ & $-19.9$$^{*}$ & $6.0$ & $459.8$ & $56629.7$ \\
+$20$ & clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates none, accuracy covariates all (16 chains $\times$ 2500) & $2021$ / $1.001$ & $-28318.1$ $(150.5)$ & $-23.2$$^{*}$ & $9.6$ & $366.8$ & $56636.2$ \\
+$21$ & clinical priors, modern autism definition, conditional independence, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes (16 chains $\times$ 2000) & $924$ / $1.006$ & $-28326.3$ $(151.2)$ & $-31.4$$^{*}$ & $15.0$ & $452.2$ & $56652.6$ \\
+$22$ & clinical priors, 2007 autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior default, cut-points partially pooled across the 4 classes (16 chains $\times$ 2500) & $1196$ / $1.002$ & $-28335.3$ $(150.9)$ & $-40.4$$^{*}$ & $11.4$ & $352.6$ & $56670.6$ \\
+$23$ & clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates all, accuracy covariates all but ethnicity and marital status (16 chains $\times$ 2500) & $1440$ / $1.006$ & $-28364.4$ $(150.0)$ & $-69.5$$^{*}$ & $12.1$ & $400.4$ & $56728.8$ \\
+$24$ & clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates all, accuracy covariates IQ and qualification (16 chains $\times$ 2500) & $1644$ / $1.002$ & $-28368.6$ $(149.6)$ & $-73.7$$^{*}$ & $18.0$ & $336.8$ & $56737.3$ \\
+$25$ & clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates all, accuracy covariates core (32 chains $\times$ 1500) & $749$ / $1.006$ & $-28399.2$ $(149.3)$ & $-104.3$$^{*}$ & $21.4$ & $299.7$ & $56798.4$ \\
+==== ROWS FOR THE PAPER, TABLE 1 ====
+\textbf{Test} & \textbf{Cut-off} & \textbf{(1)} & \textbf{(4)} & \textbf{(6)} \\ 
+(1) clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates all but ethnicity and marital status, accuracy covariates all (32 chains $\times$ 1250) (the best fit by LOO); (4) clinical priors, modern autism definition, free correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes (16 chains $\times$ 2500) (3.9 elpd behind (1), SE of the difference 2.1); (6) clinical priors, modern autism definition, pooled correlations, rate-informed Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes (16 chains $\times$ 2500) (4.6 elpd behind (1), SE of the difference 3.1). 
+\multicolumn{5}{l}{\textbf{Sensitivity}} \\
+ADOS-4 & $\geq 4$ & $46.3$ & $48.7$ & $34.1$ \\
+ & & {\scriptsize $(31.6, 61.7)$} & {\scriptsize $(33.4, 63.7)$} & {\scriptsize $(21.4, 49.6)$} \\[2pt]
+ & $\geq 7$ & $25.1$ & $27.1$ & $16.8$ \\
+ & & {\scriptsize $(14.7, 38.5)$} & {\scriptsize $(16.0, 41.3)$} & {\scriptsize $(9.5, 27.7)$} \\[2pt]
+ & $\geq 10$ & $13.3$ & $14.3$ & $8.0$ \\
+ & & {\scriptsize $(6.4, 23.6)$} & {\scriptsize $(6.9, 25.5)$} & {\scriptsize $(3.4, 15.6)$} \\[2pt]
+SCID-II & $\geq 2$ & $97.5$ & $97.4$ & $96.9$ \\
+ & & {\scriptsize $(91.8, 99.5)$} & {\scriptsize $(91.3, 99.5)$} & {\scriptsize $(80.2, 99.8)$} \\[2pt]
+ & $\geq 3$ & $88.8$ & $89.1$ & $82.1$ \\
+ & & {\scriptsize $(72.6, 96.9)$} & {\scriptsize $(72.6, 97.0)$} & {\scriptsize $(55.6, 96.5)$} \\[2pt]
+ & $\geq 5$ & $45.3$ & $46.6$ & $29.6$ \\
+ & & {\scriptsize $(27.2, 64.7)$} & {\scriptsize $(27.6, 66.9)$} & {\scriptsize $(14.7, 48.7)$} \\[2pt]
+AQ-20 & $\geq 5$ & $93.3$ & $93.7$ & $93.2$ \\
+ & & {\scriptsize $(87.5, 97.5)$} & {\scriptsize $(87.9, 97.8)$} & {\scriptsize $(87.5, 98.1)$} \\[2pt]
+ & $\geq 10$ & $26.3$ & $26.6$ & $24.6$ \\
+ & & {\scriptsize $(19.6, 34.5)$} & {\scriptsize $(19.6, 35.3)$} & {\scriptsize $(18.3, 31.9)$} \\[2pt]
+ & $\geq 13$ & $6.5$ & $6.8$ & $5.8$ \\
+ & & {\scriptsize $(3.8, 10.3)$} & {\scriptsize $(4.0, 10.8)$} & {\scriptsize $(3.4, 9.3)$} \\[2pt]
+BPD screen & $\geq 2$ & $97.5$ & $97.6$ & $98.6$ \\
+ & & {\scriptsize $(91.4, 99.6)$} & {\scriptsize $(91.7, 99.6)$} & {\scriptsize $(92.8, 99.9)$} \\[2pt]
+ & $\geq 4$ & $84.0$ & $83.9$ & $83.7$ \\
+ & & {\scriptsize $(67.4, 94.8)$} & {\scriptsize $(67.2, 94.6)$} & {\scriptsize $(64.2, 96.2)$} \\[2pt]
+ & $\geq 7$ & $21.4$ & $23.1$ & $19.6$ \\
+ & & {\scriptsize $(10.9, 36.3)$} & {\scriptsize $(11.7, 39.0)$} & {\scriptsize $(9.1, 34.3)$} \\[2pt]
+\hline
+\multicolumn{5}{l}{\textbf{Specificity}} \\
+ADOS-4 & $\geq 4$ & $93.6$ & $93.5$ & $93.5$ \\
+ & & {\scriptsize $(91.1, 95.5)$} & {\scriptsize $(91.0, 95.5)$} & {\scriptsize $(90.8, 95.4)$} \\[2pt]
+ & $\geq 7$ & $98.7$ & $98.7$ & $98.7$ \\
+ & & {\scriptsize $(97.7, 99.3)$} & {\scriptsize $(97.7, 99.3)$} & {\scriptsize $(97.6, 99.4)$} \\[2pt]
+ & $\geq 10$ & $99.2$ & $99.2$ & $99.2$ \\
+ & & {\scriptsize $(98.5, 99.7)$} & {\scriptsize $(98.5, 99.7)$} & {\scriptsize $(98.4, 99.7)$} \\[2pt]
+SCID-II & $\geq 2$ & $95.2$ & $95.1$ & $95.4$ \\
+ & & {\scriptsize $(93.3, 96.5)$} & {\scriptsize $(93.3, 96.5)$} & {\scriptsize $(93.6, 96.7)$} \\[2pt]
+ & $\geq 3$ & $98.1$ & $98.1$ & $98.2$ \\
+ & & {\scriptsize $(97.1, 98.9)$} & {\scriptsize $(97.1, 98.9)$} & {\scriptsize $(97.2, 99.0)$} \\[2pt]
+ & $\geq 5$ & $99.7$ & $99.7$ & $99.6$ \\
+ & & {\scriptsize $(99.3, 99.9)$} & {\scriptsize $(99.3, 99.9)$} & {\scriptsize $(99.2, 99.8)$} \\[2pt]
+AQ-20 & $\geq 5$ & $33.3$ & $33.2$ & $33.7$ \\
+ & & {\scriptsize $(32.0, 34.9)$} & {\scriptsize $(31.9, 34.7)$} & {\scriptsize $(32.2, 35.7)$} \\[2pt]
+ & $\geq 10$ & $91.5$ & $91.5$ & $91.6$ \\
+ & & {\scriptsize $(90.7, 92.4)$} & {\scriptsize $(90.7, 92.3)$} & {\scriptsize $(90.7, 92.8)$} \\[2pt]
+ & $\geq 13$ & $99.2$ & $99.2$ & $99.2$ \\
+ & & {\scriptsize $(98.9, 99.4)$} & {\scriptsize $(99.0, 99.4)$} & {\scriptsize $(99.0, 99.5)$} \\[2pt]
+BPD screen & $\geq 2$ & $73.1$ & $73.0$ & $73.2$ \\
+ & & {\scriptsize $(72.0, 74.2)$} & {\scriptsize $(71.9, 74.2)$} & {\scriptsize $(72.1, 74.4)$} \\[2pt]
+ & $\geq 4$ & $91.1$ & $91.1$ & $91.2$ \\
+ & & {\scriptsize $(90.3, 91.9)$} & {\scriptsize $(90.3, 91.9)$} & {\scriptsize $(90.4, 92.0)$} \\[2pt]
+ & $\geq 7$ & $98.6$ & $98.6$ & $98.6$ \\
+ & & {\scriptsize $(98.2, 98.9)$} & {\scriptsize $(98.3, 98.9)$} & {\scriptsize $(98.2, 98.9)$} \\[2pt]
+\hline
+\multicolumn{5}{l}{\textbf{Prevalence}} \\
+\multicolumn{2}{l}{Autism} & $6.6$ & $6.2$ & $7.7$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(4.5, 10)$} & {\scriptsize $(4.2, 9.6)$} & {\scriptsize $(5.1, 13)$} \\[2pt]
+\multicolumn{2}{l}{BPD} & $1.6$ & $1.6$ & $1.7$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(0.97, 2.5)$} & {\scriptsize $(0.92, 2.4)$} & {\scriptsize $(1.0, 2.8)$} \\[2pt]
+\multicolumn{2}{l}{BPD $|$ no autism} & $1.2$ & $1.2$ & $1.3$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(0.74, 1.9)$} & {\scriptsize $(0.71, 1.8)$} & {\scriptsize $(0.77, 2.0)$} \\[2pt]
+\multicolumn{2}{l}{Both} & $0.45$ & $0.42$ & $0.52$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(0.12, 1.1)$} & {\scriptsize $(0.12, 0.99)$} & {\scriptsize $(0.15, 1.2)$} \\[2pt]
+\multicolumn{2}{l}{Autism $|$ BPD} & $27.9$ & $27.0$ & $30.2$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(9.7, 51.5)$} & {\scriptsize $(9.9, 49.7)$} & {\scriptsize $(11.3, 52.9)$} \\[2pt]
+\multicolumn{2}{l}{BPD $|$ autism} & $6.8$ & $6.7$ & $6.5$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(1.8, 16.4)$} & {\scriptsize $(1.9, 16.4)$} & {\scriptsize $(2.0, 16.3)$} \\[2pt]
+==== ROWS FOR THE PAPER, TABLE 3 ====
+\textbf{Test} & \textbf{Cut-off} & \textbf{(5)} & \textbf{(7)} & \textbf{(10)} & \textbf{(11)} & \textbf{(13)} & \textbf{(16)} & \textbf{(17)} & \textbf{(18)} & \textbf{(20)} & \textbf{(21)} & \textbf{(23)} & \textbf{(24)} & \textbf{(25)} \\ 
+(5) clinical priors, modern autism definition, free correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates all but ethnicity and marital status, accuracy covariates all (16 chains $\times$ 2500) (4.0 elpd behind (1), SE of the difference 1.9); (7) clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes (16 chains $\times$ 2500) (6.7 elpd behind (1), SE of the difference 2.2); (10) clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points not pooled, prevalence covariates all but ethnicity and marital status, accuracy covariates all (16 chains $\times$ 2500) (11.5 elpd behind (1), SE of the difference 5.4); (11) clinical priors, modern autism definition, free correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points not pooled, prevalence covariates all but ethnicity and marital status, accuracy covariates all (16 chains $\times$ 2500) (11.7 elpd behind (1), SE of the difference 5.2); (13) clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates core, accuracy covariates all (16 chains $\times$ 2500) (16.1 elpd behind (1), SE of the difference 6.9); (16) clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points not pooled (16 chains $\times$ 2500) (17.1 elpd behind (1), SE of the difference 5.7); (17) clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates IQ and qualification, accuracy covariates all (16 chains $\times$ 2500) (17.1 elpd behind (1), SE of the difference 6.0); (18) clinical priors, modern autism definition, free correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points not pooled (16 chains $\times$ 2500) (17.4 elpd behind (1), SE of the difference 5.6); (20) clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates none, accuracy covariates all (16 chains $\times$ 2500) (23.2 elpd behind (1), SE of the difference 9.6); (21) clinical priors, modern autism definition, conditional independence, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes (16 chains $\times$ 2000) (31.4 elpd behind (1), SE of the difference 15.0); (23) clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates all, accuracy covariates all but ethnicity and marital status (16 chains $\times$ 2500) (69.5 elpd behind (1), SE of the difference 12.1); (24) clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates all, accuracy covariates IQ and qualification (16 chains $\times$ 2500) (73.7 elpd behind (1), SE of the difference 18.0); (25) clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates all, accuracy covariates core (32 chains $\times$ 1500) (104.3 elpd behind (1), SE of the difference 21.4). 
+\multicolumn{15}{l}{\textbf{Sensitivity}} \\
+ADOS-4 & $\geq 4$ & $48.6$ & $46.2$ & $50.5$ & $51.9$ & $44.7$ & $51.6$ & $44.5$ & $53.0$ & $40.6$ & $26.8$ & $45.6$ & $28.2$ & $31.8$ \\
+ & & {\scriptsize $(33.6, 63.5)$} & {\scriptsize $(30.7, 62.1)$} & {\scriptsize $(35.1, 67.2)$} & {\scriptsize $(36.7, 68.0)$} & {\scriptsize $(30.6, 59.6)$} & {\scriptsize $(35.7, 68.6)$} & {\scriptsize $(30.3, 60.4)$} & {\scriptsize $(37.1, 70.4)$} & {\scriptsize $(28.2, 57.4)$} & {\scriptsize $(20.4, 34.4)$} & {\scriptsize $(30.0, 62.4)$} & {\scriptsize $(20.2, 39.5)$} & {\scriptsize $(22.3, 43.5)$} \\[2pt]
+ & $\geq 7$ & $27.0$ & $24.8$ & $27.4$ & $28.9$ & $23.9$ & $27.7$ & $23.8$ & $29.5$ & $22.3$ & $13.1$ & $24.7$ & $14.1$ & $15.3$ \\
+ & & {\scriptsize $(16.3, 40.5)$} & {\scriptsize $(14.4, 38.7)$} & {\scriptsize $(16.2, 41.9)$} & {\scriptsize $(17.5, 43.4)$} & {\scriptsize $(14.4, 37.3)$} & {\scriptsize $(16.5, 42.3)$} & {\scriptsize $(14.3, 37.4)$} & {\scriptsize $(17.8, 44.7)$} & {\scriptsize $(13.5, 35.8)$} & {\scriptsize $(8.8, 18.5)$} & {\scriptsize $(14.2, 39.1)$} & {\scriptsize $(9.0, 22.0)$} & {\scriptsize $(9.6, 23.3)$} \\[2pt]
+ & $\geq 10$ & $14.4$ & $13.0$ & $14.9$ & $15.8$ & $13.0$ & $15.1$ & $13.0$ & $16.3$ & $12.4$ & $7.6$ & $13.3$ & $8.4$ & $8.8$ \\
+ & & {\scriptsize $(7.0, 25.1)$} & {\scriptsize $(6.2, 23.5)$} & {\scriptsize $(7.0, 26.5)$} & {\scriptsize $(7.6, 27.5)$} & {\scriptsize $(6.4, 23.0)$} & {\scriptsize $(7.1, 27.4)$} & {\scriptsize $(6.4, 23.2)$} & {\scriptsize $(7.6, 29.2)$} & {\scriptsize $(6.3, 22.0)$} & {\scriptsize $(4.4, 12.1)$} & {\scriptsize $(6.4, 24.4)$} & {\scriptsize $(4.7, 14.2)$} & {\scriptsize $(4.9, 14.7)$} \\[2pt]
+SCID-II & $\geq 2$ & $97.3$ & $97.6$ & $97.6$ & $97.5$ & $97.5$ & $97.6$ & $97.5$ & $97.5$ & $97.3$ & $95.2$ & $97.6$ & $97.2$ & $97.2$ \\
+ & & {\scriptsize $(91.1, 99.4)$} & {\scriptsize $(92.2, 99.5)$} & {\scriptsize $(92.1, 99.5)$} & {\scriptsize $(91.5, 99.5)$} & {\scriptsize $(91.9, 99.5)$} & {\scriptsize $(92.2, 99.5)$} & {\scriptsize $(91.6, 99.5)$} & {\scriptsize $(91.8, 99.5)$} & {\scriptsize $(90.7, 99.5)$} & {\scriptsize $(86.0, 99.2)$} & {\scriptsize $(92.1, 99.5)$} & {\scriptsize $(90.5, 99.5)$} & {\scriptsize $(89.8, 99.4)$} \\[2pt]
+ & $\geq 3$ & $88.0$ & $90.1$ & $89.1$ & $88.1$ & $88.5$ & $89.8$ & $89.5$ & $88.9$ & $89.3$ & $83.7$ & $90.6$ & $89.9$ & $91.1$ \\
+ & & {\scriptsize $(71.6, 96.7)$} & {\scriptsize $(74.2, 97.2)$} & {\scriptsize $(73.7, 97.0)$} & {\scriptsize $(72.2, 96.7)$} & {\scriptsize $(68.7, 96.9)$} & {\scriptsize $(74.1, 97.1)$} & {\scriptsize $(73.4, 97.0)$} & {\scriptsize $(72.7, 96.9)$} & {\scriptsize $(73.7, 96.9)$} & {\scriptsize $(69.6, 94.0)$} & {\scriptsize $(74.9, 97.4)$} & {\scriptsize $(77.0, 96.9)$} & {\scriptsize $(78.1, 97.3)$} \\[2pt]
+ & $\geq 5$ & $46.5$ & $44.3$ & $44.5$ & $46.7$ & $45.8$ & $44.0$ & $44.1$ & $45.9$ & $41.6$ & $35.9$ & $42.9$ & $32.9$ & $34.7$ \\
+ & & {\scriptsize $(27.6, 66.7)$} & {\scriptsize $(26.4, 64.9)$} & {\scriptsize $(25.5, 65.4)$} & {\scriptsize $(26.9, 67.8)$} & {\scriptsize $(26.4, 66.5)$} & {\scriptsize $(25.0, 64.8)$} & {\scriptsize $(25.2, 64.7)$} & {\scriptsize $(26.2, 67.0)$} & {\scriptsize $(23.4, 62.1)$} & {\scriptsize $(22.4, 51.5)$} & {\scriptsize $(25.2, 63.4)$} & {\scriptsize $(19.5, 49.8)$} & {\scriptsize $(20.4, 51.6)$} \\[2pt]
+AQ-20 & $\geq 5$ & $93.5$ & $93.4$ & $94.0$ & $94.2$ & $92.2$ & $94.0$ & $91.8$ & $94.2$ & $93.5$ & $96.3$ & $92.8$ & $92.4$ & $95.3$ \\
+ & & {\scriptsize $(87.6, 97.7)$} & {\scriptsize $(87.7, 97.7)$} & {\scriptsize $(88.0, 97.8)$} & {\scriptsize $(88.3, 97.9)$} & {\scriptsize $(85.3, 97.0)$} & {\scriptsize $(88.0, 97.8)$} & {\scriptsize $(85.5, 96.7)$} & {\scriptsize $(88.2, 97.9)$} & {\scriptsize $(86.5, 97.9)$} & {\scriptsize $(93.2, 98.7)$} & {\scriptsize $(86.0, 97.5)$} & {\scriptsize $(87.8, 97.0)$} & {\scriptsize $(90.9, 98.4)$} \\[2pt]
+ & $\geq 10$ & $26.9$ & $25.9$ & $26.1$ & $26.7$ & $25.1$ & $25.9$ & $23.8$ & $26.7$ & $29.2$ & $29.7$ & $26.0$ & $27.7$ & $26.9$ \\
+ & & {\scriptsize $(20.1, 35.4)$} & {\scriptsize $(19.1, 34.3)$} & {\scriptsize $(18.3, 35.5)$} & {\scriptsize $(19.1, 36.1)$} & {\scriptsize $(18.2, 33.7)$} & {\scriptsize $(17.8, 36.1)$} & {\scriptsize $(17.3, 32.1)$} & {\scriptsize $(18.2, 37.5)$} & {\scriptsize $(21.2, 39.4)$} & {\scriptsize $(25.3, 35.0)$} & {\scriptsize $(18.5, 36.5)$} & {\scriptsize $(22.3, 34.7)$} & {\scriptsize $(22.5, 32.1)$} \\[2pt]
+ & $\geq 13$ & $6.8$ & $6.4$ & $6.3$ & $6.6$ & $6.2$ & $6.2$ & $5.6$ & $6.5$ & $6.7$ & $5.3$ & $6.6$ & $5.2$ & $3.9$ \\
+ & & {\scriptsize $(4.0, 10.8)$} & {\scriptsize $(3.7, 10.4)$} & {\scriptsize $(3.3, 10.4)$} & {\scriptsize $(3.6, 10.8)$} & {\scriptsize $(3.6, 10.0)$} & {\scriptsize $(3.1, 10.4)$} & {\scriptsize $(2.9, 9.6)$} & {\scriptsize $(3.2, 10.9)$} & {\scriptsize $(3.9, 11.2)$} & {\scriptsize $(3.8, 7.4)$} & {\scriptsize $(3.8, 10.9)$} & {\scriptsize $(3.6, 7.6)$} & {\scriptsize $(2.6, 5.5)$} \\[2pt]
+BPD screen & $\geq 2$ & $97.6$ & $97.6$ & $97.4$ & $97.5$ & $97.3$ & $97.4$ & $97.4$ & $97.5$ & $96.5$ & $97.8$ & $97.7$ & $97.7$ & $97.4$ \\
+ & & {\scriptsize $(91.6, 99.6)$} & {\scriptsize $(91.6, 99.6)$} & {\scriptsize $(90.8, 99.6)$} & {\scriptsize $(91.0, 99.6)$} & {\scriptsize $(89.0, 99.6)$} & {\scriptsize $(90.7, 99.6)$} & {\scriptsize $(90.6, 99.6)$} & {\scriptsize $(91.1, 99.6)$} & {\scriptsize $(87.8, 99.4)$} & {\scriptsize $(92.8, 99.6)$} & {\scriptsize $(92.0, 99.6)$} & {\scriptsize $(92.4, 99.6)$} & {\scriptsize $(91.4, 99.5)$} \\[2pt]
+ & $\geq 4$ & $84.5$ & $83.7$ & $87.6$ & $87.2$ & $84.4$ & $87.6$ & $84.7$ & $87.4$ & $84.1$ & $83.6$ & $82.0$ & $82.2$ & $83.6$ \\
+ & & {\scriptsize $(67.9, 94.8)$} & {\scriptsize $(66.6, 94.6)$} & {\scriptsize $(72.1, 95.9)$} & {\scriptsize $(71.4, 95.7)$} & {\scriptsize $(66.0, 94.9)$} & {\scriptsize $(71.8, 96.0)$} & {\scriptsize $(67.0, 94.9)$} & {\scriptsize $(71.9, 95.9)$} & {\scriptsize $(69.1, 93.9)$} & {\scriptsize $(69.6, 93.7)$} & {\scriptsize $(64.4, 94.0)$} & {\scriptsize $(66.4, 93.2)$} & {\scriptsize $(66.6, 93.9)$} \\[2pt]
+ & $\geq 7$ & $22.2$ & $22.6$ & $22.2$ & $22.5$ & $23.6$ & $22.4$ & $23.3$ & $22.9$ & $26.8$ & $29.5$ & $22.7$ & $25.3$ & $29.4$ \\
+ & & {\scriptsize $(11.4, 37.3)$} & {\scriptsize $(11.3, 38.4)$} & {\scriptsize $(10.2, 38.8)$} & {\scriptsize $(10.4, 39.2)$} & {\scriptsize $(11.3, 41.0)$} & {\scriptsize $(10.2, 40.7)$} & {\scriptsize $(11.2, 40.8)$} & {\scriptsize $(10.4, 40.8)$} & {\scriptsize $(13.5, 43.4)$} & {\scriptsize $(18.8, 42.2)$} & {\scriptsize $(11.5, 39.0)$} & {\scriptsize $(14.5, 39.0)$} & {\scriptsize $(16.6, 43.5)$} \\[2pt]
+\hline
+\multicolumn{15}{l}{\textbf{Specificity}} \\
+ADOS-4 & $\geq 4$ & $93.5$ & $93.6$ & $93.7$ & $93.6$ & $93.6$ & $93.7$ & $93.6$ & $93.6$ & $93.4$ & $93.1$ & $93.5$ & $93.7$ & $94.5$ \\
+ & & {\scriptsize $(91.0, 95.4)$} & {\scriptsize $(91.0, 95.5)$} & {\scriptsize $(91.3, 95.5)$} & {\scriptsize $(91.3, 95.5)$} & {\scriptsize $(91.0, 95.5)$} & {\scriptsize $(91.3, 95.5)$} & {\scriptsize $(91.1, 95.6)$} & {\scriptsize $(91.2, 95.5)$} & {\scriptsize $(90.7, 95.4)$} & {\scriptsize $(90.0, 95.5)$} & {\scriptsize $(90.9, 95.4)$} & {\scriptsize $(90.7, 95.9)$} & {\scriptsize $(91.5, 96.6)$} \\[2pt]
+ & $\geq 7$ & $98.7$ & $98.7$ & $98.7$ & $98.7$ & $98.7$ & $98.6$ & $98.7$ & $98.6$ & $98.8$ & $99.0$ & $98.6$ & $99.1$ & $99.3$ \\
+ & & {\scriptsize $(97.7, 99.3)$} & {\scriptsize $(97.7, 99.4)$} & {\scriptsize $(97.7, 99.3)$} & {\scriptsize $(97.7, 99.3)$} & {\scriptsize $(97.7, 99.4)$} & {\scriptsize $(97.7, 99.3)$} & {\scriptsize $(97.7, 99.4)$} & {\scriptsize $(97.7, 99.3)$} & {\scriptsize $(97.8, 99.4)$} & {\scriptsize $(97.8, 99.6)$} & {\scriptsize $(97.6, 99.3)$} & {\scriptsize $(98.1, 99.7)$} & {\scriptsize $(98.3, 99.7)$} \\[2pt]
+ & $\geq 10$ & $99.2$ & $99.2$ & $99.3$ & $99.3$ & $99.3$ & $99.3$ & $99.3$ & $99.3$ & $99.3$ & $99.3$ & $99.2$ & $99.6$ & $99.6$ \\
+ & & {\scriptsize $(98.5, 99.7)$} & {\scriptsize $(98.5, 99.7)$} & {\scriptsize $(98.6, 99.7)$} & {\scriptsize $(98.6, 99.7)$} & {\scriptsize $(98.5, 99.7)$} & {\scriptsize $(98.6, 99.7)$} & {\scriptsize $(98.5, 99.7)$} & {\scriptsize $(98.6, 99.7)$} & {\scriptsize $(98.5, 99.7)$} & {\scriptsize $(98.4, 99.8)$} & {\scriptsize $(98.5, 99.7)$} & {\scriptsize $(98.9, 99.9)$} & {\scriptsize $(99.0, 99.9)$} \\[2pt]
+SCID-II & $\geq 2$ & $95.1$ & $95.2$ & $95.1$ & $95.1$ & $95.0$ & $95.1$ & $95.1$ & $95.1$ & $95.0$ & $95.1$ & $95.2$ & $95.4$ & $95.1$ \\
+ & & {\scriptsize $(93.3, 96.5)$} & {\scriptsize $(93.3, 96.5)$} & {\scriptsize $(93.4, 96.4)$} & {\scriptsize $(93.4, 96.4)$} & {\scriptsize $(93.3, 96.4)$} & {\scriptsize $(93.4, 96.4)$} & {\scriptsize $(93.3, 96.4)$} & {\scriptsize $(93.4, 96.4)$} & {\scriptsize $(93.2, 96.3)$} & {\scriptsize $(93.0, 96.7)$} & {\scriptsize $(93.4, 96.6)$} & {\scriptsize $(93.5, 96.8)$} & {\scriptsize $(93.0, 96.6)$} \\[2pt]
+ & $\geq 3$ & $98.1$ & $98.2$ & $98.0$ & $98.0$ & $98.0$ & $98.0$ & $98.0$ & $98.0$ & $98.0$ & $98.4$ & $98.3$ & $98.5$ & $98.5$ \\
+ & & {\scriptsize $(97.1, 98.8)$} & {\scriptsize $(97.1, 98.9)$} & {\scriptsize $(97.0, 98.7)$} & {\scriptsize $(97.0, 98.7)$} & {\scriptsize $(97.0, 98.7)$} & {\scriptsize $(97.0, 98.7)$} & {\scriptsize $(97.1, 98.8)$} & {\scriptsize $(97.0, 98.7)$} & {\scriptsize $(97.0, 98.7)$} & {\scriptsize $(97.4, 99.2)$} & {\scriptsize $(97.2, 99.0)$} & {\scriptsize $(97.6, 99.2)$} & {\scriptsize $(97.5, 99.2)$} \\[2pt]
+ & $\geq 5$ & $99.7$ & $99.7$ & $99.6$ & $99.6$ & $99.6$ & $99.6$ & $99.6$ & $99.6$ & $99.6$ & $99.7$ & $99.6$ & $99.6$ & $99.6$ \\
+ & & {\scriptsize $(99.3, 99.9)$} & {\scriptsize $(99.3, 99.9)$} & {\scriptsize $(99.3, 99.8)$} & {\scriptsize $(99.3, 99.8)$} & {\scriptsize $(99.2, 99.8)$} & {\scriptsize $(99.3, 99.8)$} & {\scriptsize $(99.2, 99.8)$} & {\scriptsize $(99.3, 99.8)$} & {\scriptsize $(99.2, 99.8)$} & {\scriptsize $(99.3, 99.9)$} & {\scriptsize $(99.3, 99.9)$} & {\scriptsize $(99.2, 99.8)$} & {\scriptsize $(99.2, 99.8)$} \\[2pt]
+AQ-20 & $\geq 5$ & $33.2$ & $33.3$ & $32.9$ & $32.9$ & $33.5$ & $32.9$ & $33.6$ & $32.8$ & $33.6$ & $37.5$ & $33.3$ & $36.5$ & $37.9$ \\
+ & & {\scriptsize $(31.9, 34.7)$} & {\scriptsize $(31.9, 35.0)$} & {\scriptsize $(31.6, 34.2)$} & {\scriptsize $(31.7, 34.2)$} & {\scriptsize $(32.0, 35.2)$} & {\scriptsize $(31.6, 34.2)$} & {\scriptsize $(32.1, 35.5)$} & {\scriptsize $(31.6, 34.1)$} & {\scriptsize $(32.0, 35.3)$} & {\scriptsize $(35.8, 39.4)$} & {\scriptsize $(31.9, 35.2)$} & {\scriptsize $(34.6, 38.6)$} & {\scriptsize $(36.0, 40.2)$} \\[2pt]
+ & $\geq 10$ & $91.5$ & $91.5$ & $91.2$ & $91.3$ & $91.6$ & $91.2$ & $91.6$ & $91.2$ & $92.0$ & $94.4$ & $91.5$ & $93.7$ & $94.1$ \\
+ & & {\scriptsize $(90.7, 92.3)$} & {\scriptsize $(90.6, 92.5)$} & {\scriptsize $(90.4, 92.0)$} & {\scriptsize $(90.5, 92.0)$} & {\scriptsize $(90.7, 92.6)$} & {\scriptsize $(90.4, 92.0)$} & {\scriptsize $(90.7, 92.6)$} & {\scriptsize $(90.4, 92.0)$} & {\scriptsize $(91.0, 93.0)$} & {\scriptsize $(93.5, 95.3)$} & {\scriptsize $(90.6, 92.8)$} & {\scriptsize $(92.6, 94.9)$} & {\scriptsize $(93.1, 95.2)$} \\[2pt]
+ & $\geq 13$ & $99.2$ & $99.2$ & $99.1$ & $99.1$ & $99.3$ & $99.1$ & $99.2$ & $99.1$ & $99.3$ & $99.6$ & $99.2$ & $99.5$ & $99.4$ \\
+ & & {\scriptsize $(99.0, 99.4)$} & {\scriptsize $(98.9, 99.4)$} & {\scriptsize $(98.8, 99.3)$} & {\scriptsize $(98.9, 99.4)$} & {\scriptsize $(99.0, 99.5)$} & {\scriptsize $(98.8, 99.3)$} & {\scriptsize $(98.9, 99.5)$} & {\scriptsize $(98.8, 99.3)$} & {\scriptsize $(99.0, 99.5)$} & {\scriptsize $(99.4, 99.8)$} & {\scriptsize $(98.9, 99.5)$} & {\scriptsize $(99.3, 99.8)$} & {\scriptsize $(99.1, 99.7)$} \\[2pt]
+BPD screen & $\geq 2$ & $73.1$ & $73.1$ & $72.8$ & $72.8$ & $72.7$ & $72.8$ & $72.8$ & $72.8$ & $72.5$ & $73.4$ & $72.6$ & $73.1$ & $72.9$ \\
+ & & {\scriptsize $(72.0, 74.2)$} & {\scriptsize $(71.9, 74.2)$} & {\scriptsize $(71.7, 73.9)$} & {\scriptsize $(71.7, 74.0)$} & {\scriptsize $(71.6, 73.8)$} & {\scriptsize $(71.7, 73.9)$} & {\scriptsize $(71.7, 73.9)$} & {\scriptsize $(71.7, 73.9)$} & {\scriptsize $(71.4, 73.6)$} & {\scriptsize $(72.3, 74.6)$} & {\scriptsize $(71.5, 73.8)$} & {\scriptsize $(72.0, 74.3)$} & {\scriptsize $(71.7, 74.1)$} \\[2pt]
+ & $\geq 4$ & $91.1$ & $91.1$ & $90.9$ & $91.0$ & $90.8$ & $90.9$ & $90.8$ & $90.9$ & $90.6$ & $91.2$ & $90.9$ & $91.1$ & $91.0$ \\
+ & & {\scriptsize $(90.3, 91.9)$} & {\scriptsize $(90.3, 91.9)$} & {\scriptsize $(90.2, 91.7)$} & {\scriptsize $(90.2, 91.8)$} & {\scriptsize $(90.0, 91.5)$} & {\scriptsize $(90.1, 91.7)$} & {\scriptsize $(90.1, 91.6)$} & {\scriptsize $(90.1, 91.7)$} & {\scriptsize $(89.8, 91.3)$} & {\scriptsize $(90.4, 92.0)$} & {\scriptsize $(90.1, 91.8)$} & {\scriptsize $(90.3, 92.0)$} & {\scriptsize $(90.2, 91.8)$} \\[2pt]
+ & $\geq 7$ & $98.6$ & $98.6$ & $98.5$ & $98.6$ & $98.5$ & $98.5$ & $98.5$ & $98.6$ & $98.5$ & $98.7$ & $98.6$ & $98.7$ & $98.7$ \\
+ & & {\scriptsize $(98.3, 98.9)$} & {\scriptsize $(98.2, 98.9)$} & {\scriptsize $(98.2, 98.9)$} & {\scriptsize $(98.2, 98.9)$} & {\scriptsize $(98.2, 98.8)$} & {\scriptsize $(98.2, 98.8)$} & {\scriptsize $(98.2, 98.8)$} & {\scriptsize $(98.2, 98.9)$} & {\scriptsize $(98.2, 98.8)$} & {\scriptsize $(98.3, 99.0)$} & {\scriptsize $(98.3, 98.9)$} & {\scriptsize $(98.3, 99.0)$} & {\scriptsize $(98.4, 99.0)$} \\[2pt]
+\hline
+\multicolumn{15}{l}{\textbf{Prevalence}} \\
+\multicolumn{2}{l}{Autism} & $6.2$ & $6.6$ & $5.1$ & $5.0$ & $7.8$ & $4.9$ & $8.1$ & $4.8$ & $7.9$ & $17$ & $6.1$ & $16$ & $18$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(4.3, 9.3)$} & {\scriptsize $(4.3, 11)$} & {\scriptsize $(3.3, 7.4)$} & {\scriptsize $(3.3, 7.2)$} & {\scriptsize $(4.8, 12)$} & {\scriptsize $(3.2, 7.3)$} & {\scriptsize $(5.0, 13)$} & {\scriptsize $(3.0, 7.0)$} & {\scriptsize $(4.3, 12)$} & {\scriptsize $(14, 21)$} & {\scriptsize $(3.9, 11)$} & {\scriptsize $(11, 21)$} & {\scriptsize $(14, 24)$} \\[2pt]
+\multicolumn{2}{l}{BPD} & $1.6$ & $1.6$ & $1.3$ & $1.4$ & $1.2$ & $1.3$ & $1.3$ & $1.3$ & $1.0$ & $1.9$ & $1.6$ & $1.9$ & $1.6$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(0.96, 2.5)$} & {\scriptsize $(0.93, 2.4)$} & {\scriptsize $(0.74, 2.1)$} & {\scriptsize $(0.74, 2.1)$} & {\scriptsize $(0.69, 2.0)$} & {\scriptsize $(0.72, 2.0)$} & {\scriptsize $(0.71, 2.0)$} & {\scriptsize $(0.71, 2.1)$} & {\scriptsize $(0.59, 1.7)$} & {\scriptsize $(1.2, 2.8)$} & {\scriptsize $(0.96, 2.5)$} & {\scriptsize $(1.2, 2.9)$} & {\scriptsize $(1.0, 2.6)$} \\[2pt]
+\multicolumn{2}{l}{BPD $|$ no autism} & $1.2$ & $1.2$ & $1.1$ & $1.1$ & $0.99$ & $1.1$ & $1.0$ & $1.0$ & $0.84$ & $1.3$ & $1.2$ & $1.4$ & $1.2$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(0.72, 1.9)$} & {\scriptsize $(0.71, 1.9)$} & {\scriptsize $(0.62, 1.7)$} & {\scriptsize $(0.62, 1.7)$} & {\scriptsize $(0.58, 1.6)$} & {\scriptsize $(0.60, 1.6)$} & {\scriptsize $(0.59, 1.7)$} & {\scriptsize $(0.60, 1.7)$} & {\scriptsize $(0.50, 1.3)$} & {\scriptsize $(0.78, 2.1)$} & {\scriptsize $(0.73, 1.9)$} & {\scriptsize $(0.79, 2.2)$} & {\scriptsize $(0.72, 2.1)$} \\[2pt]
+\multicolumn{2}{l}{Both} & $0.47$ & $0.41$ & $0.27$ & $0.30$ & $0.26$ & $0.25$ & $0.30$ & $0.27$ & $0.23$ & $0.75$ & $0.44$ & $0.71$ & $0.60$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(0.13, 1.1)$} & {\scriptsize $(0.12, 0.98)$} & {\scriptsize $(0.064, 0.77)$} & {\scriptsize $(0.066, 0.80)$} & {\scriptsize $(0.074, 0.77)$} & {\scriptsize $(0.062, 0.73)$} & {\scriptsize $(0.083, 0.81)$} & {\scriptsize $(0.060, 0.77)$} & {\scriptsize $(0.070, 0.63)$} & {\scriptsize $(0.41, 1.3)$} & {\scriptsize $(0.13, 1.1)$} & {\scriptsize $(0.39, 1.3)$} & {\scriptsize $(0.33, 1.2)$} \\[2pt]
+\multicolumn{2}{l}{Autism $|$ BPD} & $28.9$ & $26.6$ & $20.9$ & $22.7$ & $21.8$ & $19.7$ & $23.7$ & $21.3$ & $23.0$ & $40.3$ & $27.5$ & $38.0$ & $36.4$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(10.3, 51.4)$} & {\scriptsize $(9.9, 50.3)$} & {\scriptsize $(6.4, 45.2)$} & {\scriptsize $(6.7, 45.8)$} & {\scriptsize $(8.2, 47.4)$} & {\scriptsize $(6.3, 43.7)$} & {\scriptsize $(8.8, 48.7)$} & {\scriptsize $(6.3, 44.8)$} & {\scriptsize $(9.4, 45.3)$} & {\scriptsize $(27.2, 57.8)$} & {\scriptsize $(10.5, 50.9)$} & {\scriptsize $(23.4, 56.1)$} & {\scriptsize $(25.4, 56.1)$} \\[2pt]
+\multicolumn{2}{l}{BPD $|$ autism} & $7.5$ & $6.1$ & $5.4$ & $6.0$ & $3.3$ & $5.0$ & $3.6$ & $5.7$ & $3.0$ & $4.3$ & $7.1$ & $4.5$ & $3.3$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(2.0, 17.4)$} & {\scriptsize $(1.8, 15.1)$} & {\scriptsize $(1.3, 15.4)$} & {\scriptsize $(1.3, 16.5)$} & {\scriptsize $(1.0, 10.4)$} & {\scriptsize $(1.3, 14.9)$} & {\scriptsize $(1.0, 10.6)$} & {\scriptsize $(1.3, 16.4)$} & {\scriptsize $(0.9, 8.3)$} & {\scriptsize $(2.4, 7.6)$} & {\scriptsize $(2.2, 17.5)$} & {\scriptsize $(2.5, 8.6)$} & {\scriptsize $(1.9, 6.1)$} \\[2pt]
+==== ROWS FOR THE PAPER, TABLE 4 ====
+\textbf{Test} & \textbf{Cut-off} & \textbf{(2)} & \textbf{(3)} & \textbf{(8)} & \textbf{(9)} & \textbf{(12)} & \textbf{(14)} & \textbf{(15)} & \textbf{(19)} \\ 
+(2) weak priors, modern autism definition, free correlations, elicited Se priors, Se/Sp mult $\times 1.5$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates all but ethnicity and marital status, accuracy covariates all (16 chains $\times$ 2500) (3.2 elpd behind (1), SE of the difference 3.3); (3) weak priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1.5$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates all but ethnicity and marital status, accuracy covariates all (16 chains $\times$ 2500) (3.2 elpd behind (1), SE of the difference 3.0); (8) weak priors, modern autism definition, free correlations, elicited Se priors, Se/Sp mult $\times 1.5$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes (32 chains $\times$ 1500) (9.0 elpd behind (1), SE of the difference 3.7); (9) weak priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1.5$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes (16 chains $\times$ 2500) (9.8 elpd behind (1), SE of the difference 3.7); (12) weak priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1.5$, Pr(autism) prior 2--10\%, cut-points not pooled, prevalence covariates all but ethnicity and marital status, accuracy covariates all (16 chains $\times$ 2500) (15.5 elpd behind (1), SE of the difference 5.8); (14) weak priors, modern autism definition, free correlations, elicited Se priors, Se/Sp mult $\times 1.5$, Pr(autism) prior 2--10\%, cut-points not pooled, prevalence covariates all but ethnicity and marital status, accuracy covariates all (16 chains $\times$ 2500) (16.4 elpd behind (1), SE of the difference 5.7); (15) weak priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1.5$, Pr(autism) prior 2--10\%, cut-points not pooled (16 chains $\times$ 2500) (17.0 elpd behind (1), SE of the difference 6.1); (19) weak priors, modern autism definition, free correlations, elicited Se priors, Se/Sp mult $\times 1.5$, Pr(autism) prior 2--10\%, cut-points not pooled (16 chains $\times$ 2500) (19.9 elpd behind (1), SE of the difference 6.0). 
+\multicolumn{10}{l}{\textbf{Sensitivity}} \\
+ADOS-4 & $\geq 4$ & $37.6$ & $34.5$ & $38.2$ & $35.4$ & $40.6$ & $42.7$ & $41.6$ & $44.2$ \\
+ & & {\scriptsize $(21.2, 56.0)$} & {\scriptsize $(19.3, 53.1)$} & {\scriptsize $(21.2, 56.9)$} & {\scriptsize $(19.7, 54.5)$} & {\scriptsize $(22.9, 62.3)$} & {\scriptsize $(25.0, 63.6)$} & {\scriptsize $(23.6, 62.4)$} & {\scriptsize $(25.8, 64.5)$} \\[2pt]
+ & $\geq 7$ & $17.7$ & $15.8$ & $18.1$ & $16.2$ & $19.5$ & $20.9$ & $19.8$ & $21.5$ \\
+ & & {\scriptsize $(8.4, 32.2)$} & {\scriptsize $(7.6, 29.7)$} & {\scriptsize $(8.4, 33.1)$} & {\scriptsize $(7.6, 30.7)$} & {\scriptsize $(9.3, 36.1)$} & {\scriptsize $(10.2, 38.2)$} & {\scriptsize $(9.5, 36.1)$} & {\scriptsize $(10.4, 38.7)$} \\[2pt]
+ & $\geq 10$ & $8.1$ & $7.2$ & $8.3$ & $7.3$ & $9.1$ & $10.0$ & $9.3$ & $10.4$ \\
+ & & {\scriptsize $(2.8, 18.4)$} & {\scriptsize $(2.3, 16.7)$} & {\scriptsize $(2.7, 18.8)$} & {\scriptsize $(2.3, 17.0)$} & {\scriptsize $(3.1, 21.6)$} & {\scriptsize $(3.3, 22.7)$} & {\scriptsize $(3.0, 21.4)$} & {\scriptsize $(3.5, 23.2)$} \\[2pt]
+SCID-II & $\geq 2$ & $97.3$ & $97.6$ & $97.4$ & $97.7$ & $97.7$ & $97.3$ & $97.6$ & $97.4$ \\
+ & & {\scriptsize $(84.8, 99.8)$} & {\scriptsize $(87.2, 99.8)$} & {\scriptsize $(85.5, 99.8)$} & {\scriptsize $(87.4, 99.8)$} & {\scriptsize $(87.4, 99.8)$} & {\scriptsize $(85.0, 99.8)$} & {\scriptsize $(87.6, 99.8)$} & {\scriptsize $(86.3, 99.8)$} \\[2pt]
+ & $\geq 3$ & $79.5$ & $81.4$ & $79.7$ & $81.8$ & $82.5$ & $80.0$ & $81.0$ & $79.1$ \\
+ & & {\scriptsize $(56.1, 95.4)$} & {\scriptsize $(58.3, 96.2)$} & {\scriptsize $(56.1, 95.7)$} & {\scriptsize $(58.4, 96.4)$} & {\scriptsize $(58.4, 96.4)$} & {\scriptsize $(55.6, 95.5)$} & {\scriptsize $(56.9, 95.9)$} & {\scriptsize $(54.7, 95.1)$} \\[2pt]
+ & $\geq 5$ & $39.6$ & $38.2$ & $40.3$ & $38.8$ & $34.1$ & $35.6$ & $34.0$ & $35.3$ \\
+ & & {\scriptsize $(18.8, 64.9)$} & {\scriptsize $(18.2, 62.7)$} & {\scriptsize $(19.0, 65.5)$} & {\scriptsize $(18.6, 63.1)$} & {\scriptsize $(12.5, 60.7)$} & {\scriptsize $(13.5, 63.4)$} & {\scriptsize $(12.8, 60.5)$} & {\scriptsize $(13.5, 62.2)$} \\[2pt]
+AQ-20 & $\geq 5$ & $94.1$ & $93.7$ & $94.3$ & $93.8$ & $94.7$ & $94.9$ & $94.8$ & $95.1$ \\
+ & & {\scriptsize $(87.8, 98.6)$} & {\scriptsize $(87.6, 98.5)$} & {\scriptsize $(87.8, 99.0)$} & {\scriptsize $(87.5, 98.7)$} & {\scriptsize $(88.3, 98.8)$} & {\scriptsize $(88.5, 98.8)$} & {\scriptsize $(88.3, 98.9)$} & {\scriptsize $(88.7, 98.9)$} \\[2pt]
+ & $\geq 10$ & $26.9$ & $25.9$ & $26.4$ & $25.6$ & $25.5$ & $26.4$ & $25.6$ & $26.5$ \\
+ & & {\scriptsize $(19.7, 35.9)$} & {\scriptsize $(19.0, 34.9)$} & {\scriptsize $(18.9, 36.2)$} & {\scriptsize $(18.4, 34.8)$} & {\scriptsize $(16.9, 35.8)$} & {\scriptsize $(17.4, 37.1)$} & {\scriptsize $(16.8, 36.6)$} & {\scriptsize $(17.5, 37.5)$} \\[2pt]
+ & $\geq 13$ & $6.5$ & $6.2$ & $6.5$ & $6.2$ & $6.1$ & $6.4$ & $6.2$ & $6.5$ \\
+ & & {\scriptsize $(3.8, 10.7)$} & {\scriptsize $(3.5, 10.1)$} & {\scriptsize $(3.7, 10.9)$} & {\scriptsize $(3.5, 10.1)$} & {\scriptsize $(2.9, 10.6)$} & {\scriptsize $(3.3, 11.0)$} & {\scriptsize $(3.1, 10.9)$} & {\scriptsize $(3.3, 11.4)$} \\[2pt]
+BPD screen & $\geq 2$ & $98.2$ & $98.2$ & $98.2$ & $98.2$ & $98.1$ & $98.3$ & $98.2$ & $98.3$ \\
+ & & {\scriptsize $(90.7, 99.9)$} & {\scriptsize $(90.2, 99.9)$} & {\scriptsize $(90.3, 99.9)$} & {\scriptsize $(90.1, 99.9)$} & {\scriptsize $(89.3, 99.9)$} & {\scriptsize $(90.0, 99.9)$} & {\scriptsize $(89.6, 99.9)$} & {\scriptsize $(90.2, 99.9)$} \\[2pt]
+ & $\geq 4$ & $83.0$ & $83.3$ & $83.5$ & $83.9$ & $87.6$ & $86.6$ & $87.8$ & $87.1$ \\
+ & & {\scriptsize $(63.3, 95.8)$} & {\scriptsize $(62.7, 96.2)$} & {\scriptsize $(63.7, 96.1)$} & {\scriptsize $(63.0, 96.3)$} & {\scriptsize $(67.8, 97.2)$} & {\scriptsize $(66.7, 96.9)$} & {\scriptsize $(68.6, 97.2)$} & {\scriptsize $(67.4, 97.0)$} \\[2pt]
+ & $\geq 7$ & $16.2$ & $15.5$ & $16.5$ & $15.8$ & $15.2$ & $16.1$ & $14.3$ & $14.8$ \\
+ & & {\scriptsize $(5.8, 32.1)$} & {\scriptsize $(5.0, 31.4)$} & {\scriptsize $(5.5, 33.5)$} & {\scriptsize $(5.2, 33.0)$} & {\scriptsize $(3.7, 33.4)$} & {\scriptsize $(4.2, 34.0)$} & {\scriptsize $(3.5, 32.3)$} & {\scriptsize $(3.7, 32.9)$} \\[2pt]
+\hline
+\multicolumn{10}{l}{\textbf{Specificity}} \\
+ADOS-4 & $\geq 4$ & $93.2$ & $93.2$ & $93.2$ & $93.2$ & $93.4$ & $93.4$ & $93.3$ & $93.3$ \\
+ & & {\scriptsize $(90.3, 95.4)$} & {\scriptsize $(90.2, 95.4)$} & {\scriptsize $(90.2, 95.4)$} & {\scriptsize $(90.2, 95.4)$} & {\scriptsize $(90.6, 95.5)$} & {\scriptsize $(90.6, 95.5)$} & {\scriptsize $(90.5, 95.4)$} & {\scriptsize $(90.5, 95.4)$} \\[2pt]
+ & $\geq 7$ & $98.4$ & $98.4$ & $98.4$ & $98.4$ & $98.5$ & $98.5$ & $98.4$ & $98.4$ \\
+ & & {\scriptsize $(97.1, 99.2)$} & {\scriptsize $(97.1, 99.2)$} & {\scriptsize $(97.1, 99.2)$} & {\scriptsize $(97.1, 99.2)$} & {\scriptsize $(97.3, 99.2)$} & {\scriptsize $(97.3, 99.2)$} & {\scriptsize $(97.2, 99.2)$} & {\scriptsize $(97.2, 99.2)$} \\[2pt]
+ & $\geq 10$ & $99.0$ & $99.0$ & $99.0$ & $99.0$ & $99.1$ & $99.1$ & $99.1$ & $99.1$ \\
+ & & {\scriptsize $(98.0, 99.6)$} & {\scriptsize $(97.9, 99.6)$} & {\scriptsize $(98.0, 99.6)$} & {\scriptsize $(97.9, 99.6)$} & {\scriptsize $(98.2, 99.6)$} & {\scriptsize $(98.2, 99.6)$} & {\scriptsize $(98.2, 99.6)$} & {\scriptsize $(98.2, 99.6)$} \\[2pt]
+SCID-II & $\geq 2$ & $95.0$ & $95.0$ & $95.0$ & $95.0$ & $95.0$ & $95.0$ & $95.0$ & $95.0$ \\
+ & & {\scriptsize $(93.0, 96.5)$} & {\scriptsize $(93.0, 96.5)$} & {\scriptsize $(92.9, 96.5)$} & {\scriptsize $(93.0, 96.5)$} & {\scriptsize $(93.0, 96.4)$} & {\scriptsize $(93.1, 96.4)$} & {\scriptsize $(93.1, 96.4)$} & {\scriptsize $(93.1, 96.4)$} \\[2pt]
+ & $\geq 3$ & $97.9$ & $97.9$ & $97.9$ & $97.9$ & $97.8$ & $97.7$ & $97.7$ & $97.7$ \\
+ & & {\scriptsize $(96.8, 98.7)$} & {\scriptsize $(96.8, 98.8)$} & {\scriptsize $(96.7, 98.7)$} & {\scriptsize $(96.8, 98.7)$} & {\scriptsize $(96.7, 98.5)$} & {\scriptsize $(96.6, 98.5)$} & {\scriptsize $(96.7, 98.5)$} & {\scriptsize $(96.7, 98.5)$} \\[2pt]
+ & $\geq 5$ & $99.6$ & $99.6$ & $99.6$ & $99.6$ & $99.5$ & $99.5$ & $99.5$ & $99.5$ \\
+ & & {\scriptsize $(99.2, 99.9)$} & {\scriptsize $(99.2, 99.9)$} & {\scriptsize $(99.2, 99.9)$} & {\scriptsize $(99.2, 99.9)$} & {\scriptsize $(99.1, 99.8)$} & {\scriptsize $(99.1, 99.8)$} & {\scriptsize $(99.1, 99.8)$} & {\scriptsize $(99.1, 99.8)$} \\[2pt]
+AQ-20 & $\geq 5$ & $33.4$ & $33.5$ & $33.3$ & $33.5$ & $33.0$ & $33.0$ & $33.0$ & $32.9$ \\
+ & & {\scriptsize $(32.0, 35.0)$} & {\scriptsize $(32.1, 35.2)$} & {\scriptsize $(32.0, 34.9)$} & {\scriptsize $(32.0, 35.1)$} & {\scriptsize $(31.7, 34.5)$} & {\scriptsize $(31.7, 34.4)$} & {\scriptsize $(31.7, 34.4)$} & {\scriptsize $(31.6, 34.3)$} \\[2pt]
+ & $\geq 10$ & $91.6$ & $91.6$ & $91.5$ & $91.6$ & $91.3$ & $91.3$ & $91.2$ & $91.2$ \\
+ & & {\scriptsize $(90.7, 92.5)$} & {\scriptsize $(90.7, 92.6)$} & {\scriptsize $(90.7, 92.4)$} & {\scriptsize $(90.7, 92.5)$} & {\scriptsize $(90.4, 92.1)$} & {\scriptsize $(90.4, 92.1)$} & {\scriptsize $(90.4, 92.1)$} & {\scriptsize $(90.4, 92.1)$} \\[2pt]
+ & $\geq 13$ & $99.2$ & $99.2$ & $99.2$ & $99.2$ & $99.1$ & $99.1$ & $99.1$ & $99.1$ \\
+ & & {\scriptsize $(99.0, 99.5)$} & {\scriptsize $(99.0, 99.5)$} & {\scriptsize $(99.0, 99.5)$} & {\scriptsize $(98.9, 99.5)$} & {\scriptsize $(98.8, 99.4)$} & {\scriptsize $(98.9, 99.4)$} & {\scriptsize $(98.8, 99.4)$} & {\scriptsize $(98.9, 99.4)$} \\[2pt]
+BPD screen & $\geq 2$ & $73.1$ & $73.1$ & $73.1$ & $73.1$ & $72.8$ & $72.9$ & $72.8$ & $72.9$ \\
+ & & {\scriptsize $(72.0, 74.3)$} & {\scriptsize $(72.0, 74.3)$} & {\scriptsize $(71.9, 74.3)$} & {\scriptsize $(71.9, 74.2)$} & {\scriptsize $(71.7, 73.9)$} & {\scriptsize $(71.7, 74.0)$} & {\scriptsize $(71.7, 74.0)$} & {\scriptsize $(71.8, 74.0)$} \\[2pt]
+ & $\geq 4$ & $91.1$ & $91.1$ & $91.1$ & $91.0$ & $90.9$ & $90.9$ & $90.9$ & $91.0$ \\
+ & & {\scriptsize $(90.3, 91.9)$} & {\scriptsize $(90.2, 91.9)$} & {\scriptsize $(90.2, 91.9)$} & {\scriptsize $(90.2, 91.9)$} & {\scriptsize $(90.1, 91.7)$} & {\scriptsize $(90.1, 91.7)$} & {\scriptsize $(90.1, 91.7)$} & {\scriptsize $(90.2, 91.7)$} \\[2pt]
+ & $\geq 7$ & $98.5$ & $98.5$ & $98.5$ & $98.5$ & $98.5$ & $98.5$ & $98.5$ & $98.5$ \\
+ & & {\scriptsize $(98.2, 98.8)$} & {\scriptsize $(98.1, 98.8)$} & {\scriptsize $(98.2, 98.8)$} & {\scriptsize $(98.1, 98.8)$} & {\scriptsize $(98.1, 98.8)$} & {\scriptsize $(98.1, 98.8)$} & {\scriptsize $(98.1, 98.8)$} & {\scriptsize $(98.1, 98.8)$} \\[2pt]
+\hline
+\multicolumn{10}{l}{\textbf{Prevalence}} \\
+\multicolumn{2}{l}{Autism} & $6.7$ & $7.2$ & $6.5$ & $7.0$ & $5.4$ & $5.2$ & $5.2$ & $5.0$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(4.4, 10)$} & {\scriptsize $(4.7, 11)$} & {\scriptsize $(4.3, 10)$} & {\scriptsize $(4.5, 11)$} & {\scriptsize $(3.3, 8.2)$} & {\scriptsize $(3.3, 7.9)$} & {\scriptsize $(3.3, 8.0)$} & {\scriptsize $(3.2, 7.5)$} \\[2pt]
+\multicolumn{2}{l}{BPD} & $1.6$ & $1.6$ & $1.6$ & $1.6$ & $1.3$ & $1.3$ & $1.3$ & $1.4$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(0.91, 2.6)$} & {\scriptsize $(0.90, 2.6)$} & {\scriptsize $(0.87, 2.6)$} & {\scriptsize $(0.87, 2.5)$} & {\scriptsize $(0.75, 2.1)$} & {\scriptsize $(0.76, 2.1)$} & {\scriptsize $(0.76, 2.1)$} & {\scriptsize $(0.78, 2.2)$} \\[2pt]
+\multicolumn{2}{l}{BPD $|$ no autism} & $1.2$ & $1.2$ & $1.2$ & $1.2$ & $1.1$ & $1.1$ & $1.1$ & $1.1$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(0.71, 1.9)$} & {\scriptsize $(0.72, 1.9)$} & {\scriptsize $(0.71, 1.9)$} & {\scriptsize $(0.72, 1.9)$} & {\scriptsize $(0.64, 1.7)$} & {\scriptsize $(0.65, 1.7)$} & {\scriptsize $(0.65, 1.7)$} & {\scriptsize $(0.66, 1.7)$} \\[2pt]
+\multicolumn{2}{l}{Both} & $0.46$ & $0.42$ & $0.40$ & $0.37$ & $0.23$ & $0.25$ & $0.23$ & $0.26$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(0.10, 1.2)$} & {\scriptsize $(0.10, 1.2)$} & {\scriptsize $(0.095, 1.2)$} & {\scriptsize $(0.092, 1.2)$} & {\scriptsize $(0.061, 0.76)$} & {\scriptsize $(0.063, 0.81)$} & {\scriptsize $(0.064, 0.76)$} & {\scriptsize $(0.066, 0.84)$} \\[2pt]
+\multicolumn{2}{l}{Autism $|$ BPD} & $28.5$ & $27.1$ & $26.1$ & $24.5$ & $17.6$ & $19.0$ & $18.2$ & $19.8$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(8.6, 55.6)$} & {\scriptsize $(8.5, 54.9)$} & {\scriptsize $(8.1, 53.1)$} & {\scriptsize $(8.0, 52.9)$} & {\scriptsize $(6.0, 43.4)$} & {\scriptsize $(6.1, 45.2)$} & {\scriptsize $(6.1, 42.7)$} & {\scriptsize $(6.2, 45.8)$} \\[2pt]
+\multicolumn{2}{l}{BPD $|$ autism} & $6.9$ & $5.8$ & $6.2$ & $5.4$ & $4.2$ & $4.8$ & $4.6$ & $5.4$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(1.5, 18.8)$} & {\scriptsize $(1.4, 17.6)$} & {\scriptsize $(1.4, 18.5)$} & {\scriptsize $(1.3, 17.1)$} & {\scriptsize $(1.1, 14.2)$} & {\scriptsize $(1.2, 15.8)$} & {\scriptsize $(1.2, 14.9)$} & {\scriptsize $(1.3, 16.6)$} \\[2pt]
+==== ROWS FOR THE PAPER, TABLE 5 ====
+\textbf{Test} & \textbf{Cut-off} & \textbf{(1)} & \textbf{(22)} \\ 
+(1) clinical priors, modern autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior 2--10\%, cut-points partially pooled across the 4 classes, prevalence covariates all but ethnicity and marital status, accuracy covariates all (32 chains $\times$ 1250) (the best fit by LOO); (22) clinical priors, 2007 autism definition, pooled correlations, elicited Se priors, Se/Sp mult $\times 1$, Pr(autism) prior default, cut-points partially pooled across the 4 classes (16 chains $\times$ 2500) (40.4 elpd behind (1), SE of the difference 11.4). 
+\multicolumn{4}{l}{\textbf{Sensitivity}} \\
+ADOS-4 & $\geq 4$ & $46.3$ & $95.0$ \\
+ & & {\scriptsize $(31.6, 61.7)$} & {\scriptsize $(79.0, 99.4)$} \\[2pt]
+ & $\geq 7$ & $25.1$ & $77.1$ \\
+ & & {\scriptsize $(14.7, 38.5)$} & {\scriptsize $(54.8, 92.5)$} \\[2pt]
+ & $\geq 10$ & $13.3$ & $58.8$ \\
+ & & {\scriptsize $(6.4, 23.6)$} & {\scriptsize $(37.6, 77.4)$} \\[2pt]
+SCID-II & $\geq 2$ & $97.5$ & $97.2$ \\
+ & & {\scriptsize $(91.8, 99.5)$} & {\scriptsize $(90.0, 99.5)$} \\[2pt]
+ & $\geq 3$ & $88.8$ & $91.2$ \\
+ & & {\scriptsize $(72.6, 96.9)$} & {\scriptsize $(77.8, 97.4)$} \\[2pt]
+ & $\geq 5$ & $45.3$ & $44.9$ \\
+ & & {\scriptsize $(27.2, 64.7)$} & {\scriptsize $(27.8, 63.7)$} \\[2pt]
+AQ-20 & $\geq 5$ & $93.3$ & $94.1$ \\
+ & & {\scriptsize $(87.5, 97.5)$} & {\scriptsize $(82.7, 98.7)$} \\[2pt]
+ & $\geq 10$ & $26.3$ & $56.5$ \\
+ & & {\scriptsize $(19.6, 34.5)$} & {\scriptsize $(33.4, 78.4)$} \\[2pt]
+ & $\geq 13$ & $6.5$ & $15.8$ \\
+ & & {\scriptsize $(3.8, 10.3)$} & {\scriptsize $(7.2, 29.6)$} \\[2pt]
+BPD screen & $\geq 2$ & $97.5$ & $97.2$ \\
+ & & {\scriptsize $(91.4, 99.6)$} & {\scriptsize $(90.0, 99.5)$} \\[2pt]
+ & $\geq 4$ & $84.0$ & $86.1$ \\
+ & & {\scriptsize $(67.4, 94.8)$} & {\scriptsize $(71.3, 95.3)$} \\[2pt]
+ & $\geq 7$ & $21.4$ & $29.2$ \\
+ & & {\scriptsize $(10.9, 36.3)$} & {\scriptsize $(14.9, 46.1)$} \\[2pt]
+\hline
+\multicolumn{4}{l}{\textbf{Specificity}} \\
+ADOS-4 & $\geq 4$ & $93.6$ & $92.6$ \\
+ & & {\scriptsize $(91.1, 95.5)$} & {\scriptsize $(90.0, 94.5)$} \\[2pt]
+ & $\geq 7$ & $98.7$ & $98.2$ \\
+ & & {\scriptsize $(97.7, 99.3)$} & {\scriptsize $(97.2, 98.9)$} \\[2pt]
+ & $\geq 10$ & $99.2$ & $99.2$ \\
+ & & {\scriptsize $(98.5, 99.7)$} & {\scriptsize $(98.5, 99.6)$} \\[2pt]
+SCID-II & $\geq 2$ & $95.2$ & $95.1$ \\
+ & & {\scriptsize $(93.3, 96.5)$} & {\scriptsize $(93.3, 96.4)$} \\[2pt]
+ & $\geq 3$ & $98.1$ & $98.1$ \\
+ & & {\scriptsize $(97.1, 98.9)$} & {\scriptsize $(97.2, 98.8)$} \\[2pt]
+ & $\geq 5$ & $99.7$ & $99.6$ \\
+ & & {\scriptsize $(99.3, 99.9)$} & {\scriptsize $(99.3, 99.8)$} \\[2pt]
+AQ-20 & $\geq 5$ & $33.3$ & $31.8$ \\
+ & & {\scriptsize $(32.0, 34.9)$} & {\scriptsize $(30.7, 32.9)$} \\[2pt]
+ & $\geq 10$ & $91.5$ & $91.1$ \\
+ & & {\scriptsize $(90.7, 92.4)$} & {\scriptsize $(90.3, 91.8)$} \\[2pt]
+ & $\geq 13$ & $99.2$ & $99.0$ \\
+ & & {\scriptsize $(98.9, 99.4)$} & {\scriptsize $(98.8, 99.2)$} \\[2pt]
+BPD screen & $\geq 2$ & $73.1$ & $72.7$ \\
+ & & {\scriptsize $(72.0, 74.2)$} & {\scriptsize $(71.6, 73.8)$} \\[2pt]
+ & $\geq 4$ & $91.1$ & $90.9$ \\
+ & & {\scriptsize $(90.3, 91.9)$} & {\scriptsize $(90.2, 91.7)$} \\[2pt]
+ & $\geq 7$ & $98.6$ & $98.7$ \\
+ & & {\scriptsize $(98.2, 98.9)$} & {\scriptsize $(98.4, 99.0)$} \\[2pt]
+\hline
+\multicolumn{4}{l}{\textbf{Prevalence}} \\
+\multicolumn{2}{l}{Autism} & $6.6$ & $1.5$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(4.5, 10)$} & {\scriptsize $(0.80, 2.9)$} \\[2pt]
+\multicolumn{2}{l}{BPD} & $1.6$ & $1.3$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(0.97, 2.5)$} & {\scriptsize $(0.73, 2.0)$} \\[2pt]
+\multicolumn{2}{l}{BPD $|$ no autism} & $1.2$ & $1.2$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(0.74, 1.9)$} & {\scriptsize $(0.68, 1.9)$} \\[2pt]
+\multicolumn{2}{l}{Both} & $0.45$ & $0.091$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(0.12, 1.1)$} & {\scriptsize $(0.021, 0.35)$} \\[2pt]
+\multicolumn{2}{l}{Autism $|$ BPD} & $27.9$ & $7.4$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(9.7, 51.5)$} & {\scriptsize $(2.0, 22.6)$} \\[2pt]
+\multicolumn{2}{l}{BPD $|$ autism} & $6.8$ & $6.0$ \\
+\multicolumn{2}{l}{} & {\scriptsize $(1.8, 16.4)$} & {\scriptsize $(1.3, 27.2)$} \\[2pt]
+==== ROWS FOR THE PAPER, TABLE 4 (THE LOWEST AND THE HIGHEST ACROSS THE BEST-FITTING FITS) ====
+\multicolumn{6}{l}{\textbf{Sensitivity}} \\
+ADOS-4 & $\geq 4$ & $34.1$ $(21.4, 49.6)$ & (6) & $48.7$ $(33.4, 63.7)$ & (4) \\
+ & $\geq 7$ & $15.8$ $(7.6, 29.7)$ & (3) & $27.1$ $(16.0, 41.3)$ & (4) \\
+ & $\geq 10$ & $7.2$ $(2.3, 16.7)$ & (3) & $14.3$ $(6.9, 25.5)$ & (4) \\
+SCID-II & $\geq 2$ & $96.9$ $(80.2, 99.8)$ & (6) & $97.6$ $(87.2, 99.8)$ & (3) \\
+ & $\geq 3$ & $79.5$ $(56.1, 95.4)$ & (2) & $89.1$ $(72.6, 97.0)$ & (4) \\
+ & $\geq 5$ & $29.6$ $(14.7, 48.7)$ & (6) & $46.6$ $(27.6, 66.9)$ & (4) \\
+AQ-20 & $\geq 5$ & $93.2$ $(87.5, 98.1)$ & (6) & $94.1$ $(87.8, 98.6)$ & (2) \\
+ & $\geq 10$ & $24.6$ $(18.3, 31.9)$ & (6) & $26.9$ $(19.7, 35.9)$ & (2) \\
+ & $\geq 13$ & $5.8$ $(3.4, 9.3)$ & (6) & $6.8$ $(4.0, 10.8)$ & (4) \\
+BPD screen & $\geq 2$ & $97.5$ $(91.4, 99.6)$ & (1) & $98.6$ $(92.8, 99.9)$ & (6) \\
+ & $\geq 4$ & $83.0$ $(63.3, 95.8)$ & (2) & $84.0$ $(67.4, 94.8)$ & (1) \\
+ & $\geq 7$ & $15.5$ $(5.0, 31.4)$ & (3) & $23.1$ $(11.7, 39.0)$ & (4) \\
+\hline
+\multicolumn{6}{l}{\textbf{Specificity}} \\
+ADOS-4 & $\geq 4$ & $93.2$ $(90.2, 95.4)$ & (3) & $93.6$ $(91.1, 95.5)$ & (1) \\
+ & $\geq 7$ & $98.4$ $(97.1, 99.2)$ & (2) & $98.7$ $(97.7, 99.3)$ & (1) \\
+ & $\geq 10$ & $99.0$ $(97.9, 99.6)$ & (3) & $99.2$ $(98.5, 99.7)$ & (1) \\
+SCID-II & $\geq 2$ & $95.0$ $(93.0, 96.5)$ & (3) & $95.4$ $(93.6, 96.7)$ & (6) \\
+ & $\geq 3$ & $97.9$ $(96.8, 98.7)$ & (2) & $98.2$ $(97.2, 99.0)$ & (6) \\
+ & $\geq 5$ & $99.6$ $(99.2, 99.8)$ & (6) & $99.7$ $(99.3, 99.9)$ & (1) \\
+AQ-20 & $\geq 5$ & $33.2$ $(31.9, 34.7)$ & (4) & $33.7$ $(32.2, 35.7)$ & (6) \\
+ & $\geq 10$ & $91.5$ $(90.7, 92.3)$ & (4) & $91.6$ $(90.7, 92.6)$ & (3) \\
+ & $\geq 13$ & $99.2$ $(98.9, 99.4)$ & (1) & $99.2$ $(99.0, 99.5)$ & (6) \\
+BPD screen & $\geq 2$ & $73.0$ $(71.9, 74.2)$ & (4) & $73.2$ $(72.1, 74.4)$ & (6) \\
+ & $\geq 4$ & $91.1$ $(90.2, 91.9)$ & (3) & $91.2$ $(90.4, 92.0)$ & (6) \\
+ & $\geq 7$ & $98.5$ $(98.1, 98.8)$ & (3) & $98.6$ $(98.3, 98.9)$ & (4) \\
+\hline
+\multicolumn{6}{l}{\textbf{Prevalence}} \\
+\multicolumn{2}{l}{Autism} & $6.2$ $(4.2, 9.6)$ & (4) & $7.7$ $(5.1, 13)$ & (6) \\
+\multicolumn{2}{l}{BPD} & $1.6$ $(0.92, 2.4)$ & (4) & $1.7$ $(1.0, 2.8)$ & (6) \\
+\multicolumn{2}{l}{BPD $|$ no autism} & $1.2$ $(0.71, 1.8)$ & (4) & $1.3$ $(0.77, 2.0)$ & (6) \\
+\multicolumn{2}{l}{Both} & $0.42$ $(0.12, 0.99)$ & (4) & $0.52$ $(0.15, 1.2)$ & (6) \\
+\multicolumn{2}{l}{Autism $|$ BPD} & $27.0$ $(9.9, 49.7)$ & (4) & $30.2$ $(11.3, 52.9)$ & (6) \\
+\multicolumn{2}{l}{BPD $|$ autism} & $5.8$ $(1.4, 17.6)$ & (3) & $6.9$ $(1.5, 18.8)$ & (2) \\
+group 1 - the fits within 1.96 SE of the best of the group: 1 2 3 4 6 
+  elpd_diff se_diff
+1       0.0     0.0
+2      -3.2     3.3
+3      -3.2     3.0
+4      -3.9     2.1
+6      -4.6     3.1
+group 2 - the fits within 1.96 SE of the best of the group: 1 4 
+   elpd_diff se_diff
+1        0.0     0.0
+4       -3.9     2.1
+5       -4.0     1.9
+7       -6.7     2.2
+10     -11.5     5.4
+11     -11.7     5.2
+16     -17.1     5.7
+18     -17.4     5.6
+21     -31.4    15.0
+group 3 - one fit: 6 
+group 4 - the fits within 1.96 SE of the best of the group: 10 11 
+   elpd_diff se_diff
+10       0.0     0.0
+11      -0.1     1.9
+16      -5.6     1.8
+18      -5.9     2.0
+group 5 - one fit: 22 
+group 6 - the fits within 1.96 SE of the best of the group: 2 3 
+   elpd_diff se_diff
+2        0.0     0.0
+3       -0.1     1.9
+8       -5.9     1.8
+9       -6.7     2.3
+12     -12.4     5.3
+14     -13.3     4.9
+15     -13.8     5.4
+19     -16.8     5.1
+group 7 - one fit: 26 
+group 8 - one fit: 27 
+==== ROWS FOR THE PAPER, TABLE 5 (ONE COLUMN PER GROUP OF FITS) ====
+\multicolumn{9}{l}{\textbf{Se}} \\
+ADOS-4 $\geq 4$ & \makecell{$34.1$$^{(6)}$--$48.7$$^{(4)}$ \\ {\tiny $(21.4,49.6)$--$(33.4,63.7)$}} & \makecell{$46.3$$^{(1)}$--$48.7$$^{(4)}$ \\ {\tiny $(31.6,61.7)$--$(33.4,63.7)$}} & \makecell{$34.1$ \\ {\tiny $(21.4,49.6)$}} & \makecell{$50.5$$^{(10)}$--$51.9$$^{(11)}$ \\ {\tiny $(35.1,67.2)$--$(36.7,68.0)$}} & \makecell{$95.0$ \\ {\tiny $(79.0,99.4)$}} & \makecell{$34.5$$^{(3)}$--$37.6$$^{(2)}$ \\ {\tiny $(19.3,53.1)$--$(21.2,56.0)$}} & \makecell{perfect \\ reference} & \makecell{perfect \\ reference} \\
+ADOS-4 $\geq 7$ & \makecell{$15.8$$^{(3)}$--$27.1$$^{(4)}$ \\ {\tiny $(7.6,29.7)$--$(16.0,41.3)$}} & \makecell{$25.1$$^{(1)}$--$27.1$$^{(4)}$ \\ {\tiny $(14.7,38.5)$--$(16.0,41.3)$}} & \makecell{$16.8$ \\ {\tiny $(9.5,27.7)$}} & \makecell{$27.4$$^{(10)}$--$28.9$$^{(11)}$ \\ {\tiny $(16.2,41.9)$--$(17.5,43.4)$}} & \makecell{$77.1$ \\ {\tiny $(54.8,92.5)$}} & \makecell{$15.8$$^{(3)}$--$17.7$$^{(2)}$ \\ {\tiny $(7.6,29.7)$--$(8.4,32.2)$}} & \makecell{perfect \\ reference} & \makecell{perfect \\ reference} \\
+ADOS-4 $\geq 10$ & \makecell{$7.2$$^{(3)}$--$14.3$$^{(4)}$ \\ {\tiny $(2.3,16.7)$--$(6.9,25.5)$}} & \makecell{$13.3$$^{(1)}$--$14.3$$^{(4)}$ \\ {\tiny $(6.4,23.6)$--$(6.9,25.5)$}} & \makecell{$8.0$ \\ {\tiny $(3.4,15.6)$}} & \makecell{$14.9$$^{(10)}$--$15.8$$^{(11)}$ \\ {\tiny $(7.0,26.5)$--$(7.6,27.5)$}} & \makecell{$58.8$ \\ {\tiny $(37.6,77.4)$}} & \makecell{$7.2$$^{(3)}$--$8.1$$^{(2)}$ \\ {\tiny $(2.3,16.7)$--$(2.8,18.4)$}} & \makecell{perfect \\ reference} & \makecell{perfect \\ reference} \\
+SCID-II $\geq 2$ & \makecell{$96.9$$^{(6)}$--$97.6$$^{(3)}$ \\ {\tiny $(80.2,99.8)$--$(87.2,99.8)$}} & \makecell{$97.4$$^{(4)}$--$97.5$$^{(1)}$ \\ {\tiny $(91.3,99.5)$--$(91.8,99.5)$}} & \makecell{$96.9$ \\ {\tiny $(80.2,99.8)$}} & \makecell{$97.5$$^{(11)}$--$97.6$$^{(10)}$ \\ {\tiny $(91.5,99.5)$--$(92.1,99.5)$}} & \makecell{$97.2$ \\ {\tiny $(90.0,99.5)$}} & \makecell{$97.3$$^{(2)}$--$97.6$$^{(3)}$ \\ {\tiny $(84.8,99.8)$--$(87.2,99.8)$}} & \makecell{perfect \\ reference} & \makecell{perfect \\ reference} \\
+SCID-II $\geq 3$ & \makecell{$79.5$$^{(2)}$--$89.1$$^{(4)}$ \\ {\tiny $(56.1,95.4)$--$(72.6,97.0)$}} & \makecell{$88.8$$^{(1)}$--$89.1$$^{(4)}$ \\ {\tiny $(72.6,96.9)$--$(72.6,97.0)$}} & \makecell{$82.1$ \\ {\tiny $(55.6,96.5)$}} & \makecell{$88.1$$^{(11)}$--$89.1$$^{(10)}$ \\ {\tiny $(72.2,96.7)$--$(73.7,97.0)$}} & \makecell{$91.2$ \\ {\tiny $(77.8,97.4)$}} & \makecell{$79.5$$^{(2)}$--$81.4$$^{(3)}$ \\ {\tiny $(56.1,95.4)$--$(58.3,96.2)$}} & \makecell{perfect \\ reference} & \makecell{perfect \\ reference} \\
+SCID-II $\geq 5$ & \makecell{$29.6$$^{(6)}$--$46.6$$^{(4)}$ \\ {\tiny $(14.7,48.7)$--$(27.6,66.9)$}} & \makecell{$45.3$$^{(1)}$--$46.6$$^{(4)}$ \\ {\tiny $(27.2,64.7)$--$(27.6,66.9)$}} & \makecell{$29.6$ \\ {\tiny $(14.7,48.7)$}} & \makecell{$44.5$$^{(10)}$--$46.7$$^{(11)}$ \\ {\tiny $(25.5,65.4)$--$(26.9,67.8)$}} & \makecell{$44.9$ \\ {\tiny $(27.8,63.7)$}} & \makecell{$38.2$$^{(3)}$--$39.6$$^{(2)}$ \\ {\tiny $(18.2,62.7)$--$(18.8,64.9)$}} & \makecell{perfect \\ reference} & \makecell{perfect \\ reference} \\
+AQ-20 $\geq 5$ & \makecell{$93.2$$^{(6)}$--$94.1$$^{(2)}$ \\ {\tiny $(87.5,98.1)$--$(87.8,98.6)$}} & \makecell{$93.3$$^{(1)}$--$93.7$$^{(4)}$ \\ {\tiny $(87.5,97.5)$--$(87.9,97.8)$}} & \makecell{$93.2$ \\ {\tiny $(87.5,98.1)$}} & \makecell{$94.0$$^{(10)}$--$94.2$$^{(11)}$ \\ {\tiny $(88.0,97.8)$--$(88.3,97.9)$}} & \makecell{$94.1$ \\ {\tiny $(82.7,98.7)$}} & \makecell{$93.7$$^{(3)}$--$94.1$$^{(2)}$ \\ {\tiny $(87.6,98.5)$--$(87.8,98.6)$}} & \makecell{$93.4$ \\ {\tiny $(85.0,98.0)$}} & \makecell{$95.4$ \\ {\tiny $(86.9,99.0)$}} \\
+AQ-20 $\geq 10$ & \makecell{$24.6$$^{(6)}$--$26.9$$^{(2)}$ \\ {\tiny $(18.3,31.9)$--$(19.7,35.9)$}} & \makecell{$26.3$$^{(1)}$--$26.6$$^{(4)}$ \\ {\tiny $(19.6,34.5)$--$(19.6,35.3)$}} & \makecell{$24.6$ \\ {\tiny $(18.3,31.9)$}} & \makecell{$26.1$$^{(10)}$--$26.7$$^{(11)}$ \\ {\tiny $(18.3,35.5)$--$(19.1,36.1)$}} & \makecell{$56.5$ \\ {\tiny $(33.4,78.4)$}} & \makecell{$25.9$$^{(3)}$--$26.9$$^{(2)}$ \\ {\tiny $(19.0,34.9)$--$(19.7,35.9)$}} & \makecell{$42.1$ \\ {\tiny $(29.8,56.6)$}} & \makecell{$57.3$ \\ {\tiny $(40.8,73.6)$}} \\
+AQ-20 $\geq 13$ & \makecell{$5.8$$^{(6)}$--$6.8$$^{(4)}$ \\ {\tiny $(3.4,9.3)$--$(4.0,10.8)$}} & \makecell{$6.5$$^{(1)}$--$6.8$$^{(4)}$ \\ {\tiny $(3.8,10.3)$--$(4.0,10.8)$}} & \makecell{$5.8$ \\ {\tiny $(3.4,9.3)$}} & \makecell{$6.3$$^{(10)}$--$6.6$$^{(11)}$ \\ {\tiny $(3.3,10.4)$--$(3.6,10.8)$}} & \makecell{$15.8$ \\ {\tiny $(7.2,29.6)$}} & \makecell{$6.2$$^{(3)}$--$6.5$$^{(2)}$ \\ {\tiny $(3.5,10.1)$--$(3.8,10.7)$}} & \makecell{$7.8$ \\ {\tiny $(3.9,13.8)$}} & \makecell{$12.9$ \\ {\tiny $(6.5,22.6)$}} \\
+BPD screen $\geq 2$ & \makecell{$97.5$$^{(1)}$--$98.6$$^{(6)}$ \\ {\tiny $(91.4,99.6)$--$(92.8,99.9)$}} & \makecell{$97.5$$^{(1)}$--$97.6$$^{(4)}$ \\ {\tiny $(91.4,99.6)$--$(91.7,99.6)$}} & \makecell{$98.6$ \\ {\tiny $(92.8,99.9)$}} & \makecell{$97.4$$^{(10)}$--$97.5$$^{(11)}$ \\ {\tiny $(90.8,99.6)$--$(91.0,99.6)$}} & \makecell{$97.2$ \\ {\tiny $(90.0,99.5)$}} & \makecell{$98.2$$^{(3)}$--$98.2$$^{(2)}$ \\ {\tiny $(90.2,99.9)$--$(90.7,99.9)$}} & \makecell{$97.6$ \\ {\tiny $(91.2,99.6)$}} & \makecell{$97.7$ \\ {\tiny $(91.7,99.6)$}} \\
+BPD screen $\geq 4$ & \makecell{$83.0$$^{(2)}$--$84.0$$^{(1)}$ \\ {\tiny $(63.3,95.8)$--$(67.4,94.8)$}} & \makecell{$83.9$$^{(4)}$--$84.0$$^{(1)}$ \\ {\tiny $(67.2,94.6)$--$(67.4,94.8)$}} & \makecell{$83.7$ \\ {\tiny $(64.2,96.2)$}} & \makecell{$87.2$$^{(11)}$--$87.6$$^{(10)}$ \\ {\tiny $(71.4,95.7)$--$(72.1,95.9)$}} & \makecell{$86.1$ \\ {\tiny $(71.3,95.3)$}} & \makecell{$83.0$$^{(2)}$--$83.3$$^{(3)}$ \\ {\tiny $(63.3,95.8)$--$(62.7,96.2)$}} & \makecell{$80.9$ \\ {\tiny $(65.3,91.5)$}} & \makecell{$80.9$ \\ {\tiny $(65.9,91.3)$}} \\
+BPD screen $\geq 7$ & \makecell{$15.5$$^{(3)}$--$23.1$$^{(4)}$ \\ {\tiny $(5.0,31.4)$--$(11.7,39.0)$}} & \makecell{$21.4$$^{(1)}$--$23.1$$^{(4)}$ \\ {\tiny $(10.9,36.3)$--$(11.7,39.0)$}} & \makecell{$19.6$ \\ {\tiny $(9.1,34.3)$}} & \makecell{$22.2$$^{(10)}$--$22.5$$^{(11)}$ \\ {\tiny $(10.2,38.8)$--$(10.4,39.2)$}} & \makecell{$29.2$ \\ {\tiny $(14.9,46.1)$}} & \makecell{$15.5$$^{(3)}$--$16.2$$^{(2)}$ \\ {\tiny $(5.0,31.4)$--$(5.8,32.1)$}} & \makecell{$30.8$ \\ {\tiny $(18.7,45.8)$}} & \makecell{$31.5$ \\ {\tiny $(19.0,46.8)$}} \\
+\hline
+\multicolumn{9}{l}{\textbf{Sp}} \\
+ADOS-4 $\geq 4$ & \makecell{$93.2$$^{(3)}$--$93.6$$^{(1)}$ \\ {\tiny $(90.2,95.4)$--$(91.1,95.5)$}} & \makecell{$93.5$$^{(4)}$--$93.6$$^{(1)}$ \\ {\tiny $(91.0,95.5)$--$(91.1,95.5)$}} & \makecell{$93.5$ \\ {\tiny $(90.8,95.4)$}} & \makecell{$93.6$$^{(11)}$--$93.7$$^{(10)}$ \\ {\tiny $(91.3,95.5)$--$(91.3,95.5)$}} & \makecell{$92.6$ \\ {\tiny $(90.0,94.5)$}} & \makecell{$93.2$$^{(3)}$--$93.2$$^{(2)}$ \\ {\tiny $(90.2,95.4)$--$(90.3,95.4)$}} & \makecell{perfect \\ reference} & \makecell{perfect \\ reference} \\
+ADOS-4 $\geq 7$ & \makecell{$98.4$$^{(2)}$--$98.7$$^{(1)}$ \\ {\tiny $(97.1,99.2)$--$(97.7,99.3)$}} & \makecell{$98.7$$^{(4)}$--$98.7$$^{(1)}$ \\ {\tiny $(97.7,99.3)$--$(97.7,99.3)$}} & \makecell{$98.7$ \\ {\tiny $(97.6,99.4)$}} & \makecell{$98.7$$^{(10)}$--$98.7$$^{(11)}$ \\ {\tiny $(97.7,99.3)$--$(97.7,99.3)$}} & \makecell{$98.2$ \\ {\tiny $(97.2,98.9)$}} & \makecell{$98.4$$^{(2)}$--$98.4$$^{(3)}$ \\ {\tiny $(97.1,99.2)$--$(97.1,99.2)$}} & \makecell{perfect \\ reference} & \makecell{perfect \\ reference} \\
+ADOS-4 $\geq 10$ & \makecell{$99.0$$^{(3)}$--$99.2$$^{(1)}$ \\ {\tiny $(97.9,99.6)$--$(98.5,99.7)$}} & \makecell{$99.2$$^{(4)}$--$99.2$$^{(1)}$ \\ {\tiny $(98.5,99.7)$--$(98.5,99.7)$}} & \makecell{$99.2$ \\ {\tiny $(98.4,99.7)$}} & \makecell{$99.3$$^{(11)}$--$99.3$$^{(10)}$ \\ {\tiny $(98.6,99.7)$--$(98.6,99.7)$}} & \makecell{$99.2$ \\ {\tiny $(98.5,99.6)$}} & \makecell{$99.0$$^{(3)}$--$99.0$$^{(2)}$ \\ {\tiny $(97.9,99.6)$--$(98.0,99.6)$}} & \makecell{perfect \\ reference} & \makecell{perfect \\ reference} \\
+SCID-II $\geq 2$ & \makecell{$95.0$$^{(3)}$--$95.4$$^{(6)}$ \\ {\tiny $(93.0,96.5)$--$(93.6,96.7)$}} & \makecell{$95.1$$^{(4)}$--$95.2$$^{(1)}$ \\ {\tiny $(93.3,96.5)$--$(93.3,96.5)$}} & \makecell{$95.4$ \\ {\tiny $(93.6,96.7)$}} & \makecell{$95.1$$^{(11)}$--$95.1$$^{(10)}$ \\ {\tiny $(93.4,96.4)$--$(93.4,96.4)$}} & \makecell{$95.1$ \\ {\tiny $(93.3,96.4)$}} & \makecell{$95.0$$^{(3)}$--$95.0$$^{(2)}$ \\ {\tiny $(93.0,96.5)$--$(93.0,96.5)$}} & \makecell{perfect \\ reference} & \makecell{perfect \\ reference} \\
+SCID-II $\geq 3$ & \makecell{$97.9$$^{(2)}$--$98.2$$^{(6)}$ \\ {\tiny $(96.8,98.7)$--$(97.2,99.0)$}} & \makecell{$98.1$$^{(4)}$--$98.1$$^{(1)}$ \\ {\tiny $(97.1,98.9)$--$(97.1,98.9)$}} & \makecell{$98.2$ \\ {\tiny $(97.2,99.0)$}} & \makecell{$98.0$$^{(11)}$--$98.0$$^{(10)}$ \\ {\tiny $(97.0,98.7)$--$(97.0,98.7)$}} & \makecell{$98.1$ \\ {\tiny $(97.2,98.8)$}} & \makecell{$97.9$$^{(2)}$--$97.9$$^{(3)}$ \\ {\tiny $(96.8,98.7)$--$(96.8,98.8)$}} & \makecell{perfect \\ reference} & \makecell{perfect \\ reference} \\
+SCID-II $\geq 5$ & \makecell{$99.6$$^{(6)}$--$99.7$$^{(1)}$ \\ {\tiny $(99.2,99.8)$--$(99.3,99.9)$}} & \makecell{$99.7$$^{(4)}$--$99.7$$^{(1)}$ \\ {\tiny $(99.3,99.9)$--$(99.3,99.9)$}} & \makecell{$99.6$ \\ {\tiny $(99.2,99.8)$}} & \makecell{$99.6$$^{(10)}$--$99.6$$^{(11)}$ \\ {\tiny $(99.3,99.8)$--$(99.3,99.8)$}} & \makecell{$99.6$ \\ {\tiny $(99.3,99.8)$}} & \makecell{$99.6$$^{(3)}$--$99.6$$^{(2)}$ \\ {\tiny $(99.2,99.9)$--$(99.2,99.9)$}} & \makecell{perfect \\ reference} & \makecell{perfect \\ reference} \\
+AQ-20 $\geq 5$ & \makecell{$33.2$$^{(4)}$--$33.7$$^{(6)}$ \\ {\tiny $(31.9,34.7)$--$(32.2,35.7)$}} & \makecell{$33.2$$^{(4)}$--$33.3$$^{(1)}$ \\ {\tiny $(31.9,34.7)$--$(32.0,34.9)$}} & \makecell{$33.7$ \\ {\tiny $(32.2,35.7)$}} & \makecell{$32.9$$^{(11)}$--$32.9$$^{(10)}$ \\ {\tiny $(31.7,34.2)$--$(31.6,34.2)$}} & \makecell{$31.8$ \\ {\tiny $(30.7,32.9)$}} & \makecell{$33.4$$^{(2)}$--$33.5$$^{(3)}$ \\ {\tiny $(32.0,35.0)$--$(32.1,35.2)$}} & \makecell{$32.3$ \\ {\tiny $(31.1,33.5)$}} & \makecell{$31.8$ \\ {\tiny $(30.7,32.9)$}} \\
+AQ-20 $\geq 10$ & \makecell{$91.5$$^{(4)}$--$91.6$$^{(3)}$ \\ {\tiny $(90.7,92.3)$--$(90.7,92.6)$}} & \makecell{$91.5$$^{(4)}$--$91.5$$^{(1)}$ \\ {\tiny $(90.7,92.3)$--$(90.7,92.4)$}} & \makecell{$91.6$ \\ {\tiny $(90.7,92.8)$}} & \makecell{$91.2$$^{(10)}$--$91.3$$^{(11)}$ \\ {\tiny $(90.4,92.0)$--$(90.5,92.0)$}} & \makecell{$91.1$ \\ {\tiny $(90.3,91.8)$}} & \makecell{$91.6$$^{(2)}$--$91.6$$^{(3)}$ \\ {\tiny $(90.7,92.5)$--$(90.7,92.6)$}} & \makecell{$91.4$ \\ {\tiny $(90.6,92.1)$}} & \makecell{$91.1$ \\ {\tiny $(90.3,91.8)$}} \\
+AQ-20 $\geq 13$ & \makecell{$99.2$$^{(1)}$--$99.2$$^{(6)}$ \\ {\tiny $(98.9,99.4)$--$(99.0,99.5)$}} & \makecell{$99.2$$^{(1)}$--$99.2$$^{(4)}$ \\ {\tiny $(98.9,99.4)$--$(99.0,99.4)$}} & \makecell{$99.2$ \\ {\tiny $(99.0,99.5)$}} & \makecell{$99.1$$^{(10)}$--$99.1$$^{(11)}$ \\ {\tiny $(98.8,99.3)$--$(98.9,99.4)$}} & \makecell{$99.0$ \\ {\tiny $(98.8,99.2)$}} & \makecell{$99.2$$^{(3)}$--$99.2$$^{(2)}$ \\ {\tiny $(99.0,99.5)$--$(99.0,99.5)$}} & \makecell{$99.0$ \\ {\tiny $(98.8,99.3)$}} & \makecell{$99.0$ \\ {\tiny $(98.7,99.2)$}} \\
+BPD screen $\geq 2$ & \makecell{$73.0$$^{(4)}$--$73.2$$^{(6)}$ \\ {\tiny $(71.9,74.2)$--$(72.1,74.4)$}} & \makecell{$73.0$$^{(4)}$--$73.1$$^{(1)}$ \\ {\tiny $(71.9,74.2)$--$(72.0,74.2)$}} & \makecell{$73.2$ \\ {\tiny $(72.1,74.4)$}} & \makecell{$72.8$$^{(10)}$--$72.8$$^{(11)}$ \\ {\tiny $(71.7,73.9)$--$(71.7,74.0)$}} & \makecell{$72.7$ \\ {\tiny $(71.6,73.8)$}} & \makecell{$73.1$$^{(3)}$--$73.1$$^{(2)}$ \\ {\tiny $(72.0,74.3)$--$(72.0,74.3)$}} & \makecell{$72.5$ \\ {\tiny $(71.5,73.6)$}} & \makecell{$72.5$ \\ {\tiny $(71.5,73.5)$}} \\
+BPD screen $\geq 4$ & \makecell{$91.1$$^{(3)}$--$91.2$$^{(6)}$ \\ {\tiny $(90.2,91.9)$--$(90.4,92.0)$}} & \makecell{$91.1$$^{(4)}$--$91.1$$^{(1)}$ \\ {\tiny $(90.3,91.9)$--$(90.3,91.9)$}} & \makecell{$91.2$ \\ {\tiny $(90.4,92.0)$}} & \makecell{$90.9$$^{(10)}$--$91.0$$^{(11)}$ \\ {\tiny $(90.2,91.7)$--$(90.2,91.8)$}} & \makecell{$90.9$ \\ {\tiny $(90.2,91.7)$}} & \makecell{$91.1$$^{(3)}$--$91.1$$^{(2)}$ \\ {\tiny $(90.2,91.9)$--$(90.3,91.9)$}} & \makecell{$90.7$ \\ {\tiny $(90.0,91.4)$}} & \makecell{$90.7$ \\ {\tiny $(90.0,91.4)$}} \\
+BPD screen $\geq 7$ & \makecell{$98.5$$^{(3)}$--$98.6$$^{(4)}$ \\ {\tiny $(98.1,98.8)$--$(98.3,98.9)$}} & \makecell{$98.6$$^{(1)}$--$98.6$$^{(4)}$ \\ {\tiny $(98.2,98.9)$--$(98.3,98.9)$}} & \makecell{$98.6$ \\ {\tiny $(98.2,98.9)$}} & \makecell{$98.5$$^{(10)}$--$98.6$$^{(11)}$ \\ {\tiny $(98.2,98.9)$--$(98.2,98.9)$}} & \makecell{$98.7$ \\ {\tiny $(98.4,99.0)$}} & \makecell{$98.5$$^{(3)}$--$98.5$$^{(2)}$ \\ {\tiny $(98.1,98.8)$--$(98.2,98.8)$}} & \makecell{$98.7$ \\ {\tiny $(98.4,98.9)$}} & \makecell{$98.7$ \\ {\tiny $(98.4,98.9)$}} \\
+\hline
+\multicolumn{9}{l}{\textbf{Prevalence}} \\
+Autism & \makecell{$6.2$$^{(4)}$--$7.7$$^{(6)}$ \\ {\tiny $(4.2,9.6)$--$(5.1,13)$}} & \makecell{$6.2$$^{(4)}$--$6.6$$^{(1)}$ \\ {\tiny $(4.2,9.6)$--$(4.5,10)$}} & \makecell{$7.7$ \\ {\tiny $(5.1,13)$}} & \makecell{$5.0$$^{(11)}$--$5.1$$^{(10)}$ \\ {\tiny $(3.3,7.2)$--$(3.3,7.4)$}} & \makecell{$1.5$ \\ {\tiny $(0.80,2.9)$}} & \makecell{$6.7$$^{(2)}$--$7.2$$^{(3)}$ \\ {\tiny $(4.4,10)$--$(4.7,11)$}} & \makecell{$3.2$ \\ {\tiny $(2.0,4.8)$}} & \makecell{$1.6$ \\ {\tiny $(0.97,2.5)$}} \\
+BPD & \makecell{$1.6$$^{(4)}$--$1.7$$^{(6)}$ \\ {\tiny $(0.92,2.4)$--$(1.0,2.8)$}} & \makecell{$1.6$$^{(4)}$--$1.6$$^{(1)}$ \\ {\tiny $(0.92,2.4)$--$(0.97,2.5)$}} & \makecell{$1.7$ \\ {\tiny $(1.0,2.8)$}} & \makecell{$1.3$$^{(10)}$--$1.4$$^{(11)}$ \\ {\tiny $(0.74,2.1)$--$(0.74,2.1)$}} & \makecell{$1.3$ \\ {\tiny $(0.73,2.0)$}} & \makecell{$1.6$$^{(3)}$--$1.6$$^{(2)}$ \\ {\tiny $(0.90,2.6)$--$(0.91,2.6)$}} & \makecell{$1.1$ \\ {\tiny $(0.78,1.6)$}} & \makecell{$1.1$ \\ {\tiny $(0.74,1.6)$}} \\
+BPD $|$ no autism & \makecell{$1.2$$^{(4)}$--$1.3$$^{(6)}$ \\ {\tiny $(0.71,1.8)$--$(0.77,2.0)$}} & \makecell{$1.2$$^{(4)}$--$1.2$$^{(1)}$ \\ {\tiny $(0.71,1.8)$--$(0.74,1.9)$}} & \makecell{$1.3$ \\ {\tiny $(0.77,2.0)$}} & \makecell{$1.1$$^{(11)}$--$1.1$$^{(10)}$ \\ {\tiny $(0.62,1.7)$--$(0.62,1.7)$}} & \makecell{$1.2$ \\ {\tiny $(0.68,1.9)$}} & \makecell{$1.2$$^{(3)}$--$1.2$$^{(2)}$ \\ {\tiny $(0.72,1.9)$--$(0.71,1.9)$}} & \makecell{$0.91$ \\ {\tiny $(0.61,1.3)$}} & \makecell{$0.98$ \\ {\tiny $(0.66,1.4)$}} \\
+Both & \makecell{$0.42$$^{(4)}$--$0.52$$^{(6)}$ \\ {\tiny $(0.12,0.99)$--$(0.15,1.2)$}} & \makecell{$0.42$$^{(4)}$--$0.45$$^{(1)}$ \\ {\tiny $(0.12,0.99)$--$(0.12,1.1)$}} & \makecell{$0.52$ \\ {\tiny $(0.15,1.2)$}} & \makecell{$0.27$$^{(10)}$--$0.30$$^{(11)}$ \\ {\tiny $(0.064,0.77)$--$(0.066,0.80)$}} & \makecell{$0.091$ \\ {\tiny $(0.021,0.35)$}} & \makecell{$0.42$$^{(3)}$--$0.46$$^{(2)}$ \\ {\tiny $(0.10,1.2)$--$(0.10,1.2)$}} & \makecell{$0.24$ \\ {\tiny $(0.10,0.48)$}} & \makecell{$0.11$ \\ {\tiny $(0.035,0.28)$}} \\
+Autism $|$ BPD & \makecell{$27.0$$^{(4)}$--$30.2$$^{(6)}$ \\ {\tiny $(9.9,49.7)$--$(11.3,52.9)$}} & \makecell{$27.0$$^{(4)}$--$27.9$$^{(1)}$ \\ {\tiny $(9.9,49.7)$--$(9.7,51.5)$}} & \makecell{$30.2$ \\ {\tiny $(11.3,52.9)$}} & \makecell{$20.9$$^{(10)}$--$22.7$$^{(11)}$ \\ {\tiny $(6.4,45.2)$--$(6.7,45.8)$}} & \makecell{$7.4$ \\ {\tiny $(2.0,22.6)$}} & \makecell{$27.1$$^{(3)}$--$28.5$$^{(2)}$ \\ {\tiny $(8.5,54.9)$--$(8.6,55.6)$}} & \makecell{$21.2$ \\ {\tiny $(10.1,36.4)$}} & \makecell{$10.2$ \\ {\tiny $(3.4,22.9)$}} \\
+BPD $|$ autism & \makecell{$5.8$$^{(3)}$--$6.9$$^{(2)}$ \\ {\tiny $(1.4,17.6)$--$(1.5,18.8)$}} & \makecell{$6.7$$^{(4)}$--$6.8$$^{(1)}$ \\ {\tiny $(1.9,16.4)$--$(1.8,16.4)$}} & \makecell{$6.5$ \\ {\tiny $(2.0,16.3)$}} & \makecell{$5.4$$^{(10)}$--$6.0$$^{(11)}$ \\ {\tiny $(1.3,15.4)$--$(1.3,16.5)$}} & \makecell{$6.0$ \\ {\tiny $(1.3,27.2)$}} & \makecell{$5.8$$^{(3)}$--$6.9$$^{(2)}$ \\ {\tiny $(1.4,17.6)$--$(1.5,18.8)$}} & \makecell{$7.6$ \\ {\tiny $(3.1,15.8)$}} & \makecell{$7.1$ \\ {\tiny $(2.2,18.1)$}} \\
+==== ROWS FOR THE PAPER, TABLE 6 (THE WITHIN-CLASS CORRELATIONS ACROSS THE TOP SET) ====
+\multicolumn{6}{l}{\textbf{Neither}} \\
+ & ADOS-4 -- SCID-II & $0.15$ $(-0.01, 0.30)$ & (1) & $0.17$ $(0.00, 0.33)$ & (2) \\
+ & ADOS-4 -- AQ-20 & $0.23$ $(0.12, 0.34)$ & (3) & $0.24$ $(0.13, 0.34)$ & (4) \\
+ & ADOS-4 -- BPD screen & $-0.04$ $(-0.17, 0.07)$ & (3) & $-0.04$ $(-0.17, 0.07)$ & (6) \\
+ & SCID-II -- AQ-20 & $0.12$ $(-0.04, 0.25)$ & (2) & $0.14$ $(-0.02, 0.28)$ & (6) \\
+ & SCID-II -- BPD screen & $0.31$ $(0.15, 0.43)$ & (6) & $0.32$ $(0.17, 0.45)$ & (3) \\
+ & AQ-20 -- BPD screen & $0.19$ $(0.16, 0.23)$ & (2) & $0.20$ $(0.17, 0.23)$ & (4) \\
+\hline
+\multicolumn{6}{l}{\textbf{Autism only}} \\
+ & ADOS-4 -- SCID-II & $-0.06$ $(-0.45, 0.33)$ & (4) & $0.10$ $(-0.25, 0.38)$ & (6) \\
+ & ADOS-4 -- AQ-20 & $-0.16$ $(-0.49, 0.20)$ & (4) & $0.07$ $(-0.24, 0.32)$ & (6) \\
+ & ADOS-4 -- BPD screen & $-0.13$ $(-0.43, 0.19)$ & (4) & $-0.03$ $(-0.29, 0.21)$ & (6) \\
+ & SCID-II -- AQ-20 & $0.12$ $(-0.21, 0.42)$ & (2) & $0.18$ $(-0.10, 0.42)$ & (6) \\
+ & SCID-II -- BPD screen & $0.13$ $(-0.25, 0.45)$ & (4) & $0.28$ $(-0.03, 0.53)$ & (3) \\
+ & AQ-20 -- BPD screen & $0.32$ $(0.15, 0.50)$ & (6) & $0.36$ $(0.14, 0.56)$ & (4) \\
+\hline
+\multicolumn{6}{l}{\textbf{BPD only}} \\
+ & ADOS-4 -- SCID-II & $-0.04$ $(-0.52, 0.46)$ & (2) & $0.13$ $(-0.26, 0.46)$ & (6) \\
+ & ADOS-4 -- AQ-20 & $0.06$ $(-0.44, 0.56)$ & (2) & $0.19$ $(-0.19, 0.52)$ & (6) \\
+ & ADOS-4 -- BPD screen & $-0.03$ $(-0.38, 0.32)$ & (3) & $0.00$ $(-0.47, 0.48)$ & (4) \\
+ & SCID-II -- AQ-20 & $-0.03$ $(-0.51, 0.47)$ & (2) & $0.14$ $(-0.25, 0.48)$ & (6) \\
+ & SCID-II -- BPD screen & $0.12$ $(-0.40, 0.58)$ & (4) & $0.30$ $(-0.11, 0.62)$ & (3) \\
+ & AQ-20 -- BPD screen & $0.02$ $(-0.48, 0.51)$ & (2) & $0.24$ $(-0.16, 0.54)$ & (6) \\
+\hline
+\multicolumn{6}{l}{\textbf{Both}} \\
+ & ADOS-4 -- SCID-II & $-0.04$ $(-0.51, 0.47)$ & (2) & $0.12$ $(-0.30, 0.48)$ & (6) \\
+ & ADOS-4 -- AQ-20 & $0.06$ $(-0.48, 0.55)$ & (4) & $0.16$ $(-0.24, 0.50)$ & (3) \\
+ & ADOS-4 -- BPD screen & $-0.05$ $(-0.50, 0.45)$ & (2) & $-0.03$ $(-0.50, 0.45)$ & (4) \\
+ & SCID-II -- AQ-20 & $-0.10$ $(-0.56, 0.41)$ & (4) & $0.09$ $(-0.32, 0.44)$ & (6) \\
+ & SCID-II -- BPD screen & $0.05$ $(-0.45, 0.53)$ & (4) & $0.28$ $(-0.16, 0.61)$ & (3) \\
+ & AQ-20 -- BPD screen & $-0.01$ $(-0.50, 0.47)$ & (2) & $0.23$ $(-0.17, 0.55)$ & (6) \\
+==== ROWS FOR THE PAPER, TABLE 7 (THE SPECIFICITY AMONG THE ADULTS WITH THE OTHER CONDITION ACROSS THE TOP SET) ====
+ADOS-4 & $\geq 4$ & BPD only & \makecell{$78.1$$^{(3)}$ -- $85.2$$^{(4)}$ \\ {\scriptsize $(38.2, 97.2)$ -- $(64.5, 96.0)$}} & \makecell{$93.4$$^{(3)}$ -- $93.7$$^{(1)}$ \\ {\scriptsize $(90.4, 95.7)$ -- $(91.2, 95.6)$}} \\
+ & $\geq 7$ & BPD only & \makecell{$95.0$$^{(3)}$ -- $96.5$$^{(4)}$ \\ {\scriptsize $(72.4, 100.0)$ -- $(87.7, 99.4)$}} & \makecell{$98.5$$^{(2)}$ -- $98.7$$^{(1)}$ \\ {\scriptsize $(97.2, 99.3)$ -- $(97.7, 99.4)$}} \\
+ & $\geq 10$ & BPD only & \makecell{$98.6$$^{(6)}$ -- $99.7$$^{(2)}$ \\ {\scriptsize $(93.2, 99.9)$ -- $(89.1, 100.0)$}} & \makecell{$99.0$$^{(3)}$ -- $99.2$$^{(1)}$ \\ {\scriptsize $(98.0, 99.6)$ -- $(98.5, 99.7)$}} \\
+\hline
+SCID-II & $\geq 2$ & autism only & \makecell{$86.6$$^{(2)}$ -- $89.1$$^{(6)}$ \\ {\scriptsize $(74.6, 94.5)$ -- $(80.6, 94.7)$}} & \makecell{$95.7$$^{(2)}$ -- $95.9$$^{(6)}$ \\ {\scriptsize $(93.5, 97.2)$ -- $(94.0, 97.3)$}} \\
+ & $\geq 3$ & autism only & \makecell{$91.6$$^{(2)}$ -- $94.6$$^{(6)}$ \\ {\scriptsize $(83.0, 97.0)$ -- $(88.5, 98.1)$}} & \makecell{$98.3$$^{(2)}$ -- $98.6$$^{(6)}$ \\ {\scriptsize $(97.1, 99.2)$ -- $(97.6, 99.3)$}} \\
+ & $\geq 5$ & autism only & \makecell{$97.8$$^{(3)}$ -- $98.4$$^{(1)}$ \\ {\scriptsize $(93.4, 99.9)$ -- $(95.6, 99.8)$}} & \makecell{$99.8$$^{(4)}$ -- $99.8$$^{(3)}$ \\ {\scriptsize $(99.4, 100.0)$ -- $(99.3, 100.0)$}} \\
+\hline
+AQ-20 & $\geq 5$ & BPD only & \makecell{$1.7$$^{(2)}$ -- $9.0$$^{(6)}$ \\ {\scriptsize $(0.0, 17.5)$ -- $(1.8, 23.6)$}} & \makecell{$33.5$$^{(4)}$ -- $34.0$$^{(6)}$ \\ {\scriptsize $(32.2, 35.0)$ -- $(32.5, 36.0)$}} \\
+ & $\geq 10$ & BPD only & \makecell{$74.2$$^{(2)}$ -- $75.3$$^{(3)}$ \\ {\scriptsize $(45.4, 94.3)$ -- $(47.8, 94.5)$}} & \makecell{$91.7$$^{(4)}$ -- $91.8$$^{(6)}$ \\ {\scriptsize $(90.9, 92.5)$ -- $(91.0, 93.0)$}} \\
+ & $\geq 13$ & BPD only & \makecell{$97.8$$^{(6)}$ -- $99.2$$^{(3)}$ \\ {\scriptsize $(91.4, 99.8)$ -- $(91.7, 100.0)$}} & \makecell{$99.2$$^{(1)}$ -- $99.3$$^{(6)}$ \\ {\scriptsize $(99.0, 99.5)$ -- $(99.0, 99.5)$}} \\
+\hline
+BPD screen & $\geq 2$ & autism only & \makecell{$44.2$$^{(2)}$ -- $49.0$$^{(6)}$ \\ {\scriptsize $(30.0, 56.9)$ -- $(37.7, 59.0)$}} & \makecell{$74.7$$^{(4)}$ -- $75.2$$^{(3)}$ \\ {\scriptsize $(73.3, 76.3)$ -- $(73.6, 77.1)$}} \\
+ & $\geq 4$ & autism only & \makecell{$64.5$$^{(2)}$ -- $69.8$$^{(6)}$ \\ {\scriptsize $(51.2, 75.4)$ -- $(59.1, 78.7)$}} & \makecell{$92.6$$^{(4)}$ -- $93.0$$^{(3)}$ \\ {\scriptsize $(91.6, 93.6)$ -- $(91.9, 94.2)$}} \\
+ & $\geq 7$ & autism only & \makecell{$88.8$$^{(2)}$ -- $91.3$$^{(6)}$ \\ {\scriptsize $(82.3, 93.4)$ -- $(85.9, 95.5)$}} & \makecell{$99.1$$^{(4)}$ -- $99.2$$^{(3)}$ \\ {\scriptsize $(98.8, 99.4)$ -- $(98.8, 99.5)$}} \\

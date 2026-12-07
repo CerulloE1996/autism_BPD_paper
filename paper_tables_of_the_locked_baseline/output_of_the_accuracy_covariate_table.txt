@@ -1,0 +1,897 @@
+kept 56 of 768 coefficients
+==== ROWS FOR THE PAPER ====
+\multicolumn{7}{l}{\textbf{ADOS-4}} \\
+neither & Female & $-0.61$ $(-0.90, -0.37)$ & $-0.65$ $(-0.93, -0.39)$ & $-0.66$ $(-0.95, -0.40)$ & $-0.62$ $(-0.90, -0.38)$ & $-0.63$ $(-0.96, -0.37)$ \\
+neither & Verbal IQ (centred) & $-0.16$ $(-0.28, -0.04)$ & $-0.14$ $(-0.26, -0.02)$ & $-0.13$ $(-0.25, -0.01)$ & $-0.16$ $(-0.27, -0.05)$ & $-0.15$ $(-0.27, -0.03)$ \\
+neither & Group: no psychosis, ASPD stratum 5 & $-0.97$ $(-2.16, -0.12)$ & $-0.94$ $(-2.12, -0.11)$ & $-0.96$ $(-2.17, -0.12)$ & $-0.94$ $(-2.14, -0.10)$ & $-1.05$ $(-2.29, -0.16)$ \\
+neither & Group: psychosis, ASPD stratum 1 & $0.61$ $(0.10, 0.96)$ & $0.54$ $(0.09, 0.90)$ & $0.52$ $(0.02, 0.90)$ & $0.60$ $(0.17, 0.95)$ & $0.55$ $(-0.09, 0.95)$ \\
+autism only & Female & $-0.70$ $(-1.36, -0.12)$ & $-0.52$ $(-1.13, 0.06)$ & $-0.50$ $(-1.11, 0.07)$ & $-0.69$ $(-1.33, -0.09)$ & $-0.64$ $(-1.27, -0.07)$ \\
+\midrule
+\multicolumn{7}{l}{\textbf{SCID-II}} \\
+neither & Age (per decade) & $-0.18$ $(-0.30, -0.07)$ & $-0.18$ $(-0.30, -0.06)$ & $-0.18$ $(-0.30, -0.06)$ & $-0.18$ $(-0.30, -0.07)$ & $-0.19$ $(-0.32, -0.06)$ \\
+neither & Marital 5 vs 1 & $0.39$ $(0.05, 0.72)$ & $0.31$ $(-0.03, 0.65)$ & $0.32$ $(-0.03, 0.65)$ & $0.38$ $(0.05, 0.71)$ & $0.37$ $(0.02, 0.70)$ \\
+neither & Group: no psychosis, ASPD stratum 2 & $0.87$ $(0.32, 1.40)$ & $0.84$ $(0.30, 1.37)$ & $0.85$ $(0.30, 1.37)$ & $0.87$ $(0.32, 1.38)$ & $0.91$ $(0.35, 1.45)$ \\
+neither & Group: no psychosis, ASPD stratum 3 & $0.54$ $(0.03, 1.04)$ & $0.51$ $(0.01, 1.01)$ & $0.53$ $(0.00, 1.04)$ & $0.55$ $(0.07, 1.03)$ & $0.59$ $(0.05, 1.14)$ \\
+neither & Group: no psychosis, ASPD stratum 8-9 & $1.48$ $(-0.07, 2.55)$ & $1.59$ $(0.24, 2.62)$ & $1.59$ $(0.12, 2.61)$ & $1.48$ $(-0.00, 2.55)$ & $1.37$ $(-0.42, 2.53)$ \\
+neither & Group: psychosis, ASPD stratum 1 & $0.64$ $(0.20, 1.06)$ & $0.61$ $(0.14, 1.04)$ & $0.62$ $(0.14, 1.06)$ & $0.63$ $(0.21, 1.04)$ & $0.66$ $(0.18, 1.12)$ \\
+neither & Group: psychosis, ASPD stratum 2-9 & $1.41$ $(0.84, 1.92)$ & $1.41$ $(0.86, 1.92)$ & $1.43$ $(0.86, 1.94)$ & $1.40$ $(0.85, 1.90)$ & $1.40$ $(0.79, 1.95)$ \\
+autism only & Age (per decade) & $-0.24$ $(-0.54, 0.01)$ & $-0.25$ $(-0.57, 0.01)$ & $-0.24$ $(-0.54, 0.01)$ & $-0.26$ $(-0.58, 0.01)$ & $-0.28$ $(-0.58, -0.02)$ \\
+autism only & Group: psychosis, ASPD stratum 2-9 & $1.17$ $(0.29, 2.09)$ & $1.13$ $(0.26, 2.11)$ & $1.13$ $(0.26, 2.09)$ & $1.13$ $(0.16, 2.11)$ & $1.15$ $(0.25, 2.12)$ \\
+\midrule
+\multicolumn{7}{l}{\textbf{AQ-20}} \\
+neither & Female & $-0.30$ $(-0.36, -0.24)$ & $-0.30$ $(-0.36, -0.24)$ & $-0.30$ $(-0.36, -0.24)$ & $-0.30$ $(-0.36, -0.24)$ & $-0.30$ $(-0.36, -0.24)$ \\
+neither & Age (per decade) & $0.10$ $(0.07, 0.12)$ & $0.10$ $(0.07, 0.12)$ & $0.10$ $(0.07, 0.12)$ & $0.10$ $(0.07, 0.12)$ & $0.10$ $(0.07, 0.12)$ \\
+neither & Verbal IQ (centred) & $-0.09$ $(-0.12, -0.06)$ & $-0.09$ $(-0.12, -0.06)$ & $-0.09$ $(-0.12, -0.06)$ & $-0.09$ $(-0.12, -0.06)$ & $-0.09$ $(-0.13, -0.06)$ \\
+neither & Ethnicity 4 vs 1 & $0.18$ $(0.01, 0.34)$ & $0.17$ $(-0.00, 0.33)$ & $0.17$ $(-0.00, 0.33)$ & $0.18$ $(0.01, 0.35)$ & $0.18$ $(0.01, 0.35)$ \\
+neither & Ethnicity 5 vs 1 & $0.30$ $(0.13, 0.47)$ & $0.30$ $(0.12, 0.48)$ & $0.30$ $(0.13, 0.47)$ & $0.30$ $(0.13, 0.47)$ & $0.30$ $(0.13, 0.48)$ \\
+neither & Marital 3 vs 1 & $0.13$ $(0.05, 0.21)$ & $0.13$ $(0.05, 0.21)$ & $0.13$ $(0.05, 0.21)$ & $0.13$ $(0.05, 0.21)$ & $0.13$ $(0.04, 0.21)$ \\
+neither & Marital 4 vs 1 & $-0.23$ $(-0.33, -0.13)$ & $-0.23$ $(-0.33, -0.13)$ & $-0.23$ $(-0.33, -0.13)$ & $-0.23$ $(-0.33, -0.13)$ & $-0.23$ $(-0.35, -0.13)$ \\
+neither & Qualification 6 vs 1 & $0.15$ $(0.06, 0.23)$ & $0.14$ $(0.06, 0.23)$ & $0.14$ $(0.06, 0.23)$ & $0.14$ $(0.06, 0.23)$ & $0.15$ $(0.06, 0.23)$ \\
+neither & Income quintile 1 vs 3 & $-0.21$ $(-0.30, -0.12)$ & $-0.21$ $(-0.30, -0.11)$ & $-0.20$ $(-0.30, -0.11)$ & $-0.21$ $(-0.30, -0.12)$ & $-0.20$ $(-0.30, -0.11)$ \\
+neither & Activity 3 vs 1 & $0.17$ $(0.10, 0.25)$ & $0.17$ $(0.10, 0.25)$ & $0.17$ $(0.10, 0.25)$ & $0.17$ $(0.10, 0.25)$ & $0.17$ $(0.09, 0.24)$ \\
+neither & Group: no psychosis, ASPD stratum 2 & $0.16$ $(0.01, 0.31)$ & $0.16$ $(0.01, 0.31)$ & $0.16$ $(0.01, 0.31)$ & $0.16$ $(0.01, 0.31)$ & $0.16$ $(0.01, 0.31)$ \\
+neither & Group: psychosis, ASPD stratum 1 & $0.44$ $(0.14, 0.65)$ & $0.42$ $(0.15, 0.65)$ & $0.41$ $(0.10, 0.65)$ & $0.43$ $(0.17, 0.64)$ & $0.40$ $(-0.00, 0.64)$ \\
+neither & Group: psychosis, ASPD stratum 2-9 & $0.52$ $(0.15, 0.86)$ & $0.52$ $(0.14, 0.87)$ & $0.52$ $(0.12, 0.88)$ & $0.53$ $(0.17, 0.86)$ & $0.54$ $(0.13, 0.91)$ \\
+autism only & Age (per decade) & $-0.19$ $(-0.35, -0.06)$ & $-0.18$ $(-0.34, -0.04)$ & $-0.16$ $(-0.33, -0.04)$ & $-0.19$ $(-0.36, -0.06)$ & $-0.16$ $(-0.31, -0.04)$ \\
+autism only & Verbal IQ (centred) & $0.18$ $(0.01, 0.34)$ & $0.16$ $(-0.01, 0.32)$ & $0.15$ $(-0.01, 0.31)$ & $0.17$ $(0.00, 0.34)$ & $0.15$ $(-0.01, 0.32)$ \\
+autism only & Group: no psychosis, ASPD stratum 3 & $0.93$ $(0.38, 1.54)$ & $0.90$ $(0.36, 1.51)$ & $0.88$ $(0.35, 1.49)$ & $0.94$ $(0.38, 1.57)$ & $0.92$ $(0.38, 1.55)$ \\
+autism only & Group: psychosis, ASPD stratum 2-9 & $0.72$ $(-0.09, 1.42)$ & $0.75$ $(0.02, 1.44)$ & $0.74$ $(-0.03, 1.44)$ & $0.65$ $(-0.19, 1.37)$ & $0.57$ $(-0.30, 1.38)$ \\
+\midrule
+\multicolumn{7}{l}{\textbf{BPD screen}} \\
+neither & Female & $0.24$ $(0.17, 0.31)$ & $0.24$ $(0.17, 0.31)$ & $0.24$ $(0.17, 0.31)$ & $0.24$ $(0.17, 0.31)$ & $0.24$ $(0.17, 0.32)$ \\
+neither & Age (per decade) & $-0.11$ $(-0.14, -0.08)$ & $-0.11$ $(-0.14, -0.08)$ & $-0.11$ $(-0.14, -0.08)$ & $-0.11$ $(-0.14, -0.08)$ & $-0.11$ $(-0.14, -0.08)$ \\
+neither & Verbal IQ (centred) & $-0.04$ $(-0.08, -0.00)$ & $-0.04$ $(-0.08, -0.00)$ & $-0.04$ $(-0.08, -0.00)$ & $-0.04$ $(-0.08, -0.00)$ & $-0.04$ $(-0.08, -0.00)$ \\
+neither & Ethnicity 3 vs 1 & $-0.24$ $(-0.43, -0.05)$ & $-0.24$ $(-0.42, -0.05)$ & $-0.24$ $(-0.43, -0.06)$ & $-0.23$ $(-0.42, -0.05)$ & $-0.24$ $(-0.44, -0.06)$ \\
+neither & Marital 2 vs 1 & $0.11$ $(0.00, 0.22)$ & $0.11$ $(0.01, 0.22)$ & $0.12$ $(0.01, 0.23)$ & $0.11$ $(0.00, 0.22)$ & $0.12$ $(0.00, 0.23)$ \\
+neither & Marital 3 vs 1 & $0.20$ $(0.11, 0.30)$ & $0.20$ $(0.11, 0.29)$ & $0.20$ $(0.11, 0.30)$ & $0.20$ $(0.10, 0.29)$ & $0.21$ $(0.11, 0.31)$ \\
+neither & Marital 4 vs 1 & $0.24$ $(0.13, 0.36)$ & $0.24$ $(0.13, 0.37)$ & $0.25$ $(0.13, 0.38)$ & $0.24$ $(0.12, 0.36)$ & $0.26$ $(0.13, 0.39)$ \\
+neither & Marital 5 vs 1 & $0.35$ $(0.24, 0.46)$ & $0.35$ $(0.25, 0.46)$ & $0.36$ $(0.25, 0.46)$ & $0.35$ $(0.24, 0.46)$ & $0.36$ $(0.25, 0.47)$ \\
+neither & Marital 6 vs 1 & $0.39$ $(0.23, 0.55)$ & $0.38$ $(0.22, 0.54)$ & $0.38$ $(0.21, 0.54)$ & $0.37$ $(0.20, 0.53)$ & $0.36$ $(0.19, 0.54)$ \\
+neither & Qualification 4 vs 1 & $0.13$ $(0.05, 0.21)$ & $0.13$ $(0.04, 0.21)$ & $0.13$ $(0.04, 0.21)$ & $0.13$ $(0.05, 0.21)$ & $0.13$ $(0.04, 0.21)$ \\
+neither & Tenure 2 vs 1 & $0.23$ $(0.13, 0.33)$ & $0.23$ $(0.13, 0.32)$ & $0.23$ $(0.13, 0.33)$ & $0.23$ $(0.13, 0.32)$ & $0.24$ $(0.14, 0.34)$ \\
+neither & Tenure 3 vs 1 & $0.14$ $(0.05, 0.24)$ & $0.14$ $(0.04, 0.24)$ & $0.15$ $(0.05, 0.24)$ & $0.14$ $(0.04, 0.24)$ & $0.15$ $(0.05, 0.25)$ \\
+neither & Consent to recontact & $0.14$ $(0.06, 0.22)$ & $0.14$ $(0.06, 0.21)$ & $0.13$ $(0.06, 0.21)$ & $0.14$ $(0.07, 0.22)$ & $0.14$ $(0.06, 0.21)$ \\
+neither & Group: no psychosis, ASPD stratum 2 & $0.68$ $(0.52, 0.83)$ & $0.68$ $(0.53, 0.84)$ & $0.69$ $(0.52, 0.84)$ & $0.67$ $(0.52, 0.83)$ & $0.68$ $(0.52, 0.84)$ \\
+neither & Group: no psychosis, ASPD stratum 3 & $0.74$ $(0.59, 0.87)$ & $0.74$ $(0.59, 0.88)$ & $0.73$ $(0.59, 0.87)$ & $0.74$ $(0.61, 0.88)$ & $0.73$ $(0.58, 0.88)$ \\
+neither & Group: no psychosis, ASPD stratum 4 & $0.60$ $(0.16, 0.95)$ & $0.61$ $(0.17, 0.96)$ & $0.59$ $(0.11, 0.96)$ & $0.60$ $(0.14, 0.94)$ & $0.57$ $(-0.03, 0.95)$ \\
+neither & Group: no psychosis, ASPD stratum 5 & $1.04$ $(0.64, 1.39)$ & $1.06$ $(0.64, 1.40)$ & $1.06$ $(0.63, 1.41)$ & $1.04$ $(0.64, 1.38)$ & $1.03$ $(0.57, 1.40)$ \\
+neither & Group: no psychosis, ASPD stratum 6 & $0.88$ $(0.16, 1.50)$ & $0.90$ $(0.17, 1.52)$ & $0.91$ $(0.16, 1.54)$ & $0.84$ $(0.12, 1.48)$ & $0.85$ $(0.08, 1.51)$ \\
+neither & Group: no psychosis, ASPD stratum 7 & $1.71$ $(1.03, 2.31)$ & $1.74$ $(1.08, 2.34)$ & $1.73$ $(1.06, 2.34)$ & $1.68$ $(0.95, 2.31)$ & $1.67$ $(0.88, 2.31)$ \\
+neither & Group: no psychosis, ASPD stratum 8-9 & $1.65$ $(0.55, 2.41)$ & $1.64$ $(0.61, 2.44)$ & $1.65$ $(0.57, 2.40)$ & $1.64$ $(0.59, 2.42)$ & $1.61$ $(0.22, 2.45)$ \\
+neither & Group: psychosis, ASPD stratum 1 & $1.01$ $(0.75, 1.27)$ & $1.00$ $(0.73, 1.27)$ & $1.00$ $(0.73, 1.28)$ & $0.99$ $(0.74, 1.25)$ & $1.01$ $(0.74, 1.28)$ \\
+neither & Group: psychosis, ASPD stratum 2-9 & $1.61$ $(1.28, 1.90)$ & $1.62$ $(1.29, 1.92)$ & $1.62$ $(1.29, 1.92)$ & $1.61$ $(1.29, 1.90)$ & $1.62$ $(1.24, 1.93)$ \\
+autism only & Age (per decade) & $-0.80$ $(-1.08, -0.55)$ & $-0.78$ $(-1.06, -0.55)$ & $-0.76$ $(-1.03, -0.53)$ & $-0.80$ $(-1.09, -0.55)$ & $-0.73$ $(-1.03, -0.48)$ \\
+autism only & Group: no psychosis, ASPD stratum 3 & $0.94$ $(0.34, 1.60)$ & $0.89$ $(0.32, 1.53)$ & $0.88$ $(0.32, 1.52)$ & $0.96$ $(0.35, 1.62)$ & $0.96$ $(0.37, 1.60)$ \\
+autism only & Group: psychosis, ASPD stratum 2-9 & $0.90$ $(0.18, 1.59)$ & $0.88$ $(0.20, 1.55)$ & $0.90$ $(0.20, 1.56)$ & $0.87$ $(0.13, 1.58)$ & $0.90$ $(0.11, 1.59)$ \\
+==== ROWS FOR THE PAPER, THE COVARIATES OF MODEL (1), 88 EFFECTS KEPT ====
+Pr(autism) &  & Female & $1.16$ & $(0.69, 2.07)$ & $(0.75, 1.87)$ & $0.71$ & higher prevalence \\
+ &  & Age (per decade) & $1.24$ & $(1.08, 1.42)$ & $(1.10, 1.39)$ & $1.00$ & higher prevalence \\
+ &  & Income quintile 2 vs 3 & $0.40$ & $(0.19, 0.78)$ & $(0.22, 0.71)$ & $0.00$ & lower prevalence \\
+ &  & Any reported benefit & $1.95$ & $(1.02, 3.81)$ & $(1.14, 3.40)$ & $0.98$ & higher prevalence \\
+\midrule
+Pr(BPD $|$ no autism) &  & Female & $1.18$ & $(0.55, 2.51)$ & $(0.63, 2.23)$ & $0.67$ & higher prevalence \\
+ &  & Age (per decade) & $0.50$ & $(0.29, 0.72)$ & $(0.32, 0.69)$ & $0.00$ & lower prevalence \\
+ &  & Tenure 2 vs 1 & $2.63$ & $(1.19, 5.76)$ & $(1.35, 5.05)$ & $0.99$ & higher prevalence \\
+\midrule
+ADOS-4 & neither & Female & $-0.61$ & $(-0.90, -0.37)$ & $(-0.85, -0.41)$ & $0.00$ & higher Sp \\
+ & neither & Age (per decade) & $-0.06$ & $(-0.16, 0.03)$ & $(-0.14, 0.01)$ & $0.09$ & higher Sp \\
+ & neither & Verbal IQ (centred) & $-0.16$ & $(-0.28, -0.04)$ & $(-0.26, -0.06)$ & $0.00$ & higher Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.41$$^{\dagger}$ & $(-0.05, 0.85)$ & $(0.02, 0.78)$ & $0.96$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $-0.97$ & $(-2.16, -0.12)$ & $(-1.94, -0.24)$ & $0.01$ & higher Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.61$ & $(0.10, 0.96)$ & $(0.21, 0.90)$ & $0.99$ & lower Sp \\
+ & autism only & Female & $-0.70$ & $(-1.36, -0.12)$ & $(-1.25, -0.22)$ & $0.01$ & lower Se \\
+ & autism only & Age (per decade) & $0.15$ & $(-0.08, 0.40)$ & $(-0.05, 0.36)$ & $0.90$ & higher Se \\
+ & BPD only & Female & $-0.13$ & $(-1.10, 0.83)$ & $(-0.95, 0.66)$ & $0.39$ & higher Sp \\
+ & BPD only & Age (per decade) & $-0.02$ & $(-0.47, 0.49)$ & $(-0.40, 0.40)$ & $0.47$ & higher Sp \\
+ & both & Female & $-0.35$ & $(-1.30, 0.57)$ & $(-1.14, 0.42)$ & $0.23$ & lower Se \\
+ & both & Age (per decade) & $-0.11$ & $(-0.56, 0.38)$ & $(-0.49, 0.30)$ & $0.33$ & lower Se \\
+\midrule
+SCID-II & neither & Female & $0.11$ & $(-0.19, 0.42)$ & $(-0.15, 0.37)$ & $0.76$ & lower Sp \\
+ & neither & Age (per decade) & $-0.18$ & $(-0.30, -0.07)$ & $(-0.28, -0.08)$ & $0.00$ & higher Sp \\
+ & neither & Marital 5 vs 1 & $0.39$ & $(0.05, 0.72)$ & $(0.11, 0.66)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.87$ & $(0.32, 1.40)$ & $(0.41, 1.31)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.54$ & $(0.03, 1.04)$ & $(0.11, 0.96)$ & $0.98$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 7 & $1.05$$^{\dagger}$ & $(-0.13, 2.00)$ & $(0.11, 1.85)$ & $0.96$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 8-9 & $1.48$$^{\dagger}$ & $(-0.07, 2.55)$ & $(0.25, 2.39)$ & $0.97$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.64$ & $(0.20, 1.06)$ & $(0.28, 0.99)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $1.41$ & $(0.84, 1.92)$ & $(0.94, 1.83)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $-0.26$ & $(-0.92, 0.39)$ & $(-0.81, 0.27)$ & $0.21$ & higher Sp \\
+ & autism only & Age (per decade) & $-0.24$ & $(-0.54, 0.01)$ & $(-0.48, -0.03)$ & $0.03$ & higher Sp \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $1.17$ & $(0.29, 2.09)$ & $(0.44, 1.94)$ & $0.99$ & lower Sp \\
+ & BPD only & Female & $0.42$ & $(-0.51, 1.34)$ & $(-0.36, 1.20)$ & $0.81$ & higher Se \\
+ & BPD only & Age (per decade) & $-0.26$ & $(-1.07, 0.50)$ & $(-0.95, 0.37)$ & $0.25$ & lower Se \\
+ & both & Female & $0.39$ & $(-0.57, 1.32)$ & $(-0.42, 1.17)$ & $0.78$ & higher Se \\
+ & both & Age (per decade) & $-0.26$ & $(-1.14, 0.50)$ & $(-0.99, 0.37)$ & $0.24$ & lower Se \\
+\midrule
+AQ-20 & neither & Female & $-0.30$ & $(-0.36, -0.24)$ & $(-0.35, -0.25)$ & $0.00$ & higher Sp \\
+ & neither & Age (per decade) & $0.10$ & $(0.07, 0.12)$ & $(0.08, 0.12)$ & $1.00$ & lower Sp \\
+ & neither & Verbal IQ (centred) & $-0.09$ & $(-0.12, -0.06)$ & $(-0.12, -0.06)$ & $0.00$ & higher Sp \\
+ & neither & Ethnicity 4 vs 1 & $0.18$ & $(0.01, 0.34)$ & $(0.04, 0.32)$ & $0.98$ & lower Sp \\
+ & neither & Ethnicity 5 vs 1 & $0.30$ & $(0.13, 0.47)$ & $(0.16, 0.45)$ & $1.00$ & lower Sp \\
+ & neither & Marital 3 vs 1 & $0.13$ & $(0.05, 0.21)$ & $(0.06, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Marital 4 vs 1 & $-0.23$ & $(-0.33, -0.13)$ & $(-0.31, -0.15)$ & $0.00$ & higher Sp \\
+ & neither & Qualification 6 vs 1 & $0.15$ & $(0.06, 0.23)$ & $(0.07, 0.22)$ & $1.00$ & lower Sp \\
+ & neither & Income quintile 1 vs 3 & $-0.21$ & $(-0.30, -0.12)$ & $(-0.28, -0.13)$ & $0.00$ & higher Sp \\
+ & neither & Activity 3 vs 1 & $0.17$ & $(0.10, 0.25)$ & $(0.11, 0.24)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.16$ & $(0.01, 0.31)$ & $(0.04, 0.28)$ & $0.98$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.44$ & $(0.14, 0.65)$ & $(0.20, 0.62)$ & $0.99$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $0.52$ & $(0.15, 0.86)$ & $(0.22, 0.80)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $-0.36$$^{\dagger}$ & $(-0.85, 0.05)$ & $(-0.76, -0.01)$ & $0.04$ & lower Se \\
+ & autism only & Age (per decade) & $-0.19$ & $(-0.35, -0.06)$ & $(-0.32, -0.08)$ & $0.00$ & lower Se \\
+ & autism only & Verbal IQ (centred) & $0.18$ & $(0.01, 0.34)$ & $(0.04, 0.31)$ & $0.98$ & higher Se \\
+ & autism only & Deprivation quintile 5 vs 3 & $0.29$$^{\dagger}$ & $(-0.04, 0.62)$ & $(0.01, 0.56)$ & $0.96$ & higher Se \\
+ & autism only & Group: no psychosis, ASPD stratum 3 & $0.93$ & $(0.38, 1.54)$ & $(0.47, 1.43)$ & $1.00$ & higher Se \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $0.72$$^{\dagger}$ & $(-0.09, 1.42)$ & $(0.07, 1.30)$ & $0.96$ & higher Se \\
+ & BPD only & Female & $-0.08$ & $(-0.91, 0.75)$ & $(-0.78, 0.61)$ & $0.42$ & higher Sp \\
+ & BPD only & Age (per decade) & $-0.15$ & $(-0.56, 0.31)$ & $(-0.50, 0.24)$ & $0.26$ & higher Sp \\
+ & both & Female & $0.11$ & $(-0.89, 1.12)$ & $(-0.73, 0.95)$ & $0.58$ & higher Se \\
+ & both & Age (per decade) & $-0.01$ & $(-0.45, 0.44)$ & $(-0.38, 0.36)$ & $0.47$ & lower Se \\
+\midrule
+BPD screen & neither & Female & $0.24$ & $(0.17, 0.31)$ & $(0.18, 0.30)$ & $1.00$ & lower Sp \\
+ & neither & Age (per decade) & $-0.11$ & $(-0.14, -0.08)$ & $(-0.13, -0.09)$ & $0.00$ & higher Sp \\
+ & neither & Verbal IQ (centred) & $-0.04$ & $(-0.08, -0.00)$ & $(-0.07, -0.01)$ & $0.02$ & higher Sp \\
+ & neither & Ethnicity 3 vs 1 & $-0.24$ & $(-0.43, -0.05)$ & $(-0.40, -0.08)$ & $0.01$ & higher Sp \\
+ & neither & Marital 2 vs 1 & $0.11$ & $(0.00, 0.22)$ & $(0.02, 0.20)$ & $0.98$ & lower Sp \\
+ & neither & Marital 3 vs 1 & $0.20$ & $(0.11, 0.30)$ & $(0.13, 0.28)$ & $1.00$ & lower Sp \\
+ & neither & Marital 4 vs 1 & $0.24$ & $(0.13, 0.36)$ & $(0.15, 0.34)$ & $1.00$ & lower Sp \\
+ & neither & Marital 5 vs 1 & $0.35$ & $(0.24, 0.46)$ & $(0.26, 0.44)$ & $1.00$ & lower Sp \\
+ & neither & Marital 6 vs 1 & $0.39$ & $(0.23, 0.55)$ & $(0.25, 0.52)$ & $1.00$ & lower Sp \\
+ & neither & Qualification 4 vs 1 & $0.13$ & $(0.05, 0.21)$ & $(0.06, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Tenure 2 vs 1 & $0.23$ & $(0.13, 0.33)$ & $(0.14, 0.31)$ & $1.00$ & lower Sp \\
+ & neither & Tenure 3 vs 1 & $0.14$ & $(0.05, 0.24)$ & $(0.06, 0.23)$ & $1.00$ & lower Sp \\
+ & neither & Consent to recontact & $0.14$ & $(0.06, 0.22)$ & $(0.08, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.68$ & $(0.52, 0.83)$ & $(0.54, 0.81)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.74$ & $(0.59, 0.87)$ & $(0.62, 0.85)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 4 & $0.60$ & $(0.16, 0.95)$ & $(0.25, 0.90)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $1.04$ & $(0.64, 1.39)$ & $(0.71, 1.34)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 6 & $0.88$ & $(0.16, 1.50)$ & $(0.29, 1.41)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 7 & $1.71$ & $(1.03, 2.31)$ & $(1.15, 2.22)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 8-9 & $1.65$ & $(0.55, 2.41)$ & $(0.80, 2.29)$ & $0.99$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $1.01$ & $(0.75, 1.27)$ & $(0.79, 1.23)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $1.61$ & $(1.28, 1.90)$ & $(1.34, 1.86)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $0.30$ & $(-0.12, 0.73)$ & $(-0.05, 0.65)$ & $0.92$ & lower Sp \\
+ & autism only & Age (per decade) & $-0.80$ & $(-1.08, -0.55)$ & $(-1.03, -0.59)$ & $0.00$ & higher Sp \\
+ & autism only & Group: no psychosis, ASPD stratum 3 & $0.94$ & $(0.34, 1.60)$ & $(0.44, 1.49)$ & $1.00$ & lower Sp \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $0.90$ & $(0.18, 1.59)$ & $(0.31, 1.48)$ & $0.99$ & lower Sp \\
+ & BPD only & Female & $-0.10$ & $(-0.98, 0.90)$ & $(-0.84, 0.73)$ & $0.41$ & lower Se \\
+ & BPD only & Age (per decade) & $0.02$ & $(-0.53, 0.72)$ & $(-0.43, 0.56)$ & $0.52$ & higher Se \\
+ & both & Female & $-0.01$ & $(-0.94, 0.98)$ & $(-0.80, 0.84)$ & $0.50$ & lower Se \\
+ & both & Age (per decade) & $-0.36$ & $(-1.16, 0.53)$ & $(-1.02, 0.35)$ & $0.17$ & lower Se \\
+==== ROWS FOR THE PAPER, THE COVARIATES OF MODEL (2), 86 EFFECTS KEPT ====
+Pr(autism) &  & Female & $1.22$ & $(0.72, 2.17)$ & $(0.79, 1.97)$ & $0.76$ & higher prevalence \\
+ &  & Age (per decade) & $1.20$ & $(1.02, 1.40)$ & $(1.05, 1.38)$ & $0.99$ & higher prevalence \\
+ &  & Income quintile 2 vs 3 & $0.40$ & $(0.20, 0.78)$ & $(0.22, 0.70)$ & $0.00$ & lower prevalence \\
+ &  & Any reported benefit & $1.95$ & $(1.08, 3.82)$ & $(1.18, 3.38)$ & $0.99$ & higher prevalence \\
+\midrule
+Pr(BPD $|$ no autism) &  & Female & $1.27$ & $(0.60, 2.68)$ & $(0.68, 2.37)$ & $0.73$ & higher prevalence \\
+ &  & Age (per decade) & $0.49$ & $(0.29, 0.72)$ & $(0.32, 0.67)$ & $0.00$ & lower prevalence \\
+ &  & Tenure 2 vs 1 & $2.44$ & $(1.06, 5.30)$ & $(1.22, 4.68)$ & $0.98$ & higher prevalence \\
+\midrule
+ADOS-4 & neither & Female & $-0.65$ & $(-0.93, -0.39)$ & $(-0.88, -0.43)$ & $0.00$ & higher Sp \\
+ & neither & Age (per decade) & $-0.05$ & $(-0.15, 0.05)$ & $(-0.13, 0.03)$ & $0.17$ & higher Sp \\
+ & neither & Verbal IQ (centred) & $-0.14$ & $(-0.26, -0.02)$ & $(-0.24, -0.04)$ & $0.01$ & higher Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $-0.94$ & $(-2.12, -0.11)$ & $(-1.89, -0.23)$ & $0.01$ & higher Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.54$ & $(0.09, 0.90)$ & $(0.17, 0.84)$ & $0.99$ & lower Sp \\
+ & autism only & Female & $-0.52$$^{\dagger}$ & $(-1.13, 0.06)$ & $(-1.03, -0.04)$ & $0.04$ & lower Se \\
+ & autism only & Age (per decade) & $0.09$ & $(-0.18, 0.38)$ & $(-0.14, 0.33)$ & $0.74$ & higher Se \\
+ & BPD only & Female & $-0.13$ & $(-1.11, 0.85)$ & $(-0.96, 0.69)$ & $0.40$ & higher Sp \\
+ & BPD only & Age (per decade) & $-0.00$ & $(-0.49, 0.52)$ & $(-0.41, 0.43)$ & $0.50$ & higher Sp \\
+ & both & Female & $0.03$ & $(-0.95, 0.98)$ & $(-0.78, 0.82)$ & $0.52$ & higher Se \\
+ & both & Age (per decade) & $-0.02$ & $(-0.49, 0.47)$ & $(-0.42, 0.40)$ & $0.46$ & lower Se \\
+\midrule
+SCID-II & neither & Female & $0.11$ & $(-0.20, 0.41)$ & $(-0.15, 0.37)$ & $0.75$ & lower Sp \\
+ & neither & Age (per decade) & $-0.18$ & $(-0.30, -0.06)$ & $(-0.28, -0.08)$ & $0.00$ & higher Sp \\
+ & neither & Marital 5 vs 1 & $0.31$$^{\dagger}$ & $(-0.03, 0.65)$ & $(0.03, 0.60)$ & $0.97$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.84$ & $(0.30, 1.37)$ & $(0.39, 1.28)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.51$ & $(0.01, 1.01)$ & $(0.09, 0.93)$ & $0.98$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 7 & $1.07$$^{\dagger}$ & $(-0.02, 2.01)$ & $(0.18, 1.85)$ & $0.97$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 8-9 & $1.59$ & $(0.24, 2.62)$ & $(0.51, 2.45)$ & $0.99$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.61$ & $(0.14, 1.04)$ & $(0.22, 0.97)$ & $0.99$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $1.41$ & $(0.86, 1.92)$ & $(0.95, 1.84)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $-0.26$ & $(-0.94, 0.39)$ & $(-0.83, 0.29)$ & $0.21$ & higher Sp \\
+ & autism only & Age (per decade) & $-0.25$ & $(-0.57, 0.01)$ & $(-0.51, -0.03)$ & $0.03$ & higher Sp \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $1.13$ & $(0.26, 2.11)$ & $(0.41, 1.94)$ & $0.99$ & lower Sp \\
+ & BPD only & Female & $0.16$ & $(-0.80, 1.10)$ & $(-0.65, 0.95)$ & $0.63$ & higher Se \\
+ & BPD only & Age (per decade) & $-0.10$ & $(-0.87, 0.74)$ & $(-0.74, 0.56)$ & $0.39$ & lower Se \\
+ & both & Female & $0.15$ & $(-0.81, 1.08)$ & $(-0.66, 0.93)$ & $0.62$ & higher Se \\
+ & both & Age (per decade) & $-0.22$ & $(-0.97, 0.69)$ & $(-0.85, 0.52)$ & $0.28$ & lower Se \\
+\midrule
+AQ-20 & neither & Female & $-0.30$ & $(-0.36, -0.24)$ & $(-0.35, -0.25)$ & $0.00$ & higher Sp \\
+ & neither & Age (per decade) & $0.10$ & $(0.07, 0.12)$ & $(0.08, 0.12)$ & $1.00$ & lower Sp \\
+ & neither & Verbal IQ (centred) & $-0.09$ & $(-0.12, -0.06)$ & $(-0.12, -0.06)$ & $0.00$ & higher Sp \\
+ & neither & Ethnicity 5 vs 1 & $0.30$ & $(0.12, 0.48)$ & $(0.15, 0.45)$ & $1.00$ & lower Sp \\
+ & neither & Marital 3 vs 1 & $0.13$ & $(0.05, 0.21)$ & $(0.06, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Marital 4 vs 1 & $-0.23$ & $(-0.33, -0.13)$ & $(-0.31, -0.15)$ & $0.00$ & higher Sp \\
+ & neither & Qualification 6 vs 1 & $0.14$ & $(0.06, 0.23)$ & $(0.07, 0.21)$ & $1.00$ & lower Sp \\
+ & neither & Income quintile 1 vs 3 & $-0.21$ & $(-0.30, -0.11)$ & $(-0.28, -0.13)$ & $0.00$ & higher Sp \\
+ & neither & Activity 3 vs 1 & $0.17$ & $(0.10, 0.25)$ & $(0.11, 0.23)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.16$ & $(0.01, 0.31)$ & $(0.04, 0.28)$ & $0.98$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.42$ & $(0.15, 0.65)$ & $(0.20, 0.62)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $0.52$ & $(0.14, 0.87)$ & $(0.20, 0.81)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $-0.40$$^{\dagger}$ & $(-0.90, 0.02)$ & $(-0.81, -0.05)$ & $0.03$ & lower Se \\
+ & autism only & Age (per decade) & $-0.18$ & $(-0.34, -0.04)$ & $(-0.31, -0.06)$ & $0.00$ & lower Se \\
+ & autism only & Deprivation quintile 5 vs 3 & $0.29$$^{\dagger}$ & $(-0.06, 0.62)$ & $(0.00, 0.56)$ & $0.95$ & higher Se \\
+ & autism only & Group: no psychosis, ASPD stratum 3 & $0.90$ & $(0.36, 1.51)$ & $(0.44, 1.40)$ & $1.00$ & higher Se \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $0.75$ & $(0.02, 1.44)$ & $(0.14, 1.33)$ & $0.98$ & higher Se \\
+ & BPD only & Female & $0.03$ & $(-0.81, 0.90)$ & $(-0.68, 0.74)$ & $0.53$ & lower Sp \\
+ & BPD only & Age (per decade) & $-0.08$ & $(-0.53, 0.36)$ & $(-0.46, 0.29)$ & $0.36$ & higher Sp \\
+ & both & Female & $0.12$ & $(-0.95, 1.10)$ & $(-0.74, 0.94)$ & $0.60$ & higher Se \\
+ & both & Age (per decade) & $-0.00$ & $(-0.44, 0.45)$ & $(-0.38, 0.38)$ & $0.50$ & lower Se \\
+\midrule
+BPD screen & neither & Female & $0.24$ & $(0.17, 0.31)$ & $(0.19, 0.30)$ & $1.00$ & lower Sp \\
+ & neither & Age (per decade) & $-0.11$ & $(-0.14, -0.08)$ & $(-0.13, -0.09)$ & $0.00$ & higher Sp \\
+ & neither & Verbal IQ (centred) & $-0.04$ & $(-0.08, -0.00)$ & $(-0.07, -0.01)$ & $0.02$ & higher Sp \\
+ & neither & Ethnicity missing & $0.29$$^{\dagger}$ & $(-0.04, 0.63)$ & $(0.01, 0.57)$ & $0.96$ & lower Sp \\
+ & neither & Ethnicity 3 vs 1 & $-0.24$ & $(-0.42, -0.05)$ & $(-0.39, -0.08)$ & $0.01$ & higher Sp \\
+ & neither & Marital 2 vs 1 & $0.11$ & $(0.01, 0.22)$ & $(0.02, 0.20)$ & $0.98$ & lower Sp \\
+ & neither & Marital 3 vs 1 & $0.20$ & $(0.11, 0.29)$ & $(0.12, 0.28)$ & $1.00$ & lower Sp \\
+ & neither & Marital 4 vs 1 & $0.24$ & $(0.13, 0.37)$ & $(0.15, 0.34)$ & $1.00$ & lower Sp \\
+ & neither & Marital 5 vs 1 & $0.35$ & $(0.25, 0.46)$ & $(0.26, 0.44)$ & $1.00$ & lower Sp \\
+ & neither & Marital 6 vs 1 & $0.38$ & $(0.22, 0.54)$ & $(0.24, 0.51)$ & $1.00$ & lower Sp \\
+ & neither & Qualification 4 vs 1 & $0.13$ & $(0.04, 0.21)$ & $(0.06, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Tenure 2 vs 1 & $0.23$ & $(0.13, 0.32)$ & $(0.14, 0.31)$ & $1.00$ & lower Sp \\
+ & neither & Tenure 3 vs 1 & $0.14$ & $(0.04, 0.24)$ & $(0.06, 0.23)$ & $1.00$ & lower Sp \\
+ & neither & Consent to recontact & $0.14$ & $(0.06, 0.21)$ & $(0.07, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.68$ & $(0.53, 0.84)$ & $(0.55, 0.82)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.74$ & $(0.59, 0.88)$ & $(0.62, 0.86)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 4 & $0.61$ & $(0.17, 0.96)$ & $(0.26, 0.91)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $1.06$ & $(0.64, 1.40)$ & $(0.72, 1.35)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 6 & $0.90$ & $(0.17, 1.52)$ & $(0.29, 1.43)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 7 & $1.74$ & $(1.08, 2.34)$ & $(1.20, 2.25)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 8-9 & $1.64$ & $(0.61, 2.44)$ & $(0.85, 2.30)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $1.00$ & $(0.73, 1.27)$ & $(0.77, 1.22)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $1.62$ & $(1.29, 1.92)$ & $(1.35, 1.88)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $0.21$ & $(-0.22, 0.62)$ & $(-0.14, 0.56)$ & $0.84$ & lower Sp \\
+ & autism only & Age (per decade) & $-0.78$ & $(-1.06, -0.55)$ & $(-1.01, -0.58)$ & $0.00$ & higher Sp \\
+ & autism only & Group: no psychosis, ASPD stratum 3 & $0.89$ & $(0.32, 1.53)$ & $(0.41, 1.42)$ & $1.00$ & lower Sp \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $0.88$ & $(0.20, 1.55)$ & $(0.31, 1.44)$ & $0.99$ & lower Sp \\
+ & BPD only & Female & $-0.06$ & $(-0.97, 0.88)$ & $(-0.83, 0.73)$ & $0.45$ & lower Se \\
+ & BPD only & Age (per decade) & $0.07$ & $(-0.55, 0.82)$ & $(-0.43, 0.68)$ & $0.59$ & higher Se \\
+ & both & Female & $-0.20$ & $(-1.17, 0.81)$ & $(-1.01, 0.63)$ & $0.35$ & lower Se \\
+ & both & Age (per decade) & $-0.17$ & $(-0.88, 0.76)$ & $(-0.76, 0.58)$ & $0.33$ & lower Se \\
+==== ROWS FOR THE PAPER, THE COVARIATES OF MODEL (3), 86 EFFECTS KEPT ====
+Pr(autism) &  & Female & $1.23$ & $(0.73, 2.14)$ & $(0.79, 1.95)$ & $0.78$ & higher prevalence \\
+ &  & Age (per decade) & $1.22$ & $(1.04, 1.42)$ & $(1.06, 1.38)$ & $0.99$ & higher prevalence \\
+ &  & Income quintile 2 vs 3 & $0.41$ & $(0.20, 0.80)$ & $(0.22, 0.71)$ & $0.00$ & lower prevalence \\
+ &  & Any reported benefit & $1.90$ & $(1.05, 3.66)$ & $(1.16, 3.29)$ & $0.98$ & higher prevalence \\
+\midrule
+Pr(BPD $|$ no autism) &  & Female & $1.28$ & $(0.59, 2.72)$ & $(0.67, 2.38)$ & $0.74$ & higher prevalence \\
+ &  & Age (per decade) & $0.49$ & $(0.28, 0.73)$ & $(0.31, 0.68)$ & $0.00$ & lower prevalence \\
+ &  & Tenure 2 vs 1 & $2.46$ & $(1.09, 5.31)$ & $(1.26, 4.71)$ & $0.98$ & higher prevalence \\
+\midrule
+ADOS-4 & neither & Female & $-0.66$ & $(-0.95, -0.40)$ & $(-0.90, -0.44)$ & $0.00$ & higher Sp \\
+ & neither & Age (per decade) & $-0.05$ & $(-0.16, 0.05)$ & $(-0.14, 0.03)$ & $0.16$ & higher Sp \\
+ & neither & Verbal IQ (centred) & $-0.13$ & $(-0.25, -0.01)$ & $(-0.24, -0.03)$ & $0.01$ & higher Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $-0.96$ & $(-2.17, -0.12)$ & $(-1.93, -0.24)$ & $0.01$ & higher Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.52$ & $(0.02, 0.90)$ & $(0.12, 0.84)$ & $0.98$ & lower Sp \\
+ & autism only & Female & $-0.50$$^{\dagger}$ & $(-1.11, 0.07)$ & $(-1.00, -0.02)$ & $0.04$ & lower Se \\
+ & autism only & Age (per decade) & $0.07$ & $(-0.20, 0.35)$ & $(-0.16, 0.30)$ & $0.69$ & higher Se \\
+ & BPD only & Female & $-0.12$ & $(-1.08, 0.85)$ & $(-0.93, 0.69)$ & $0.40$ & higher Sp \\
+ & BPD only & Age (per decade) & $-0.00$ & $(-0.48, 0.51)$ & $(-0.40, 0.42)$ & $0.49$ & higher Sp \\
+ & both & Female & $-0.00$ & $(-0.96, 0.95)$ & $(-0.79, 0.79)$ & $0.50$ & lower Se \\
+ & both & Age (per decade) & $-0.01$ & $(-0.48, 0.49)$ & $(-0.41, 0.41)$ & $0.49$ & lower Se \\
+\midrule
+SCID-II & neither & Female & $0.10$ & $(-0.21, 0.42)$ & $(-0.16, 0.36)$ & $0.74$ & lower Sp \\
+ & neither & Age (per decade) & $-0.18$ & $(-0.30, -0.06)$ & $(-0.28, -0.08)$ & $0.00$ & higher Sp \\
+ & neither & Marital 5 vs 1 & $0.32$$^{\dagger}$ & $(-0.03, 0.65)$ & $(0.03, 0.60)$ & $0.96$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.85$ & $(0.30, 1.37)$ & $(0.39, 1.30)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.53$ & $(0.00, 1.04)$ & $(0.08, 0.95)$ & $0.98$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 7 & $1.06$$^{\dagger}$ & $(-0.05, 1.99)$ & $(0.17, 1.85)$ & $0.97$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 8-9 & $1.59$ & $(0.12, 2.61)$ & $(0.47, 2.46)$ & $0.98$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.62$ & $(0.14, 1.06)$ & $(0.23, 0.99)$ & $0.99$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $1.43$ & $(0.86, 1.94)$ & $(0.96, 1.86)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $-0.22$ & $(-0.88, 0.42)$ & $(-0.76, 0.31)$ & $0.24$ & higher Sp \\
+ & autism only & Age (per decade) & $-0.24$ & $(-0.54, 0.01)$ & $(-0.48, -0.03)$ & $0.03$ & higher Sp \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $1.13$ & $(0.26, 2.09)$ & $(0.41, 1.92)$ & $0.99$ & lower Sp \\
+ & BPD only & Female & $0.21$ & $(-0.75, 1.13)$ & $(-0.59, 0.99)$ & $0.67$ & higher Se \\
+ & BPD only & Age (per decade) & $-0.14$ & $(-0.92, 0.68)$ & $(-0.79, 0.52)$ & $0.36$ & lower Se \\
+ & both & Female & $0.15$ & $(-0.82, 1.10)$ & $(-0.66, 0.94)$ & $0.62$ & higher Se \\
+ & both & Age (per decade) & $-0.20$ & $(-0.99, 0.72)$ & $(-0.86, 0.53)$ & $0.31$ & lower Se \\
+\midrule
+AQ-20 & neither & Female & $-0.30$ & $(-0.36, -0.24)$ & $(-0.35, -0.25)$ & $0.00$ & higher Sp \\
+ & neither & Age (per decade) & $0.10$ & $(0.07, 0.12)$ & $(0.08, 0.12)$ & $1.00$ & lower Sp \\
+ & neither & Verbal IQ (centred) & $-0.09$ & $(-0.12, -0.06)$ & $(-0.12, -0.06)$ & $0.00$ & higher Sp \\
+ & neither & Ethnicity 5 vs 1 & $0.30$ & $(0.13, 0.47)$ & $(0.16, 0.45)$ & $1.00$ & lower Sp \\
+ & neither & Marital 3 vs 1 & $0.13$ & $(0.05, 0.21)$ & $(0.07, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Marital 4 vs 1 & $-0.23$ & $(-0.33, -0.13)$ & $(-0.32, -0.15)$ & $0.00$ & higher Sp \\
+ & neither & Qualification 6 vs 1 & $0.14$ & $(0.06, 0.23)$ & $(0.07, 0.21)$ & $1.00$ & lower Sp \\
+ & neither & Income quintile 1 vs 3 & $-0.20$ & $(-0.30, -0.11)$ & $(-0.28, -0.13)$ & $0.00$ & higher Sp \\
+ & neither & Activity 3 vs 1 & $0.17$ & $(0.10, 0.25)$ & $(0.11, 0.23)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.16$ & $(0.01, 0.31)$ & $(0.03, 0.28)$ & $0.98$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.41$ & $(0.10, 0.65)$ & $(0.16, 0.62)$ & $0.99$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $0.52$ & $(0.12, 0.88)$ & $(0.19, 0.82)$ & $0.99$ & lower Sp \\
+ & autism only & Female & $-0.36$$^{\dagger}$ & $(-0.84, 0.05)$ & $(-0.75, -0.02)$ & $0.04$ & lower Se \\
+ & autism only & Age (per decade) & $-0.16$ & $(-0.33, -0.04)$ & $(-0.30, -0.06)$ & $0.01$ & lower Se \\
+ & autism only & Deprivation quintile 5 vs 3 & $0.30$$^{\dagger}$ & $(-0.04, 0.62)$ & $(0.01, 0.57)$ & $0.96$ & higher Se \\
+ & autism only & Group: no psychosis, ASPD stratum 3 & $0.88$ & $(0.35, 1.49)$ & $(0.43, 1.38)$ & $1.00$ & higher Se \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $0.74$$^{\dagger}$ & $(-0.03, 1.44)$ & $(0.10, 1.33)$ & $0.97$ & higher Se \\
+ & BPD only & Female & $0.07$ & $(-0.78, 0.93)$ & $(-0.64, 0.80)$ & $0.56$ & lower Sp \\
+ & BPD only & Age (per decade) & $-0.12$ & $(-0.57, 0.35)$ & $(-0.49, 0.27)$ & $0.32$ & higher Sp \\
+ & both & Female & $0.08$ & $(-0.92, 1.07)$ & $(-0.77, 0.92)$ & $0.56$ & higher Se \\
+ & both & Age (per decade) & $0.01$ & $(-0.45, 0.47)$ & $(-0.37, 0.40)$ & $0.52$ & higher Se \\
+\midrule
+BPD screen & neither & Female & $0.24$ & $(0.17, 0.31)$ & $(0.18, 0.30)$ & $1.00$ & lower Sp \\
+ & neither & Age (per decade) & $-0.11$ & $(-0.14, -0.08)$ & $(-0.13, -0.09)$ & $0.00$ & higher Sp \\
+ & neither & Verbal IQ (centred) & $-0.04$ & $(-0.08, -0.00)$ & $(-0.07, -0.01)$ & $0.02$ & higher Sp \\
+ & neither & Ethnicity missing & $0.29$$^{\dagger}$ & $(-0.05, 0.63)$ & $(0.00, 0.57)$ & $0.95$ & lower Sp \\
+ & neither & Ethnicity 3 vs 1 & $-0.24$ & $(-0.43, -0.06)$ & $(-0.40, -0.09)$ & $0.01$ & higher Sp \\
+ & neither & Marital 2 vs 1 & $0.12$ & $(0.01, 0.23)$ & $(0.02, 0.21)$ & $0.98$ & lower Sp \\
+ & neither & Marital 3 vs 1 & $0.20$ & $(0.11, 0.30)$ & $(0.13, 0.28)$ & $1.00$ & lower Sp \\
+ & neither & Marital 4 vs 1 & $0.25$ & $(0.13, 0.38)$ & $(0.15, 0.35)$ & $1.00$ & lower Sp \\
+ & neither & Marital 5 vs 1 & $0.36$ & $(0.25, 0.46)$ & $(0.26, 0.45)$ & $1.00$ & lower Sp \\
+ & neither & Marital 6 vs 1 & $0.38$ & $(0.21, 0.54)$ & $(0.24, 0.51)$ & $1.00$ & lower Sp \\
+ & neither & Qualification 4 vs 1 & $0.13$ & $(0.04, 0.21)$ & $(0.06, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Tenure 2 vs 1 & $0.23$ & $(0.13, 0.33)$ & $(0.15, 0.32)$ & $1.00$ & lower Sp \\
+ & neither & Tenure 3 vs 1 & $0.15$ & $(0.05, 0.24)$ & $(0.06, 0.23)$ & $1.00$ & lower Sp \\
+ & neither & Consent to recontact & $0.13$ & $(0.06, 0.21)$ & $(0.07, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.69$ & $(0.52, 0.84)$ & $(0.55, 0.82)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.73$ & $(0.59, 0.87)$ & $(0.61, 0.85)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 4 & $0.59$ & $(0.11, 0.96)$ & $(0.20, 0.90)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $1.06$ & $(0.63, 1.41)$ & $(0.71, 1.35)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 6 & $0.91$ & $(0.16, 1.54)$ & $(0.29, 1.45)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 7 & $1.73$ & $(1.06, 2.34)$ & $(1.18, 2.25)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 8-9 & $1.65$ & $(0.57, 2.40)$ & $(0.81, 2.29)$ & $0.99$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $1.00$ & $(0.73, 1.28)$ & $(0.77, 1.24)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $1.62$ & $(1.29, 1.92)$ & $(1.34, 1.88)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $0.23$ & $(-0.20, 0.62)$ & $(-0.12, 0.56)$ & $0.86$ & lower Sp \\
+ & autism only & Age (per decade) & $-0.76$ & $(-1.03, -0.53)$ & $(-0.98, -0.56)$ & $0.00$ & higher Sp \\
+ & autism only & Group: no psychosis, ASPD stratum 3 & $0.88$ & $(0.32, 1.52)$ & $(0.41, 1.41)$ & $1.00$ & lower Sp \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $0.90$ & $(0.20, 1.56)$ & $(0.33, 1.45)$ & $0.99$ & lower Sp \\
+ & BPD only & Female & $-0.11$ & $(-1.02, 0.87)$ & $(-0.88, 0.71)$ & $0.41$ & lower Se \\
+ & BPD only & Age (per decade) & $0.09$ & $(-0.56, 0.81)$ & $(-0.43, 0.68)$ & $0.62$ & higher Se \\
+ & both & Female & $-0.18$ & $(-1.14, 0.84)$ & $(-0.99, 0.67)$ & $0.37$ & lower Se \\
+ & both & Age (per decade) & $-0.16$ & $(-0.93, 0.83)$ & $(-0.79, 0.63)$ & $0.34$ & lower Se \\
+==== ROWS FOR THE PAPER, THE COVARIATES OF MODEL (4), 87 EFFECTS KEPT ====
+Pr(autism) &  & Female & $1.20$ & $(0.68, 2.26)$ & $(0.75, 2.03)$ & $0.73$ & higher prevalence \\
+ &  & Age (per decade) & $1.23$ & $(1.05, 1.44)$ & $(1.08, 1.41)$ & $1.00$ & higher prevalence \\
+ &  & Income quintile 2 vs 3 & $0.40$ & $(0.19, 0.78)$ & $(0.22, 0.70)$ & $0.00$ & lower prevalence \\
+ &  & Any reported benefit & $1.95$ & $(1.03, 3.87)$ & $(1.13, 3.48)$ & $0.98$ & higher prevalence \\
+\midrule
+Pr(BPD $|$ no autism) &  & Female & $1.13$ & $(0.52, 2.42)$ & $(0.59, 2.13)$ & $0.62$ & higher prevalence \\
+ &  & Age (per decade) & $0.53$ & $(0.29, 0.78)$ & $(0.33, 0.74)$ & $0.00$ & lower prevalence \\
+ &  & Tenure 2 vs 1 & $2.51$ & $(1.11, 5.49)$ & $(1.28, 4.87)$ & $0.99$ & higher prevalence \\
+\midrule
+ADOS-4 & neither & Female & $-0.62$ & $(-0.90, -0.38)$ & $(-0.85, -0.42)$ & $0.00$ & higher Sp \\
+ & neither & Age (per decade) & $-0.06$ & $(-0.16, 0.03)$ & $(-0.14, 0.02)$ & $0.10$ & higher Sp \\
+ & neither & Verbal IQ (centred) & $-0.16$ & $(-0.27, -0.05)$ & $(-0.26, -0.07)$ & $0.00$ & higher Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.39$$^{\dagger}$ & $(-0.06, 0.85)$ & $(0.01, 0.77)$ & $0.96$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $-0.94$ & $(-2.14, -0.10)$ & $(-1.91, -0.22)$ & $0.01$ & higher Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.60$ & $(0.17, 0.95)$ & $(0.26, 0.89)$ & $0.99$ & lower Sp \\
+ & autism only & Female & $-0.69$ & $(-1.33, -0.09)$ & $(-1.23, -0.19)$ & $0.01$ & lower Se \\
+ & autism only & Age (per decade) & $0.17$ & $(-0.08, 0.44)$ & $(-0.03, 0.39)$ & $0.92$ & higher Se \\
+ & BPD only & Female & $-0.12$ & $(-1.09, 0.82)$ & $(-0.93, 0.67)$ & $0.40$ & higher Sp \\
+ & BPD only & Age (per decade) & $-0.04$ & $(-0.48, 0.45)$ & $(-0.41, 0.37)$ & $0.43$ & higher Sp \\
+ & both & Female & $-0.35$ & $(-1.30, 0.57)$ & $(-1.15, 0.43)$ & $0.23$ & lower Se \\
+ & both & Age (per decade) & $-0.11$ & $(-0.57, 0.38)$ & $(-0.50, 0.30)$ & $0.32$ & lower Se \\
+\midrule
+SCID-II & neither & Female & $0.11$ & $(-0.18, 0.42)$ & $(-0.13, 0.37)$ & $0.77$ & lower Sp \\
+ & neither & Age (per decade) & $-0.18$ & $(-0.30, -0.07)$ & $(-0.28, -0.09)$ & $0.00$ & higher Sp \\
+ & neither & Marital 5 vs 1 & $0.38$ & $(0.05, 0.71)$ & $(0.10, 0.65)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.87$ & $(0.32, 1.38)$ & $(0.41, 1.30)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.55$ & $(0.07, 1.03)$ & $(0.14, 0.96)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 7 & $1.01$$^{\dagger}$ & $(-0.20, 1.97)$ & $(0.05, 1.83)$ & $0.96$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 8-9 & $1.48$$^{\dagger}$ & $(-0.00, 2.55)$ & $(0.28, 2.38)$ & $0.97$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.63$ & $(0.21, 1.04)$ & $(0.28, 0.97)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $1.40$ & $(0.85, 1.90)$ & $(0.95, 1.82)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $-0.31$ & $(-0.99, 0.37)$ & $(-0.88, 0.25)$ & $0.18$ & higher Sp \\
+ & autism only & Age (per decade) & $-0.26$$^{\dagger}$ & $(-0.58, 0.01)$ & $(-0.52, -0.03)$ & $0.03$ & higher Sp \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $1.13$ & $(0.16, 2.11)$ & $(0.33, 1.95)$ & $0.99$ & lower Sp \\
+ & BPD only & Female & $0.40$ & $(-0.53, 1.33)$ & $(-0.39, 1.18)$ & $0.80$ & higher Se \\
+ & BPD only & Age (per decade) & $-0.24$ & $(-1.08, 0.51)$ & $(-0.95, 0.36)$ & $0.26$ & lower Se \\
+ & both & Female & $0.36$ & $(-0.60, 1.31)$ & $(-0.44, 1.16)$ & $0.77$ & higher Se \\
+ & both & Age (per decade) & $-0.31$ & $(-1.21, 0.49)$ & $(-1.06, 0.34)$ & $0.21$ & lower Se \\
+\midrule
+AQ-20 & neither & Female & $-0.30$ & $(-0.36, -0.24)$ & $(-0.35, -0.25)$ & $0.00$ & higher Sp \\
+ & neither & Age (per decade) & $0.10$ & $(0.07, 0.12)$ & $(0.08, 0.12)$ & $1.00$ & lower Sp \\
+ & neither & Verbal IQ (centred) & $-0.09$ & $(-0.12, -0.06)$ & $(-0.12, -0.06)$ & $0.00$ & higher Sp \\
+ & neither & Ethnicity 4 vs 1 & $0.18$ & $(0.01, 0.35)$ & $(0.04, 0.32)$ & $0.98$ & lower Sp \\
+ & neither & Ethnicity 5 vs 1 & $0.30$ & $(0.13, 0.47)$ & $(0.16, 0.44)$ & $1.00$ & lower Sp \\
+ & neither & Marital 3 vs 1 & $0.13$ & $(0.05, 0.21)$ & $(0.06, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Marital 4 vs 1 & $-0.23$ & $(-0.33, -0.13)$ & $(-0.31, -0.15)$ & $0.00$ & higher Sp \\
+ & neither & Qualification 6 vs 1 & $0.14$ & $(0.06, 0.23)$ & $(0.07, 0.22)$ & $1.00$ & lower Sp \\
+ & neither & Income quintile 1 vs 3 & $-0.21$ & $(-0.30, -0.12)$ & $(-0.29, -0.13)$ & $0.00$ & higher Sp \\
+ & neither & Activity 3 vs 1 & $0.17$ & $(0.10, 0.25)$ & $(0.11, 0.23)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.16$ & $(0.01, 0.31)$ & $(0.04, 0.29)$ & $0.98$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.43$ & $(0.17, 0.64)$ & $(0.22, 0.61)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $0.53$ & $(0.17, 0.86)$ & $(0.23, 0.81)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $-0.40$$^{\dagger}$ & $(-0.93, 0.03)$ & $(-0.84, -0.04)$ & $0.04$ & lower Se \\
+ & autism only & Age (per decade) & $-0.19$ & $(-0.36, -0.06)$ & $(-0.33, -0.08)$ & $0.00$ & lower Se \\
+ & autism only & Verbal IQ (centred) & $0.17$ & $(0.00, 0.34)$ & $(0.03, 0.31)$ & $0.98$ & higher Se \\
+ & autism only & Deprivation quintile 5 vs 3 & $0.30$$^{\dagger}$ & $(-0.05, 0.64)$ & $(0.00, 0.59)$ & $0.95$ & higher Se \\
+ & autism only & Group: no psychosis, ASPD stratum 3 & $0.94$ & $(0.38, 1.57)$ & $(0.48, 1.46)$ & $1.00$ & higher Se \\
+ & BPD only & Female & $-0.12$ & $(-0.95, 0.71)$ & $(-0.81, 0.57)$ & $0.39$ & higher Sp \\
+ & BPD only & Age (per decade) & $-0.14$ & $(-0.54, 0.32)$ & $(-0.47, 0.24)$ & $0.27$ & higher Sp \\
+ & both & Female & $0.08$ & $(-0.87, 1.06)$ & $(-0.72, 0.91)$ & $0.56$ & higher Se \\
+ & both & Age (per decade) & $-0.03$ & $(-0.47, 0.43)$ & $(-0.40, 0.36)$ & $0.45$ & lower Se \\
+\midrule
+BPD screen & neither & Female & $0.24$ & $(0.17, 0.31)$ & $(0.19, 0.30)$ & $1.00$ & lower Sp \\
+ & neither & Age (per decade) & $-0.11$ & $(-0.14, -0.08)$ & $(-0.14, -0.09)$ & $0.00$ & higher Sp \\
+ & neither & Verbal IQ (centred) & $-0.04$ & $(-0.08, -0.00)$ & $(-0.07, -0.01)$ & $0.02$ & higher Sp \\
+ & neither & Ethnicity 3 vs 1 & $-0.23$ & $(-0.42, -0.05)$ & $(-0.39, -0.08)$ & $0.01$ & higher Sp \\
+ & neither & Marital 2 vs 1 & $0.11$ & $(0.00, 0.22)$ & $(0.02, 0.20)$ & $0.98$ & lower Sp \\
+ & neither & Marital 3 vs 1 & $0.20$ & $(0.10, 0.29)$ & $(0.12, 0.28)$ & $1.00$ & lower Sp \\
+ & neither & Marital 4 vs 1 & $0.24$ & $(0.12, 0.36)$ & $(0.14, 0.34)$ & $1.00$ & lower Sp \\
+ & neither & Marital 5 vs 1 & $0.35$ & $(0.24, 0.46)$ & $(0.26, 0.44)$ & $1.00$ & lower Sp \\
+ & neither & Marital 6 vs 1 & $0.37$ & $(0.20, 0.53)$ & $(0.22, 0.50)$ & $1.00$ & lower Sp \\
+ & neither & Qualification 4 vs 1 & $0.13$ & $(0.05, 0.21)$ & $(0.06, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Tenure 2 vs 1 & $0.23$ & $(0.13, 0.32)$ & $(0.15, 0.31)$ & $1.00$ & lower Sp \\
+ & neither & Tenure 3 vs 1 & $0.14$ & $(0.04, 0.24)$ & $(0.06, 0.22)$ & $1.00$ & lower Sp \\
+ & neither & Consent to recontact & $0.14$ & $(0.07, 0.22)$ & $(0.08, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.67$ & $(0.52, 0.83)$ & $(0.54, 0.81)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.74$ & $(0.61, 0.88)$ & $(0.63, 0.86)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 4 & $0.60$ & $(0.14, 0.94)$ & $(0.23, 0.89)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $1.04$ & $(0.64, 1.38)$ & $(0.70, 1.33)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 6 & $0.84$ & $(0.12, 1.48)$ & $(0.25, 1.38)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 7 & $1.68$ & $(0.95, 2.31)$ & $(1.08, 2.20)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 8-9 & $1.64$ & $(0.59, 2.42)$ & $(0.81, 2.29)$ & $0.99$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.99$ & $(0.74, 1.25)$ & $(0.78, 1.21)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $1.61$ & $(1.29, 1.90)$ & $(1.34, 1.86)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $0.27$ & $(-0.17, 0.71)$ & $(-0.10, 0.64)$ & $0.89$ & lower Sp \\
+ & autism only & Age (per decade) & $-0.80$ & $(-1.09, -0.55)$ & $(-1.04, -0.59)$ & $0.00$ & higher Sp \\
+ & autism only & Group: no psychosis, ASPD stratum 3 & $0.96$ & $(0.35, 1.62)$ & $(0.44, 1.51)$ & $1.00$ & lower Sp \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $0.87$ & $(0.13, 1.58)$ & $(0.26, 1.46)$ & $0.99$ & lower Sp \\
+ & BPD only & Female & $-0.08$ & $(-0.95, 0.88)$ & $(-0.82, 0.72)$ & $0.43$ & lower Se \\
+ & BPD only & Age (per decade) & $0.00$ & $(-0.53, 0.70)$ & $(-0.43, 0.54)$ & $0.50$ & higher Se \\
+ & both & Female & $0.00$ & $(-0.95, 1.02)$ & $(-0.80, 0.85)$ & $0.50$ & higher Se \\
+ & both & Age (per decade) & $-0.35$ & $(-1.19, 0.56)$ & $(-1.06, 0.39)$ & $0.20$ & lower Se \\
+==== ROWS FOR THE PAPER, THE COVARIATES OF MODEL (6), 83 EFFECTS KEPT ====
+Pr(autism) &  & Female & $1.14$ & $(0.66, 2.02)$ & $(0.72, 1.84)$ & $0.68$ & higher prevalence \\
+ &  & Age (per decade) & $1.27$ & $(1.08, 1.47)$ & $(1.11, 1.43)$ & $1.00$ & higher prevalence \\
+ &  & Income quintile 2 vs 3 & $0.40$ & $(0.19, 0.78)$ & $(0.22, 0.71)$ & $0.00$ & lower prevalence \\
+ &  & Any reported benefit & $1.90$ & $(1.02, 3.82)$ & $(1.12, 3.39)$ & $0.98$ & higher prevalence \\
+\midrule
+Pr(BPD $|$ no autism) &  & Female & $1.05$ & $(0.50, 2.25)$ & $(0.56, 1.98)$ & $0.56$ & higher prevalence \\
+ &  & Age (per decade) & $0.56$ & $(0.32, 0.81)$ & $(0.35, 0.77)$ & $0.00$ & lower prevalence \\
+ &  & Tenure 2 vs 1 & $2.52$ & $(1.13, 5.47)$ & $(1.29, 4.80)$ & $0.99$ & higher prevalence \\
+\midrule
+ADOS-4 & neither & Female & $-0.63$ & $(-0.96, -0.37)$ & $(-0.90, -0.41)$ & $0.00$ & higher Sp \\
+ & neither & Age (per decade) & $-0.06$ & $(-0.17, 0.04)$ & $(-0.15, 0.03)$ & $0.13$ & higher Sp \\
+ & neither & Verbal IQ (centred) & $-0.15$ & $(-0.27, -0.03)$ & $(-0.26, -0.05)$ & $0.01$ & higher Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $-1.05$ & $(-2.29, -0.16)$ & $(-2.07, -0.28)$ & $0.01$ & higher Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.55$$^{\dagger}$ & $(-0.09, 0.95)$ & $(0.03, 0.89)$ & $0.96$ & lower Sp \\
+ & autism only & Female & $-0.64$ & $(-1.27, -0.07)$ & $(-1.16, -0.16)$ & $0.01$ & lower Se \\
+ & autism only & Age (per decade) & $0.05$ & $(-0.20, 0.30)$ & $(-0.16, 0.26)$ & $0.66$ & higher Se \\
+ & BPD only & Female & $-0.12$ & $(-1.08, 0.83)$ & $(-0.93, 0.67)$ & $0.40$ & higher Sp \\
+ & BPD only & Age (per decade) & $-0.05$ & $(-0.48, 0.43)$ & $(-0.42, 0.35)$ & $0.42$ & higher Sp \\
+ & both & Female & $-0.46$ & $(-1.48, 0.51)$ & $(-1.31, 0.35)$ & $0.18$ & lower Se \\
+ & both & Age (per decade) & $-0.06$ & $(-0.53, 0.46)$ & $(-0.45, 0.38)$ & $0.42$ & lower Se \\
+\midrule
+SCID-II & neither & Female & $0.13$ & $(-0.19, 0.46)$ & $(-0.14, 0.41)$ & $0.78$ & lower Sp \\
+ & neither & Age (per decade) & $-0.19$ & $(-0.32, -0.06)$ & $(-0.30, -0.08)$ & $0.00$ & higher Sp \\
+ & neither & Marital 5 vs 1 & $0.37$ & $(0.02, 0.70)$ & $(0.08, 0.65)$ & $0.98$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.91$ & $(0.35, 1.45)$ & $(0.44, 1.36)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.59$ & $(0.05, 1.14)$ & $(0.12, 1.05)$ & $0.98$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.66$ & $(0.18, 1.12)$ & $(0.26, 1.05)$ & $0.99$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $1.40$ & $(0.79, 1.95)$ & $(0.88, 1.86)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $-0.20$ & $(-0.85, 0.43)$ & $(-0.75, 0.33)$ & $0.27$ & higher Sp \\
+ & autism only & Age (per decade) & $-0.28$ & $(-0.58, -0.02)$ & $(-0.52, -0.06)$ & $0.02$ & higher Sp \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $1.15$ & $(0.25, 2.12)$ & $(0.40, 1.96)$ & $0.99$ & lower Sp \\
+ & BPD only & Female & $0.43$ & $(-0.49, 1.32)$ & $(-0.35, 1.18)$ & $0.82$ & higher Se \\
+ & BPD only & Age (per decade) & $-0.18$ & $(-0.95, 0.56)$ & $(-0.82, 0.39)$ & $0.30$ & lower Se \\
+ & both & Female & $0.40$ & $(-0.54, 1.34)$ & $(-0.39, 1.19)$ & $0.80$ & higher Se \\
+ & both & Age (per decade) & $-0.34$ & $(-1.25, 0.46)$ & $(-1.11, 0.32)$ & $0.20$ & lower Se \\
+\midrule
+AQ-20 & neither & Female & $-0.30$ & $(-0.36, -0.24)$ & $(-0.35, -0.25)$ & $0.00$ & higher Sp \\
+ & neither & Age (per decade) & $0.10$ & $(0.07, 0.12)$ & $(0.08, 0.12)$ & $1.00$ & lower Sp \\
+ & neither & Verbal IQ (centred) & $-0.09$ & $(-0.13, -0.06)$ & $(-0.12, -0.06)$ & $0.00$ & higher Sp \\
+ & neither & Ethnicity 4 vs 1 & $0.18$ & $(0.01, 0.35)$ & $(0.04, 0.32)$ & $0.98$ & lower Sp \\
+ & neither & Ethnicity 5 vs 1 & $0.30$ & $(0.13, 0.48)$ & $(0.16, 0.45)$ & $1.00$ & lower Sp \\
+ & neither & Marital 3 vs 1 & $0.13$ & $(0.04, 0.21)$ & $(0.06, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Marital 4 vs 1 & $-0.23$ & $(-0.35, -0.13)$ & $(-0.33, -0.15)$ & $0.00$ & higher Sp \\
+ & neither & Qualification 6 vs 1 & $0.15$ & $(0.06, 0.23)$ & $(0.07, 0.22)$ & $1.00$ & lower Sp \\
+ & neither & Income quintile 1 vs 3 & $-0.20$ & $(-0.30, -0.11)$ & $(-0.28, -0.13)$ & $0.00$ & higher Sp \\
+ & neither & Activity 3 vs 1 & $0.17$ & $(0.09, 0.24)$ & $(0.11, 0.23)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.16$ & $(0.01, 0.31)$ & $(0.04, 0.29)$ & $0.98$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.40$$^{\dagger}$ & $(-0.00, 0.64)$ & $(0.07, 0.61)$ & $0.97$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $0.54$ & $(0.13, 0.91)$ & $(0.21, 0.85)$ & $0.99$ & lower Sp \\
+ & autism only & Female & $-0.29$ & $(-0.74, 0.08)$ & $(-0.66, 0.02)$ & $0.06$ & lower Se \\
+ & autism only & Age (per decade) & $-0.16$ & $(-0.31, -0.04)$ & $(-0.29, -0.06)$ & $0.00$ & lower Se \\
+ & autism only & Deprivation quintile 5 vs 3 & $0.28$$^{\dagger}$ & $(-0.05, 0.61)$ & $(0.01, 0.56)$ & $0.95$ & higher Se \\
+ & autism only & Group: no psychosis, ASPD stratum 3 & $0.92$ & $(0.38, 1.55)$ & $(0.47, 1.43)$ & $1.00$ & higher Se \\
+ & BPD only & Female & $-0.06$ & $(-0.89, 0.74)$ & $(-0.75, 0.62)$ & $0.44$ & higher Sp \\
+ & BPD only & Age (per decade) & $-0.19$ & $(-0.56, 0.29)$ & $(-0.50, 0.20)$ & $0.20$ & higher Sp \\
+ & both & Female & $-0.10$ & $(-1.00, 0.91)$ & $(-0.86, 0.75)$ & $0.42$ & lower Se \\
+ & both & Age (per decade) & $0.07$ & $(-0.37, 0.49)$ & $(-0.29, 0.42)$ & $0.64$ & higher Se \\
+\midrule
+BPD screen & neither & Female & $0.24$ & $(0.17, 0.32)$ & $(0.18, 0.31)$ & $1.00$ & lower Sp \\
+ & neither & Age (per decade) & $-0.11$ & $(-0.14, -0.08)$ & $(-0.13, -0.08)$ & $0.00$ & higher Sp \\
+ & neither & Verbal IQ (centred) & $-0.04$ & $(-0.08, -0.00)$ & $(-0.07, -0.01)$ & $0.02$ & higher Sp \\
+ & neither & Ethnicity 3 vs 1 & $-0.24$ & $(-0.44, -0.06)$ & $(-0.41, -0.09)$ & $0.01$ & higher Sp \\
+ & neither & Marital 2 vs 1 & $0.12$ & $(0.00, 0.23)$ & $(0.02, 0.21)$ & $0.98$ & lower Sp \\
+ & neither & Marital 3 vs 1 & $0.21$ & $(0.11, 0.31)$ & $(0.12, 0.29)$ & $1.00$ & lower Sp \\
+ & neither & Marital 4 vs 1 & $0.26$ & $(0.13, 0.39)$ & $(0.15, 0.36)$ & $1.00$ & lower Sp \\
+ & neither & Marital 5 vs 1 & $0.36$ & $(0.25, 0.47)$ & $(0.27, 0.45)$ & $1.00$ & lower Sp \\
+ & neither & Marital 6 vs 1 & $0.36$ & $(0.19, 0.54)$ & $(0.22, 0.51)$ & $1.00$ & lower Sp \\
+ & neither & Qualification 4 vs 1 & $0.13$ & $(0.04, 0.21)$ & $(0.06, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Tenure 2 vs 1 & $0.24$ & $(0.14, 0.34)$ & $(0.15, 0.33)$ & $1.00$ & lower Sp \\
+ & neither & Tenure 3 vs 1 & $0.15$ & $(0.05, 0.25)$ & $(0.06, 0.23)$ & $1.00$ & lower Sp \\
+ & neither & Consent to recontact & $0.14$ & $(0.06, 0.21)$ & $(0.07, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.68$ & $(0.52, 0.84)$ & $(0.55, 0.82)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.73$ & $(0.58, 0.88)$ & $(0.61, 0.85)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 4 & $0.57$$^{\dagger}$ & $(-0.03, 0.95)$ & $(0.09, 0.89)$ & $0.97$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $1.03$ & $(0.57, 1.40)$ & $(0.66, 1.34)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 6 & $0.85$ & $(0.08, 1.51)$ & $(0.21, 1.41)$ & $0.98$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 7 & $1.67$ & $(0.88, 2.31)$ & $(1.03, 2.20)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 8-9 & $1.61$ & $(0.22, 2.45)$ & $(0.56, 2.31)$ & $0.98$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $1.01$ & $(0.74, 1.28)$ & $(0.78, 1.23)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $1.62$ & $(1.24, 1.93)$ & $(1.31, 1.88)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $0.31$ & $(-0.10, 0.71)$ & $(-0.03, 0.64)$ & $0.93$ & lower Sp \\
+ & autism only & Age (per decade) & $-0.73$ & $(-1.03, -0.48)$ & $(-0.98, -0.51)$ & $0.00$ & higher Sp \\
+ & autism only & Group: no psychosis, ASPD stratum 3 & $0.96$ & $(0.37, 1.60)$ & $(0.47, 1.48)$ & $1.00$ & lower Sp \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $0.90$ & $(0.11, 1.59)$ & $(0.25, 1.47)$ & $0.99$ & lower Sp \\
+ & BPD only & Female & $-0.06$ & $(-0.92, 0.94)$ & $(-0.79, 0.76)$ & $0.45$ & lower Se \\
+ & BPD only & Age (per decade) & $0.06$ & $(-0.48, 0.68)$ & $(-0.38, 0.55)$ & $0.59$ & higher Se \\
+ & both & Female & $0.02$ & $(-0.88, 1.01)$ & $(-0.74, 0.84)$ & $0.52$ & higher Se \\
+ & both & Age (per decade) & $-0.47$ & $(-1.19, 0.36)$ & $(-1.07, 0.20)$ & $0.11$ & lower Se \\
+==== ROWS FOR THE PAPER, THE COVARIATES OF MODEL (10), 90 EFFECTS KEPT ====
+Pr(autism) &  & Female & $1.04$ & $(0.59, 1.82)$ & $(0.65, 1.65)$ & $0.56$ & higher prevalence \\
+ &  & Age (per decade) & $1.22$ & $(1.06, 1.41)$ & $(1.09, 1.38)$ & $1.00$ & higher prevalence \\
+ &  & Income quintile 2 vs 3 & $0.43$ & $(0.20, 0.89)$ & $(0.23, 0.79)$ & $0.01$ & lower prevalence \\
+ &  & Any reported benefit & $2.17$ & $(1.12, 4.43)$ & $(1.25, 3.96)$ & $0.99$ & higher prevalence \\
+\midrule
+Pr(BPD $|$ no autism) &  & Female & $1.25$ & $(0.57, 2.68)$ & $(0.65, 2.37)$ & $0.72$ & higher prevalence \\
+ &  & Age (per decade) & $0.54$ & $(0.31, 0.81)$ & $(0.35, 0.75)$ & $0.00$ & lower prevalence \\
+ &  & Tenure 2 vs 1 & $2.30$$^{\dagger}$ & $(0.94, 5.29)$ & $(1.09, 4.61)$ & $0.97$ & higher prevalence \\
+\midrule
+ADOS-4 & neither & Female & $-0.58$ & $(-0.81, -0.36)$ & $(-0.78, -0.39)$ & $0.00$ & higher Sp \\
+ & neither & Age (per decade) & $-0.05$ & $(-0.14, 0.03)$ & $(-0.13, 0.02)$ & $0.11$ & higher Sp \\
+ & neither & Verbal IQ (centred) & $-0.15$ & $(-0.26, -0.04)$ & $(-0.24, -0.06)$ & $0.00$ & higher Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $-0.69$$^{\dagger}$ & $(-1.71, 0.03)$ & $(-1.51, -0.08)$ & $0.03$ & higher Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.61$ & $(0.29, 0.91)$ & $(0.35, 0.87)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $0.48$ & $(0.06, 0.89)$ & $(0.13, 0.82)$ & $0.99$ & lower Sp \\
+ & autism only & Female & $-0.76$ & $(-1.51, -0.08)$ & $(-1.38, -0.20)$ & $0.01$ & lower Se \\
+ & autism only & Age (per decade) & $0.13$ & $(-0.13, 0.38)$ & $(-0.09, 0.34)$ & $0.84$ & higher Se \\
+ & BPD only & Female & $-0.09$ & $(-1.02, 0.84)$ & $(-0.87, 0.70)$ & $0.43$ & higher Sp \\
+ & BPD only & Age (per decade) & $-0.06$ & $(-0.50, 0.46)$ & $(-0.43, 0.38)$ & $0.41$ & higher Sp \\
+ & both & Female & $-0.40$ & $(-1.35, 0.54)$ & $(-1.19, 0.40)$ & $0.21$ & lower Se \\
+ & both & Age (per decade) & $-0.07$ & $(-0.54, 0.43)$ & $(-0.46, 0.35)$ & $0.39$ & lower Se \\
+\midrule
+SCID-II & neither & Female & $0.07$ & $(-0.20, 0.35)$ & $(-0.16, 0.30)$ & $0.70$ & lower Sp \\
+ & neither & Age (per decade) & $-0.19$ & $(-0.30, -0.09)$ & $(-0.28, -0.10)$ & $0.00$ & higher Sp \\
+ & neither & Marital 5 vs 1 & $0.39$ & $(0.08, 0.71)$ & $(0.13, 0.66)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.83$ & $(0.30, 1.34)$ & $(0.39, 1.26)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.54$ & $(0.07, 1.00)$ & $(0.15, 0.92)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $0.82$ & $(0.06, 1.43)$ & $(0.20, 1.34)$ & $0.98$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 7 & $1.06$ & $(0.02, 1.98)$ & $(0.20, 1.82)$ & $0.98$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 8-9 & $1.69$ & $(0.66, 2.60)$ & $(0.86, 2.46)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.71$ & $(0.30, 1.09)$ & $(0.37, 1.03)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $1.52$ & $(1.05, 1.96)$ & $(1.13, 1.89)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $-0.19$ & $(-0.92, 0.55)$ & $(-0.80, 0.43)$ & $0.31$ & higher Sp \\
+ & autism only & Age (per decade) & $-0.23$ & $(-0.54, 0.05)$ & $(-0.48, 0.00)$ & $0.05$ & higher Sp \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $1.14$ & $(0.08, 2.18)$ & $(0.26, 2.01)$ & $0.98$ & lower Sp \\
+ & BPD only & Female & $0.33$ & $(-0.58, 1.26)$ & $(-0.43, 1.11)$ & $0.76$ & higher Se \\
+ & BPD only & Age (per decade) & $-0.19$ & $(-1.05, 0.54)$ & $(-0.92, 0.41)$ & $0.30$ & lower Se \\
+ & both & Female & $0.35$ & $(-0.60, 1.31)$ & $(-0.45, 1.16)$ & $0.77$ & higher Se \\
+ & both & Age (per decade) & $-0.21$ & $(-1.19, 0.68)$ & $(-1.03, 0.51)$ & $0.32$ & lower Se \\
+\midrule
+AQ-20 & neither & Female & $-0.29$ & $(-0.35, -0.24)$ & $(-0.34, -0.25)$ & $0.00$ & higher Sp \\
+ & neither & Age (per decade) & $0.09$ & $(0.07, 0.12)$ & $(0.08, 0.11)$ & $1.00$ & lower Sp \\
+ & neither & Verbal IQ (centred) & $-0.08$ & $(-0.12, -0.05)$ & $(-0.11, -0.06)$ & $0.00$ & higher Sp \\
+ & neither & Ethnicity 4 vs 1 & $0.17$ & $(0.00, 0.34)$ & $(0.03, 0.31)$ & $0.98$ & lower Sp \\
+ & neither & Ethnicity 5 vs 1 & $0.30$ & $(0.12, 0.46)$ & $(0.15, 0.44)$ & $1.00$ & lower Sp \\
+ & neither & Marital 3 vs 1 & $0.13$ & $(0.05, 0.20)$ & $(0.06, 0.19)$ & $1.00$ & lower Sp \\
+ & neither & Marital 4 vs 1 & $-0.23$ & $(-0.33, -0.14)$ & $(-0.31, -0.15)$ & $0.00$ & higher Sp \\
+ & neither & Qualification 4 vs 1 & $0.07$ & $(0.00, 0.15)$ & $(0.01, 0.13)$ & $0.98$ & lower Sp \\
+ & neither & Qualification 6 vs 1 & $0.15$ & $(0.06, 0.23)$ & $(0.08, 0.22)$ & $1.00$ & lower Sp \\
+ & neither & Income quintile 1 vs 3 & $-0.21$ & $(-0.31, -0.13)$ & $(-0.29, -0.14)$ & $0.00$ & higher Sp \\
+ & neither & Activity 3 vs 1 & $0.18$ & $(0.11, 0.25)$ & $(0.12, 0.24)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.15$ & $(0.00, 0.30)$ & $(0.03, 0.27)$ & $0.98$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.48$ & $(0.27, 0.66)$ & $(0.31, 0.63)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $0.62$ & $(0.27, 0.93)$ & $(0.33, 0.88)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $-0.37$ & $(-0.84, 0.09)$ & $(-0.76, 0.02)$ & $0.06$ & lower Se \\
+ & autism only & Age (per decade) & $-0.21$ & $(-0.39, -0.06)$ & $(-0.36, -0.09)$ & $0.00$ & lower Se \\
+ & autism only & Verbal IQ (centred) & $0.19$ & $(0.00, 0.36)$ & $(0.03, 0.33)$ & $0.98$ & higher Se \\
+ & autism only & Group: no psychosis, ASPD stratum 3 & $1.01$ & $(0.36, 1.74)$ & $(0.47, 1.60)$ & $1.00$ & higher Se \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $0.76$$^{\dagger}$ & $(-0.15, 1.56)$ & $(0.00, 1.43)$ & $0.95$ & higher Se \\
+ & BPD only & Female & $-0.05$ & $(-0.89, 0.78)$ & $(-0.75, 0.65)$ & $0.46$ & higher Sp \\
+ & BPD only & Age (per decade) & $-0.14$ & $(-0.52, 0.31)$ & $(-0.46, 0.23)$ & $0.26$ & higher Sp \\
+ & both & Female & $-0.05$ & $(-1.01, 0.94)$ & $(-0.87, 0.78)$ & $0.46$ & lower Se \\
+ & both & Age (per decade) & $-0.03$ & $(-0.51, 0.46)$ & $(-0.44, 0.38)$ & $0.45$ & lower Se \\
+\midrule
+BPD screen & neither & Female & $0.24$ & $(0.18, 0.31)$ & $(0.19, 0.30)$ & $1.00$ & lower Sp \\
+ & neither & Age (per decade) & $-0.12$ & $(-0.14, -0.09)$ & $(-0.14, -0.09)$ & $0.00$ & higher Sp \\
+ & neither & Verbal IQ (centred) & $-0.04$ & $(-0.07, -0.00)$ & $(-0.07, -0.01)$ & $0.02$ & higher Sp \\
+ & neither & Ethnicity missing & $0.28$$^{\dagger}$ & $(-0.05, 0.61)$ & $(0.00, 0.56)$ & $0.95$ & lower Sp \\
+ & neither & Ethnicity 3 vs 1 & $-0.23$ & $(-0.41, -0.05)$ & $(-0.38, -0.08)$ & $0.01$ & higher Sp \\
+ & neither & Marital 3 vs 1 & $0.19$ & $(0.10, 0.28)$ & $(0.12, 0.26)$ & $1.00$ & lower Sp \\
+ & neither & Marital 4 vs 1 & $0.24$ & $(0.13, 0.35)$ & $(0.14, 0.33)$ & $1.00$ & lower Sp \\
+ & neither & Marital 5 vs 1 & $0.35$ & $(0.24, 0.45)$ & $(0.26, 0.43)$ & $1.00$ & lower Sp \\
+ & neither & Marital 6 vs 1 & $0.39$ & $(0.24, 0.55)$ & $(0.26, 0.52)$ & $1.00$ & lower Sp \\
+ & neither & Qualification 4 vs 1 & $0.13$ & $(0.05, 0.21)$ & $(0.06, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Qualification 6 vs 1 & $0.10$ & $(0.01, 0.20)$ & $(0.02, 0.18)$ & $0.98$ & lower Sp \\
+ & neither & Tenure 2 vs 1 & $0.22$ & $(0.13, 0.32)$ & $(0.15, 0.30)$ & $1.00$ & lower Sp \\
+ & neither & Tenure 3 vs 1 & $0.14$ & $(0.05, 0.24)$ & $(0.06, 0.22)$ & $1.00$ & lower Sp \\
+ & neither & Consent to recontact & $0.14$ & $(0.07, 0.21)$ & $(0.08, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.67$ & $(0.51, 0.82)$ & $(0.53, 0.79)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.75$ & $(0.61, 0.88)$ & $(0.63, 0.86)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 4 & $0.63$ & $(0.25, 0.96)$ & $(0.32, 0.91)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $1.09$ & $(0.73, 1.41)$ & $(0.80, 1.36)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 6 & $1.15$ & $(0.46, 1.65)$ & $(0.59, 1.58)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 7 & $1.71$ & $(1.10, 2.30)$ & $(1.20, 2.20)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 8-9 & $1.72$ & $(0.99, 2.39)$ & $(1.11, 2.27)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $1.05$ & $(0.83, 1.26)$ & $(0.87, 1.22)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $1.65$ & $(1.36, 1.92)$ & $(1.41, 1.88)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $0.31$ & $(-0.14, 0.79)$ & $(-0.07, 0.71)$ & $0.91$ & lower Sp \\
+ & autism only & Age (per decade) & $-0.88$ & $(-1.23, -0.62)$ & $(-1.16, -0.66)$ & $0.00$ & higher Sp \\
+ & autism only & Group: no psychosis, ASPD stratum 3 & $0.96$ & $(0.20, 1.77)$ & $(0.33, 1.63)$ & $0.99$ & lower Sp \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $0.86$$^{\dagger}$ & $(-0.09, 1.66)$ & $(0.10, 1.53)$ & $0.97$ & lower Sp \\
+ & BPD only & Female & $-0.11$ & $(-0.97, 0.84)$ & $(-0.83, 0.67)$ & $0.41$ & lower Se \\
+ & BPD only & Age (per decade) & $-0.01$ & $(-0.56, 0.66)$ & $(-0.46, 0.52)$ & $0.48$ & lower Se \\
+ & both & Female & $0.10$ & $(-0.86, 1.13)$ & $(-0.70, 0.96)$ & $0.58$ & higher Se \\
+ & both & Age (per decade) & $-0.32$ & $(-1.16, 0.64)$ & $(-1.02, 0.47)$ & $0.23$ & lower Se \\
+==== ROWS FOR THE PAPER, THE COVARIATES OF MODEL (11), 90 EFFECTS KEPT ====
+Pr(autism) &  & Female & $1.06$ & $(0.61, 1.86)$ & $(0.67, 1.70)$ & $0.59$ & higher prevalence \\
+ &  & Age (per decade) & $1.22$ & $(1.06, 1.41)$ & $(1.08, 1.38)$ & $1.00$ & higher prevalence \\
+ &  & Income quintile 2 vs 3 & $0.43$ & $(0.20, 0.88)$ & $(0.23, 0.78)$ & $0.01$ & lower prevalence \\
+ &  & Any reported benefit & $2.20$ & $(1.13, 4.43)$ & $(1.26, 3.95)$ & $0.99$ & higher prevalence \\
+\midrule
+Pr(BPD $|$ no autism) &  & Female & $1.25$ & $(0.57, 2.65)$ & $(0.66, 2.34)$ & $0.72$ & higher prevalence \\
+ &  & Age (per decade) & $0.53$ & $(0.31, 0.81)$ & $(0.34, 0.75)$ & $0.00$ & lower prevalence \\
+ &  & Tenure 2 vs 1 & $2.25$$^{\dagger}$ & $(0.92, 5.14)$ & $(1.07, 4.48)$ & $0.96$ & higher prevalence \\
+\midrule
+ADOS-4 & neither & Female & $-0.58$ & $(-0.81, -0.36)$ & $(-0.78, -0.39)$ & $0.00$ & higher Sp \\
+ & neither & Age (per decade) & $-0.05$ & $(-0.14, 0.04)$ & $(-0.12, 0.02)$ & $0.13$ & higher Sp \\
+ & neither & Verbal IQ (centred) & $-0.15$ & $(-0.26, -0.04)$ & $(-0.24, -0.06)$ & $0.00$ & higher Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $-0.68$$^{\dagger}$ & $(-1.67, 0.04)$ & $(-1.47, -0.07)$ & $0.03$ & higher Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.61$ & $(0.30, 0.91)$ & $(0.35, 0.86)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $0.47$ & $(0.05, 0.87)$ & $(0.12, 0.81)$ & $0.98$ & lower Sp \\
+ & autism only & Female & $-0.76$ & $(-1.48, -0.10)$ & $(-1.35, -0.20)$ & $0.01$ & lower Se \\
+ & autism only & Age (per decade) & $0.14$ & $(-0.12, 0.40)$ & $(-0.08, 0.36)$ & $0.86$ & higher Se \\
+ & BPD only & Female & $-0.09$ & $(-1.04, 0.83)$ & $(-0.89, 0.68)$ & $0.42$ & higher Sp \\
+ & BPD only & Age (per decade) & $-0.04$ & $(-0.50, 0.49)$ & $(-0.43, 0.41)$ & $0.43$ & higher Sp \\
+ & both & Female & $-0.38$ & $(-1.33, 0.57)$ & $(-1.18, 0.42)$ & $0.22$ & lower Se \\
+ & both & Age (per decade) & $-0.08$ & $(-0.55, 0.41)$ & $(-0.47, 0.33)$ & $0.37$ & lower Se \\
+\midrule
+SCID-II & neither & Female & $0.08$ & $(-0.19, 0.36)$ & $(-0.15, 0.31)$ & $0.71$ & lower Sp \\
+ & neither & Age (per decade) & $-0.19$ & $(-0.30, -0.08)$ & $(-0.28, -0.10)$ & $0.00$ & higher Sp \\
+ & neither & Marital 5 vs 1 & $0.39$ & $(0.07, 0.71)$ & $(0.12, 0.66)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.82$ & $(0.30, 1.32)$ & $(0.39, 1.25)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.53$ & $(0.06, 0.97)$ & $(0.14, 0.90)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $0.82$ & $(0.08, 1.44)$ & $(0.22, 1.34)$ & $0.98$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 7 & $1.06$ & $(0.06, 1.99)$ & $(0.23, 1.84)$ & $0.98$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 8-9 & $1.69$ & $(0.66, 2.62)$ & $(0.85, 2.46)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.70$ & $(0.30, 1.08)$ & $(0.37, 1.01)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $1.51$ & $(1.05, 1.95)$ & $(1.13, 1.88)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $-0.24$ & $(-0.98, 0.49)$ & $(-0.85, 0.37)$ & $0.26$ & higher Sp \\
+ & autism only & Age (per decade) & $-0.25$ & $(-0.59, 0.04)$ & $(-0.52, -0.01)$ & $0.05$ & higher Sp \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $1.12$ & $(0.08, 2.13)$ & $(0.26, 1.97)$ & $0.98$ & lower Sp \\
+ & BPD only & Female & $0.30$ & $(-0.63, 1.22)$ & $(-0.49, 1.07)$ & $0.73$ & higher Se \\
+ & BPD only & Age (per decade) & $-0.14$ & $(-1.03, 0.60)$ & $(-0.89, 0.46)$ & $0.35$ & lower Se \\
+ & both & Female & $0.34$ & $(-0.60, 1.29)$ & $(-0.44, 1.15)$ & $0.76$ & higher Se \\
+ & both & Age (per decade) & $-0.23$ & $(-1.15, 0.65)$ & $(-1.00, 0.48)$ & $0.28$ & lower Se \\
+\midrule
+AQ-20 & neither & Female & $-0.29$ & $(-0.35, -0.24)$ & $(-0.34, -0.24)$ & $0.00$ & higher Sp \\
+ & neither & Age (per decade) & $0.09$ & $(0.07, 0.12)$ & $(0.08, 0.11)$ & $1.00$ & lower Sp \\
+ & neither & Verbal IQ (centred) & $-0.08$ & $(-0.12, -0.05)$ & $(-0.11, -0.06)$ & $0.00$ & higher Sp \\
+ & neither & Ethnicity 4 vs 1 & $0.17$ & $(0.00, 0.33)$ & $(0.03, 0.31)$ & $0.98$ & lower Sp \\
+ & neither & Ethnicity 5 vs 1 & $0.29$ & $(0.13, 0.46)$ & $(0.15, 0.44)$ & $1.00$ & lower Sp \\
+ & neither & Marital 3 vs 1 & $0.13$ & $(0.05, 0.20)$ & $(0.06, 0.19)$ & $1.00$ & lower Sp \\
+ & neither & Marital 4 vs 1 & $-0.23$ & $(-0.33, -0.14)$ & $(-0.31, -0.15)$ & $0.00$ & higher Sp \\
+ & neither & Qualification 4 vs 1 & $0.07$ & $(0.00, 0.15)$ & $(0.01, 0.14)$ & $0.98$ & lower Sp \\
+ & neither & Qualification 6 vs 1 & $0.15$ & $(0.06, 0.23)$ & $(0.08, 0.22)$ & $1.00$ & lower Sp \\
+ & neither & Income quintile 1 vs 3 & $-0.22$ & $(-0.31, -0.12)$ & $(-0.29, -0.14)$ & $0.00$ & higher Sp \\
+ & neither & Activity 3 vs 1 & $0.18$ & $(0.11, 0.25)$ & $(0.12, 0.24)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.15$ & $(0.01, 0.30)$ & $(0.03, 0.27)$ & $0.98$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.48$ & $(0.29, 0.66)$ & $(0.32, 0.63)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $0.61$ & $(0.28, 0.92)$ & $(0.33, 0.87)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $-0.42$$^{\dagger}$ & $(-0.92, 0.04)$ & $(-0.83, -0.04)$ & $0.04$ & lower Se \\
+ & autism only & Age (per decade) & $-0.22$ & $(-0.41, -0.07)$ & $(-0.37, -0.09)$ & $0.00$ & lower Se \\
+ & autism only & Verbal IQ (centred) & $0.19$ & $(0.00, 0.37)$ & $(0.04, 0.34)$ & $0.98$ & higher Se \\
+ & autism only & Group: no psychosis, ASPD stratum 3 & $1.01$ & $(0.34, 1.73)$ & $(0.45, 1.60)$ & $1.00$ & higher Se \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $0.77$$^{\dagger}$ & $(-0.14, 1.53)$ & $(0.02, 1.42)$ & $0.95$ & higher Se \\
+ & BPD only & Female & $-0.06$ & $(-0.91, 0.79)$ & $(-0.76, 0.64)$ & $0.44$ & higher Sp \\
+ & BPD only & Age (per decade) & $-0.12$ & $(-0.52, 0.33)$ & $(-0.45, 0.25)$ & $0.29$ & higher Sp \\
+ & both & Female & $-0.02$ & $(-0.99, 0.97)$ & $(-0.83, 0.81)$ & $0.48$ & lower Se \\
+ & both & Age (per decade) & $-0.05$ & $(-0.52, 0.44)$ & $(-0.44, 0.36)$ & $0.42$ & lower Se \\
+\midrule
+BPD screen & neither & Female & $0.24$ & $(0.18, 0.31)$ & $(0.19, 0.30)$ & $1.00$ & lower Sp \\
+ & neither & Age (per decade) & $-0.12$ & $(-0.14, -0.09)$ & $(-0.14, -0.09)$ & $0.00$ & higher Sp \\
+ & neither & Verbal IQ (centred) & $-0.04$ & $(-0.07, -0.00)$ & $(-0.07, -0.01)$ & $0.01$ & higher Sp \\
+ & neither & Ethnicity missing & $0.28$$^{\dagger}$ & $(-0.05, 0.61)$ & $(0.00, 0.56)$ & $0.95$ & lower Sp \\
+ & neither & Ethnicity 3 vs 1 & $-0.22$ & $(-0.41, -0.05)$ & $(-0.38, -0.07)$ & $0.01$ & higher Sp \\
+ & neither & Marital 3 vs 1 & $0.19$ & $(0.10, 0.28)$ & $(0.12, 0.26)$ & $1.00$ & lower Sp \\
+ & neither & Marital 4 vs 1 & $0.23$ & $(0.13, 0.35)$ & $(0.14, 0.33)$ & $1.00$ & lower Sp \\
+ & neither & Marital 5 vs 1 & $0.34$ & $(0.24, 0.45)$ & $(0.26, 0.43)$ & $1.00$ & lower Sp \\
+ & neither & Marital 6 vs 1 & $0.39$ & $(0.23, 0.55)$ & $(0.26, 0.52)$ & $1.00$ & lower Sp \\
+ & neither & Qualification 4 vs 1 & $0.13$ & $(0.05, 0.21)$ & $(0.06, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Qualification 6 vs 1 & $0.10$ & $(0.01, 0.19)$ & $(0.02, 0.18)$ & $0.98$ & lower Sp \\
+ & neither & Tenure 2 vs 1 & $0.22$ & $(0.13, 0.32)$ & $(0.15, 0.30)$ & $1.00$ & lower Sp \\
+ & neither & Tenure 3 vs 1 & $0.14$ & $(0.05, 0.23)$ & $(0.06, 0.22)$ & $1.00$ & lower Sp \\
+ & neither & Consent to recontact & $0.14$ & $(0.07, 0.21)$ & $(0.08, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.67$ & $(0.51, 0.82)$ & $(0.54, 0.80)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.75$ & $(0.61, 0.88)$ & $(0.63, 0.86)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 4 & $0.62$ & $(0.26, 0.96)$ & $(0.32, 0.90)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $1.09$ & $(0.73, 1.41)$ & $(0.79, 1.36)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 6 & $1.13$ & $(0.42, 1.64)$ & $(0.55, 1.56)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 7 & $1.72$ & $(1.11, 2.31)$ & $(1.21, 2.21)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 8-9 & $1.71$ & $(0.97, 2.38)$ & $(1.10, 2.27)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $1.05$ & $(0.83, 1.26)$ & $(0.87, 1.23)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $1.65$ & $(1.36, 1.92)$ & $(1.41, 1.88)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $0.29$ & $(-0.16, 0.78)$ & $(-0.09, 0.69)$ & $0.90$ & lower Sp \\
+ & autism only & Age (per decade) & $-0.88$ & $(-1.23, -0.62)$ & $(-1.16, -0.66)$ & $0.00$ & higher Sp \\
+ & autism only & Group: no psychosis, ASPD stratum 3 & $0.97$ & $(0.21, 1.78)$ & $(0.35, 1.63)$ & $0.99$ & lower Sp \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $0.86$$^{\dagger}$ & $(-0.00, 1.64)$ & $(0.15, 1.52)$ & $0.97$ & lower Sp \\
+ & BPD only & Female & $-0.07$ & $(-0.96, 0.85)$ & $(-0.81, 0.70)$ & $0.44$ & lower Se \\
+ & BPD only & Age (per decade) & $-0.02$ & $(-0.59, 0.67)$ & $(-0.48, 0.52)$ & $0.47$ & lower Se \\
+ & both & Female & $0.08$ & $(-0.88, 1.10)$ & $(-0.73, 0.93)$ & $0.56$ & higher Se \\
+ & both & Age (per decade) & $-0.34$ & $(-1.16, 0.63)$ & $(-1.02, 0.44)$ & $0.21$ & lower Se \\
+==== ROWS FOR THE PAPER, THE COVARIATES OF MODEL (22), 84 EFFECTS KEPT ====
+Pr(autism) &  & Female & $0.37$ & $(0.16, 0.84)$ & $(0.18, 0.74)$ & $0.01$ & lower prevalence \\
+ &  & Age (per decade) & $1.06$ & $(0.83, 1.35)$ & $(0.86, 1.30)$ & $0.68$ & higher prevalence \\
+\midrule
+Pr(BPD $|$ no autism) &  & Female & $1.29$ & $(0.59, 2.82)$ & $(0.67, 2.48)$ & $0.74$ & higher prevalence \\
+ &  & Age (per decade) & $0.72$$^{\dagger}$ & $(0.48, 1.01)$ & $(0.52, 0.96)$ & $0.03$ & lower prevalence \\
+\midrule
+ADOS-4 & neither & Female & $-0.58$ & $(-0.78, -0.38)$ & $(-0.74, -0.41)$ & $0.00$ & higher Sp \\
+ & neither & Age (per decade) & $-0.04$ & $(-0.12, 0.04)$ & $(-0.11, 0.02)$ & $0.15$ & higher Sp \\
+ & neither & Verbal IQ (centred) & $-0.14$ & $(-0.24, -0.04)$ & $(-0.22, -0.05)$ & $0.00$ & higher Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.28$$^{\dagger}$ & $(-0.03, 0.59)$ & $(0.02, 0.54)$ & $0.96$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.54$ & $(0.27, 0.81)$ & $(0.31, 0.77)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $0.64$ & $(0.26, 0.99)$ & $(0.32, 0.93)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $-0.48$ & $(-1.43, 0.50)$ & $(-1.27, 0.35)$ & $0.17$ & lower Se \\
+ & autism only & Age (per decade) & $0.13$ & $(-0.19, 0.46)$ & $(-0.13, 0.41)$ & $0.80$ & higher Se \\
+ & BPD only & Female & $-0.21$ & $(-1.07, 0.68)$ & $(-0.93, 0.54)$ & $0.32$ & higher Sp \\
+ & BPD only & Age (per decade) & $-0.12$ & $(-0.51, 0.34)$ & $(-0.44, 0.26)$ & $0.28$ & higher Sp \\
+ & both & Female & $-0.18$ & $(-1.14, 0.79)$ & $(-0.98, 0.63)$ & $0.36$ & lower Se \\
+ & both & Age (per decade) & $-0.02$ & $(-0.52, 0.48)$ & $(-0.44, 0.39)$ & $0.46$ & lower Se \\
+\midrule
+SCID-II & neither & Female & $0.02$ & $(-0.22, 0.27)$ & $(-0.18, 0.23)$ & $0.57$ & lower Sp \\
+ & neither & Age (per decade) & $-0.18$ & $(-0.28, -0.09)$ & $(-0.27, -0.10)$ & $0.00$ & higher Sp \\
+ & neither & Marital 5 vs 1 & $0.36$ & $(0.07, 0.65)$ & $(0.12, 0.61)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.78$ & $(0.27, 1.26)$ & $(0.35, 1.18)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.49$ & $(0.09, 0.86)$ & $(0.16, 0.80)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $0.83$ & $(0.15, 1.40)$ & $(0.27, 1.32)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 6 & $1.40$ & $(0.21, 2.24)$ & $(0.47, 2.11)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 7 & $0.90$$^{\dagger}$ & $(-0.16, 1.82)$ & $(0.02, 1.67)$ & $0.95$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 8-9 & $1.53$ & $(0.36, 2.44)$ & $(0.59, 2.31)$ & $0.99$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.58$ & $(0.22, 0.92)$ & $(0.27, 0.87)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $1.49$ & $(1.05, 1.89)$ & $(1.12, 1.83)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $0.11$ & $(-0.87, 1.07)$ & $(-0.71, 0.91)$ & $0.59$ & lower Sp \\
+ & autism only & Age (per decade) & $-0.20$ & $(-0.94, 0.63)$ & $(-0.81, 0.46)$ & $0.28$ & higher Sp \\
+ & BPD only & Female & $0.48$ & $(-0.36, 1.37)$ & $(-0.22, 1.22)$ & $0.87$ & higher Se \\
+ & BPD only & Age (per decade) & $-0.28$ & $(-1.16, 0.24)$ & $(-1.02, 0.16)$ & $0.15$ & lower Se \\
+ & both & Female & $0.32$ & $(-0.64, 1.27)$ & $(-0.49, 1.12)$ & $0.74$ & higher Se \\
+ & both & Age (per decade) & $-0.19$ & $(-1.12, 0.75)$ & $(-0.97, 0.60)$ & $0.34$ & lower Se \\
+\midrule
+AQ-20 & neither & Female & $-0.27$ & $(-0.33, -0.22)$ & $(-0.32, -0.23)$ & $0.00$ & higher Sp \\
+ & neither & Age (per decade) & $0.09$ & $(0.07, 0.11)$ & $(0.07, 0.11)$ & $1.00$ & lower Sp \\
+ & neither & Verbal IQ (centred) & $-0.07$ & $(-0.10, -0.04)$ & $(-0.09, -0.04)$ & $0.00$ & higher Sp \\
+ & neither & Ethnicity 4 vs 1 & $0.17$ & $(0.01, 0.33)$ & $(0.04, 0.31)$ & $0.98$ & lower Sp \\
+ & neither & Ethnicity 5 vs 1 & $0.28$ & $(0.11, 0.45)$ & $(0.14, 0.42)$ & $1.00$ & lower Sp \\
+ & neither & Marital 3 vs 1 & $0.10$ & $(0.03, 0.18)$ & $(0.04, 0.17)$ & $1.00$ & lower Sp \\
+ & neither & Marital 4 vs 1 & $-0.23$ & $(-0.31, -0.14)$ & $(-0.30, -0.16)$ & $0.00$ & higher Sp \\
+ & neither & Qualification 4 vs 1 & $0.07$ & $(0.00, 0.14)$ & $(0.01, 0.13)$ & $0.98$ & lower Sp \\
+ & neither & Qualification 6 vs 1 & $0.14$ & $(0.06, 0.22)$ & $(0.08, 0.21)$ & $1.00$ & lower Sp \\
+ & neither & Income quintile 1 vs 3 & $-0.23$ & $(-0.32, -0.14)$ & $(-0.30, -0.16)$ & $0.00$ & higher Sp \\
+ & neither & Income quintile 2 vs 3 & $-0.11$ & $(-0.19, -0.03)$ & $(-0.18, -0.04)$ & $0.00$ & higher Sp \\
+ & neither & Activity 3 vs 1 & $0.18$ & $(0.12, 0.25)$ & $(0.13, 0.24)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.16$ & $(0.02, 0.30)$ & $(0.04, 0.28)$ & $0.99$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.24$ & $(0.12, 0.35)$ & $(0.14, 0.33)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.42$ & $(0.26, 0.57)$ & $(0.28, 0.55)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $0.69$ & $(0.38, 0.97)$ & $(0.43, 0.92)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $-0.17$ & $(-1.11, 0.66)$ & $(-0.95, 0.53)$ & $0.35$ & lower Se \\
+ & autism only & Age (per decade) & $-0.25$ & $(-0.53, 0.06)$ & $(-0.48, 0.01)$ & $0.05$ & lower Se \\
+ & BPD only & Female & $-0.46$ & $(-1.24, 0.34)$ & $(-1.12, 0.20)$ & $0.12$ & higher Sp \\
+ & BPD only & Age (per decade) & $0.00$ & $(-0.31, 0.37)$ & $(-0.26, 0.31)$ & $0.51$ & lower Sp \\
+ & both & Female & $0.10$ & $(-0.88, 1.06)$ & $(-0.71, 0.91)$ & $0.58$ & higher Se \\
+ & both & Age (per decade) & $-0.11$ & $(-0.61, 0.42)$ & $(-0.53, 0.33)$ & $0.34$ & lower Se \\
+\midrule
+BPD screen & neither & Female & $0.24$ & $(0.18, 0.30)$ & $(0.19, 0.29)$ & $1.00$ & lower Sp \\
+ & neither & Age (per decade) & $-0.13$ & $(-0.15, -0.10)$ & $(-0.15, -0.11)$ & $0.00$ & higher Sp \\
+ & neither & Verbal IQ (centred) & $-0.04$ & $(-0.07, -0.01)$ & $(-0.06, -0.01)$ & $0.01$ & higher Sp \\
+ & neither & Ethnicity 3 vs 1 & $-0.21$ & $(-0.38, -0.04)$ & $(-0.35, -0.06)$ & $0.01$ & higher Sp \\
+ & neither & Marital 3 vs 1 & $0.18$ & $(0.10, 0.26)$ & $(0.11, 0.25)$ & $1.00$ & lower Sp \\
+ & neither & Marital 4 vs 1 & $0.19$ & $(0.09, 0.29)$ & $(0.11, 0.27)$ & $1.00$ & lower Sp \\
+ & neither & Marital 5 vs 1 & $0.31$ & $(0.21, 0.41)$ & $(0.23, 0.39)$ & $1.00$ & lower Sp \\
+ & neither & Marital 6 vs 1 & $0.38$ & $(0.23, 0.53)$ & $(0.26, 0.50)$ & $1.00$ & lower Sp \\
+ & neither & Qualification 4 vs 1 & $0.12$ & $(0.05, 0.20)$ & $(0.06, 0.19)$ & $1.00$ & lower Sp \\
+ & neither & Qualification 6 vs 1 & $0.11$ & $(0.03, 0.20)$ & $(0.04, 0.19)$ & $0.99$ & lower Sp \\
+ & neither & Tenure 2 vs 1 & $0.22$ & $(0.13, 0.30)$ & $(0.15, 0.29)$ & $1.00$ & lower Sp \\
+ & neither & Tenure 3 vs 1 & $0.12$ & $(0.03, 0.21)$ & $(0.05, 0.20)$ & $1.00$ & lower Sp \\
+ & neither & Deprivation quintile 1 vs 3 & $-0.09$ & $(-0.18, -0.01)$ & $(-0.16, -0.02)$ & $0.01$ & higher Sp \\
+ & neither & Consent to recontact & $0.15$ & $(0.08, 0.22)$ & $(0.09, 0.21)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.63$ & $(0.48, 0.78)$ & $(0.50, 0.76)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.79$ & $(0.66, 0.91)$ & $(0.68, 0.89)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 4 & $0.60$ & $(0.25, 0.91)$ & $(0.31, 0.86)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $1.05$ & $(0.69, 1.36)$ & $(0.75, 1.30)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 6 & $1.20$ & $(0.70, 1.63)$ & $(0.79, 1.56)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 7 & $1.58$ & $(0.88, 2.19)$ & $(1.00, 2.09)$ & $1.00$ & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 8-9 & $1.68$ & $(0.97, 2.36)$ & $(1.08, 2.25)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.92$ & $(0.75, 1.09)$ & $(0.78, 1.06)$ & $1.00$ & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $1.63$ & $(1.36, 1.88)$ & $(1.41, 1.84)$ & $1.00$ & lower Sp \\
+ & autism only & Female & $0.56$ & $(-0.39, 1.40)$ & $(-0.23, 1.27)$ & $0.88$ & lower Sp \\
+ & autism only & Age (per decade) & $-0.32$ & $(-1.01, 0.09)$ & $(-0.76, 0.01)$ & $0.06$ & higher Sp \\
+ & BPD only & Female & $-0.25$ & $(-1.00, 0.59)$ & $(-0.88, 0.44)$ & $0.27$ & lower Se \\
+ & BPD only & Age (per decade) & $-0.44$$^{\dagger}$ & $(-0.99, 0.09)$ & $(-0.90, -0.01)$ & $0.05$ & lower Se \\
+ & both & Female & $0.30$ & $(-0.67, 1.27)$ & $(-0.50, 1.11)$ & $0.73$ & higher Se \\
+ & both & Age (per decade) & $-0.34$ & $(-1.24, 0.67)$ & $(-1.09, 0.49)$ & $0.24$ & lower Se \\
+==== ROWS FOR THE PAPER, THE sex_female EFFECTS ACROSS THE TOP SET ====
+Pr(autism) &  & $1.14$ $(0.66, 2.02)$ & (6) & $1.23$ $(0.73, 2.14)$ & (3) & 0 / 0 & higher prevalence \\
+\midrule
+Pr(BPD $|$ no autism) &  & $1.05$ $(0.50, 2.25)$ & (6) & $1.28$ $(0.59, 2.72)$ & (3) & 0 / 0 & higher prevalence \\
+\midrule
+ADOS-4 & neither & $-0.66$$^{*}$ $(-0.95, -0.40)$ & (3) & $-0.61$$^{*}$ $(-0.90, -0.37)$ & (1) & 5 / 5 & higher Sp \\
+ & autism only & $-0.70$$^{*}$ $(-1.36, -0.12)$ & (1) & $-0.50$ $(-1.11, 0.07)$ & (3) & 5 / 3 & lower Se \\
+\midrule
+AQ-20 & neither & $-0.30$$^{*}$ $(-0.36, -0.24)$ & (3) & $-0.30$$^{*}$ $(-0.36, -0.24)$ & (4) & 5 / 5 & higher Sp \\
+ & autism only & $-0.40$ $(-0.90, 0.02)$ & (2) & $-0.29$ $(-0.74, 0.08)$ & (6) & 4 / 0 & lower Se \\
+\midrule
+BPD screen & neither & $0.24$$^{*}$ $(0.17, 0.31)$ & (3) & $0.24$$^{*}$ $(0.17, 0.31)$ & (2) & 5 / 5 & lower Sp \\
+==== ROWS FOR THE PAPER, THE age_decades_centred EFFECTS ACROSS THE TOP SET ====
+Pr(autism) &  & $1.20$$^{*}$ $(1.02, 1.40)$ & (2) & $1.27$$^{*}$ $(1.08, 1.47)$ & (6) & 5 / 5 & higher prevalence \\
+\midrule
+Pr(BPD $|$ no autism) &  & $0.49$$^{*}$ $(0.29, 0.72)$ & (2) & $0.56$$^{*}$ $(0.32, 0.81)$ & (6) & 5 / 5 & lower prevalence \\
+\midrule
+SCID-II & neither & $-0.19$$^{*}$ $(-0.32, -0.06)$ & (6) & $-0.18$$^{*}$ $(-0.30, -0.06)$ & (2) & 5 / 5 & higher Sp \\
+ & autism only & $-0.28$$^{*}$ $(-0.58, -0.02)$ & (6) & $-0.24$ $(-0.54, 0.01)$ & (3) & 5 / 1 & higher Sp \\
+\midrule
+AQ-20 & neither & $0.10$$^{*}$ $(0.07, 0.12)$ & (4) & $0.10$$^{*}$ $(0.07, 0.12)$ & (2) & 5 / 5 & lower Sp \\
+ & autism only & $-0.19$$^{*}$ $(-0.36, -0.06)$ & (4) & $-0.16$$^{*}$ $(-0.33, -0.04)$ & (3) & 5 / 5 & lower Se \\
+\midrule
+BPD screen & neither & $-0.11$$^{*}$ $(-0.14, -0.08)$ & (4) & $-0.11$$^{*}$ $(-0.14, -0.08)$ & (6) & 5 / 5 & higher Sp \\
+ & autism only & $-0.80$$^{*}$ $(-1.09, -0.55)$ & (4) & $-0.73$$^{*}$ $(-1.03, -0.48)$ & (6) & 5 / 5 & higher Sp \\
+==== ROWS FOR THE PAPER, THE other_covariates EFFECTS ACROSS THE TOP SET ====
+Pr(autism) &  & Income quintile 2 vs 3 & $0.40$$^{*}$ $(0.19, 0.78)$ & (4) & $0.41$$^{*}$ $(0.20, 0.80)$ & (3) & 5 / 5 & lower prevalence \\
+ &  & Any reported benefit & $1.90$$^{*}$ $(1.05, 3.66)$ & (3) & $1.95$$^{*}$ $(1.08, 3.82)$ & (2) & 5 / 5 & higher prevalence \\
+\midrule
+Pr(BPD $|$ no autism) &  & Tenure 2 vs 1 & $2.44$$^{*}$ $(1.06, 5.30)$ & (2) & $2.63$$^{*}$ $(1.19, 5.76)$ & (1) & 5 / 5 & higher prevalence \\
+\midrule
+ADOS-4 & neither & Verbal IQ (centred) & $-0.16$$^{*}$ $(-0.27, -0.05)$ & (4) & $-0.13$$^{*}$ $(-0.25, -0.01)$ & (3) & 5 / 5 & higher Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.34$ $(-0.12, 0.81)$ & (3) & $0.41$ $(-0.05, 0.85)$ & (1) & 2 / 0 & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $-1.05$$^{*}$ $(-2.29, -0.16)$ & (6) & $-0.94$$^{*}$ $(-2.12, -0.11)$ & (2) & 5 / 5 & higher Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.52$$^{*}$ $(0.02, 0.90)$ & (3) & $0.61$$^{*}$ $(0.10, 0.96)$ & (1) & 5 / 4 & lower Sp \\
+\midrule
+SCID-II & neither & Marital 5 vs 1 & $0.31$ $(-0.03, 0.65)$ & (2) & $0.39$$^{*}$ $(0.05, 0.72)$ & (1) & 5 / 3 & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.84$$^{*}$ $(0.30, 1.37)$ & (2) & $0.91$$^{*}$ $(0.35, 1.45)$ & (6) & 5 / 5 & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.51$$^{*}$ $(0.01, 1.01)$ & (2) & $0.59$$^{*}$ $(0.05, 1.14)$ & (6) & 5 / 5 & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 7 & $1.01$ $(-0.49, 2.01)$ & (6) & $1.07$ $(-0.02, 2.01)$ & (2) & 4 / 0 & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 8-9 & $1.37$ $(-0.42, 2.53)$ & (6) & $1.59$$^{*}$ $(0.12, 2.61)$ & (3) & 4 / 2 & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.61$$^{*}$ $(0.14, 1.04)$ & (2) & $0.66$$^{*}$ $(0.18, 1.12)$ & (6) & 5 / 5 & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $1.40$$^{*}$ $(0.85, 1.90)$ & (4) & $1.43$$^{*}$ $(0.86, 1.94)$ & (3) & 5 / 5 & lower Sp \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $1.13$$^{*}$ $(0.16, 2.11)$ & (4) & $1.17$$^{*}$ $(0.29, 2.09)$ & (1) & 5 / 5 & lower Sp \\
+\midrule
+AQ-20 & neither & Verbal IQ (centred) & $-0.09$$^{*}$ $(-0.13, -0.06)$ & (6) & $-0.09$$^{*}$ $(-0.12, -0.06)$ & (4) & 5 / 5 & higher Sp \\
+ & neither & Qualification 4 vs 1 & $0.07$ $(-0.01, 0.14)$ & (3) & $0.07$ $(-0.00, 0.14)$ & (4) & 5 / 0 & lower Sp \\
+ & neither & Qualification 5 vs 1 & $0.11$ $(-0.02, 0.23)$ & (1) & $0.11$ $(-0.02, 0.24)$ & (6) & 5 / 0 & lower Sp \\
+ & neither & Qualification 6 vs 1 & $0.14$$^{*}$ $(0.06, 0.23)$ & (2) & $0.15$$^{*}$ $(0.06, 0.23)$ & (6) & 5 / 5 & lower Sp \\
+ & neither & Income quintile 1 vs 3 & $-0.21$$^{*}$ $(-0.30, -0.12)$ & (4) & $-0.20$$^{*}$ $(-0.30, -0.11)$ & (3) & 5 / 5 & higher Sp \\
+ & neither & Activity 3 vs 1 & $0.17$$^{*}$ $(0.09, 0.24)$ & (6) & $0.17$$^{*}$ $(0.10, 0.25)$ & (1) & 5 / 5 & lower Sp \\
+ & neither & Ethnicity 4 vs 1 & $0.17$ $(-0.00, 0.33)$ & (3) & $0.18$$^{*}$ $(0.01, 0.35)$ & (4) & 5 / 3 & lower Sp \\
+ & neither & Ethnicity 5 vs 1 & $0.30$$^{*}$ $(0.13, 0.47)$ & (4) & $0.30$$^{*}$ $(0.13, 0.48)$ & (6) & 5 / 5 & lower Sp \\
+ & neither & Marital 3 vs 1 & $0.13$$^{*}$ $(0.04, 0.21)$ & (6) & $0.13$$^{*}$ $(0.05, 0.21)$ & (3) & 5 / 5 & lower Sp \\
+ & neither & Marital 4 vs 1 & $-0.23$$^{*}$ $(-0.35, -0.13)$ & (6) & $-0.23$$^{*}$ $(-0.33, -0.13)$ & (2) & 5 / 5 & higher Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.16$$^{*}$ $(0.01, 0.31)$ & (3) & $0.16$$^{*}$ $(0.01, 0.31)$ & (6) & 5 / 5 & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.09$ $(-0.05, 0.23)$ & (3) & $0.11$ $(-0.02, 0.24)$ & (4) & 1 / 0 & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.40$ $(-0.00, 0.64)$ & (6) & $0.44$$^{*}$ $(0.14, 0.65)$ & (1) & 5 / 4 & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $0.52$$^{*}$ $(0.15, 0.86)$ & (1) & $0.54$$^{*}$ $(0.13, 0.91)$ & (6) & 5 / 5 & lower Sp \\
+ & autism only & Verbal IQ (centred) & $0.15$ $(-0.01, 0.32)$ & (6) & $0.18$$^{*}$ $(0.01, 0.34)$ & (1) & 5 / 2 & higher Se \\
+ & autism only & Deprivation quintile 5 vs 3 & $0.28$ $(-0.05, 0.61)$ & (6) & $0.30$ $(-0.05, 0.64)$ & (4) & 5 / 0 & higher Se \\
+ & autism only & Group: no psychosis, ASPD stratum 3 & $0.88$$^{*}$ $(0.35, 1.49)$ & (3) & $0.94$$^{*}$ $(0.38, 1.57)$ & (4) & 5 / 5 & higher Se \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $0.57$ $(-0.30, 1.38)$ & (6) & $0.75$$^{*}$ $(0.02, 1.44)$ & (2) & 3 / 1 & higher Se \\
+\midrule
+BPD screen & neither & Verbal IQ (centred) & $-0.04$$^{*}$ $(-0.08, -0.00)$ & (1) & $-0.04$$^{*}$ $(-0.08, -0.00)$ & (3) & 5 / 5 & higher Sp \\
+ & neither & Qualification 3 vs 1 & $0.08$ $(-0.02, 0.17)$ & (2) & $0.08$ $(-0.01, 0.18)$ & (1) & 2 / 0 & lower Sp \\
+ & neither & Qualification 4 vs 1 & $0.13$$^{*}$ $(0.04, 0.21)$ & (3) & $0.13$$^{*}$ $(0.05, 0.21)$ & (1) & 5 / 5 & lower Sp \\
+ & neither & Qualification 6 vs 1 & $0.09$ $(-0.01, 0.19)$ & (3) & $0.10$ $(-0.00, 0.19)$ & (4) & 5 / 0 & lower Sp \\
+ & neither & Tenure 2 vs 1 & $0.23$$^{*}$ $(0.13, 0.32)$ & (2) & $0.24$$^{*}$ $(0.14, 0.34)$ & (6) & 5 / 5 & lower Sp \\
+ & neither & Tenure 3 vs 1 & $0.14$$^{*}$ $(0.04, 0.24)$ & (4) & $0.15$$^{*}$ $(0.05, 0.25)$ & (6) & 5 / 5 & lower Sp \\
+ & neither & Consent to recontact & $0.13$$^{*}$ $(0.06, 0.21)$ & (3) & $0.14$$^{*}$ $(0.07, 0.22)$ & (4) & 5 / 5 & lower Sp \\
+ & neither & Ethnicity 2 vs 1 & $-0.14$ $(-0.30, 0.01)$ & (2) & $-0.14$ $(-0.29, 0.01)$ & (1) & 5 / 0 & higher Sp \\
+ & neither & Ethnicity missing & $0.27$ $(-0.09, 0.61)$ & (6) & $0.29$ $(-0.04, 0.63)$ & (2) & 2 / 0 & lower Sp \\
+ & neither & Ethnicity 3 vs 1 & $-0.24$$^{*}$ $(-0.44, -0.06)$ & (6) & $-0.23$$^{*}$ $(-0.42, -0.05)$ & (4) & 5 / 5 & higher Sp \\
+ & neither & Marital 2 vs 1 & $0.11$$^{*}$ $(0.00, 0.22)$ & (1) & $0.12$$^{*}$ $(0.00, 0.23)$ & (6) & 5 / 5 & lower Sp \\
+ & neither & Marital 3 vs 1 & $0.20$$^{*}$ $(0.10, 0.29)$ & (4) & $0.21$$^{*}$ $(0.11, 0.31)$ & (6) & 5 / 5 & lower Sp \\
+ & neither & Marital 4 vs 1 & $0.24$$^{*}$ $(0.12, 0.36)$ & (4) & $0.26$$^{*}$ $(0.13, 0.39)$ & (6) & 5 / 5 & lower Sp \\
+ & neither & Marital 5 vs 1 & $0.35$$^{*}$ $(0.24, 0.46)$ & (4) & $0.36$$^{*}$ $(0.25, 0.47)$ & (6) & 5 / 5 & lower Sp \\
+ & neither & Marital 6 vs 1 & $0.36$$^{*}$ $(0.19, 0.54)$ & (6) & $0.39$$^{*}$ $(0.23, 0.55)$ & (1) & 5 / 5 & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 2 & $0.67$$^{*}$ $(0.52, 0.83)$ & (4) & $0.69$$^{*}$ $(0.52, 0.84)$ & (3) & 5 / 5 & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 3 & $0.73$$^{*}$ $(0.59, 0.87)$ & (3) & $0.74$$^{*}$ $(0.61, 0.88)$ & (4) & 5 / 5 & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 4 & $0.57$ $(-0.03, 0.95)$ & (6) & $0.61$$^{*}$ $(0.17, 0.96)$ & (2) & 5 / 4 & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 5 & $1.03$$^{*}$ $(0.57, 1.40)$ & (6) & $1.06$$^{*}$ $(0.64, 1.40)$ & (2) & 5 / 5 & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 6 & $0.84$$^{*}$ $(0.12, 1.48)$ & (4) & $0.91$$^{*}$ $(0.16, 1.54)$ & (3) & 5 / 5 & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 7 & $1.67$$^{*}$ $(0.88, 2.31)$ & (6) & $1.74$$^{*}$ $(1.08, 2.34)$ & (2) & 5 / 5 & lower Sp \\
+ & neither & Group: no psychosis, ASPD stratum 8-9 & $1.61$$^{*}$ $(0.22, 2.45)$ & (6) & $1.65$$^{*}$ $(0.55, 2.41)$ & (1) & 5 / 5 & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 1 & $0.99$$^{*}$ $(0.74, 1.25)$ & (4) & $1.01$$^{*}$ $(0.74, 1.28)$ & (6) & 5 / 5 & lower Sp \\
+ & neither & Group: psychosis, ASPD stratum 2-9 & $1.61$$^{*}$ $(1.28, 1.90)$ & (1) & $1.62$$^{*}$ $(1.29, 1.92)$ & (2) & 5 / 5 & lower Sp \\
+ & autism only & Group: no psychosis, ASPD stratum 3 & $0.88$$^{*}$ $(0.32, 1.52)$ & (3) & $0.96$$^{*}$ $(0.35, 1.62)$ & (4) & 5 / 5 & lower Sp \\
+ & autism only & Group: psychosis, ASPD stratum 2-9 & $0.87$$^{*}$ $(0.13, 1.58)$ & (4) & $0.90$$^{*}$ $(0.20, 1.56)$ & (3) & 5 / 5 & lower Sp \\
