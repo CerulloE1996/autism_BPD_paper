@@ -187,11 +187,11 @@
       TENURE_SOCIAL_RENTED_LEVELS     <- c(2L)              ## newten == 2 is social rented in this archive
       ##
       ## Switches. COVARIATES_TO_USE = character(0) reproduces the covariate-free model.
-      if (!exists("COVARIATE_PROFILE")) COVARIATE_PROFILE <- "claude_six"
+      if (!exists("COVARIATE_PROFILE")) COVARIATE_PROFILE <- "core_six"
       if (COVARIATE_PROFILE == "expanded_11") {
           source(file.path(BASE_DIR, "R_covariates_expanded.R"), local=TRUE)
           COVARIATE_SPEC <- fn_expanded_covariate_spec(COVARIATE_SPEC, raw)
-      } else if (COVARIATE_PROFILE != "claude_six") stop("unknown COVARIATE_PROFILE")
+      } else if (COVARIATE_PROFILE != "core_six") stop("unknown COVARIATE_PROFILE")
       COVARIATES_TO_USE <- names(COVARIATE_SPEC)
       if (!exists("COVARIATE_EFFECTS_BY_OWN_STATUS")) COVARIATE_EFFECTS_BY_OWN_STATUS <- TRUE
       ##

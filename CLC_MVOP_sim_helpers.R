@@ -556,6 +556,12 @@ fn_fit_a_seed <- function( cell,
                 copy_of_the_runner <- file.path(tempdir(), sprintf("%s_copy_of_%s%s_seed_%d_pid_%d.R", sub("[.]R$", "", name_of_the_runner), file_name_string, conditions[j], seed, Sys.getpid()))
                 file.copy(file.path(script_dir_use, name_of_the_runner), copy_of_the_runner, overwrite = TRUE)
                 log_of_the_fit <- file.path(output_dir, sprintf("log_of_the_fit_%s%s_seed_%d.txt", file_name_string, conditions[j], seed))
+                ## (a top-up whose job ended after it saved its state but before its fit file was written: that state already carries
+                ##  the top-up's seed, so the top-up goes on from that state with a seed of its own)
+                file_of_the_state_of_this_fit <- if (cell$runner == "CLC") file_of_the_state else states_of_the_2LC_fits[j]
+                seed_of_the_top_up <- 100000 + 1000 * top_up_number + seed
+                if ((top_up_number > 0) && file.exists(file_of_the_state_of_this_fit) &&
+                    isTRUE(as.numeric(readRDS(file_of_the_state_of_this_fit)$seed_R) == seed_of_the_top_up)) seed_of_the_top_up <- seed_of_the_top_up + 500
                 if (cell$runner == "CLC") {
                         n_chunks_for_N <- if (as.integer(cell$N) >= 5000L) 64L else if (as.integer(cell$N) >= 3000L) 32L else 2L
                         ## (the model's own settings after the prior set's, so a model's correlation priors win over the weak set's)
@@ -579,7 +585,7 @@ fn_fit_a_seed <- function( cell,
                                                                     paste0("APMS_SAVE_THE_ESTIMAND_DRAWS_TO=", file_of_the_estimand_draws),
                                                                     paste0("APMS_ESTIMAND_NAMES_FILE=", file_of_the_estimand_names)) else character(0),
                                             if (can_be_topped_up && (top_up_number > 0)) c(paste0("BAYESMVP_CONTINUE_FROM_THE_STATE_OF_THE_SAMPLER_IN=", file_of_the_state),
-                                                                                           paste0("APMS_SEED=", 100000 + 1000 * top_up_number + seed)) else character(0))
+                                                                                           paste0("APMS_SEED=", seed_of_the_top_up)) else character(0))
                 } else {
                         env_of_the_fit <- c(grep("^(APMS_FROZEN_LIBRARY|R_LIBS_SITE|APMS_REORDER)=", settings_of_every_fit, value = TRUE),
                                             strsplit(cell$settings_of_the_model, " ")[[1]],
@@ -601,7 +607,7 @@ fn_fit_a_seed <- function( cell,
                                             paste0("APMS_2LC_SIM_FIT_FILE=", files_of_the_fit[j]),
                                             if (top_up_number > 0) c(paste0("BAYESMVP_CONTINUE_FROM_THE_STATE_OF_THE_SAMPLER_IN=", states_of_the_2LC_fits[j]),
                                                                      paste0("APMS_2LC_JOIN_THE_MAIN_DRAWS_IN=", main_draws_of_the_2LC_fits[j]),
-                                                                     paste0("APMS_2LC_SEED=", 100000 + 1000 * top_up_number + seed)) else character(0))
+                                                                     paste0("APMS_2LC_SEED=", seed_of_the_top_up)) else character(0))
                 }
                 env_keys <- sub("=.*$", "", env_of_the_fit)
                 env_of_the_fit <- env_of_the_fit[!duplicated(env_keys, fromLast = TRUE)]

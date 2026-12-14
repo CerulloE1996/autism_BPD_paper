@@ -214,6 +214,18 @@ if (length(prior_Q_stated_95_pct) == 2) iter_tag <- paste0(iter_tag, "_Q_prior_"
 prior_A_stated_95_pct <- as.numeric(strsplit(Sys.getenv("APMS_PRIOR_A_95", unset = ""), "[,:]")[[1]])   ## stated 95% interval of Pr(autism) in percent, the direct prior (use_pop_prev_prior = 3), e.g. "2:10" (colons, as sbatch --export splits on commas): normal on logit Pr(autism) with that 2.5% and 97.5% quantile (unset = the prior set's own)
 if ((length(prior_A_stated_95_pct) == 2) && (prior_A_stated_95_pct[1] < 1.5)) stop("APMS_PRIOR_A_95: the lower end of the Pr(autism) prior is never below 1.5%")
 if (length(prior_A_stated_95_pct) == 2) iter_tag <- paste0(iter_tag, "_PrA_", prior_A_stated_95_pct[1], "_", prior_A_stated_95_pct[2])
+## stated 95% interval of Pr(BPD | no autism) in percent (use_pop_prev_prior >= 2), for the fit whose sampler tag (in iter_tag, line
+## 189) is named in the R list of Pr_BPD_given_no_autism_prior_of_each_sensitivity_fit.R: normal on logit Pr(BPD | no autism) with
+## that 2.5% and 97.5% quantile, as the stated Pr(autism) prior (a fit not named there keeps the prior set's own)
+prior_B_stated_95_pct <- numeric(0)
+file_of_the_stated_B_priors <- "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/Pr_BPD_given_no_autism_prior_of_each_sensitivity_fit.R"
+if (file.exists(file_of_the_stated_B_priors)) {
+        source(file_of_the_stated_B_priors)
+        for (tag_with_a_stated_B_prior in names(Pr_BPD_given_no_autism_95_pct_of_each_fit)) {
+                if (grepl(pattern = paste0("_", tag_with_a_stated_B_prior, "_"), x = paste0(iter_tag, "_"), fixed = TRUE)) prior_B_stated_95_pct <- Pr_BPD_given_no_autism_95_pct_of_each_fit[[tag_with_a_stated_B_prior]]
+        }
+}
+if (length(prior_B_stated_95_pct) == 2) iter_tag <- paste0(iter_tag, "_PrB_", prior_B_stated_95_pct[1], "_", prior_B_stated_95_pct[2])
 iter_tag <- paste0(iter_tag, if (((prior_only == 1) && (weak_prev_cov_sd_clinical == 1)) || (length(prior_A_stated_95_pct) == 2)) "_PrBnotA" else "_prior_on_B_given_not_A", "_PrAgivenB")   ## (the short form too when the Pr(autism) prior is stated, whose names are over 255 otherwise)   ## _PrAgivenB: the third prevalence prior is on Pr(autism | BPD) (use_pop_prev_prior = 3)   ## (short form only for the prior-only weak runs, whose names are over 255 otherwise) the builder now puts the second prevalence prior on Pr(BPD | no autism) (use_pop_prev_prior = 2)
 prior_SCID_Sp_ge5_probit <- as.numeric(strsplit(Sys.getenv("APMS_SCID_SP_GE5_PROBIT", unset = ""), ",")[[1]])   ## probit mean, sd of the SCID-II Sp at score >= 5 in the class without either condition, e.g. "2.95,0.25" (unset = the prior set's own)
 if (length(prior_SCID_Sp_ge5_probit) == 2) iter_tag <- paste0(iter_tag, "_SCID_Sp_ge5_probit_", prior_SCID_Sp_ge5_probit[1], "_", prior_SCID_Sp_ge5_probit[2])
@@ -455,6 +467,11 @@ if (length(prior_A_stated_95_pct) == 2) {
         stan_data$prior_mu_logit_A_mean <- (qlogis(prior_A_stated_95_pct[1] / 100) + qlogis(prior_A_stated_95_pct[2] / 100)) / 2
         stan_data$prior_mu_logit_A_sd <- (qlogis(prior_A_stated_95_pct[2] / 100) - qlogis(prior_A_stated_95_pct[1] / 100)) / (2 * qnorm(0.975))
         print(c(prior_Pr_autism_median_pct = 100 * plogis(stan_data$prior_mu_logit_A_mean), logit_mean = stan_data$prior_mu_logit_A_mean, logit_sd = stan_data$prior_mu_logit_A_sd))
+}
+if (length(prior_B_stated_95_pct) == 2) {
+        stan_data$prior_mu_logit_B_mean <- (qlogis(prior_B_stated_95_pct[1] / 100) + qlogis(prior_B_stated_95_pct[2] / 100)) / 2
+        stan_data$prior_mu_logit_B_sd <- (qlogis(prior_B_stated_95_pct[2] / 100) - qlogis(prior_B_stated_95_pct[1] / 100)) / (2 * qnorm(0.975))
+        print(c(prior_Pr_BPD_given_no_autism_median_pct = 100 * plogis(stan_data$prior_mu_logit_B_mean), logit_mean = stan_data$prior_mu_logit_B_mean, logit_sd = stan_data$prior_mu_logit_B_sd))
 }
 if (length(prior_SCID_Sp_ge5_probit) == 2) {
         base_mean_old <- stan_data$prior_Se_Sp_link_mean_SD[1, 2, 2, 1]

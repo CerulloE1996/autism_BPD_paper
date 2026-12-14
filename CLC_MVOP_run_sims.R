@@ -173,6 +173,20 @@ if (prior_sets_env != "") {
       shard_suffix <- paste0(shard_suffix, "_priors_", paste(wanted_prior_sets, collapse = "_"))
       cat(sprintf("Prior-set-filtered run: %s (%d cells)\n", paste(wanted_prior_sets, collapse = ","), nrow(cells)))
 }
+## ---- CLC_SIM_PARTS: several "DGMs:models:Ns" parts in one queue of cells ("+" between parts, "," inside a field), so that a lane's
+##      next part starts on the threads its earlier parts' finished cells free, never after the slowest cell of the part before it
+parts_env <- Sys.getenv("CLC_SIM_PARTS", unset = "")
+if (parts_env != "") {
+      parts <- strsplit(strsplit(parts_env, "+", fixed = TRUE)[[1]], ":", fixed = TRUE)
+      keep <- rep(FALSE, nrow(cells))
+      for (part in parts) {
+            keep <- keep | ((cells$DGM %in% strsplit(part[1], ",")[[1]]) & (cells$model %in% strsplit(part[2], ",")[[1]]) &
+                            (as.integer(cells$N) %in% as.integer(strsplit(part[3], ",")[[1]])))
+      }
+      cells <- cells[keep, , drop = FALSE]
+      shard_suffix <- paste0(shard_suffix, "_parts_", gsub("[^A-Za-z0-9]+", "_", gsub("CLC_", "", parts_env)))
+      cat(sprintf("Part-filtered run: %s (%d cells)\n", parts_env, nrow(cells)))
+}
 cell_range_env <- Sys.getenv("CLC_SIM_CELL_RANGE", unset = "")
 if (nzchar(cell_range_env)) {
       bounds <- as.integer(strsplit(cell_range_env, ":")[[1]])
@@ -186,18 +200,22 @@ if (nzchar(cell_range_env)) {
 ## ---- CLC_SIM_ONE_PROCESS_PER_CELL=1: one driver per cell, all at once, each with its share of the threads and its own ports, so
 ##      that each cell goes from its own pilots to its own main run without waiting for the pilots of the other cells
 if ((Sys.getenv("CLC_SIM_ONE_PROCESS_PER_CELL", unset = "0") == "1") && (cell_range_env == "") && (nrow(cells) > 1L)) {
-      n_threads_of_each_cell <- floor(as.integer(Sys.getenv("CLC_SIM_N_THREADS")) / nrow(cells))
+      ## (each driver gets at least one fit's chains; with more cells than the threads give drivers, e.g. 96 cells on 52 threads, the cells
+      ##  queue and the next one starts as soon as any driver ends, so no thread waits for another cell's slowest fit)
+      n_threads_of_the_run <- as.integer(Sys.getenv("CLC_SIM_N_THREADS"))
+      n_threads_of_each_cell <- max(sim_settings$n_chains_per_worker, floor(n_threads_of_the_run / nrow(cells)))
+      n_drivers_at_once <- max(1L, floor(n_threads_of_the_run / n_threads_of_each_cell))
       port_start_of_the_run <- as.integer(Sys.getenv("CLC_SIM_PORT_START", unset = "11800"))
-      jobs_of_the_cells <- list()
-      for (i in seq_len(nrow(cells))) {
+      cat(sprintf("%d cells, %d drivers at once, %d threads each\n", nrow(cells), n_drivers_at_once, n_threads_of_each_cell))
+      fn_run_the_driver_of_a_cell <- function(i) {
             env_of_the_cell <- c(sprintf("CLC_SIM_CELL_RANGE=%d:%d", i, i), sprintf("CLC_SIM_N_THREADS=%d", n_threads_of_each_cell),
                                  sprintf("CLC_SIM_PORT_START=%d", port_start_of_the_run + 200L * (i - 1L)), "CLC_SIM_ONE_PROCESS_PER_CELL=0")
             log_of_the_cell <- file.path(output_dir, sprintf("log_of_the_driver_of_cell_%d_%s.txt", i, cells$cell[i]))
             cat(sprintf("cell %d (%s): its own driver, %d threads, log %s\n", i, cells$cell[i], n_threads_of_each_cell, log_of_the_cell))
-            jobs_of_the_cells[[i]] <- parallel::mcparallel(system2(sim_settings$rscript_path, file.path(script_dir_use, "CLC_MVOP_run_sims.R"),
-                                                                   stdout = log_of_the_cell, stderr = log_of_the_cell, env = env_of_the_cell))
+            system2(sim_settings$rscript_path, file.path(script_dir_use, "CLC_MVOP_run_sims.R"), stdout = log_of_the_cell, stderr = log_of_the_cell,
+                    env = env_of_the_cell)
       }
-      parallel::mccollect(jobs_of_the_cells)
+      parallel::mclapply(seq_len(nrow(cells)), fn_run_the_driver_of_a_cell, mc.cores = n_drivers_at_once, mc.preschedule = FALSE)
       cat("every cell's driver has ended\n")
       q(save = "no")
 }
@@ -465,8 +483,9 @@ repeat {
                   prior_gate_files <- list.files(path = output_dir, pattern = pat_prior_gates, full.names = TRUE)
                   seeds_prior_iter <- if (length(prior_gate_files) > 0L) as.integer(sub("^gate_seed_([0-9]+)_.*$", "\\1", basename(prior_gate_files))) else integer(0)
                   seeds <- setdiff(sim_settings$first_seed_of_the_main_run:(sim_settings$first_seed_of_the_main_run + sim_settings$n_seeds_per_cell - 1), unique(c(fn_seeds_already_fitted(fns), seeds_prior_iter[!is.na(seeds_prior_iter)])))
-                  ## (N 7500: one full round of fits a cell at its n_iter, then the cell is left for a look at the end; a round is the 48 fits
-                  ##  the local HPC runs at once (never more than 48 fits at once))
+                  ## (N 7500: one full round of fits a cell at its n_iter, then the cell is left for a look at the end ("just do one full
+                  ##  round for N=7500, and then we can re-assess whether we need more at the end"); a round is the 48 fits the local
+                  ##  HPC runs at once (never more than 48 fits at once))
                   if (cells[cell, "N"] == 7500) seeds <- head(seeds, max(0, 48 - length(fn_seeds_already_fitted(fns))))
                   file_of_the_MCSE_target_met <- file.path(output_dir, paste0("MCSE_target_met_flag_", fns, ".flag"))
                   unlink(file_of_the_MCSE_target_met)

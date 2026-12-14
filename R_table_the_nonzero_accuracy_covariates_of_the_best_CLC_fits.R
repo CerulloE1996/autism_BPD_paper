@@ -7,7 +7,7 @@
 ## intercept, 2 to 37 the 36 of the priors sheet (tab Meas_Covariates_41x8), 38 consent to recontact, 39 to 49 the selection
 ## groups 2 to 12 against group 1
 setwd("/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/real_APMS_CLC_MVOP_fits")
-locked_baseline_mode <- (Sys.getenv("APMS_LOCKED_BASELINE", unset = "0") == "1")
+locked_baseline_mode <- TRUE   ## (the locked-baseline fits, the paper's; FALSE = the older lbl1LB fits)
 ranking_file <- if (locked_baseline_mode) "ranking_of_every_locked_baseline_CLC_MVOP_fit_by_marginal_LOO.rds" else "ranking_of_every_lbl1LB_CLC_MVOP_fit_by_marginal_LOO.rds"
 if (locked_baseline_mode && file.exists(ranking_file)) {
   ranking_top <- readRDS(file = ranking_file)
@@ -178,6 +178,12 @@ for (m in 1:length(files_of_each_model)) {
     stop(paste0("unknown number of prevalence covariates (", n_prev_cov_of_this_fit, ") in ", files_of_each_model[m]))
   }
   prev_labels_of_each_model[[as.character(model_numbers[m])]] <- labels_of_the_prevalence_covariates[kept_prev_cols]
+  ## (the scale of each covariate, for its effect size: one SD in the survey for a continuous covariate (more than 10 distinct
+  ##  values: age per decade and verbal IQ), and one unit, i.e., the labelled contrast, for every dummy; the accuracy covariates
+  ##  are the same in every class and test, so those of the first are read)
+  x_of_the_accuracy <- fit$stan_data$X[1, 1, , ]
+  scale_of_each_accuracy_covariate <- ifelse(apply(x_of_the_accuracy, 2, function(v) length(unique(v))) > 10, apply(x_of_the_accuracy, 2, sd), 1)
+  scale_of_each_prevalence_covariate <- ifelse(apply(fit$stan_data$X_prevalence, 2, function(v) length(unique(v))) > 10, apply(fit$stan_data$X_prevalence, 2, sd), 1)
   row_lines <- c()
   n_kept <- 0
   effects_of_the_model <- data.frame()
@@ -207,13 +213,22 @@ for (m in 1:length(files_of_each_model)) {
           if (length(median_of_the_fit) == 1 && abs(stats::median(draws_of_the_effect) - median_of_the_fit) > 1e-8) stop(paste0("beta_vec does not match beta[", class, ",", test, ",", k, "] in model ", model_numbers[m]))
         }
         q <- stats::quantile(x = draws_of_the_effect, probs = c(0.5, 0.025, 0.975, 0.05, 0.95), names = FALSE)
-        effects_of_the_model <- rbind(effects_of_the_model, data.frame(label = label, model = model_numbers[m], outcome = outcome, class = class, median = q[1],
-                                                                        lower_95 = q[2], upper_95 = q[3], lower_90 = q[4], upper_90 = q[5]))
+        ## (the effect size: the median per SD of a continuous covariate, per contrast of a dummy, on the probit or log-odds scale;
+        ##  meaningful from smallest_meaningful_effect; a mark only for a meaningful effect: * when its 95% interval excludes 0,
+        ##  dagger when only its 90% interval does, as the * and daggers of the sim's RMSE tables; a significant but small effect is
+        ##  shown unmarked; shown: every effect whose 90% interval excludes 0, and sex and age always)
+        scale_of_the_covariate <- if (outcome <= 2) scale_of_each_prevalence_covariate[k] else scale_of_each_accuracy_covariate[k]
+        effect_size <- q[1] * scale_of_the_covariate
+        is_meaningful <- abs(effect_size) >= smallest_meaningful_effect
         excludes_0_at_95 <- (q[2] > 0) || (q[3] < 0)
-        excludes_0_at_90 <- ((q[4] > 0) || (q[5] < 0)) && (abs(q[1]) >= smallest_meaningful_effect)
-        if (!(excludes_0_at_95 || excludes_0_at_90 || (label %in% labels_of_sex_and_age))) next
+        excludes_0_at_90 <- (q[4] > 0) || (q[5] < 0)
+        mark <- if (is_meaningful && excludes_0_at_95) "$^{*}$" else if (is_meaningful && excludes_0_at_90) "$^{\\dagger}$" else ""
+        effects_of_the_model <- rbind(effects_of_the_model, data.frame(label = label, model = model_numbers[m], outcome = outcome, class = class, median = q[1],
+                                                                        lower_95 = q[2], upper_95 = q[3], lower_90 = q[4], upper_90 = q[5],
+                                                                        effect_size = effect_size, scale = scale_of_the_covariate, mark = mark))
+        if (!(excludes_0_at_90 || (label %in% labels_of_sex_and_age))) next
         n_kept <- n_kept + 1
-        dagger <- if (excludes_0_at_90 && !excludes_0_at_95) "$^{\\dagger}$" else ""
+        dagger <- mark
         values <- if (outcome <= 2) exp(q) else q
         if (outcome <= 2) {
           meaning <- if (q[1] > 0) "higher prevalence" else "lower prevalence"
@@ -222,7 +237,8 @@ for (m in 1:length(files_of_each_model)) {
           meaning <- if (has_the_condition) (if (q[1] > 0) "higher Se" else "lower Se") else (if (q[1] > 0) "lower Sp" else "higher Sp")
         }
         rows_of_the_outcome <- c(rows_of_the_outcome, paste0(" & ", if (outcome <= 2) "" else names_of_the_classes[class], " & ", fn_label_in_words(label = label), " & ",
-                                                             sprintf("$%.2f$%s & $(%.2f, %.2f)$ & $(%.2f, %.2f)$ & $%.2f$", values[1], dagger, values[2], values[3], values[4], values[5], mean(draws_of_the_effect > 0)),
+                                                             sprintf("$%.2f$%s & $(%.2f, %.2f)$ & $(%.2f, %.2f)$ & $%.2f$%s & $%.2f$", values[1], dagger, values[2], values[3], values[4], values[5],
+                                                                     if (outcome <= 2) exp(effect_size) else effect_size, if (scale_of_the_covariate != 1) " per SD" else "", mean(draws_of_the_effect > 0)),
                                                              " & ", meaning, " \\\\"))
       }
     }
@@ -264,11 +280,18 @@ for (name_of_the_table in names(labels_of_each_table)) {
         excludes_0_at_95 <- (x$lower_95 > 0) | (x$upper_95 < 0)
         if (!any(excludes_0_at_90) && !((outcome <= 2) && (label %in% labels_of_sex_and_age))) next
         cells <- c()
+        sizes <- c()
         for (j in c(which.min(x$median), which.max(x$median))) {
-          values <- unlist(x[j, c("median", "lower_95", "upper_95")])
+          values <- unlist(x[j, c("median", "lower_95", "upper_95", "lower_90", "upper_90")])
           if (outcome <= 2) values <- exp(values)
-          cells <- c(cells, sprintf("$%.2f$%s $(%.2f, %.2f)$", values[1], if (excludes_0_at_95[j]) "$^{*}$" else "", values[2], values[3]), paste0("(", x$model[j], ")"))
+          ## (each the model's own mark: * = meaningful and its 95% interval excludes the null; dagger = meaningful and only its 90% one)
+          cells <- c(cells, sprintf("$%.2f$%s $(%.2f, %.2f)$ $[%.2f, %.2f]$", values[1], x$mark[j], values[2], values[3], values[4], values[5]), paste0("(", x$model[j], ")"))
+          sizes <- c(sizes, sprintf("$%.2f$", if (outcome <= 2) exp(x$effect_size[j]) else x$effect_size[j]))
         }
+        cells <- c(cells, paste0(paste(sizes, collapse = ", "), if (x$scale[1] != 1) " per SD" else ""))
+        ## (the models counted: those in which the effect is meaningful and significant at each level, i.e., marked)
+        excludes_0_at_90 <- (x$mark != "")
+        excludes_0_at_95 <- (x$mark == "$^{*}$")
         if (outcome <= 2) {
           meaning <- if (all(x$median > 0)) "higher prevalence" else if (all(x$median < 0)) "lower prevalence" else "either way"
         } else {
