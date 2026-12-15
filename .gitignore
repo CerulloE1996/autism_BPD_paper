@@ -2,3 +2,7 @@
 ## the draws or any other output.
 *
 !.gitignore
+!R_table_CI_against_partial_CI_of_the_perfect_reference_fits.R
+!R_table_min_ESS_nRhat_and_percent_divergent_of_every_CLC_real_fit.R
+!table_CI_against_partial_CI_of_the_perfect_reference_fits.csv
+!min_ESS_nRhat_and_percent_divergent_of_every_CLC_real_fit.csv
