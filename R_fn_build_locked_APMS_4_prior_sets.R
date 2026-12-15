@@ -41,7 +41,7 @@ fn_build_locked_APMS_4_prior_set <- function( prior_set_name,
         is_modern <- prior_set_name %in% c("set1_weak_modern", "set3_clin_modern", "set1_weak_tightened_modern")
         is_weak_tightened <- prior_set_name %in% c("set1_weak_tightened_modern", "set2_weak_tightened_old2007")
 
-        apms_rds_path <- "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/real_apms_wider_PrBA/all4_P2_PrBA_1_to_35.rds"
+        apms_rds_path <- "real_apms_wider_PrBA/all4_P2_PrBA_1_to_35.rds"
         if (!file.exists(apms_rds_path)) apms_rds_path <- file.path(getwd(), "all4_P2_PrBA_1_to_35.rds")   ## on ALICE the data file sits beside the runner, in the folder the job starts in
         apms_rds <- readRDS( file = apms_rds_path)
         sd_ref <- apms_rds$stan_data_by_model[[1L]]$stan_data
@@ -64,10 +64,10 @@ fn_build_locked_APMS_4_prior_set <- function( prior_set_name,
         ##      the last column of X_prevalence, prior N(0, 0.375) logit on both conditions.
         consent_on_prevalence <- as.numeric(Sys.getenv("APMS_CONSENT_ON_PREVALENCE", unset = "0"))
         if (full_ASPD_strata == 1 || consent_on_prevalence == 1) {
-                sim_file_path <- "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/R_fn_sim_4class_joint_LC_MVOP_data.R"
+                sim_file_path <- "R_fn_sim_4class_joint_LC_MVOP_data.R"
                 if (!file.exists(sim_file_path)) sim_file_path <- file.path(getwd(), "R_fn_sim_4class_joint_LC_MVOP_data.R")   ## on ALICE beside the runner
                 source(file = sim_file_path, local = TRUE)
-                apms_dta_path <- "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/apms07arch.dta"
+                apms_dta_path <- "apms07arch.dta"
                 if (!file.exists(apms_dta_path)) apms_dta_path <- file.path(getwd(), "apms07arch.dta")   ## on ALICE beside the runner
                 if (!file.exists(apms_dta_path)) stop("APMS_FULL_ASPD_STRATA = 1 and APMS_CONSENT_ON_PREVALENCE = 1 need the APMS 2007 archive file apms07arch.dta")
                 raw <- foreign::read.dta(file = apms_dta_path, convert.factors = FALSE)

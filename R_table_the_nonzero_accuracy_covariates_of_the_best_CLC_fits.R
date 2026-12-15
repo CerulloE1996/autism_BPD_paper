@@ -6,7 +6,8 @@
 ## constants of CLC_MVOP_cpp_skeleton.stan); tests 1 = ADOS-4, 2 = SCID-II, 3 = AQ-20, 4 = BPD screen; covariates 1 = the
 ## intercept, 2 to 37 the 36 of the priors sheet (tab Meas_Covariates_41x8), 38 consent to recontact, 39 to 49 the selection
 ## groups 2 to 12 against group 1
-setwd("/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/real_APMS_CLC_MVOP_fits")
+repo_dir <- getwd()
+setwd(file.path(repo_dir, "real_APMS_CLC_MVOP_fits"))
 locked_baseline_mode <- TRUE   ## (the locked-baseline fits, the paper's; FALSE = the older lbl1LB fits)
 ranking_file <- if (locked_baseline_mode) "ranking_of_every_locked_baseline_CLC_MVOP_fit_by_marginal_LOO.rds" else "ranking_of_every_lbl1LB_CLC_MVOP_fit_by_marginal_LOO.rds"
 if (locked_baseline_mode && file.exists(ranking_file)) {
@@ -59,7 +60,7 @@ for (i in 1:length(files_of_the_fits)) {
 ##
 ## ---- the labels: the 36 covariates of the sheet (the file the builder reads), consent, and the 11 selection groups 2 to 12 (the
 ##      phase-one groups of R_fn_build_locked_APMS_4_prior_sets.R, APMS_FULL_ASPD_STRATA = 1)
-labels_of_the_sheet <- as.character(readRDS(file = "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/real_apms_wider_PrBA/all4_P2_PrBA_1_to_35.rds")$stan_data_by_model[[1]]$stan_data$prevalence_covariate_labels)
+labels_of_the_sheet <- as.character(readRDS(file = file.path(repo_dir, "real_apms_wider_PrBA/all4_P2_PrBA_1_to_35.rds"))$stan_data_by_model[[1]]$stan_data$prevalence_covariate_labels)
 names_of_the_groups <- c(paste0("no psychosis, ASPD stratum ", 1:7), "no psychosis, ASPD stratum 8-9", "psychosis, ASPD stratum 1",
                          "psychosis, ASPD stratum 2-9", "no psychosis, no ASPD item answered", "psychosis, no ASPD item answered")
 labels_of_the_covariates <- c("intercept", labels_of_the_sheet, "consent_to_recontact", paste0("group: ", names_of_the_groups[2:12]))

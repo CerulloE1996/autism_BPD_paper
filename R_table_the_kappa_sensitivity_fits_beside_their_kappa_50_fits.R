@@ -11,7 +11,7 @@
 ## ---- Settings: ----------------------------------------------------------------------------------------------------
 ##
 {
-      fits_folder <-  "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/real_APMS_CLC_MVOP_fits"
+      fits_folder <-  "real_APMS_CLC_MVOP_fits"
       test_names <-  c("ADOS-4", "SCID-II", "AQ-20", "BPD screen")
       prevalence_labels <-  c("Autism", "BPD", "BPD | no autism", "Both", "Autism | BPD", "BPD | autism")
       prevalence_parameters <-  c("prev_A_overall", "prev_B_overall", "Pr_B_given_not_A_overall", "pi_11_overall", "Pr_A_given_B_overall", "Pr_B_given_A_overall")

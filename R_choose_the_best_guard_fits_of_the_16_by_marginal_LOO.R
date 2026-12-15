@@ -4,7 +4,8 @@
 ## Writes the_best_guard_fits_of_the_16_by_marginal_LOO.txt, one line a model, its settings as the runner's variables:
 ##   best_overall <settings>   the best fit of all (the covariate grid is refitted on it)
 ##   best_pooled <settings>    every pooled fit within 1.96 SE of the best pooled fit (the kappa sensitivity is run on each)
-setwd("/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/real_APMS_CLC_MVOP_fits")
+repo_dir <- getwd()
+setwd(file.path(repo_dir, "real_APMS_CLC_MVOP_fits"))
 files <- list.files(pattern = "^CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains[0-9]+_.*_marginal_loo[.]rds$")
 files <- files[!grepl("rho0|ADOSSe4and10|_prev_(core|IQ_qual|none)|_acc_(core|IQ_qual|none)|kappa100|K100", files)]
 files <- files[order(!grepl("mainlib", files))]   ## (the main-library fit first, where a setting was fitted twice)
@@ -33,5 +34,5 @@ pooled <- names(loos)[grepl("popmed4", names(loos))]
 cmp_pooled <- loo::loo_compare(loos[pooled])
 best_pooled <- rownames(cmp_pooled)[c(TRUE, abs(cmp_pooled[-1, "elpd_diff"]) <= 1.96 * cmp_pooled[-1, "se_diff"])]
 out <- c(paste("best_overall", fn_settings(rownames(cmp)[1])), paste("best_pooled", sapply(best_pooled, fn_settings)))
-writeLines(out, "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/the_best_guard_fits_of_the_16_by_marginal_LOO.txt")
+writeLines(out, file.path(repo_dir, "the_best_guard_fits_of_the_16_by_marginal_LOO.txt"))
 cat(out, sep = "\n")

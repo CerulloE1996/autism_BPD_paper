@@ -22,14 +22,14 @@ if (!(condition %in% c("autism", "BPD"))) stop("APMS_2LC_CONDITION must be autis
 if (Sys.getenv("APMS_2LC_N_CHAINS_SAMPLING") == "" || Sys.getenv("APMS_2LC_N_ITER") == "") stop("APMS_2LC_N_CHAINS_SAMPLING and APMS_2LC_N_ITER must be set")
 n_chains_sampling <- as.integer(Sys.getenv("APMS_2LC_N_CHAINS_SAMPLING"))
 n_iter <- as.integer(Sys.getenv("APMS_2LC_N_ITER"))
-library_of_this_fit <- path.expand(Sys.getenv("APMS_FROZEN_LIBRARY", unset = "/home/enzocerullo/R/R-4.3.3/lib/R/library"))
+library_of_this_fit <- path.expand(Sys.getenv("APMS_FROZEN_LIBRARY", unset = .libPaths()[1]))
 .libPaths(c(library_of_this_fit, .libPaths()))
 library(NicoStan)
 library(BayesMVP)
 cat("NicoStan loaded from", getNamespaceInfo("NicoStan", "path"), "| BayesMVP loaded from", getNamespaceInfo("BayesMVP", "path"), "\n")
 if (normalizePath(getNamespaceInfo("BayesMVP", "path"), mustWork = FALSE) != normalizePath(file.path(library_of_this_fit, "BayesMVP"), mustWork = FALSE)) stop("BayesMVP is not from ", library_of_this_fit)
 ## (APMS_SCRIPT_DIR: the folder of the paper's files, as the CLC runner takes it; this machine's otherwise)
-paper_dir <- if (Sys.getenv("APMS_SCRIPT_DIR") != "") Sys.getenv("APMS_SCRIPT_DIR") else "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper"
+paper_dir <- if (Sys.getenv("APMS_SCRIPT_DIR") != "") Sys.getenv("APMS_SCRIPT_DIR") else getwd()
 output_dir <- file.path(paper_dir, "real_APMS_CLC_MVOP_fits")
 ## (APMS_2LC_PRIOR_ONLY = 0: the full model on the data of the CLC fit APMS_2LC_CLC_FIT_FILE (in real_APMS_CLC_MVOP_fits), its rows,
 ##  y and priors, e.g. model (13)'s fit on the 7,403 respondents for DGM 3; 1 or unset: the prior-only check on the CLC prior-only fit)

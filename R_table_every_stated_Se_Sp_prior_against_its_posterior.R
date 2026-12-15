@@ -1,7 +1,7 @@
 ## every stated marginal Se / Sp prior (the runner's priors_modern / priors_old2007 tables) against its posterior in the newest
 ## modern fit (fit 9, literature priors) and the old pre-2007 fit (fit 11), flagged when the posterior median is outside the stated
 ## interval (CONFLICT) or the posterior 95% interval is inside the stated interval's outer fifth (EDGE)
-setwd("/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper")
+setwd(getwd())
 tests <- c("ADOS-4", "SCID-II", "AQ-20", "BPD screen")
 stated <- data.frame(test = rep(1:4, each = 4), score = c(7, 10, 7, 10, 3, 5, 3, 5, 5, 10, 5, 10, 4, 7, 4, 7), acc = rep(c("Se", "Se", "Sp", "Sp"), 4),
                      modern_lo = c(20, 10, 85, 92.5, 80, 50, 85, 97.5, 70, 25, 15, 65, 65, 25, 75, 95),

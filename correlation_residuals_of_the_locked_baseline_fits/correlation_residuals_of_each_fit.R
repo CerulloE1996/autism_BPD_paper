@@ -7,7 +7,7 @@
 ## so ADOS-4 and SCID-II are seen only for the simulated people the survey would have interviewed, and AQ-20 / BPD screen only where the
 ## real respondent completed them. Each correlation is over the people with both scores of the pair, in the real data and in each
 ## simulated dataset alike. Output: correlation_residuals_of_each_fit.rds and .txt beside this file, and the plot.
-d <- "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper"
+d <- getwd()
 out_dir <- file.path(d, "correlation_residuals_of_the_locked_baseline_fits")
 source(file.path(d, "R_fn_simulate_CLC_MVOP_data.R"))
 source(file.path(d, "CLC_MVOP_sim_helpers.R"))

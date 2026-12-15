@@ -1,7 +1,8 @@
 ## the posteriors of the best CLC-MVOP fits side by side, one column per fit (the fits the LOO table does not mark as worse than
 ## the best): marginal Se of every test at its three prior cut-offs, then the marginal Sp, then the prevalences; median
 ## (2.5%, 97.5%), percent; printed as the rows of the paper's table (pasted into the live Overleaf project)
-setwd("/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/real_APMS_CLC_MVOP_fits")
+repo_dir <- getwd()
+setwd(file.path(repo_dir, "real_APMS_CLC_MVOP_fits"))
 library(loo)
 ##
 ## ---- every lbl1LB fit, ranked together by paired loo_compare of the marginal LOOs (GHK nuisance values integrated out): the 18
@@ -129,12 +130,15 @@ for (i in 1:length(files_of_every_fit)) {
   words_of_every_fit <- c(words_of_every_fit, words)
   star <- if (i %in% models_of_the_best_fits) "" else "$^{*}$"
   if (locked_baseline_mode) {
-    source("/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/R_locked_APMS_middle_bands.R")
-    source("/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/R_min_ESS_over_the_clinical_bands_and_the_prevalences.R")
+    source(file.path(repo_dir, "R_locked_APMS_middle_bands.R"))
+    source(file.path(repo_dir, "R_min_ESS_over_the_clinical_bands_and_the_prevalences.R"))
     gq_i <- as.data.frame(fit$summary_generated_quantities, check.names = FALSE)
     ess_reported <- fn_min_ESS_over_the_clinical_bands_and_the_prevalences(gq_i)
-    ## (nested R-hat only, never plain R-hat: the fit's own nested R-hat over the parameters of interest, as the other mode below)
-    rhat_reported <- fit$interest_diagnostics$max_nrhat_interest
+    ## (nested R-hat only: the largest nRhat of exactly the same Se, Sp and prevalences as the min ESS, by the same function on
+    ##  minus the nRhat)
+    gq_i_nRhat <- gq_i
+    gq_i_nRhat$n_eff <- -gq_i$n_Rhat
+    rhat_reported <- -fn_min_ESS_over_the_clinical_bands_and_the_prevalences(gq_i_nRhat)
   } else {
     ess_reported <- fit$interest_diagnostics$min_ess_interest
     rhat_reported <- fit$interest_diagnostics$max_nrhat_interest
@@ -323,6 +327,19 @@ for (q in 1:length(parameters)) {
   highest <- models_of_the_best_fits[which.max(medians[q, models_of_the_best_fits])]
   row_lines <- c(row_lines, paste0(labels[q], " & ", cells[q, lowest], " & (", lowest, ") & ", cells[q, highest], " & (", highest, ") \\\\"))
 }
+## (the odds ratio of BPD in autistic adults vs. the other adults, standardised over the whole population as the prevalences
+##  above; a ratio, so not in percent)
+odds_ratios <- matrix(NA, nrow = length(models_of_the_best_fits), ncol = 3)
+for (i in 1:length(models_of_the_best_fits)) {
+  g <- as.data.frame(fits[[models_of_the_best_fits[i]]]$summary_generated_quantities)
+  if (sum(g$parameter == "OR_comorbid_overall") != 1) stop(paste0("fit ", models_of_the_best_fits[i], " has not got exactly one OR_comorbid_overall"))
+  odds_ratios[i, ] <- unlist(g[g$parameter == "OR_comorbid_overall", c("50%", "2.5%", "97.5%")])
+}
+lowest <- which.min(odds_ratios[, 1])
+highest <- which.max(odds_ratios[, 1])
+row_lines <- c(row_lines, paste0("\\multicolumn{2}{l}{Odds ratio of BPD, autism vs. no autism} & ",
+                                 sprintf("$%.1f$ $(%.1f, %.1f)$", odds_ratios[lowest, 1], odds_ratios[lowest, 2], odds_ratios[lowest, 3]), " & (", models_of_the_best_fits[lowest], ") & ",
+                                 sprintf("$%.1f$ $(%.1f, %.1f)$", odds_ratios[highest, 1], odds_ratios[highest, 2], odds_ratios[highest, 3]), " & (", models_of_the_best_fits[highest], ") \\\\"))
 cat("==== ROWS FOR THE PAPER, TABLE 4 (THE LOWEST AND THE HIGHEST ACROSS THE BEST-FITTING FITS) ====\n")
 cat(row_lines, sep = "\n")
 ##
@@ -531,6 +548,37 @@ for (test in 1:4) {
   if (test < 4) row_lines <- c(row_lines, "\\hline")
 }
 cat("==== ROWS FOR THE PAPER, TABLE 7 (THE SPECIFICITY AMONG THE ADULTS WITH THE OTHER CONDITION ACROSS THE TOP SET) ====\n")
+cat(row_lines, sep = "\n")
+##
+## ---- (8) the prevalences of each of the 12 groups of the survey's design across the top set (each group standardised over its
+##      own adults, as the model's prev_A[g], prev_B[g] and Pr_B_given_A[g]): its adults, its phase-two ADOS-4 interviews, its
+##      share of the weighted population, then the lowest and the highest posterior median, each with its own 95% interval and
+##      the model it is from; then the whole survey
+names_of_the_groups <- c(paste0("no psychosis, ASPD stratum ", 1:7), "no psychosis, ASPD stratum 8-9", "psychosis, ASPD stratum 1",
+                         "psychosis, ASPD stratum 2-9", "no psychosis, no ASPD item answered", "psychosis, no ASPD item answered")
+interviewed <- !is.na(stan_data$y[, 1]) & stan_data$y[, 1] >= 0
+weights_of_each_group <- tapply(stan_data$standardisation_weight, factor(stan_data$pop[stan_data$standardisation_index], levels = 1:stan_data$n_pops), sum)
+row_lines <- c()
+for (group in 1:stan_data$n_pops) {
+  cells <- c()
+  for (kind in c("prev_A", "prev_B", "Pr_B_given_A")) {
+    parameter <- paste0(kind, "[", group, "]")
+    q <- matrix(NA, nrow = length(models_of_the_best_fits), ncol = 3)
+    for (i in 1:length(models_of_the_best_fits)) {
+      g <- as.data.frame(fits[[models_of_the_best_fits[i]]]$summary_generated_quantities)
+      if (sum(g$parameter == parameter) != 1) stop(paste0("fit ", models_of_the_best_fits[i], " has not got exactly one ", parameter))
+      q[i, ] <- 100 * unlist(g[g$parameter == parameter, c("50%", "2.5%", "97.5%")])
+    }
+    lowest <- which.min(q[, 1])
+    highest <- which.max(q[, 1])
+    cells <- c(cells, sprintf("\\makecell{$%.1f$$^{(%d)}$ -- $%.1f$$^{(%d)}$ \\\\ {\\scriptsize $(%.1f, %.1f)$ -- $(%.1f, %.1f)$}}", q[lowest, 1], models_of_the_best_fits[lowest], q[highest, 1], models_of_the_best_fits[highest],
+                               q[lowest, 2], q[lowest, 3], q[highest, 2], q[highest, 3]))
+  }
+  row_lines <- c(row_lines, paste0(names_of_the_groups[group], " & $", sum(stan_data$pop == group), "$ & $", sum(interviewed & stan_data$pop == group), "$ & $",
+                                   sprintf("%.1f", 100 * weights_of_each_group[group] / sum(weights_of_each_group)), "$ & ", paste(cells, collapse = " & "), " \\\\"))
+}
+row_lines <- c(row_lines, "\\hline", paste0("All groups & $", length(stan_data$pop), "$ & $", sum(interviewed), "$ & $100$ & & & \\\\"))
+cat("==== ROWS FOR THE PAPER, TABLE 8 (THE PREVALENCES OF EACH GROUP ACROSS THE TOP SET) ====\n")
 cat(row_lines, sep = "\n")
 ##
 ## ---- the ranking, for R_table_the_nonzero_accuracy_covariates_of_the_best_CLC_fits.R (its covariate tables are numbered by it)

@@ -15,7 +15,7 @@ library(BayesMVP)
 library(dplyr)
 library(tibble)
 
-source( file = "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/R_fn_build_locked_APMS_4_prior_sets.R")
+source( file = "R_fn_build_locked_APMS_4_prior_sets.R")
 
 #### -------------------------------------------------------------------------------------
 #### Inverse tanh mapping from C_raw in (C_raw_lower, C_raw_upper) to C_unc

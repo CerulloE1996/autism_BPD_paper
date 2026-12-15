@@ -10,7 +10,7 @@
 ##   CLC_SIM_OUTPUT_DIR=/path/to/sim_dir Rscript R_table_the_CLC_MVOP_sim_results_for_the_paper.R
 ## Optional: CLC_SIM_TABLE_OUT_DIR=/path/to/out_dir (defaults to CLC_SIM_OUTPUT_DIR).
 ##
-script_dir_use <- Sys.getenv("CLC_SIM_SCRIPT_DIR", unset = "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper")
+script_dir_use <- Sys.getenv("CLC_SIM_SCRIPT_DIR", unset = getwd())
 output_dir <- Sys.getenv("CLC_SIM_OUTPUT_DIR", unset = file.path(script_dir_use, "sim_study_CLC_MVOP"))
 table_out_dir <- Sys.getenv("CLC_SIM_TABLE_OUT_DIR", unset = output_dir)
 if (!dir.exists(output_dir)) stop(paste0("Simulation output directory does not exist: ", output_dir))
@@ -466,3 +466,32 @@ if (Sys.getenv("CLC_SIM_MAKE_FIGURES", unset = "0") == "1") {
   ggsave(file.path(fig_dir, "fig_3_sim_accuracy_bias_and_coverage.pdf"), g3, width = w1, height = 10.5)
   cat(sprintf("  Figures: %s (3 PNG + 3 PDF)\n", fig_dir))
 }
+##
+## ---- the gap of the 2 2LC models to the best model of each scenario (the overall RMSE, the RMSE of the prevalences and their
+##      mean absolute bias, in percentage points), averaged over the 8 scenarios of each DGM (N x V x prior set), from the
+##      table file the paper's RMSE and bias tables are made from; then the largest gap of each measure
+paper_table_values <- read.csv("sim_study_CLC_MVOP_LKJ3_3_final/value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv")
+paper_table_values$scenario <- paste(paper_table_values$measure, paper_table_values$DGM, paper_table_values$N, paper_table_values$V, paper_table_values$prior)
+paper_table_values$gap <- paper_table_values$value - ave(paper_table_values$value, paper_table_values$scenario, FUN = min)
+gap_rows <- c()
+for (dgm in sort(unique(paper_table_values$DGM))) {
+  cells <- c()
+  for (measure in c("overall", "prev", "prev_abs_bias")) {
+    for (model in c("2LCcorr", "2LCCI")) {
+      g <- paper_table_values[(paper_table_values$DGM == dgm) & (paper_table_values$measure == measure) & (paper_table_values$model == model), ]
+      if (nrow(g) != 8) stop(paste0(dgm, " ", measure, " ", model, " has not got exactly 8 scenarios"))
+      cells <- c(cells, sprintf("$%.2f$", mean(g$gap)))
+    }
+  }
+  gap_rows <- c(gap_rows, paste0("DGM ", sub("DGM_", "", dgm), " & ", paste(cells, collapse = " & "), " \\\\"))
+}
+largest <- c()
+for (measure in c("overall", "prev", "prev_abs_bias")) {
+  for (model in c("2LCcorr", "2LCCI")) {
+    g <- paper_table_values[(paper_table_values$measure == measure) & (paper_table_values$model == model), ]
+    largest <- c(largest, sprintf("$%.2f$", max(g$gap)))
+  }
+}
+gap_rows <- c(gap_rows, "\\hline", paste0("Largest, any scenario & ", paste(largest, collapse = " & "), " \\\\"))
+cat("==== ROWS FOR THE PAPER: THE GAP OF THE 2LC MODELS TO THE BEST MODEL ====\n")
+cat(gap_rows, sep = "\n")

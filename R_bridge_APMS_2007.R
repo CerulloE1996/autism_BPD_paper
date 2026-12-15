@@ -49,7 +49,7 @@ library(posterior)
 ##
 ## install.packages("haven", configure.vars = "INCLUDE_DIR=/usr/include LIB_DIR=/usr/lib/x86_64-linux-gnu")
 ##
-BASE_DIR  <- "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper"
+BASE_DIR  <- getwd()
 DTA_FILE  <- file.path(BASE_DIR, "apms07arch.dta")
 ## ---- Stan variant. USE_REDUCE_SUM = TRUE uses the reduce_sum ("chunked") file: same model, same
 ## log-density, tape sliced into num_chunks pieces. THREADS_PER_CHAIN = 1 gives the chunking (no

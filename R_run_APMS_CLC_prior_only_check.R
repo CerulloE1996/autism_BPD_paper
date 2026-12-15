@@ -21,7 +21,7 @@ script_dir_env <- Sys.getenv("APMS_SCRIPT_DIR", unset = "")
 script_dir_use <- if (script_dir_env != "") {
         script_dir_env
 } else {
-        "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper"
+        getwd()
 }
 
 source(file.path(script_dir_use, "R_fn_build_locked_APMS_4_prior_sets.R"))

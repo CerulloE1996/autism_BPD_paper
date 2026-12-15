@@ -401,7 +401,7 @@ fn_run_MC_verification <- function( fit_rds_path,
 
 ## ---- the settings, set by hand: the DGM is model 1 of the paper's side-by-side table (the best fit by LOO: clinical priors,
 ##      modern autism definition, free correlations, Se/Sp prior SDs x2, Pr(autism) prior 2-10%)
-script_dir_use <- "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper"
+script_dir_use <- getwd()
 ## (APMS_DGM_FIT_FILE: the file name, in real_APMS_CLC_MVOP_fits, of the fit whose posterior medians are the DGM: DGM 1 is model (3)
 ##  of the paper's 15-fit table, cut-points pooled; DGM 2 is model (13), not pooled. Unset = the earlier DGM below)
 if (Sys.getenv("APMS_DGM_FIT_FILE") != "") fit_rds_path_of_the_DGM <- file.path(script_dir_use, "real_APMS_CLC_MVOP_fits", Sys.getenv("APMS_DGM_FIT_FILE")) else fit_rds_path_of_the_DGM <- file.path(script_dir_use, "real_APMS_CLC_MVOP_fits",

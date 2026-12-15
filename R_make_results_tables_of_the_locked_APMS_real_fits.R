@@ -21,7 +21,7 @@ dir.create( path = output_folder,
             showWarnings = FALSE)
 
 script_dir_use <- Sys.getenv( x = "APMS_SCRIPT_DIR",
-                              unset = "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper")
+                              unset = getwd())
 source(file = file.path(script_dir_use, "R_locked_APMS_middle_bands.R"))
 locked_bands <- fn_get_locked_APMS_middle_bands()
 

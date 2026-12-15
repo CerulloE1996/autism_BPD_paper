@@ -12,7 +12,7 @@
 ####       <n_chains_burnin> <n_chains_sampling> <n_burnin> <n_iter> <seed>
 #### -------------------------------------------------------------------------------------
 
-library_of_the_CLC_MVOP_real_fits <- Sys.getenv("APMS_FROZEN_LIBRARY", unset = "/home/enzocerullo/R/R_library_frozen_for_the_CLC_paper")   ## (APMS_FROZEN_LIBRARY: the same NicoStan and BayesMVP installed on ALICE, the simulation study's)   ## the NicoStan and BayesMVP frozen for this paper on the local HPC (no later build or reinstall touches it; every other package comes from the main library after it)   ## the installed NicoStan with mu_logit_B_given_A among the CLC_MVOP scalars of R_fn_init_initial_values
+library_of_the_CLC_MVOP_real_fits <- Sys.getenv("APMS_FROZEN_LIBRARY", unset = .libPaths()[1])   ## (APMS_FROZEN_LIBRARY: the same NicoStan and BayesMVP installed on ALICE, the simulation study's)   ## the NicoStan and BayesMVP frozen for this paper on the local HPC (no later build or reinstall touches it; every other package comes from the main library after it)   ## the installed NicoStan with mu_logit_B_given_A among the CLC_MVOP scalars of R_fn_init_initial_values
 if (!dir.exists(paths = path.expand(path = library_of_the_CLC_MVOP_real_fits))) library_of_the_CLC_MVOP_real_fits <- file.path(Sys.getenv("HOME"), "R_library_4.3.1_CLC_26_Nov")   ## on ALICE (both accounts) the same NicoStan and BayesMVP are installed there
 .libPaths(c(library_of_the_CLC_MVOP_real_fits, .libPaths()))
 library_before_the_frozen_one <- Sys.getenv("APMS_LIBRARY_BEFORE_THE_FROZEN_ONE", unset = "")   ## a test library loaded before the frozen one (a BayesMVP change tested before it goes into the frozen library)
@@ -20,7 +20,7 @@ library_before_the_frozen_one <- Sys.getenv("APMS_LIBRARY_BEFORE_THE_FROZEN_ONE"
 ##  every machine that has it, since the default burn-in below is the dense metric; "none" = no library before the frozen one)
 ## (T5: T4 with the dense sampling step fixed, ONE read-only copy of the metric and the model arguments shared by every chain and
 ##  one dense product per leapfrog step in place of two, plus the fit in pieces)
-library_of_the_fast_dense_build <- "/home/enzocerullo/R/R_library_test_of_the_CLC_skeleton_with_T5_fast_dense_sampling"
+library_of_the_fast_dense_build <- .libPaths()[1]
 if (library_before_the_frozen_one == "" && dir.exists(library_of_the_fast_dense_build)) library_before_the_frozen_one <- library_of_the_fast_dense_build
 if (library_before_the_frozen_one == "none") library_before_the_frozen_one <- ""
 if (library_before_the_frozen_one != "") .libPaths(c(library_before_the_frozen_one, .libPaths()))
@@ -30,7 +30,7 @@ library(BayesMVP)
 ##  with no observed positive, which a small sim dataset can draw (DGM 3 N 500 V 10 seeds 8 and 13: no verified ADOS-4 >= 7); BayesMVP's
 ##  source has the fix, R_fns_misc_BayesMVP.R:970-975, as the frozen CLC-paper library: when the loaded one lacks it, the source's is used)
 if (!any(grepl(pattern = "%in% c(0, 1)", x = deparse(BayesMVP:::validate_y_tests_ordinal), fixed = TRUE))) {
-        file_of_the_fixed_validator <- c("/home/enzocerullo/Documents/Work/PhD_work/R_packages/BayesMVP/inst/BayesMVP/R/R_fns_misc_BayesMVP.R",
+        file_of_the_fixed_validator <- c(system.file("BayesMVP/R/R_fns_misc_BayesMVP.R", package = "BayesMVP"),
                                          file.path(Sys.getenv("APMS_SCRIPT_DIR", unset = getwd()), "R_fns_misc_BayesMVP.R"))
         file_of_the_fixed_validator <- file_of_the_fixed_validator[file.exists(file_of_the_fixed_validator)][1]
         if (is.na(file_of_the_fixed_validator)) stop("the loaded BayesMVP has the old validate_y_tests_ordinal and R_fns_misc_BayesMVP.R is not found")
@@ -40,7 +40,7 @@ if (!any(grepl(pattern = "%in% c(0, 1)", x = deparse(BayesMVP:::validate_y_tests
 library(dplyr)
 library(tibble)
 
-script_dir_use <- Sys.getenv("APMS_SCRIPT_DIR", unset = "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper")   ## (APMS_SCRIPT_DIR: the folder of the files on ALICE, the simulation study's)
+script_dir_use <- Sys.getenv("APMS_SCRIPT_DIR", unset = getwd())   ## (APMS_SCRIPT_DIR: the folder of the files on ALICE, the simulation study's)
 if (!dir.exists(paths = script_dir_use)) script_dir_use <- getwd()   ## on ALICE the runner, the builder, the middle-bands file and the data file sit together in the folder the job starts in
 source(file = file.path(script_dir_use, "R_fn_build_locked_APMS_4_prior_sets.R"))
 
@@ -218,7 +218,7 @@ if (length(prior_A_stated_95_pct) == 2) iter_tag <- paste0(iter_tag, "_PrA_", pr
 ## 189) is named in the R list of Pr_BPD_given_no_autism_prior_of_each_sensitivity_fit.R: normal on logit Pr(BPD | no autism) with
 ## that 2.5% and 97.5% quantile, as the stated Pr(autism) prior (a fit not named there keeps the prior set's own)
 prior_B_stated_95_pct <- numeric(0)
-file_of_the_stated_B_priors <- "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/Pr_BPD_given_no_autism_prior_of_each_sensitivity_fit.R"
+file_of_the_stated_B_priors <- "Pr_BPD_given_no_autism_prior_of_each_sensitivity_fit.R"
 if (file.exists(file_of_the_stated_B_priors)) {
         source(file_of_the_stated_B_priors)
         for (tag_with_a_stated_B_prior in names(Pr_BPD_given_no_autism_95_pct_of_each_fit)) {
@@ -445,14 +445,14 @@ if (weak_prev_cov_sd_clinical == 1) {
         print(rbind(A = stan_data$prior_beta_prevalence_A_sd, B = stan_data$prior_beta_prevalence_B_sd))
 }
 if (prev_A_age_sd > 0) {
-        prev_cov_labels <- readRDS(file = "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/real_apms_wider_PrBA/all4_P2_PrBA_1_to_35.rds")$stan_data_by_model[[1]]$stan_data$prevalence_covariate_labels   ## the file the builder reads (builder line 42)
+        prev_cov_labels <- readRDS(file = "real_apms_wider_PrBA/all4_P2_PrBA_1_to_35.rds")$stan_data_by_model[[1]]$stan_data$prevalence_covariate_labels   ## the file the builder reads (builder line 42)
         if (!identical(as.character(prev_cov_labels[2]), "age_decades_centred")) stop("prevalence covariate 2 is not age_decades_centred")
         stan_data$prior_beta_prevalence_A_mean[2] <- 0
         stan_data$prior_beta_prevalence_A_sd[2] <- prev_A_age_sd
         print(c(age_on_autism_prevalence_mean = stan_data$prior_beta_prevalence_A_mean[2], sd = stan_data$prior_beta_prevalence_A_sd[2]))
 }
 if (prev_sex_sd > 0) {
-        prev_cov_labels_sex <- readRDS(file = if (file.exists("/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/real_apms_wider_PrBA/all4_P2_PrBA_1_to_35.rds")) "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/real_apms_wider_PrBA/all4_P2_PrBA_1_to_35.rds" else file.path(getwd(), "all4_P2_PrBA_1_to_35.rds"))$stan_data_by_model[[1]]$stan_data$prevalence_covariate_labels   ## the file the builder reads
+        prev_cov_labels_sex <- readRDS(file = if (file.exists("real_apms_wider_PrBA/all4_P2_PrBA_1_to_35.rds")) "real_apms_wider_PrBA/all4_P2_PrBA_1_to_35.rds" else file.path(getwd(), "all4_P2_PrBA_1_to_35.rds"))$stan_data_by_model[[1]]$stan_data$prevalence_covariate_labels   ## the file the builder reads
         if (!identical(as.character(prev_cov_labels_sex[1]), "sex_female")) stop("prevalence covariate 1 is not sex_female")
         stan_data$prior_beta_prevalence_A_sd[1] <- prev_sex_sd
         stan_data$prior_beta_prevalence_B_sd[1] <- prev_sex_sd

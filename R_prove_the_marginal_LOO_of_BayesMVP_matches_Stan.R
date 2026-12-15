@@ -18,11 +18,11 @@
 ## (lines 68-130): the COVID-19 binary data (6 tests) for MVP and LC_MVP at N = 500, the mixed binary / ordinal data (1 binary and
 ## 2 ordinal tests, 28 and 31 categories) for MVOP and LC_MVOP at N = 1000, data seed 123 (its line 39); 16 sampling chains (run as
 ## its own user unit with APMS_N_CHAINS_SAMPLING=16 in its environment, so the CLC drivers count its 16 threads).
-.libPaths(c("/home/enzocerullo/R/R_library_frozen_for_the_CLC_paper", .libPaths()))
+.libPaths(c(.libPaths()[1], .libPaths()))
 suppressMessages({ library(BayesMVP); library(loo) })
 reorder_check_model_type <- Sys.getenv("REORDER_CHECK_MODEL_TYPE", unset = "")
 if (reorder_check_model_type == "") {
-folder <-"/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/proof_that_the_marginal_LOO_of_BayesMVP_matches_Stan"
+folder <-"proof_that_the_marginal_LOO_of_BayesMVP_matches_Stan"
 if (!dir.exists(folder)) dir.create(folder)
 set.seed(1)
 N <- 2000
@@ -98,9 +98,9 @@ n_chains_sampling <- 16   ## (16 threads, beside the real-fit queue and the simu
 n_burnin <- 500
 n_iter <- 500
 data_seed <- 123   ## (time_AVX_benchmark_..._math_backend.R:39)
-folder <- "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/check_of_the_test_reordering_of_every_BayesMVP_probit_model"
+folder <- "check_of_the_test_reordering_of_every_BayesMVP_probit_model"
 if (!dir.exists(folder)) dir.create(folder)
-shared_functions_dir <- "/home/enzocerullo/Documents/Work/PhD_work/Alg_paper_analysis/0_utilities/shared_functions"
+shared_functions_dir <- getwd()
 sink(file = file.path(folder, paste0(Model_type, "_progress.log")), split = TRUE)
 ##
 ## ---- the data and model arguments (time_AVX_benchmark_..._math_backend.R:68-130)

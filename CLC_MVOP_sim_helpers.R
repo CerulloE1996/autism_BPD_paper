@@ -1135,7 +1135,7 @@ check_MCSE_status_CLC <- function( file_name_string,
         ##  over the kept seeds, since one seed's errors move together across estimands; the cell's MCSE is the largest of the 3)
         bands_file <- file.path(dirname(output_dir), "R_locked_APMS_middle_bands.R")
         if (!file.exists(bands_file)) {
-                fallback_script_dir <- if (exists("script_dir_use", inherits = TRUE)) get("script_dir_use", inherits = TRUE) else Sys.getenv("CLC_SIM_SCRIPT_DIR", unset = "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper")
+                fallback_script_dir <- if (exists("script_dir_use", inherits = TRUE)) get("script_dir_use", inherits = TRUE) else Sys.getenv("CLC_SIM_SCRIPT_DIR", unset = getwd())
                 bands_file <- file.path(fallback_script_dir, "R_locked_APMS_middle_bands.R")
         }
         source(bands_file, local = TRUE)

@@ -4,7 +4,7 @@
 ##   DGM_2 = lb_ne_sep_pooledC (LKJ 6,6,6,6)      (LOO #5, elpd -4.0, min ESS 1835)
 ##   DGM_3 = lb_ne_pc_sepC_LKJ3_3_B23             (LOO #10, elpd -11.5, min ESS 2221)
 ##   DGM_4 = lb_ne_sep_sepC (LKJ 6,6,6,6)         (LOO #11, elpd -11.7, min ESS 2422)
-source(file.path(Sys.getenv("CLC_SIM_SCRIPT_DIR", unset = "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper"),
+source(file.path(Sys.getenv("CLC_SIM_SCRIPT_DIR", unset = getwd()),
                  "settings_of_the_CLC_MVOP_sim_study_every_cell_on_the_local_HPC.R"), local = TRUE)
 
 file_of_DGM_1 <- "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1250_chains32_popmed4K50SD1_ladder_prev_IQ_qual_socio_LKJ3_3_B23_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4_ASPD_cells_consent_MargPrMod_prev_IQ_qual_socio.rds"

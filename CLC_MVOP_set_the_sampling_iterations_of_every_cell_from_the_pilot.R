@@ -8,7 +8,7 @@
 ##
 ## ---- Controls ----------------------------------------------------------------------------------------------------------------------
 ##
-folder_of_the_pilot <- "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/sim_study_CLC_MVOP"
+folder_of_the_pilot <- "sim_study_CLC_MVOP"
 files_of_the_gate_tables <- file.path(folder_of_the_pilot, c("gate_of_every_fit_CLC_MVOP_DGM_1_M1_N500_iter2500_AD0.80.csv",
                                                              "gate_of_every_fit_CLC_MVOP_DGM_1_M1_N3000_iter2500_AD0.80.csv"))
 settings_file_after_the_pilot <- file.path(folder_of_the_pilot, "settings_of_every_cell_of_the_CLC_MVOP_sim_after_the_pilot.csv")

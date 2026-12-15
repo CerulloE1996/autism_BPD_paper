@@ -3,10 +3,11 @@
 ## R_table_the_posteriors_of_the_best_CLC_fits_side_by_side.R:133-136), elpd_loo (SE), the elpd difference from (1) and its SE
 ## (paired loo_compare of the two marginal LOOs), p_loo, LOO-IC, and the posterior median (2.5%, 97.5%) of Pr(autism), Pr(BPD) and
 ## Pr(autism | BPD). Settings of each fit: settings_of_the_sensitivity_fits_of_LOO_1.txt. Rerun as each fit's LOO lands.
-setwd("/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/real_APMS_CLC_MVOP_fits")
+repo_dir <- getwd()
+setwd(file.path(repo_dir, "real_APMS_CLC_MVOP_fits"))
 library(loo)
-source("/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/R_locked_APMS_middle_bands.R")
-source("/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/R_min_ESS_over_the_clinical_bands_and_the_prevalences.R")
+source(file.path(repo_dir, "R_locked_APMS_middle_bands.R"))
+source(file.path(repo_dir, "R_min_ESS_over_the_clinical_bands_and_the_prevalences.R"))
 file_of_fit_1 <- "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1250_chains32_popmed4K50SD1_ladder_prev_IQ_qual_socio_LKJ3_3_B23_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4_ASPD_cells_consent_MargPrMod_prev_IQ_qual_socio.rds"
 tags <- c("ladder_prev_IQ_qual_socio_LKJ3_3_B23_bounds", "ladder_prev_IQ_qual_socio_LKJ2_2_B23_bounds", "L1_sepL4_bd", "L1_sepL4",
           "L1_sAB1", "L1_sAB05", "L1_B11", "L1_K25", "L1_K100", "L1_PrA15", "L1_PrB033")
@@ -34,6 +35,10 @@ fn_interval <- function(g, parameter, two_figures) {
 fn_row <- function(label, file_of_the_fit, loo_of_the_fit, loo_of_fit_1) {
   fit <- readRDS(file = file_of_the_fit)
   g <- as.data.frame(fit$summary_generated_quantities, check.names = FALSE)
+  ## (the largest nRhat of exactly the same Se, Sp and prevalences as the min ESS: the same function on minus the nRhat)
+  g_nRhat <- g
+  g_nRhat$n_eff <- -g$n_Rhat
+  max_nRhat <- -fn_min_ESS_over_the_clinical_bands_and_the_prevalences(g_nRhat)
   est <- loo_of_the_fit$estimates
   if (is.null(loo_of_fit_1)) {
     difference <- "$0.0$ & $0.0$"
@@ -43,7 +48,7 @@ fn_row <- function(label, file_of_the_fit, loo_of_the_fit, loo_of_fit_1) {
     difference <- sprintf("$%.1f$ & $%.1f$", d, max(comparison[, "se_diff"]))
   }
   row <- sprintf("%s & $%.0f$ / $%.3f$ & $%.1f$ $(%.1f)$ & %s & $%.1f$ & $%.1f$ & %s & %s & %s \\\\",
-                 label, fn_min_ESS_over_the_clinical_bands_and_the_prevalences(g), fit$interest_diagnostics$max_nrhat_interest,
+                 label, fn_min_ESS_over_the_clinical_bands_and_the_prevalences(g), max_nRhat,
                  est["elpd_loo", "Estimate"], est["elpd_loo", "SE"], difference, est["p_loo", "Estimate"], est["looic", "Estimate"],
                  fn_interval(g, "prev_A_overall", TRUE), fn_interval(g, "prev_B_overall", TRUE), fn_interval(g, "Pr_A_given_B_overall", FALSE))
   rm(fit)
@@ -72,4 +77,4 @@ elpd_of_each_row <- as.numeric(sub("^ *[$]([-0-9.]+)[$].*$", "\\1", sapply(strsp
 rows <- rows[order(elpd_of_each_row, decreasing = TRUE)]
 cat("==== ROWS FOR THE PAPER, THE SENSITIVITY FITS OF (1) ====\n")
 cat(rows, sep = "\n")
-writeLines(rows, "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/sensitivity_fits_of_LOO_1/rows_of_the_sensitivity_table.txt")
+writeLines(rows, file.path(repo_dir, "sensitivity_fits_of_LOO_1/rows_of_the_sensitivity_table.txt"))

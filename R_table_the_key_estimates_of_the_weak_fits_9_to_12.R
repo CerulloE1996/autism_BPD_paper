@@ -1,6 +1,7 @@
 ## the key estimates of the real weak fits 9 to 12 (two-option build, prior on the marginal Se / Sp with gaps, 3 prior
 ## cut-offs): mixing first, then the prevalences, the comorbidity and Pr(A | B), median [2.5%, 97.5%] in percent
-setwd("/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/real_APMS_CLC_MVOP_fits")
+repo_dir <- getwd()
+setwd(file.path(repo_dir, "real_APMS_CLC_MVOP_fits"))
 tail_of_the_name <- Sys.getenv("APMS_TAIL_OF_THE_NAME", unset = "_corr_lbl0_real_APMS_N7403_iter1000_chains32_no_pooling_LKJ_4_4_4_4_prior_on_B_given_not_A_PrAgivenB_Se_Sp_on_marginal_acc_step_2_marginal_priors_modern_core_covariates.rds")   ## APMS_TAIL_OF_THE_NAME picks another round; the core covariates (sex, age, stratum) with the second step of accuracy priors; the full-covariate first step: "..._Se_Sp_on_marginal_marginal_priors_modern.rds"
 fits <- c("9 modern SW06" = "CLC_MVOP_set1_weak_tightened_modern_SW06", "10 modern free" = "CLC_MVOP_set1_weak_tightened_modern_free",
           "11 old SW06" = "CLC_MVOP_set2_weak_tightened_old2007_SW06", "12 old free" = "CLC_MVOP_set2_weak_tightened_old2007_free")

@@ -22,13 +22,13 @@ if (!(condition %in% c("autism", "BPD"))) stop("APMS_2LC_CONDITION must be autis
 if (Sys.getenv("APMS_2LC_N_CHAINS_SAMPLING") == "" || Sys.getenv("APMS_2LC_N_ITER") == "") stop("APMS_2LC_N_CHAINS_SAMPLING and APMS_2LC_N_ITER must be set")
 n_chains_sampling <- as.integer(Sys.getenv("APMS_2LC_N_CHAINS_SAMPLING"))
 n_iter <- as.integer(Sys.getenv("APMS_2LC_N_ITER"))
-library_T5 <- "/home/enzocerullo/R/R_library_test_of_the_CLC_skeleton_with_the_2LC_MVOP_Se_Sp_prior_of_MetaOrdDTA"
+library_T5 <- .libPaths()[1]
 .libPaths(c(library_T5, .libPaths()))
 library(NicoStan)
 library(BayesMVP)
 cat("NicoStan loaded from", getNamespaceInfo("NicoStan", "path"), "| BayesMVP loaded from", getNamespaceInfo("BayesMVP", "path"), "\n")
 if (getNamespaceInfo("BayesMVP", "path") != file.path(library_T5, "BayesMVP")) stop("BayesMVP is not T5's")
-output_dir <- "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/real_APMS_CLC_MVOP_fits"
+output_dir <- "real_APMS_CLC_MVOP_fits"
 ## (APMS_2LC_PRIOR_ONLY = 0: the full model on the data of the CLC fit APMS_2LC_CLC_FIT_FILE (in real_APMS_CLC_MVOP_fits), its rows,
 ##  y and priors, e.g. model (13)'s fit on the 7,403 respondents for DGM 3; 1 or unset: the prior-only check on the CLC prior-only fit)
 prior_only_of_this_fit <- (Sys.getenv("APMS_2LC_PRIOR_ONLY") != "0")

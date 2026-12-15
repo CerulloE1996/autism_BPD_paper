@@ -1,7 +1,8 @@
 ## the prevalence covariates of the best CLC-MVOP fits side by side, one column per fit (the fits of the side-by-side table, in
 ## its order): the odds ratio of each covariate on Pr(autism) and on Pr(BPD | no autism), posterior median (2.5%, 97.5%);
 ## printed as the rows of the paper's appendix table (pasted into the live Overleaf project)
-setwd("/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/real_APMS_CLC_MVOP_fits")
+repo_dir <- getwd()
+setwd(file.path(repo_dir, "real_APMS_CLC_MVOP_fits"))
 files_from_env <- Sys.getenv("APMS_FILES_OF_THE_FITS", unset = "")
 locked_baseline_mode <- (Sys.getenv("APMS_LOCKED_BASELINE", unset = "0") == "1")
 ranking_file <- if (locked_baseline_mode) "ranking_of_every_locked_baseline_CLC_MVOP_fit_by_marginal_LOO.rds" else "ranking_of_every_lbl1LB_CLC_MVOP_fit_by_marginal_LOO.rds"
@@ -24,7 +25,7 @@ for (i in 1:length(files_of_the_fits)) fits[[i]] <- readRDS(file = files_of_the_
 ##
 ## ---- the covariate labels: the 36 of the priors sheet (tab Prev_Covariates_36, the file the builder reads), then consent to
 ##      recontact (the last column, APMS_CONSENT_ON_PREVALENCE = 1); reduced prevalence-ladder fits drop middle columns
-labels_of_the_sheet <- readRDS(file = "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/real_apms_wider_PrBA/all4_P2_PrBA_1_to_35.rds")$stan_data_by_model[[1]]$stan_data$prevalence_covariate_labels
+labels_of_the_sheet <- readRDS(file = file.path(repo_dir, "real_apms_wider_PrBA/all4_P2_PrBA_1_to_35.rds"))$stan_data_by_model[[1]]$stan_data$prevalence_covariate_labels
 labels_of_the_covariates <- c(as.character(labels_of_the_sheet), "consent_to_recontact")
 has_pop1own <- any(vapply(fits, function(ft) as.integer(ft$stan_data$n_prevalence_covariates) == 28L, logical(1L)))
 if (has_pop1own) labels_of_the_covariates <- c(labels_of_the_covariates, "in_a_high_ASPD_group")

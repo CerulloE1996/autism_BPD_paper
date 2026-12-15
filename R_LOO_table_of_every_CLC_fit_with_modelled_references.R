@@ -2,7 +2,7 @@
 ## treats ADOS-4 and SCID-II as the truth, so it is not the same likelihood), best to worst, with each fit's elpd difference
 ## from the best fit and the SE of that difference (loo::loo_compare); written to a .md table beside the fits
 library(loo)
-folder_of_the_fits <- "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/real_APMS_CLC_MVOP_fits"
+folder_of_the_fits <- "real_APMS_CLC_MVOP_fits"
 file_of_the_table <- file.path(folder_of_the_fits, "LOO_table_of_every_CLC_fit_with_modelled_references.md")
 files_of_the_loo <- list.files(path = folder_of_the_fits, pattern = "_with_loo.*_loo[.]rds$", full.names = TRUE)
 files_of_the_loo <- files_of_the_loo[!grepl(pattern = "_GS|without_nested|_marginal_loo[.]rds$", x = files_of_the_loo)]

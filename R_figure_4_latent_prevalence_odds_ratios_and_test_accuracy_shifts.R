@@ -7,7 +7,7 @@ library(patchwork)
 ##
 ## ---- Settings ----------------------------------------------------------------------------------------------------------------------
 ##
-path_of_the_paper_folder        <- "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper"
+path_of_the_paper_folder        <- getwd()
 path_of_the_fits_folder         <- file.path(path_of_the_paper_folder, "real_APMS_CLC_MVOP_fits")
 path_of_the_figures_folder      <- file.path(path_of_the_paper_folder,
                                              "paper_tables_of_the_locked_baseline",

@@ -2,7 +2,7 @@
 ## posterior medians of the parameters as they are, nothing moved, made into ONE new folder, and each is checked by simulating from
 ## it (datasets of 7403, the real size): what the simulated people give (prevalences, and Se / Sp of each test at the locked middle
 ## cut-offs, from their true classes, weighted by their survey weights) against the fit's own posterior medians and 95% intervals.
-settings_file <- "/home/enzocerullo/Documents/Work/PhD_work/Autism_BPD_paper/settings_of_the_CLC_MVOP_sim_study_every_cell_on_the_local_HPC.R"
+settings_file <- "settings_of_the_CLC_MVOP_sim_study_every_cell_on_the_local_HPC.R"
 sim_settings <- list2env(list())
 source(settings_file, local = sim_settings)
 sim_settings <- as.list(sim_settings)
