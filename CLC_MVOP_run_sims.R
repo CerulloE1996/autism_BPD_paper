@@ -15,7 +15,23 @@
 ## ---- The settings of this run: ONE file, named by CLC_SIM_SETTINGS_FILE in the environment. Every setting below is written out in
 ##      that file; none has a value here, and the program stops if one is missing or one too many is given.
 ##
-settings_file_of_this_run <- Sys.getenv("CLC_SIM_SETTINGS_FILE")
+## ---- Script inputs (named R list) ---------------------------------------------------------------------------
+if (!exists("inputs")) {
+        inputs <- list( CLC_SIM_SETTINGS_FILE = NULL,
+                        CLC_SIM_OUTPUT_DIR = NULL,
+                        CLC_SIM_DGMS = NULL,
+                        CLC_SIM_MODELS = NULL,
+                        CLC_SIM_NS = NULL,
+                        CLC_SIM_PRIOR_SETS = NULL,
+                        CLC_SIM_PARTS = NULL,
+                        CLC_SIM_CELL_RANGE = NULL,
+                        CLC_SIM_ONE_PROCESS_PER_CELL = NULL,
+                        CLC_SIM_N_THREADS = NULL,
+                        CLC_SIM_PORT_START = NULL,
+                        CLC_SIM_PILOTS_ONLY = NULL)
+}
+
+settings_file_of_this_run <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_SETTINGS_FILE"]])) inputs[["CLC_SIM_SETTINGS_FILE"]] else (""))
 if (!(nchar(settings_file_of_this_run) > 0)) stop("CLC_SIM_SETTINGS_FILE is not set")
 if (!all(file.exists(settings_file_of_this_run))) stop("file.exists(settings_file_of_this_run) is not TRUE")
 sim_settings <- list2env(list())
@@ -46,7 +62,7 @@ print(sim_settings)
 }
 ##
 script_dir_use <- sim_settings$script_dir_use
-output_dir <- Sys.getenv("CLC_SIM_OUTPUT_DIR", unset = file.path(script_dir_use, "sim_study_CLC_MVOP"))
+output_dir <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_OUTPUT_DIR"]])) inputs[["CLC_SIM_OUTPUT_DIR"]] else (file.path(script_dir_use, "sim_study_CLC_MVOP")))
 if (!dir.exists(output_dir)) dir.create(output_dir, recursive = TRUE)
 source(file.path(script_dir_use, "R_fn_simulate_CLC_MVOP_data.R"))
 source(file.path(script_dir_use, "CLC_MVOP_sim_helpers.R"))
@@ -60,7 +76,7 @@ if (file.exists(file_of_the_DGMs)) {
       DGMs <- readRDS(file_of_the_DGMs)
       ## (the file is checked on the DGMs this run fits, CLC_SIM_DGMS, else every DGM of the settings: a file that holds them as the
       ##  settings make them is this run's file, whatever other DGMs it holds or does not hold yet)
-      names_of_the_DGMs_of_this_run <- if (Sys.getenv("CLC_SIM_DGMS", unset = "") != "") strsplit(gsub(" ", "", Sys.getenv("CLC_SIM_DGMS")), ",")[[1]] else sim_settings$table_of_the_DGMs$name
+      names_of_the_DGMs_of_this_run <- if ((if (exists("inputs") && !is.null(inputs[["CLC_SIM_DGMS"]])) inputs[["CLC_SIM_DGMS"]] else ("")) != "") strsplit(gsub(" ", "", (if (exists("inputs") && !is.null(inputs[["CLC_SIM_DGMS"]])) inputs[["CLC_SIM_DGMS"]] else (""))), ",")[[1]] else sim_settings$table_of_the_DGMs$name
       rows_of_this_run <- sim_settings$table_of_the_DGMs[sim_settings$table_of_the_DGMs$name %in% names_of_the_DGMs_of_this_run, ]
       DGMs_made_with_these_settings <- all(rows_of_this_run$name %in% names(DGMs$by_DGM)) &&
                                        identical(as.character(sapply(DGMs$by_DGM[rows_of_this_run$name], function(d) d$DGM_file)), rows_of_this_run$DGM_file) &&
@@ -137,35 +153,35 @@ cells <- cells[order(match(cells$DGM, sim_settings$table_of_the_DGMs$name), cell
                      match(cells$model, sim_settings$table_of_the_models$model), match(cells$prior_set, sim_settings$table_of_the_prior_sets$prior_set)), ]
 cells$cell <- sprintf("%s_N%d_V%d_%s_%s", cells$DGM, cells$N, round(100 * cells$verification), cells$model, cells$prior_set)
 rownames(cells) <- cells$cell
-models_env <- Sys.getenv("CLC_SIM_MODELS", unset = "")
+models_env <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_MODELS"]])) inputs[["CLC_SIM_MODELS"]] else (""))
 shard_suffix <- ""
-if (nzchar(models_env)) {
-      wanted_models <- trimws(strsplit(models_env, ",")[[1]])
+if (((models_env) != "")) {
+      wanted_models <- gsub("^\\s+|\\s+$", "", strsplit(models_env, ",")[[1]])
       bad_models <- setdiff(wanted_models, unique(cells$model))
       if (length(bad_models) > 0L) stop(paste0("Invalid CLC_SIM_MODELS: ", paste(bad_models, collapse = ", ")))
       cells <- cells[cells$model %in% wanted_models, , drop = FALSE]
       shard_suffix <- paste0(shard_suffix, "_models_", paste(wanted_models, collapse = "_"))
       cat(sprintf("Model-filtered run: %s (%d cells)\n", paste(wanted_models, collapse = ","), nrow(cells)))
 }
-dgms_env <- Sys.getenv("CLC_SIM_DGMS", unset = "")
-if (nzchar(dgms_env)) {
-      wanted_dgms <- trimws(strsplit(dgms_env, ",")[[1]])
+dgms_env <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_DGMS"]])) inputs[["CLC_SIM_DGMS"]] else (""))
+if (((dgms_env) != "")) {
+      wanted_dgms <- gsub("^\\s+|\\s+$", "", strsplit(dgms_env, ",")[[1]])
       bad_dgms <- setdiff(wanted_dgms, unique(cells$DGM))
       if (length(bad_dgms) > 0L) stop(paste0("Invalid CLC_SIM_DGMS: ", paste(bad_dgms, collapse = ", ")))
       cells <- cells[cells$DGM %in% wanted_dgms, , drop = FALSE]
       shard_suffix <- paste0(shard_suffix, "_dgms_", paste(wanted_dgms, collapse = "_"))
       cat(sprintf("DGM-filtered run: %s (%d cells)\n", paste(wanted_dgms, collapse = ","), nrow(cells)))
 }
-ns_env <- Sys.getenv("CLC_SIM_NS", unset = "")
-if (nzchar(ns_env)) {
-      wanted_ns <- as.integer(trimws(strsplit(ns_env, ",")[[1]]))
+ns_env <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_NS"]])) inputs[["CLC_SIM_NS"]] else (""))
+if (((ns_env) != "")) {
+      wanted_ns <- as.integer(gsub("^\\s+|\\s+$", "", strsplit(ns_env, ",")[[1]]))
       bad_ns <- setdiff(wanted_ns, unique(as.integer(cells$N)))
       if (any(is.na(wanted_ns)) || (length(bad_ns) > 0L)) stop(paste0("Invalid CLC_SIM_NS: ", ns_env))
       cells <- cells[as.integer(cells$N) %in% wanted_ns, , drop = FALSE]
       shard_suffix <- paste0(shard_suffix, "_Ns_", paste(wanted_ns, collapse = "_"))
       cat(sprintf("N-filtered run: %s (%d cells)\n", paste(wanted_ns, collapse = ","), nrow(cells)))
 }
-prior_sets_env <- Sys.getenv("CLC_SIM_PRIOR_SETS", unset = "")
+prior_sets_env <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_PRIOR_SETS"]])) inputs[["CLC_SIM_PRIOR_SETS"]] else (""))
 if (prior_sets_env != "") {
       wanted_prior_sets <- strsplit(prior_sets_env, ",")[[1]]
       if (!all(wanted_prior_sets %in% cells$prior_set)) stop(paste0("Invalid CLC_SIM_PRIOR_SETS: ", prior_sets_env))
@@ -175,7 +191,7 @@ if (prior_sets_env != "") {
 }
 ## ---- CLC_SIM_PARTS: several "DGMs:models:Ns" parts in one queue of cells ("+" between parts, "," inside a field), so that a lane's
 ##      next part starts on the threads its earlier parts' finished cells free, never after the slowest cell of the part before it
-parts_env <- Sys.getenv("CLC_SIM_PARTS", unset = "")
+parts_env <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_PARTS"]])) inputs[["CLC_SIM_PARTS"]] else (""))
 if (parts_env != "") {
       parts <- strsplit(strsplit(parts_env, "+", fixed = TRUE)[[1]], ":", fixed = TRUE)
       keep <- rep(FALSE, nrow(cells))
@@ -187,8 +203,8 @@ if (parts_env != "") {
       shard_suffix <- paste0(shard_suffix, "_parts_", gsub("[^A-Za-z0-9]+", "_", gsub("CLC_", "", parts_env)))
       cat(sprintf("Part-filtered run: %s (%d cells)\n", parts_env, nrow(cells)))
 }
-cell_range_env <- Sys.getenv("CLC_SIM_CELL_RANGE", unset = "")
-if (nzchar(cell_range_env)) {
+cell_range_env <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_CELL_RANGE"]])) inputs[["CLC_SIM_CELL_RANGE"]] else (""))
+if (((cell_range_env) != "")) {
       bounds <- as.integer(strsplit(cell_range_env, ":")[[1]])
       if ((length(bounds) != 2L) || any(is.na(bounds)) || (bounds[1] < 1L) || (bounds[2] > nrow(cells)) || (bounds[1] > bounds[2])) {
             stop(paste0("Invalid CLC_SIM_CELL_RANGE: ", cell_range_env, " (total cells = ", nrow(cells), ")"))
@@ -199,13 +215,13 @@ if (nzchar(cell_range_env)) {
 }
 ## ---- CLC_SIM_ONE_PROCESS_PER_CELL=1: one driver per cell, all at once, each with its share of the threads and its own ports, so
 ##      that each cell goes from its own pilots to its own main run without waiting for the pilots of the other cells
-if ((Sys.getenv("CLC_SIM_ONE_PROCESS_PER_CELL", unset = "0") == "1") && (cell_range_env == "") && (nrow(cells) > 1L)) {
+if (((if (exists("inputs") && !is.null(inputs[["CLC_SIM_ONE_PROCESS_PER_CELL"]])) inputs[["CLC_SIM_ONE_PROCESS_PER_CELL"]] else ("0")) == "1") && (cell_range_env == "") && (nrow(cells) > 1L)) {
       ## (each driver gets at least one fit's chains; with more cells than the threads give drivers, e.g. 96 cells on 52 threads, the cells
       ##  queue and the next one starts as soon as any driver ends, so no thread waits for another cell's slowest fit)
-      n_threads_of_the_run <- as.integer(Sys.getenv("CLC_SIM_N_THREADS"))
+      n_threads_of_the_run <- as.integer((if (exists("inputs") && !is.null(inputs[["CLC_SIM_N_THREADS"]])) inputs[["CLC_SIM_N_THREADS"]] else ("")))
       n_threads_of_each_cell <- max(sim_settings$n_chains_per_worker, floor(n_threads_of_the_run / nrow(cells)))
       n_drivers_at_once <- max(1L, floor(n_threads_of_the_run / n_threads_of_each_cell))
-      port_start_of_the_run <- as.integer(Sys.getenv("CLC_SIM_PORT_START", unset = "11800"))
+      port_start_of_the_run <- as.integer((if (exists("inputs") && !is.null(inputs[["CLC_SIM_PORT_START"]])) inputs[["CLC_SIM_PORT_START"]] else ("11800")))
       cat(sprintf("%d cells, %d drivers at once, %d threads each\n", nrow(cells), n_drivers_at_once, n_threads_of_each_cell))
       fn_run_the_driver_of_a_cell <- function(i) {
             env_of_the_cell <- c(sprintf("CLC_SIM_CELL_RANGE=%d:%d", i, i), sprintf("CLC_SIM_N_THREADS=%d", n_threads_of_each_cell),
@@ -460,7 +476,7 @@ repeat {
       }
 
       ## ---- Stop after pilots if CLC_SIM_PILOTS_ONLY=1
-      if (Sys.getenv("CLC_SIM_PILOTS_ONLY", unset = "0") == "1") {
+      if ((if (exists("inputs") && !is.null(inputs[["CLC_SIM_PILOTS_ONLY"]])) inputs[["CLC_SIM_PILOTS_ONLY"]] else ("0")) == "1") {
             cat("CLC_SIM_PILOTS_ONLY=1: all pilot stages finished; stopping before main runs.\n")
             break
       }

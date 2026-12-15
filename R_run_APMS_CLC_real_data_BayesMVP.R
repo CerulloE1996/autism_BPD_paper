@@ -12,10 +12,115 @@
 ####       <n_chains_burnin> <n_chains_sampling> <n_burnin> <n_iter> <seed>
 #### -------------------------------------------------------------------------------------
 
-library_of_the_CLC_MVOP_real_fits <- Sys.getenv("APMS_FROZEN_LIBRARY", unset = .libPaths()[1])   ## (APMS_FROZEN_LIBRARY: the same NicoStan and BayesMVP installed on ALICE, the simulation study's)   ## the NicoStan and BayesMVP frozen for this paper on the local HPC (no later build or reinstall touches it; every other package comes from the main library after it)   ## the installed NicoStan with mu_logit_B_given_A among the CLC_MVOP scalars of R_fn_init_initial_values
-if (!dir.exists(paths = path.expand(path = library_of_the_CLC_MVOP_real_fits))) library_of_the_CLC_MVOP_real_fits <- file.path(Sys.getenv("HOME"), "R_library_4.3.1_CLC_26_Nov")   ## on ALICE (both accounts) the same NicoStan and BayesMVP are installed there
+## ---- Script inputs (named R list) ---------------------------------------------------------------------------
+if (!exists("inputs")) {
+        inputs <- list( APMS_FROZEN_LIBRARY = NULL,
+                        HOME = NULL,
+                        APMS_LIBRARY_BEFORE_THE_FROZEN_ONE = NULL,
+                        APMS_SCRIPT_DIR = NULL,
+                        APMS_FIT_NUMBER = NULL,
+                        APMS_SEED = NULL,
+                        APMS_LABEL_CONSTRAINT = NULL,
+                        APMS_SIMULATED_DATASET = NULL,
+                        CLC_SIM_OUTPUT_DIR = NULL,
+                        APMS_MARGINAL_LOO_OF_THE_FIT = NULL,
+                        APMS_N_CHAINS_SAMPLING = NULL,
+                        APMS_N_BURNIN = NULL,
+                        APMS_N_ITER = NULL,
+                        APMS_PRIOR_ONLY = NULL,
+                        APMS_ADAPT_DELTA = NULL,
+                        APMS_POOL_CORR = NULL,
+                        APMS_PRIOR_LKJ = NULL,
+                        APMS_POOL_CUTPOINTS = NULL,
+                        APMS_PRIOR_KAPPA_MEDIAN = NULL,
+                        APMS_PRIOR_KAPPA_SD = NULL,
+                        APMS_NUISANCE_PARAMS = NULL,
+                        APMS_SAMPLER_TAG = NULL,
+                        APMS_PRIOR_SIGMA_LOGIT_SD = NULL,
+                        APMS_PRIOR_SIGMA_LOGIT_A_SD = NULL,
+                        APMS_PRIOR_DIRICHLET_ALPHA = NULL,
+                        APMS_PRIOR_DIRICHLET_TESTS = NULL,
+                        APMS_WEAK_PREV_COV_SD_CLINICAL = NULL,
+                        APMS_PREV_A_AGE_SD = NULL,
+                        APMS_PREV_SEX_SD = NULL,
+                        APMS_SE_SP_PRIOR_SD_MULTIPLIER = NULL,
+                        APMS_GAP_PRIOR_SD_MULTIPLIER = NULL,
+                        APMS_SP_GAP_MEAN_MULTIPLIER = NULL,
+                        APMS_SE_GAP_MEAN_MULTIPLIER = NULL,
+                        APMS_PRIOR_Q_95 = NULL,
+                        APMS_PRIOR_A_95 = NULL,
+                        APMS_SCID_SP_GE5_PROBIT = NULL,
+                        APMS_SE_SP_ON_MARGINAL = NULL,
+                        APMS_FULL_ASPD_STRATA = NULL,
+                        APMS_CONSENT_ON_PREVALENCE = NULL,
+                        APMS_SCREEN_PRIOR_AT_4 = NULL,
+                        APMS_MARGINAL_PRIORS_MODERN = NULL,
+                        APMS_POPULATION_RATE_PRIORS = NULL,
+                        APMS_COMMUNITY_AUTISM_SE_PRIORS = NULL,
+                        APMS_WEAK_GAP_SD = NULL,
+                        SLURM_CPUS_PER_TASK = NULL,
+                        APMS_TEST_ORDER = NULL,
+                        APMS_PRIOR_LKJ_GLOBAL = NULL,
+                        APMS_PRIOR_LKJ_DEPARTURE = NULL,
+                        APMS_PRIOR_LAMBDA_SHAPES = NULL,
+                        APMS_ADOS_SE_PRIOR_AT_4_AND_10 = NULL,
+                        APMS_BPD_SCREEN_SE_PRIOR_AT_2_AND_7 = NULL,
+                        APMS_SE_SP_PRIOR_CUTOFF_CORRELATION = NULL,
+                        APMS_SE_SP_PRIOR_CUTOFF_CORRELATION_TESTS = NULL,
+                        APMS_BPD_SCREEN_SE_PRIOR_AT_2_AND_4 = NULL,
+                        APMS_SAVE_LOG_LIK = NULL,
+                        APMS_PREVALENCE_COVARIATES = NULL,
+                        APMS_ACCURACY_COVARIATES = NULL,
+                        APMS_POP1_OWN_INTERCEPT = NULL,
+                        APMS_PERFECT_REFERENCES = NULL,
+                        APMS_BINARY_REFERENCES = NULL,
+                        APMS_CONDITIONAL_INDEPENDENCE = NULL,
+                        APMS_INTERCEPT_PRIOR_SD = NULL,
+                        APMS_PRIORS_OF_THE_FIT = NULL,
+                        APMS_SAVE_THE_STAN_DATA_AND_STOP = NULL,
+                        APMS_COUNT_LABEL_CONSTRAINT_VIOLATIONS = NULL,
+                        APMS_MARGINAL_LOO_ITERATIONS_PER_CHAIN = NULL,
+                        APMS_TEST_ORDER_OF_THE_DGM = NULL,
+                        BAYESMVP_CONTINUE_FROM_THE_STATE_OF_THE_SAMPLER_IN = NULL,
+                        APMS_INITS_FROM_THE_DGM = NULL,
+                        APMS_SIM_RUN_TAG = NULL,
+                        APMS_LP_GRAD_CHECK_OF_THE_NUISANCE_BLOCKS = NULL,
+                        APMS_FD_GRADIENT_CHECK_OF_THE_PREVALENCE_PARAMETERS = NULL,
+                        APMS_SAVE_THE_WHOLE_STAN_DATA_TO = NULL,
+                        APMS_NUM_CHUNKS_SAMPLING = NULL,
+                        APMS_NUM_CHUNKS_BURNIN = NULL,
+                        APMS_TAU_INITIAL = NULL,
+                        APMS_BURNIN_ALGORITHM = NULL,
+                        APMS_TAU_ADAPTATION_BLOCK = NULL,
+                        APMS_LEARNING_RATE = NULL,
+                        APMS_TAU_LEARNING_RATE_RESTART_AT_METRIC_END = NULL,
+                        APMS_METRIC_UPDATE_RESCALES_EPS_AND_TAU = NULL,
+                        APMS_METRIC_UPDATE_RESCALES_TAU = NULL,
+                        APMS_EPS_REINIT_AT_HANDOVER = NULL,
+                        APMS_EPS_REINIT_AFTER_PRE_BURNIN = NULL,
+                        APMS_METRIC_SHAPE_MAIN = NULL,
+                        APMS_RATIO_M_MAIN = NULL,
+                        APMS_INTERVAL_WIDTH_MAIN = NULL,
+                        APMS_METRIC_OFFDIAGONAL_SHRINKAGE = NULL,
+                        APMS_THETA_HAT_US_RULE = NULL,
+                        APMS_TAU_INTEREST_ONLY = NULL,
+                        APMS_STREAM = NULL,
+                        APMS_TIME_THE_LAYOUT_CHOICE = NULL,
+                        APMS_ESJD_JUMP_POWER = NULL,
+                        APMS_REORDER = NULL,
+                        BAYESMVP_SAVE_THE_STATE_OF_THE_SAMPLER_TO = NULL,
+                        APMS_SAVE_THE_BURNIN_OF_THIS_RUN_TO = NULL,
+                        APMS_MARGINAL_LOO_FRESH_NUISANCE_VALUES = NULL,
+                        APMS_MARGINAL_LOO_THREADS = NULL,
+                        APMS_SAVE_THE_DRAWS_OF_A_SIM_FIT = NULL,
+                        APMS_SAVE_THE_ESTIMAND_DRAWS_TO = NULL,
+                        APMS_ESTIMAND_NAMES_FILE = NULL)
+}
+
+library_of_the_CLC_MVOP_real_fits <- (if (exists("inputs") && !is.null(inputs[["APMS_FROZEN_LIBRARY"]])) inputs[["APMS_FROZEN_LIBRARY"]] else (.libPaths()[1]))   ## (APMS_FROZEN_LIBRARY: the same NicoStan and BayesMVP installed on ALICE, the simulation study's)   ## the NicoStan and BayesMVP frozen for this paper on the local HPC (no later build or reinstall touches it; every other package comes from the main library after it)   ## the installed NicoStan with mu_logit_B_given_A among the CLC_MVOP scalars of R_fn_init_initial_values
+if (!dir.exists(paths = path.expand(path = library_of_the_CLC_MVOP_real_fits))) library_of_the_CLC_MVOP_real_fits <- file.path((if (exists("inputs") && !is.null(inputs[["HOME"]])) inputs[["HOME"]] else ("")), "R_library_4.3.1_CLC_26_Nov")   ## on ALICE (both accounts) the same NicoStan and BayesMVP are installed there
 .libPaths(c(library_of_the_CLC_MVOP_real_fits, .libPaths()))
-library_before_the_frozen_one <- Sys.getenv("APMS_LIBRARY_BEFORE_THE_FROZEN_ONE", unset = "")   ## a test library loaded before the frozen one (a BayesMVP change tested before it goes into the frozen library)
+library_before_the_frozen_one <- (if (exists("inputs") && !is.null(inputs[["APMS_LIBRARY_BEFORE_THE_FROZEN_ONE"]])) inputs[["APMS_LIBRARY_BEFORE_THE_FROZEN_ONE"]] else (""))   ## a test library loaded before the frozen one (a BayesMVP change tested before it goes into the frozen library)
 ## (unset = the fast build of the dense metric, T4 (build_the_CLC_test_library_T4_with_the_inverse_from_the_factor_and_AS1.sh), on
 ##  every machine that has it, since the default burn-in below is the dense metric; "none" = no library before the frozen one)
 ## (T5: T4 with the dense sampling step fixed, ONE read-only copy of the metric and the model arguments shared by every chain and
@@ -31,7 +136,7 @@ library(BayesMVP)
 ##  source has the fix, R_fns_misc_BayesMVP.R:970-975, as the frozen CLC-paper library: when the loaded one lacks it, the source's is used)
 if (!any(grepl(pattern = "%in% c(0, 1)", x = deparse(BayesMVP:::validate_y_tests_ordinal), fixed = TRUE))) {
         file_of_the_fixed_validator <- c(system.file("BayesMVP/R/R_fns_misc_BayesMVP.R", package = "BayesMVP"),
-                                         file.path(Sys.getenv("APMS_SCRIPT_DIR", unset = getwd()), "R_fns_misc_BayesMVP.R"))
+                                         file.path((if (exists("inputs") && !is.null(inputs[["APMS_SCRIPT_DIR"]])) inputs[["APMS_SCRIPT_DIR"]] else (getwd())), "R_fns_misc_BayesMVP.R"))
         file_of_the_fixed_validator <- file_of_the_fixed_validator[file.exists(file_of_the_fixed_validator)][1]
         if (is.na(file_of_the_fixed_validator)) stop("the loaded BayesMVP has the old validate_y_tests_ordinal and R_fns_misc_BayesMVP.R is not found")
         utils::assignInNamespace(x = "validate_y_tests_ordinal", value = local({ source(file_of_the_fixed_validator, local = TRUE); validate_y_tests_ordinal }), ns = "BayesMVP")
@@ -40,7 +145,7 @@ if (!any(grepl(pattern = "%in% c(0, 1)", x = deparse(BayesMVP:::validate_y_tests
 library(dplyr)
 library(tibble)
 
-script_dir_use <- Sys.getenv("APMS_SCRIPT_DIR", unset = getwd())   ## (APMS_SCRIPT_DIR: the folder of the files on ALICE, the simulation study's)
+script_dir_use <- (if (exists("inputs") && !is.null(inputs[["APMS_SCRIPT_DIR"]])) inputs[["APMS_SCRIPT_DIR"]] else (getwd()))   ## (APMS_SCRIPT_DIR: the folder of the files on ALICE, the simulation study's)
 if (!dir.exists(paths = script_dir_use)) script_dir_use <- getwd()   ## on ALICE the runner, the builder, the middle-bands file and the data file sit together in the folder the job starts in
 source(file = file.path(script_dir_use, "R_fn_build_locked_APMS_4_prior_sets.R"))
 
@@ -143,75 +248,75 @@ fits <- data.frame( config_name = rep(c("set1_weak_modern", "set2_weak_old2007",
                     seed_value  = 101:112,
                     n_iter      = rep(500, times = 12))   ## N = 500 QC against Stan (500 burn-in + 500 sampling); fits 9 to 12 = the weak sets with their covariate priors tightened (the original weak sets mixed very poorly at the full N)
 ##
-fit_number <- as.numeric(Sys.getenv("APMS_FIT_NUMBER", unset = "1"))   ## 1 to 12, a row of fits (1 when run by hand)
+fit_number <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_FIT_NUMBER"]])) inputs[["APMS_FIT_NUMBER"]] else ("1")))   ## 1 to 12, a row of fits (1 when run by hand)
 config_name <- fits$config_name[fit_number]
 corr_mode <- fits$corr_mode[fit_number]
 seed_value <- fits$seed_value[fit_number]
-if (Sys.getenv("APMS_SEED", unset = "") != "") seed_value <- as.integer(Sys.getenv("APMS_SEED"))   ## (a replicate's own seed: the paired repeats of two samplers share it)
-use_label_constraint <- as.numeric(Sys.getenv("APMS_LABEL_CONSTRAINT", unset = "1"))   ## always on (1): the class with only a reference test's condition at least the class with neither, a lower bound on its intercept (the two reference tests, CLC_MVOP_lp_grad_common_T.hpp section 4); 0 only to test it
+if ((if (exists("inputs") && !is.null(inputs[["APMS_SEED"]])) inputs[["APMS_SEED"]] else ("")) != "") seed_value <- as.integer((if (exists("inputs") && !is.null(inputs[["APMS_SEED"]])) inputs[["APMS_SEED"]] else ("")))   ## (a replicate's own seed: the paired repeats of two samplers share it)
+use_label_constraint <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_LABEL_CONSTRAINT"]])) inputs[["APMS_LABEL_CONSTRAINT"]] else ("1")))   ## always on (1): the class with only a reference test's condition at least the class with neither, a lower bound on its intercept (the two reference tests, CLC_MVOP_lp_grad_common_T.hpp section 4); 0 only to test it
 N_use <- NULL   ## the first N_use rows by population (fn_build_locked_APMS_4_prior_set's n_rows_kept); NULL = all 7403
 output_dir <- file.path(script_dir_use, "real_APMS_CLC_MVOP_fits")
 ## ---- APMS_SIMULATED_DATASET: one dataset of the simulation study, an .rds with seed, drawn_rows (the real respondents the
 ##      simulated people were drawn from, with equal chance) and y (their simulated results, -1 where not observed). The fit is
 ##      the same model and priors with that dataset in place of the real people (see the block before the sampler), and it is
 ##      saved in sim_study_CLC_MVOP
-simulated_dataset_path <- Sys.getenv("APMS_SIMULATED_DATASET", unset = "")
-if (simulated_dataset_path != "") output_dir <- Sys.getenv("CLC_SIM_OUTPUT_DIR", unset = file.path(script_dir_use, "sim_study_CLC_MVOP"))   ## (the sim study's own folder when set, e.g. the locked-baseline sim study's; unset = sim_study_CLC_MVOP as before)
+simulated_dataset_path <- (if (exists("inputs") && !is.null(inputs[["APMS_SIMULATED_DATASET"]])) inputs[["APMS_SIMULATED_DATASET"]] else (""))
+if (simulated_dataset_path != "") output_dir <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_OUTPUT_DIR"]])) inputs[["CLC_SIM_OUTPUT_DIR"]] else (file.path(script_dir_use, "sim_study_CLC_MVOP")))   ## (the sim study's own folder when set, e.g. the locked-baseline sim study's; unset = sim_study_CLC_MVOP as before)
 ##
 ## ---- the sampler: the MetaOrdDTA sim study NicoStan settings (adapt_delta 0.8 below, in sample())
 ##
-n_chains_burnin <- if (Sys.getenv("APMS_MARGINAL_LOO_OF_THE_FIT", unset = "") != "") 1 else 4   ## (a marginal-LOO run only builds the model in the fitted order: one chain and one thread, so the LOO of every fit can run at once)
-n_chains_sampling <- as.numeric(Sys.getenv("APMS_N_CHAINS_SAMPLING", unset = "16"))   ## 16 sampling chains (64 for the ESS 10,000 prior-only check)
+n_chains_burnin <- if ((if (exists("inputs") && !is.null(inputs[["APMS_MARGINAL_LOO_OF_THE_FIT"]])) inputs[["APMS_MARGINAL_LOO_OF_THE_FIT"]] else ("")) != "") 1 else 4   ## (a marginal-LOO run only builds the model in the fitted order: one chain and one thread, so the LOO of every fit can run at once)
+n_chains_sampling <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_N_CHAINS_SAMPLING"]])) inputs[["APMS_N_CHAINS_SAMPLING"]] else ("16")))   ## 16 sampling chains (64 for the ESS 10,000 prior-only check)
 iter_tag_chains <- if (n_chains_sampling == 16) "" else paste0("_chains", n_chains_sampling)
-n_burnin <- as.numeric(Sys.getenv("APMS_N_BURNIN", unset = "500"))   ## (500 unless set, e.g. a sim cell's pilot rerun with 1000)
+n_burnin <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_N_BURNIN"]])) inputs[["APMS_N_BURNIN"]] else ("500")))   ## (500 unless set, e.g. a sim cell's pilot rerun with 1000)
 n_iter <- fits$n_iter[fit_number]
-iter_tag <- if (nzchar(Sys.getenv("APMS_N_ITER"))) paste0("_iter", Sys.getenv("APMS_N_ITER")) else ""   ## APMS_N_ITER overrides n_iter (high-ESS QC runs)
-if (nzchar(Sys.getenv("APMS_N_ITER"))) n_iter <- as.numeric(Sys.getenv("APMS_N_ITER"))
-prior_only <- as.numeric(Sys.getenv("APMS_PRIOR_ONLY", unset = "0"))   ## 1 = prior-only fit (the transformed parameters, so each class's Omega, are saved too)
+iter_tag <- if ((((if (exists("inputs") && !is.null(inputs[["APMS_N_ITER"]])) inputs[["APMS_N_ITER"]] else (""))) != "")) paste0("_iter", (if (exists("inputs") && !is.null(inputs[["APMS_N_ITER"]])) inputs[["APMS_N_ITER"]] else (""))) else ""   ## APMS_N_ITER overrides n_iter (high-ESS QC runs)
+if ((((if (exists("inputs") && !is.null(inputs[["APMS_N_ITER"]])) inputs[["APMS_N_ITER"]] else (""))) != "")) n_iter <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_N_ITER"]])) inputs[["APMS_N_ITER"]] else ("")))
+prior_only <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_PRIOR_ONLY"]])) inputs[["APMS_PRIOR_ONLY"]] else ("0")))   ## 1 = prior-only fit (the transformed parameters, so each class's Omega, are saved too)
 iter_tag <- paste0(iter_tag, iter_tag_chains)
-adapt_delta_of_this_fit <- as.numeric(Sys.getenv("APMS_ADAPT_DELTA", unset = "0.80"))   ## 0.80 unless a simulation cell's pilot had fits over 1% divergent
+adapt_delta_of_this_fit <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_ADAPT_DELTA"]])) inputs[["APMS_ADAPT_DELTA"]] else ("0.80")))   ## 0.80 unless a simulation cell's pilot had fits over 1% divergent
 if (adapt_delta_of_this_fit != 0.80) iter_tag <- paste0(iter_tag, "_AD", adapt_delta_of_this_fit)
 if (prior_only == 1) iter_tag <- paste0(iter_tag, "_prior_only")
 if (prior_only == 1) N_use <- 100   ## (a prior-only fit has no likelihood: the first 100 rows, never more, so it runs fast)
 if ((prior_only == 1) && (is.null(N_use) || (N_use > 100))) stop("a prior-only fit runs on at most 100 rows (N_use), never the full dataset")
-pool_correlations <- as.numeric(Sys.getenv("APMS_POOL_CORR", unset = "0"))   ## 0 = each class its own correlation matrix (no partial pooling), bounds unchanged
-prior_LKJ_per_class <- as.numeric(strsplit(Sys.getenv("APMS_PRIOR_LKJ", unset = "4,4,4,4"), ",")[[1]])   ## the LKJ eta of each class (classes 00, 10, 01, 11) when not pooled
+pool_correlations <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_POOL_CORR"]])) inputs[["APMS_POOL_CORR"]] else ("0")))   ## 0 = each class its own correlation matrix (no partial pooling), bounds unchanged
+prior_LKJ_per_class <- as.numeric(strsplit((if (exists("inputs") && !is.null(inputs[["APMS_PRIOR_LKJ"]])) inputs[["APMS_PRIOR_LKJ"]] else ("4,4,4,4")), ",")[[1]])   ## the LKJ eta of each class (classes 00, 10, 01, 11) when not pooled
 if (pool_correlations == 0) iter_tag <- paste0(iter_tag, "_no_pooling_LKJ_", paste(prior_LKJ_per_class, collapse = "_"))
-pool_cutpoints <- as.numeric(Sys.getenv("APMS_POOL_CUTPOINTS", unset = "0"))   ## 1 = the cut-points of the 4 classes partially pooled as MetaOrdDTA's HSROC random cut-point popmed model pools its studies, one kappa and dirichlet_phi per test (CLC_MVOP_cpp_skeleton.stan); 0 = each class its own cut-points
-prior_kappa_median <- as.numeric(Sys.getenv("APMS_PRIOR_KAPPA_MEDIAN", unset = "50"))   ## log(kappa) ~ student_t(1000, log(median), SD) of each test; 50 and SD 0.50 (unset): 95% of kappa 18.8 to 133.2, median 50; the kappa sensitivity fits: median 100 with SD 1.00 (95% 14.1 to 712), else SD 0.75 (23.0 to 436)
+pool_cutpoints <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_POOL_CUTPOINTS"]])) inputs[["APMS_POOL_CUTPOINTS"]] else ("0")))   ## 1 = the cut-points of the 4 classes partially pooled as MetaOrdDTA's HSROC random cut-point popmed model pools its studies, one kappa and dirichlet_phi per test (CLC_MVOP_cpp_skeleton.stan); 0 = each class its own cut-points
+prior_kappa_median <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_PRIOR_KAPPA_MEDIAN"]])) inputs[["APMS_PRIOR_KAPPA_MEDIAN"]] else ("50")))   ## log(kappa) ~ student_t(1000, log(median), SD) of each test; 50 and SD 0.50 (unset): 95% of kappa 18.8 to 133.2, median 50; the kappa sensitivity fits: median 100 with SD 1.00 (95% 14.1 to 712), else SD 0.75 (23.0 to 436)
 prior_kappa_mean <- log(prior_kappa_median)
-prior_kappa_SD <- as.numeric(Sys.getenv("APMS_PRIOR_KAPPA_SD", unset = "0.50"))
+prior_kappa_SD <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_PRIOR_KAPPA_SD"]])) inputs[["APMS_PRIOR_KAPPA_SD"]] else ("0.50")))
 prior_kappa_dof <- 1000   ## (MetaOrdDTA's R_fn_set_priors_MA.R)
 if (pool_cutpoints == 1) iter_tag <- paste0(iter_tag, "_popmed4_C_kappa", prior_kappa_median, "_SD", prior_kappa_SD)
-if (Sys.getenv("APMS_FROZEN_LIBRARY") == R.home("library")) iter_tag <- paste0(iter_tag, "_mainlib")   ## (a fit on the main library, NicoStan and BayesMVP as built there now, never writes over the files of a fit on the frozen library)
-if (Sys.getenv("APMS_NUISANCE_PARAMS", unset = "u_raw") != "u_raw") iter_tag <- paste0(iter_tag, "_nuisance_", gsub(pattern = ",", replacement = "_", x = Sys.getenv("APMS_NUISANCE_PARAMS"), fixed = TRUE))   ## (a fit with other nuisance blocks than u_raw, by their names)
-if (Sys.getenv("APMS_SEED", unset = "") != "") iter_tag <- paste0(iter_tag, "_s", Sys.getenv("APMS_SEED"))   ## (each replicate's files apart)
-if (Sys.getenv("APMS_SAMPLER_TAG", unset = "") != "") iter_tag <- paste0(iter_tag, "_", Sys.getenv("APMS_SAMPLER_TAG"))   ## (the files of the two samplers apart)
-prior_sigma_logit_sd <- as.numeric(Sys.getenv("APMS_PRIOR_SIGMA_LOGIT_SD", unset = "-1"))   ## > 0 = that SD for BOTH half-normal priors on sigma_logit_A and sigma_logit_B (the between-group SDs of logit Pr(A) and logit Pr(B | no A)); unset = the builder's own (priors sheet rows 5 and 7: 0.75 for A, 1.0 for B)
+if ((if (exists("inputs") && !is.null(inputs[["APMS_FROZEN_LIBRARY"]])) inputs[["APMS_FROZEN_LIBRARY"]] else ("")) == R.home("library")) iter_tag <- paste0(iter_tag, "_mainlib")   ## (a fit on the main library, NicoStan and BayesMVP as built there now, never writes over the files of a fit on the frozen library)
+if ((if (exists("inputs") && !is.null(inputs[["APMS_NUISANCE_PARAMS"]])) inputs[["APMS_NUISANCE_PARAMS"]] else ("u_raw")) != "u_raw") iter_tag <- paste0(iter_tag, "_nuisance_", gsub(pattern = ",", replacement = "_", x = (if (exists("inputs") && !is.null(inputs[["APMS_NUISANCE_PARAMS"]])) inputs[["APMS_NUISANCE_PARAMS"]] else ("")), fixed = TRUE))   ## (a fit with other nuisance blocks than u_raw, by their names)
+if ((if (exists("inputs") && !is.null(inputs[["APMS_SEED"]])) inputs[["APMS_SEED"]] else ("")) != "") iter_tag <- paste0(iter_tag, "_s", (if (exists("inputs") && !is.null(inputs[["APMS_SEED"]])) inputs[["APMS_SEED"]] else ("")))   ## (each replicate's files apart)
+if ((if (exists("inputs") && !is.null(inputs[["APMS_SAMPLER_TAG"]])) inputs[["APMS_SAMPLER_TAG"]] else ("")) != "") iter_tag <- paste0(iter_tag, "_", (if (exists("inputs") && !is.null(inputs[["APMS_SAMPLER_TAG"]])) inputs[["APMS_SAMPLER_TAG"]] else ("")))   ## (the files of the two samplers apart)
+prior_sigma_logit_sd <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_PRIOR_SIGMA_LOGIT_SD"]])) inputs[["APMS_PRIOR_SIGMA_LOGIT_SD"]] else ("-1")))   ## > 0 = that SD for BOTH half-normal priors on sigma_logit_A and sigma_logit_B (the between-group SDs of logit Pr(A) and logit Pr(B | no A)); unset = the builder's own (priors sheet rows 5 and 7: 0.75 for A, 1.0 for B)
 if (prior_sigma_logit_sd > 0) iter_tag <- paste0(iter_tag, "_sigma_logit_sd_", prior_sigma_logit_sd)
-prior_sigma_logit_A_sd_given <- as.numeric(Sys.getenv("APMS_PRIOR_SIGMA_LOGIT_A_SD", unset = "-1"))   ## > 0 = that SD for the half-normal prior on sigma_logit_A alone (sigma_logit_B keeps its own)
+prior_sigma_logit_A_sd_given <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_PRIOR_SIGMA_LOGIT_A_SD"]])) inputs[["APMS_PRIOR_SIGMA_LOGIT_A_SD"]] else ("-1")))   ## > 0 = that SD for the half-normal prior on sigma_logit_A alone (sigma_logit_B keeps its own)
 if (prior_sigma_logit_A_sd_given > 0) iter_tag <- paste0(iter_tag, "_sigmaA_", prior_sigma_logit_A_sd_given)
-prior_dirichlet_alpha_all <- as.numeric(Sys.getenv("APMS_PRIOR_DIRICHLET_ALPHA", unset = "1"))   ## alpha of the induced-Dirichlet prior on every class's ordinal cut-points (every category); 1 = the builder's own (flat)
+prior_dirichlet_alpha_all <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_PRIOR_DIRICHLET_ALPHA"]])) inputs[["APMS_PRIOR_DIRICHLET_ALPHA"]] else ("1")))   ## alpha of the induced-Dirichlet prior on every class's ordinal cut-points (every category); 1 = the builder's own (flat)
 if (prior_dirichlet_alpha_all != 1) iter_tag <- paste0(iter_tag, "_dirichlet_alpha_", prior_dirichlet_alpha_all)
-prior_dirichlet_alpha_tests <- as.numeric(strsplit(gsub(pattern = "[^1-4]", replacement = "", x = Sys.getenv("APMS_PRIOR_DIRICHLET_TESTS", unset = "1234")), "")[[1]])   ## the digits of the tests, e.g. 34   ## the ordinal tests (1 ADOS-4, 2 SCID-II, 3 AQ-20, 4 BPD screen) that get that alpha; the others keep the builder's own (flat)
+prior_dirichlet_alpha_tests <- as.numeric(strsplit(gsub(pattern = "[^1-4]", replacement = "", x = (if (exists("inputs") && !is.null(inputs[["APMS_PRIOR_DIRICHLET_TESTS"]])) inputs[["APMS_PRIOR_DIRICHLET_TESTS"]] else ("1234"))), "")[[1]])   ## the digits of the tests, e.g. 34   ## the ordinal tests (1 ADOS-4, 2 SCID-II, 3 AQ-20, 4 BPD screen) that get that alpha; the others keep the builder's own (flat)
 if (length(prior_dirichlet_alpha_tests) < 4) iter_tag <- paste0(iter_tag, "_t", paste(prior_dirichlet_alpha_tests, collapse = ""))   ## e.g. _t34 (short: the names are near the 255 limit)
-weak_prev_cov_sd_clinical <- as.numeric(Sys.getenv("APMS_WEAK_PREV_COV_SD_CLINICAL", unset = "0"))   ## 1 = a weak set takes the clinical sets' prevalence covariate SDs (builder lines 155-172: 0.50, covariates 2 and 3 0.25), its means stay 0
+weak_prev_cov_sd_clinical <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_WEAK_PREV_COV_SD_CLINICAL"]])) inputs[["APMS_WEAK_PREV_COV_SD_CLINICAL"]] else ("0")))   ## 1 = a weak set takes the clinical sets' prevalence covariate SDs (builder lines 155-172: 0.50, covariates 2 and 3 0.25), its means stay 0
 if (weak_prev_cov_sd_clinical == 1) iter_tag <- paste0(iter_tag, "_prevSDclin")
-prev_A_age_sd <- as.numeric(Sys.getenv("APMS_PREV_A_AGE_SD", unset = "-1"))   ## unset = the builder's own, from the priors sheet; > 0 = the age covariate (prevalence covariate 2, age_decades_centred) on logit Pr(autism) gets normal(0, this SD): the coefficient is the association (not the effect) of age with the true prevalence of autism, and in one survey such an association could only come from cohort differences in true prevalence (none known) or earlier deaths of autistic adults (small, negative), so it is near 0; the age covariate of BPD and every test-accuracy covariate keep the builder's own; -1 = the builder's own
+prev_A_age_sd <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_PREV_A_AGE_SD"]])) inputs[["APMS_PREV_A_AGE_SD"]] else ("-1")))   ## unset = the builder's own, from the priors sheet; > 0 = the age covariate (prevalence covariate 2, age_decades_centred) on logit Pr(autism) gets normal(0, this SD): the coefficient is the association (not the effect) of age with the true prevalence of autism, and in one survey such an association could only come from cohort differences in true prevalence (none known) or earlier deaths of autistic adults (small, negative), so it is near 0; the age covariate of BPD and every test-accuracy covariate keep the builder's own; -1 = the builder's own
 if (prev_A_age_sd > 0) iter_tag <- paste0(iter_tag, "_ageA", prev_A_age_sd)
-prev_sex_sd <- as.numeric(Sys.getenv("APMS_PREV_SEX_SD", unset = "-1"))   ## > 0 = sex (prevalence covariate 1, sex_female) on logit Pr(autism) AND logit Pr(BPD | no autism) gets normal(0, this SD), a sensitivity analysis of the sex effect on true prevalence (unset = the prior set's own, N(0, 0.5))
+prev_sex_sd <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_PREV_SEX_SD"]])) inputs[["APMS_PREV_SEX_SD"]] else ("-1")))   ## > 0 = sex (prevalence covariate 1, sex_female) on logit Pr(autism) AND logit Pr(BPD | no autism) gets normal(0, this SD), a sensitivity analysis of the sex effect on true prevalence (unset = the prior set's own, N(0, 0.5))
 if (prev_sex_sd > 0) iter_tag <- paste0(iter_tag, "_sexSD", prev_sex_sd)
-se_sp_prior_sd_multiplier <- as.numeric(Sys.getenv("APMS_SE_SP_PRIOR_SD_MULTIPLIER", unset = "1"))   ## a sensitivity analysis of the accuracy priors: every marginal Se / Sp prior (each test at its three prior cut-offs) keeps its median and has its probit SD multiplied by this, e.g. 2 (the same clinical knowledge held with half the confidence) or 1.5; the gap, prevalence and covariate priors stay as they are (unset = 1, the prior set's own)
+se_sp_prior_sd_multiplier <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_SE_SP_PRIOR_SD_MULTIPLIER"]])) inputs[["APMS_SE_SP_PRIOR_SD_MULTIPLIER"]] else ("1")))   ## a sensitivity analysis of the accuracy priors: every marginal Se / Sp prior (each test at its three prior cut-offs) keeps its median and has its probit SD multiplied by this, e.g. 2 (the same clinical knowledge held with half the confidence) or 1.5; the gap, prevalence and covariate priors stay as they are (unset = 1, the prior set's own)
 if (se_sp_prior_sd_multiplier != 1) iter_tag <- paste0(iter_tag, "_SDx", se_sp_prior_sd_multiplier)   ## (short: the names are near the 255 limit)
-gap_prior_sd_multiplier <- as.numeric(Sys.getenv("APMS_GAP_PRIOR_SD_MULTIPLIER", unset = "1"))   ## a sensitivity analysis of the gap priors: every gap prior (the probit gap between the Se / Sp in the class with the other condition and the marginal Se / Sp) keeps its mean and has its SD multiplied by this, e.g. 2, so that those Se / Sp can move further either way (unset = 1, the prior set's own)
+gap_prior_sd_multiplier <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_GAP_PRIOR_SD_MULTIPLIER"]])) inputs[["APMS_GAP_PRIOR_SD_MULTIPLIER"]] else ("1")))   ## a sensitivity analysis of the gap priors: every gap prior (the probit gap between the Se / Sp in the class with the other condition and the marginal Se / Sp) keeps its mean and has its SD multiplied by this, e.g. 2, so that those Se / Sp can move further either way (unset = 1, the prior set's own)
 if (gap_prior_sd_multiplier != 1) iter_tag <- paste0(iter_tag, "_GSDx", gap_prior_sd_multiplier)
-sp_gap_mean_multiplier <- as.numeric(Sys.getenv("APMS_SP_GAP_MEAN_MULTIPLIER", unset = "1"))   ## the Sp gap means (how far the other condition lowers each test's Sp) multiplied by this, e.g. 0.5: less cross-condition overlap, the higher-Sp direction (unset = 1)
-se_gap_mean_multiplier <- as.numeric(Sys.getenv("APMS_SE_GAP_MEAN_MULTIPLIER", unset = "1"))   ## the Se gap means multiplied by this (unset = 1)
+sp_gap_mean_multiplier <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_SP_GAP_MEAN_MULTIPLIER"]])) inputs[["APMS_SP_GAP_MEAN_MULTIPLIER"]] else ("1")))   ## the Sp gap means (how far the other condition lowers each test's Sp) multiplied by this, e.g. 0.5: less cross-condition overlap, the higher-Sp direction (unset = 1)
+se_gap_mean_multiplier <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_SE_GAP_MEAN_MULTIPLIER"]])) inputs[["APMS_SE_GAP_MEAN_MULTIPLIER"]] else ("1")))   ## the Se gap means multiplied by this (unset = 1)
 if (sp_gap_mean_multiplier != 1) iter_tag <- paste0(iter_tag, "_SpGMx", sp_gap_mean_multiplier)
 if (se_gap_mean_multiplier != 1) iter_tag <- paste0(iter_tag, "_SeGMx", se_gap_mean_multiplier)
-prior_Q_stated_95_pct <- as.numeric(strsplit(Sys.getenv("APMS_PRIOR_Q_95", unset = ""), ",")[[1]])   ## stated 95% interval of Pr(A | B) in percent (use_pop_prev_prior = 3), e.g. "4,25" (unset = the prior set's own)
+prior_Q_stated_95_pct <- as.numeric(strsplit((if (exists("inputs") && !is.null(inputs[["APMS_PRIOR_Q_95"]])) inputs[["APMS_PRIOR_Q_95"]] else ("")), ",")[[1]])   ## stated 95% interval of Pr(A | B) in percent (use_pop_prev_prior = 3), e.g. "4,25" (unset = the prior set's own)
 if (length(prior_Q_stated_95_pct) == 2) iter_tag <- paste0(iter_tag, "_Q_prior_", prior_Q_stated_95_pct[1], "_", prior_Q_stated_95_pct[2])
-prior_A_stated_95_pct <- as.numeric(strsplit(Sys.getenv("APMS_PRIOR_A_95", unset = ""), "[,:]")[[1]])   ## stated 95% interval of Pr(autism) in percent, the direct prior (use_pop_prev_prior = 3), e.g. "2:10" (colons, as sbatch --export splits on commas): normal on logit Pr(autism) with that 2.5% and 97.5% quantile (unset = the prior set's own)
+prior_A_stated_95_pct <- as.numeric(strsplit((if (exists("inputs") && !is.null(inputs[["APMS_PRIOR_A_95"]])) inputs[["APMS_PRIOR_A_95"]] else ("")), "[,:]")[[1]])   ## stated 95% interval of Pr(autism) in percent, the direct prior (use_pop_prev_prior = 3), e.g. "2:10" (colons, as sbatch --export splits on commas): normal on logit Pr(autism) with that 2.5% and 97.5% quantile (unset = the prior set's own)
 if ((length(prior_A_stated_95_pct) == 2) && (prior_A_stated_95_pct[1] < 1.5)) stop("APMS_PRIOR_A_95: the lower end of the Pr(autism) prior is never below 1.5%")
 if (length(prior_A_stated_95_pct) == 2) iter_tag <- paste0(iter_tag, "_PrA_", prior_A_stated_95_pct[1], "_", prior_A_stated_95_pct[2])
 ## stated 95% interval of Pr(BPD | no autism) in percent (use_pop_prev_prior >= 2), for the fit whose sampler tag (in iter_tag, line
@@ -227,21 +332,21 @@ if (file.exists(file_of_the_stated_B_priors)) {
 }
 if (length(prior_B_stated_95_pct) == 2) iter_tag <- paste0(iter_tag, "_PrB_", prior_B_stated_95_pct[1], "_", prior_B_stated_95_pct[2])
 iter_tag <- paste0(iter_tag, if (((prior_only == 1) && (weak_prev_cov_sd_clinical == 1)) || (length(prior_A_stated_95_pct) == 2)) "_PrBnotA" else "_prior_on_B_given_not_A", "_PrAgivenB")   ## (the short form too when the Pr(autism) prior is stated, whose names are over 255 otherwise)   ## _PrAgivenB: the third prevalence prior is on Pr(autism | BPD) (use_pop_prev_prior = 3)   ## (short form only for the prior-only weak runs, whose names are over 255 otherwise) the builder now puts the second prevalence prior on Pr(BPD | no autism) (use_pop_prev_prior = 2)
-prior_SCID_Sp_ge5_probit <- as.numeric(strsplit(Sys.getenv("APMS_SCID_SP_GE5_PROBIT", unset = ""), ",")[[1]])   ## probit mean, sd of the SCID-II Sp at score >= 5 in the class without either condition, e.g. "2.95,0.25" (unset = the prior set's own)
+prior_SCID_Sp_ge5_probit <- as.numeric(strsplit((if (exists("inputs") && !is.null(inputs[["APMS_SCID_SP_GE5_PROBIT"]])) inputs[["APMS_SCID_SP_GE5_PROBIT"]] else ("")), ",")[[1]])   ## probit mean, sd of the SCID-II Sp at score >= 5 in the class without either condition, e.g. "2.95,0.25" (unset = the prior set's own)
 if (length(prior_SCID_Sp_ge5_probit) == 2) iter_tag <- paste0(iter_tag, "_SCID_Sp_ge5_probit_", prior_SCID_Sp_ge5_probit[1], "_", prior_SCID_Sp_ge5_probit[2])
 ## the Se / Sp priors are ALWAYS on the MARGINAL Se / Sp (Jensen-adjusted), plus a prior on the probit gap with / without the other
 ## condition, for the weak and the clinical sets alike: the only other option is use_Se_Sp_prior = 0, the induced Dirichlet alone
-if (Sys.getenv("APMS_SE_SP_ON_MARGINAL", unset = "1") != "1") stop("APMS_SE_SP_ON_MARGINAL: the Se / Sp priors are always on the marginal Se / Sp")
+if ((if (exists("inputs") && !is.null(inputs[["APMS_SE_SP_ON_MARGINAL"]])) inputs[["APMS_SE_SP_ON_MARGINAL"]] else ("1")) != "1") stop("APMS_SE_SP_ON_MARGINAL: the Se / Sp priors are always on the marginal Se / Sp")
 Se_Sp_prior_on_marginal <- 1
 iter_tag <- paste0(iter_tag, "_Se_Sp_on_marginal")
 iter_tag <- paste0(iter_tag, "_acc_step_4")   ## the fourth step of small changes to the accuracy priors (higher ADOS-4 and SCID-II Sp; the third step lowered Se: SCID-II >= 5, BPD screen >= 7, ADOS-4 >= 7, AQ-20 >= 13), so the fits of the earlier steps are kept
-full_ASPD_strata <- as.numeric(Sys.getenv("APMS_FULL_ASPD_STRATA", unset = "0"))   ## 1 = twelve phase-one groups that follow the APMS phase-two selection cells (read by fn_build_locked_APMS_4_prior_set)
+full_ASPD_strata <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_FULL_ASPD_STRATA"]])) inputs[["APMS_FULL_ASPD_STRATA"]] else ("0")))   ## 1 = twelve phase-one groups that follow the APMS phase-two selection cells (read by fn_build_locked_APMS_4_prior_set)
 if (full_ASPD_strata == 1) iter_tag <- paste0(iter_tag, "_ASPD_cells")
-consent_on_prevalence <- as.numeric(Sys.getenv("APMS_CONSENT_ON_PREVALENCE", unset = "0"))   ## 1 = consent to recontact on prevalence and on the accuracy of all four tests (read by fn_build_locked_APMS_4_prior_set)
+consent_on_prevalence <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_CONSENT_ON_PREVALENCE"]])) inputs[["APMS_CONSENT_ON_PREVALENCE"]] else ("0")))   ## 1 = consent to recontact on prevalence and on the accuracy of all four tests (read by fn_build_locked_APMS_4_prior_set)
 if (consent_on_prevalence == 1) iter_tag <- paste0(iter_tag, "_consent")
-screen_prior_at_4 <- as.numeric(Sys.getenv("APMS_SCREEN_PRIOR_AT_4", unset = "0"))   ## 1 = the BPD screen's two prior cutoffs are >= 4 (the APMS phase-two screening cutoff) and >= 7, instead of >= 5 and >= 7
+screen_prior_at_4 <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_SCREEN_PRIOR_AT_4"]])) inputs[["APMS_SCREEN_PRIOR_AT_4"]] else ("0")))   ## 1 = the BPD screen's two prior cutoffs are >= 4 (the APMS phase-two screening cutoff) and >= 7, instead of >= 5 and >= 7
 if (screen_prior_at_4 == 1) iter_tag <- paste0(iter_tag, "_screen_prior_at_4_and_7")
-marginal_priors_modern <- as.numeric(Sys.getenv("APMS_MARGINAL_PRIORS_MODERN", unset = "0"))   ## 1 = the marginal Se / Sp priors of the table below (modern ASD), with AQ-20 cutoffs >= 5, >= 10 and BPD-screen cutoffs >= 4, >= 7
+marginal_priors_modern <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_MARGINAL_PRIORS_MODERN"]])) inputs[["APMS_MARGINAL_PRIORS_MODERN"]] else ("0")))   ## 1 = the marginal Se / Sp priors of the table below (modern ASD), with AQ-20 cutoffs >= 5, >= 10 and BPD-screen cutoffs >= 4, >= 7
 if (marginal_priors_modern == 1) iter_tag <- paste0(iter_tag, "_marginal_priors_modern")
 clinical_gap_prior_only <- (prior_only == 1L) && (Se_Sp_prior_on_marginal == 1L) &&
         grepl(pattern = "_clin_", x = config_name)
@@ -288,7 +393,7 @@ priors_old2007 <- rbind(priors_old2007, third_cutoff_rows_old2007)
 ##      Se no higher than the rate over the median prevalence (autism 4.4%, BPD 1.8%), and the median pair giving the middle of the
 ##      band (population_rate_coherent_Se_Sp_priors_modern_definition.md); every test, all three prior cutoffs.
 ##
-population_rate_priors <- as.numeric(Sys.getenv("APMS_POPULATION_RATE_PRIORS", unset = "0"))   ## 1 = the rows below replace the modern Se rows of every test (Sp unchanged)
+population_rate_priors <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_POPULATION_RATE_PRIORS"]])) inputs[["APMS_POPULATION_RATE_PRIORS"]] else ("0")))   ## 1 = the rows below replace the modern Se rows of every test (Sp unchanged)
 if (population_rate_priors == 1) {
         if (grepl(pattern = "old2007", x = config_name)) stop("APMS_POPULATION_RATE_PRIORS is for the modern definition of autism only")
         iter_tag <- paste0(iter_tag, "_PopSe")   ## (short: the names are near the 255 limit)
@@ -318,7 +423,7 @@ if (population_rate_priors == 1) {
 ##      non-referred adults (Ashwood et al.; Brugha et al.). Every Sp, every BPD-test prior, the prevalence, gap, kappa and LKJ
 ##      priors are unchanged.
 ##
-community_autism_se_priors <- as.numeric(Sys.getenv("APMS_COMMUNITY_AUTISM_SE_PRIORS", unset = "0"))   ## 1 = the rows below replace the ADOS-4 and AQ-20 Se rows
+community_autism_se_priors <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_COMMUNITY_AUTISM_SE_PRIORS"]])) inputs[["APMS_COMMUNITY_AUTISM_SE_PRIORS"]] else ("0")))   ## 1 = the rows below replace the ADOS-4 and AQ-20 Se rows
 if (community_autism_se_priors == 1) {
         if (grepl(pattern = "old2007", x = config_name)) stop("APMS_COMMUNITY_AUTISM_SE_PRIORS is for the modern definition of autism only")
         if (population_rate_priors == 1) stop("APMS_COMMUNITY_AUTISM_SE_PRIORS and APMS_POPULATION_RATE_PRIORS cannot both be set")
@@ -356,8 +461,8 @@ priors_marginal <- if (grepl(pattern = "old2007", x = config_name)) priors_old20
 ##      clinical modern and clinical old-2007: the clinical centres, SD 0.50.
 ##
 if (weak_prev_cov_sd_clinical == 1) iter_tag <- paste0(iter_tag, "_weakSP")
-weak_gap_sd <- as.numeric(Sys.getenv("APMS_WEAK_GAP_SD", unset = as.character(sqrt(2))))   ## the SD of every weak-set gap prior (unset = sqrt(2))
-if (nzchar(Sys.getenv("APMS_WEAK_GAP_SD"))) iter_tag <- paste0(iter_tag, "_weak_gap_sd_", Sys.getenv("APMS_WEAK_GAP_SD"))
+weak_gap_sd <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_WEAK_GAP_SD"]])) inputs[["APMS_WEAK_GAP_SD"]] else (as.character(sqrt(2)))))   ## the SD of every weak-set gap prior (unset = sqrt(2))
+if ((((if (exists("inputs") && !is.null(inputs[["APMS_WEAK_GAP_SD"]])) inputs[["APMS_WEAK_GAP_SD"]] else (""))) != "")) iter_tag <- paste0(iter_tag, "_weak_gap_sd_", (if (exists("inputs") && !is.null(inputs[["APMS_WEAK_GAP_SD"]])) inputs[["APMS_WEAK_GAP_SD"]] else ("")))
 priors_gap <- data.frame(test = priors_modern$test[1:16], cut = priors_modern$cut[1:16], score = priors_modern$score[1:16], acc = priors_modern$acc[1:16],
                          gap_mean_weak = c(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
                          gap_sd_weak = c(weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd),
@@ -375,7 +480,7 @@ for (r in 17:nrow(priors_modern)) {
 ##
 ## ---- the threads of this fit: the 180 threads shared by the fits run at once
 ##
-max_threads_of_this_fit <- min(as.numeric(Sys.getenv("SLURM_CPUS_PER_TASK", unset = "64")), n_chains_sampling)   ## (never more threads than the fit's sampling chains, burn-in included: a 4-chain simulation fit uses 4 threads)   ## at most the job's own CPUs (64 = one ALICE devel node, 64 sampling chains x 1 thread; 32 for 32 chains x 1 thread)
+max_threads_of_this_fit <- min(as.numeric((if (exists("inputs") && !is.null(inputs[["SLURM_CPUS_PER_TASK"]])) inputs[["SLURM_CPUS_PER_TASK"]] else ("64"))), n_chains_sampling)   ## (never more threads than the fit's sampling chains, burn-in included: a 4-chain simulation fit uses 4 threads)   ## at most the job's own CPUs (64 = one ALICE devel node, 64 sampling chains x 1 thread; 32 for 32 chains x 1 thread)
 
 if (!(corr_mode %in% c("SW06_corr", "free_corr"))) stop("corr_mode must be SW06_corr or free_corr")
 if (n_chains_burnin > 4) stop("n_chains_burnin must be 4 or fewer")
@@ -401,12 +506,12 @@ fn_name_beside_the_fit <- function(path_of_the_fit, suffix) {
 ##      estimated in the pre-burnin, for the check of the test reordering (R_prove_the_marginal_LOO_of_BayesMVP_matches_Stan.R
 ##      checks the other built-in models): its fit, its draws and its whole Stan data go to that check's folder, under a name with
 ##      the order, even for a simulated dataset; unset = the order estimated in the pre-burnin
-test_order_given <- Sys.getenv("APMS_TEST_ORDER", unset = "")
+test_order_given <- (if (exists("inputs") && !is.null(inputs[["APMS_TEST_ORDER"]])) inputs[["APMS_TEST_ORDER"]] else (""))
 if (test_order_given != "") {
         iter_tag <- paste0(iter_tag, "_order_", gsub(",", "", test_order_given))
         output_dir <- file.path(script_dir_use, "check_of_the_test_reordering_of_every_BayesMVP_probit_model")
 }
-sink(file = if (Sys.getenv("APMS_MARGINAL_LOO_OF_THE_FIT", unset = "") != "") fn_name_beside_the_fit(Sys.getenv("APMS_MARGINAL_LOO_OF_THE_FIT"), "_marginal_loo_progress.log") else file.path(output_dir, paste0("BayesMVP_fit_", fit_number, "_N", if (is.null(N_use)) 7403 else N_use, iter_tag, "_progress.log")), split = TRUE)
+sink(file = if ((if (exists("inputs") && !is.null(inputs[["APMS_MARGINAL_LOO_OF_THE_FIT"]])) inputs[["APMS_MARGINAL_LOO_OF_THE_FIT"]] else ("")) != "") fn_name_beside_the_fit((if (exists("inputs") && !is.null(inputs[["APMS_MARGINAL_LOO_OF_THE_FIT"]])) inputs[["APMS_MARGINAL_LOO_OF_THE_FIT"]] else ("")), "_marginal_loo_progress.log") else file.path(output_dir, paste0("BayesMVP_fit_", fit_number, "_N", if (is.null(N_use)) 7403 else N_use, iter_tag, "_progress.log")), split = TRUE)
 ##
 stan_data <- fn_build_locked_APMS_4_prior_set( prior_set_name = config_name,
                                                free_corr = free_corr_flag,
@@ -420,10 +525,10 @@ stan_data$prior_LKJ <- matrix(prior_LKJ_per_class, ncol = 1)
 ## ---- the priors of the pooled correlations (APMS_POOL_CORR = 1: each class's matrix = (1 - lambda_c) shared + lambda_c departure_c),
 ##      the locked set's unless given: APMS_PRIOR_LKJ_GLOBAL (the LKJ eta of the shared matrix), APMS_PRIOR_LKJ_DEPARTURE (of each
 ##      class's departure), APMS_PRIOR_LAMBDA_SHAPES (a:b of the Beta(a, b) on each class's weight on its own departure)
-if (Sys.getenv("APMS_PRIOR_LKJ_GLOBAL", unset = "") != "") stan_data$prior_LKJ_global <- as.numeric(Sys.getenv("APMS_PRIOR_LKJ_GLOBAL"))
-if (Sys.getenv("APMS_PRIOR_LKJ_DEPARTURE", unset = "") != "") stan_data$prior_LKJ_departure <- as.numeric(Sys.getenv("APMS_PRIOR_LKJ_DEPARTURE"))
-if (Sys.getenv("APMS_PRIOR_LAMBDA_SHAPES", unset = "") != "") {
-        lambda_shapes_given <- as.numeric(strsplit(Sys.getenv("APMS_PRIOR_LAMBDA_SHAPES"), ":")[[1]])
+if ((if (exists("inputs") && !is.null(inputs[["APMS_PRIOR_LKJ_GLOBAL"]])) inputs[["APMS_PRIOR_LKJ_GLOBAL"]] else ("")) != "") stan_data$prior_LKJ_global <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_PRIOR_LKJ_GLOBAL"]])) inputs[["APMS_PRIOR_LKJ_GLOBAL"]] else ("")))
+if ((if (exists("inputs") && !is.null(inputs[["APMS_PRIOR_LKJ_DEPARTURE"]])) inputs[["APMS_PRIOR_LKJ_DEPARTURE"]] else ("")) != "") stan_data$prior_LKJ_departure <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_PRIOR_LKJ_DEPARTURE"]])) inputs[["APMS_PRIOR_LKJ_DEPARTURE"]] else ("")))
+if ((if (exists("inputs") && !is.null(inputs[["APMS_PRIOR_LAMBDA_SHAPES"]])) inputs[["APMS_PRIOR_LAMBDA_SHAPES"]] else ("")) != "") {
+        lambda_shapes_given <- as.numeric(strsplit((if (exists("inputs") && !is.null(inputs[["APMS_PRIOR_LAMBDA_SHAPES"]])) inputs[["APMS_PRIOR_LAMBDA_SHAPES"]] else ("")), ":")[[1]])
         if ((length(lambda_shapes_given) != 2) || any(!(lambda_shapes_given > 0))) stop("APMS_PRIOR_LAMBDA_SHAPES must be a:b, both above 0")
         stan_data$prior_lambda_shape_a <- lambda_shapes_given[1]
         stan_data$prior_lambda_shape_b <- lambda_shapes_given[2]
@@ -573,7 +678,7 @@ if (clinical_gap_prior_only) {
 ##      overlap, with the cut-points ordered, pull >= 4 up and >= 10 down; the middle one overlaps both the most). The two classes
 ##      with autism (10 and 11, whose Se the marginal Se is) take the prior cut-offs 4 and 10; the Se prior and its gap prior at
 ##      >= 10 move to the second slot. Every Sp prior and every other test unchanged.
-ados_se_prior_at_4_and_10 <- as.numeric(Sys.getenv("APMS_ADOS_SE_PRIOR_AT_4_AND_10", unset = "0"))
+ados_se_prior_at_4_and_10 <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_ADOS_SE_PRIOR_AT_4_AND_10"]])) inputs[["APMS_ADOS_SE_PRIOR_AT_4_AND_10"]] else ("0")))
 if (ados_se_prior_at_4_and_10 == 1) {
         if (stan_data$test_condition[1] != 1) stop("APMS_ADOS_SE_PRIOR_AT_4_AND_10: test 1 is not ADOS-4 (an autism test)")
         if (!all(stan_data$chosen_cutoffs[2, 1, ] == c(4, 7, 10))) stop("APMS_ADOS_SE_PRIOR_AT_4_AND_10: the ADOS-4 prior cut-offs are not 4, 7, 10")
@@ -589,7 +694,7 @@ if (ados_se_prior_at_4_and_10 == 1) {
 }
 ## ---- APMS_BPD_SCREEN_SE_PRIOR_AT_2_AND_7 = 1: likewise the BPD screen Se prior only at >= 2 and >= 7, none at >= 4; the two
 ##      classes with BPD (01 and 11) take the prior cut-offs 2 and 7, the Se prior and its gap prior at >= 7 move to the second slot
-bpd_screen_se_prior_at_2_and_7 <- as.numeric(Sys.getenv("APMS_BPD_SCREEN_SE_PRIOR_AT_2_AND_7", unset = "0"))
+bpd_screen_se_prior_at_2_and_7 <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_BPD_SCREEN_SE_PRIOR_AT_2_AND_7"]])) inputs[["APMS_BPD_SCREEN_SE_PRIOR_AT_2_AND_7"]] else ("0")))
 if (bpd_screen_se_prior_at_2_and_7 == 1) {
         if (stan_data$test_condition[4] != 2) stop("APMS_BPD_SCREEN_SE_PRIOR_AT_2_AND_7: test 4 is not the BPD screen (a BPD test)")
         if (!all(stan_data$chosen_cutoffs[3, 4, ] == c(2, 4, 7))) stop("APMS_BPD_SCREEN_SE_PRIOR_AT_2_AND_7: the BPD screen prior cut-offs are not 2, 4, 7")
@@ -607,9 +712,9 @@ if (bpd_screen_se_prior_at_2_and_7 == 1) {
 ##      chosen cut-offs, with AR(1) correlation rho^|i - j| between cut-offs i and j (BayesMVP's prior_Se_Sp_cutoff_correlation
 ##      [ordinal test, Se / Sp]), for Se and Sp alike; APMS_SE_SP_PRIOR_CUTOFF_CORRELATION_TESTS (e.g. "1,4"; unset = every
 ##      ordinal test) the tests it is on, 0 on the others
-rho_of_the_cutoffs <- as.numeric(Sys.getenv("APMS_SE_SP_PRIOR_CUTOFF_CORRELATION", unset = "0"))
+rho_of_the_cutoffs <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_SE_SP_PRIOR_CUTOFF_CORRELATION"]])) inputs[["APMS_SE_SP_PRIOR_CUTOFF_CORRELATION"]] else ("0")))
 if (rho_of_the_cutoffs != 0) {
-        tests_with_the_correlation <- if (Sys.getenv("APMS_SE_SP_PRIOR_CUTOFF_CORRELATION_TESTS", unset = "") == "") seq_len(stan_data$n_ordinal_tests) else as.integer(strsplit(Sys.getenv("APMS_SE_SP_PRIOR_CUTOFF_CORRELATION_TESTS"), ",")[[1]])
+        tests_with_the_correlation <- if ((if (exists("inputs") && !is.null(inputs[["APMS_SE_SP_PRIOR_CUTOFF_CORRELATION_TESTS"]])) inputs[["APMS_SE_SP_PRIOR_CUTOFF_CORRELATION_TESTS"]] else ("")) == "") seq_len(stan_data$n_ordinal_tests) else as.integer(strsplit((if (exists("inputs") && !is.null(inputs[["APMS_SE_SP_PRIOR_CUTOFF_CORRELATION_TESTS"]])) inputs[["APMS_SE_SP_PRIOR_CUTOFF_CORRELATION_TESTS"]] else ("")), ",")[[1]])
         stan_data$prior_Se_Sp_cutoff_correlation <- matrix(0.0, nrow = stan_data$n_ordinal_tests, ncol = 2)
         stan_data$prior_Se_Sp_cutoff_correlation[tests_with_the_correlation, ] <- rho_of_the_cutoffs
         iter_tag <- paste0(iter_tag, "_rho", rho_of_the_cutoffs, if (length(tests_with_the_correlation) < stan_data$n_ordinal_tests) paste0("_tests", paste(tests_with_the_correlation, collapse = "")) else "")
@@ -618,7 +723,7 @@ if (rho_of_the_cutoffs != 0) {
 }
 ## ---- APMS_BPD_SCREEN_SE_PRIOR_AT_2_AND_4 = 1: the other choice, the BPD screen Se prior only at >= 2 and >= 4, none at >= 7; the
 ##      two classes with BPD take the prior cut-offs 2 and 4 (their Se priors and gap priors already in the first two slots)
-bpd_screen_se_prior_at_2_and_4 <- as.numeric(Sys.getenv("APMS_BPD_SCREEN_SE_PRIOR_AT_2_AND_4", unset = "0"))
+bpd_screen_se_prior_at_2_and_4 <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_BPD_SCREEN_SE_PRIOR_AT_2_AND_4"]])) inputs[["APMS_BPD_SCREEN_SE_PRIOR_AT_2_AND_4"]] else ("0")))
 if (bpd_screen_se_prior_at_2_and_4 == 1) {
         if (bpd_screen_se_prior_at_2_and_7 == 1) stop("APMS_BPD_SCREEN_SE_PRIOR_AT_2_AND_4 and APMS_BPD_SCREEN_SE_PRIOR_AT_2_AND_7 are two choices, never both")
         if (stan_data$test_condition[4] != 2) stop("APMS_BPD_SCREEN_SE_PRIOR_AT_2_AND_4: test 4 is not the BPD screen (a BPD test)")
@@ -646,10 +751,10 @@ if (bpd_screen_se_prior_at_2_and_4 == 1) {
 ##      X_prevalence: IQ & qualifications 3, 4, 15 to 20; socioeconomic 21 to 36
 ##      X:            IQ & qualifications 4, 5, 16 to 21; socioeconomic 22 to 37
 ## APMS_SAVE_LOG_LIK = 1: the log-likelihood of every person at every draw is kept and PSIS-LOO is worked out after the fit
-save_log_lik <- as.numeric(Sys.getenv("APMS_SAVE_LOG_LIK", unset = "0"))
+save_log_lik <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_SAVE_LOG_LIK"]])) inputs[["APMS_SAVE_LOG_LIK"]] else ("0")))
 if (save_log_lik == 1) iter_tag <- paste0(iter_tag, "_with_loo")
-prevalence_covariates <- as.numeric(Sys.getenv("APMS_PREVALENCE_COVARIATES", unset = "0"))
-accuracy_covariates <- as.numeric(Sys.getenv("APMS_ACCURACY_COVARIATES", unset = "0"))
+prevalence_covariates <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_PREVALENCE_COVARIATES"]])) inputs[["APMS_PREVALENCE_COVARIATES"]] else ("0")))
+accuracy_covariates <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_ACCURACY_COVARIATES"]])) inputs[["APMS_ACCURACY_COVARIATES"]] else ("0")))
 ## (short tags: the output file name must stay under 255 characters)
 names_of_the_covariate_steps <- c("core", "IQ_qual", "IQ_qual_socio", "none")
 if (prevalence_covariates >= 1) {
@@ -670,7 +775,7 @@ if (prevalence_covariates >= 1) {
 ## normal(0, 1.5) on logit Pr(autism) and logit Pr(BPD) (the weak prevalence prior SD of this file, line 688). The group random
 ## effects (sigma_logit_A, sigma_logit_B) then hold only the departures of the groups from their own baseline, not the
 ## general-population vs high-ASPD gap.
-pop1_own_intercept <- as.numeric(Sys.getenv("APMS_POP1_OWN_INTERCEPT", unset = "0"))
+pop1_own_intercept <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_POP1_OWN_INTERCEPT"]])) inputs[["APMS_POP1_OWN_INTERCEPT"]] else ("0")))
 if (pop1_own_intercept == 1) {
         iter_tag <- paste0(iter_tag, "_pop1own")
         names_of_the_prevalence_columns <- colnames(stan_data$X_prevalence)
@@ -710,7 +815,7 @@ if (accuracy_covariates >= 1) {
 ##      APMS_PREVALENCE_COVARIATES = 4 gives the first perfect-reference fits: no prevalence covariates (consent to recontact kept
 ##      as part of the design) and normal(0, 1.5) on logit Pr(autism), logit Pr(BPD | no autism) and logit Pr(autism | BPD).
 ##
-perfect_references <- as.numeric(Sys.getenv("APMS_PERFECT_REFERENCES", unset = "0"))
+perfect_references <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_PERFECT_REFERENCES"]])) inputs[["APMS_PERFECT_REFERENCES"]] else ("0")))
 ordinal_tests_of_the_fit <- 1:4   ## the test (1 ADOS-4, 2 SCID-II, 3 AQ-20, 4 BPD screen) of each ordinal slot of the fit
 if (perfect_references > 0) {
         ordinal_tests_of_the_fit <- 3:4
@@ -762,7 +867,7 @@ if (perfect_references > 0) {
 ##      the prior set (the references do not define the conditions); every Se / Sp prior array keeps the ordinal tests, the
 ##      AQ-20 and the BPD screen.
 ##
-binary_references <- as.numeric(Sys.getenv("APMS_BINARY_REFERENCES", unset = "0"))
+binary_references <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_BINARY_REFERENCES"]])) inputs[["APMS_BINARY_REFERENCES"]] else ("0")))
 if ((binary_references > 0) && (perfect_references > 0)) stop("APMS_BINARY_REFERENCES and APMS_PERFECT_REFERENCES are two different models: set one")
 if (binary_references > 0) {
         ordinal_tests_of_the_fit <- 3:4
@@ -820,7 +925,7 @@ if (binary_references > 0) {
 ##      correlation fixed at 0 (conditional independence given the class) in every class: a QC of whether the conditional
 ##      dependence part is what moves Pr(autism). Everything else (priors, covariates, cut-points, pooling) unchanged.
 ##
-conditional_independence <- as.numeric(Sys.getenv("APMS_CONDITIONAL_INDEPENDENCE", unset = "0"))
+conditional_independence <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_CONDITIONAL_INDEPENDENCE"]])) inputs[["APMS_CONDITIONAL_INDEPENDENCE"]] else ("0")))
 if (conditional_independence == 1) {
         if ((binary_references > 0) || (perfect_references > 0)) stop("APMS_CONDITIONAL_INDEPENDENCE is for the full four-ordinal-test model: not with APMS_BINARY_REFERENCES or APMS_PERFECT_REFERENCES")
         iter_tag <- paste0(iter_tag, "_CI")
@@ -836,7 +941,7 @@ if (conditional_independence == 1) {
 ##      CLC_MVOP_lp_grad_common_T.hpp:2724-2738): a sensitivity analysis of that prior, e.g. 2 for normal(0, 2) on all four tests'
 ##      intercepts. Unset or 1 = unchanged.
 ##
-intercept_prior_sd <- as.numeric(Sys.getenv("APMS_INTERCEPT_PRIOR_SD", unset = "1"))
+intercept_prior_sd <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_INTERCEPT_PRIOR_SD"]])) inputs[["APMS_INTERCEPT_PRIOR_SD"]] else ("1")))
 if (intercept_prior_sd != 1) {
         if (!(intercept_prior_sd > 0)) stop("APMS_INTERCEPT_PRIOR_SD must be above 0")
         iter_tag <- paste0(iter_tag, "_b0SD", intercept_prior_sd)
@@ -884,29 +989,29 @@ if (simulated_dataset_path != "") {
 ## ---- APMS_PRIORS_OF_THE_FIT: a real fit (its file name in real_APMS_CLC_MVOP_fits) whose priors this fit must have, e.g. the prior
 ##      set of a simulation cell (model (3)'s clinical priors, or the weak set's fit): every prior input of the Stan data (prior_*,
 ##      use_pop_*, the chosen cut-offs and the correlation bounds) is compared with that fit's, and the fit stops if one differs
-if (Sys.getenv("APMS_PRIORS_OF_THE_FIT", unset = "") != "") {
-        stan_data_of_the_fit_of_the_priors <- readRDS(file = file.path(script_dir_use, "real_APMS_CLC_MVOP_fits", Sys.getenv("APMS_PRIORS_OF_THE_FIT")))$stan_data
+if ((if (exists("inputs") && !is.null(inputs[["APMS_PRIORS_OF_THE_FIT"]])) inputs[["APMS_PRIORS_OF_THE_FIT"]] else ("")) != "") {
+        stan_data_of_the_fit_of_the_priors <- readRDS(file = file.path(script_dir_use, "real_APMS_CLC_MVOP_fits", (if (exists("inputs") && !is.null(inputs[["APMS_PRIORS_OF_THE_FIT"]])) inputs[["APMS_PRIORS_OF_THE_FIT"]] else (""))))$stan_data
         names_of_the_prior_inputs <- grep(pattern = "^prior_|^use_pop_|^chosen_cutoffs$|^n_chosen_cutoffs$|^lb_corr$|^ub_corr$", x = names(stan_data_of_the_fit_of_the_priors), value = TRUE)
         ## (the fit and its real fit must be the same correlation model; then every correlation prior that model uses is compared:
         ##  separate correlations use prior_LKJ (each class's LKJ), pooled correlations use the shared and departure LKJ and the Beta
         ##  on each class's weight; only the other model's slot, which neither fit uses, is left out)
         pools_here <- isTRUE(stan_data$pool_correlations_across_classes == 1)
         pools_there <- isTRUE(stan_data_of_the_fit_of_the_priors$pool_correlations_across_classes == 1)
-        if (pools_here != pools_there) stop(paste0("the fit ", if (pools_here) "pools" else "does not pool", " the correlations and the real fit of its priors (", Sys.getenv("APMS_PRIORS_OF_THE_FIT"), ") ", if (pools_there) "does" else "does not"))
+        if (pools_here != pools_there) stop(paste0("the fit ", if (pools_here) "pools" else "does not pool", " the correlations and the real fit of its priors (", (if (exists("inputs") && !is.null(inputs[["APMS_PRIORS_OF_THE_FIT"]])) inputs[["APMS_PRIORS_OF_THE_FIT"]] else ("")), ") ", if (pools_there) "does" else "does not"))
         names_of_the_prior_inputs <- setdiff(names_of_the_prior_inputs, if (pools_here) "prior_LKJ" else c("prior_LKJ_global", "prior_LKJ_departure", "prior_lambda_shape_a", "prior_lambda_shape_b"))
         prior_inputs_that_differ <- character(0)
         for (name_of_the_input in names_of_the_prior_inputs) {
                 if (!isTRUE(all.equal(target = stan_data_of_the_fit_of_the_priors[[name_of_the_input]], current = stan_data[[name_of_the_input]], check.attributes = FALSE))) prior_inputs_that_differ <- c(prior_inputs_that_differ, name_of_the_input)
         }
-        if (length(prior_inputs_that_differ) > 0) stop(paste0("the priors differ from those of ", Sys.getenv("APMS_PRIORS_OF_THE_FIT"), ": ", paste(prior_inputs_that_differ, collapse = ", ")))
-        cat(sprintf("every prior input (%d) is that of %s\n", length(names_of_the_prior_inputs), Sys.getenv("APMS_PRIORS_OF_THE_FIT")))
+        if (length(prior_inputs_that_differ) > 0) stop(paste0("the priors differ from those of ", (if (exists("inputs") && !is.null(inputs[["APMS_PRIORS_OF_THE_FIT"]])) inputs[["APMS_PRIORS_OF_THE_FIT"]] else ("")), ": ", paste(prior_inputs_that_differ, collapse = ", ")))
+        cat(sprintf("every prior input (%d) is that of %s\n", length(names_of_the_prior_inputs), (if (exists("inputs") && !is.null(inputs[["APMS_PRIORS_OF_THE_FIT"]])) inputs[["APMS_PRIORS_OF_THE_FIT"]] else (""))))
 }
 ## ---- APMS_SAVE_THE_STAN_DATA_AND_STOP: the file to save this fit's Stan data in (every prior as the fit would have it), and the
 ##      run stops there, before any build or sampling (to compare the priors of the models of the simulation study)
-if (Sys.getenv("APMS_SAVE_THE_STAN_DATA_AND_STOP", unset = "") != "") {
+if ((if (exists("inputs") && !is.null(inputs[["APMS_SAVE_THE_STAN_DATA_AND_STOP"]])) inputs[["APMS_SAVE_THE_STAN_DATA_AND_STOP"]] else ("")) != "") {
         saveRDS(list(stan_data = stan_data, config_name = config_name, perfect_references = perfect_references, binary_references = binary_references),
-                Sys.getenv("APMS_SAVE_THE_STAN_DATA_AND_STOP"))
-        stop(paste0("the Stan data are saved in ", Sys.getenv("APMS_SAVE_THE_STAN_DATA_AND_STOP"), " and the run stops there, as APMS_SAVE_THE_STAN_DATA_AND_STOP asks"))
+                (if (exists("inputs") && !is.null(inputs[["APMS_SAVE_THE_STAN_DATA_AND_STOP"]])) inputs[["APMS_SAVE_THE_STAN_DATA_AND_STOP"]] else ("")))
+        stop(paste0("the Stan data are saved in ", (if (exists("inputs") && !is.null(inputs[["APMS_SAVE_THE_STAN_DATA_AND_STOP"]])) inputs[["APMS_SAVE_THE_STAN_DATA_AND_STOP"]] else ("")), " and the run stops there, as APMS_SAVE_THE_STAN_DATA_AND_STOP asks"))
 }
 ##
 vector_support <- BayesMVP:::detect_vectorization_support()
@@ -920,13 +1025,13 @@ vect_type_use <- if (grepl(pattern = "AVX512", x = vector_support)) {
 ##
 # n_threads_WCP_burnin <- NULL
 # n_threads_WCP_sampling <- NULL
-n_superchains <- if (Sys.getenv("APMS_MARGINAL_LOO_OF_THE_FIT", unset = "") != "") 1 else 4   ## (one superchain for the one chain of a marginal-LOO run)
+n_superchains <- if ((if (exists("inputs") && !is.null(inputs[["APMS_MARGINAL_LOO_OF_THE_FIT"]])) inputs[["APMS_MARGINAL_LOO_OF_THE_FIT"]] else ("")) != "") 1 else 4   ## (one superchain for the one chain of a marginal-LOO run)
 ##
 ## ---- APMS_MARGINAL_LOO_OF_THE_FIT (the path of a saved fit, beside its _draws.rds): the LOO of that fit from each person's
 ##      likelihood averaged over fresh Uniform(0, 1) nuisance values, BayesMVP's own C++ (Rcpp_wrapper_fn_lp_grad), as
 ##      R_prove_the_marginal_LOO_of_BayesMVP_matches_Stan.R: the fit's own stan_data and its own fitted test order, and a run of
 ##      2 iterations only to build the model in that order; then the LOO is saved and the runner stops
-marginal_loo_fit_path <- Sys.getenv("APMS_MARGINAL_LOO_OF_THE_FIT", unset = "")
+marginal_loo_fit_path <- (if (exists("inputs") && !is.null(inputs[["APMS_MARGINAL_LOO_OF_THE_FIT"]])) inputs[["APMS_MARGINAL_LOO_OF_THE_FIT"]] else (""))
 test_perm_override_of_this_fit <- NULL
 if (marginal_loo_fit_path != "") {
         fit_for_the_loo <- readRDS(file = marginal_loo_fit_path)
@@ -1024,7 +1129,7 @@ if (marginal_loo_fit_path != "") {
         test_perm_override_of_this_fit <- test_perm_from_the_draws
         ## (only the draws the LOO uses are kept, so the rest of the trace is freed before the run: 6 iterations per chain, or 20 for
         ##  the label-constraint count below)
-        iterations_used_of_the_fit <- round(seq(1, dim(trace_main)[1], length.out = if (Sys.getenv("APMS_COUNT_LABEL_CONSTRAINT_VIOLATIONS", unset = "0") == "1") 20 else as.numeric(Sys.getenv("APMS_MARGINAL_LOO_ITERATIONS_PER_CHAIN", unset = "6"))))
+        iterations_used_of_the_fit <- round(seq(1, dim(trace_main)[1], length.out = if ((if (exists("inputs") && !is.null(inputs[["APMS_COUNT_LABEL_CONSTRAINT_VIOLATIONS"]])) inputs[["APMS_COUNT_LABEL_CONSTRAINT_VIOLATIONS"]] else ("0")) == "1") 20 else as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_MARGINAL_LOO_ITERATIONS_PER_CHAIN"]])) inputs[["APMS_MARGINAL_LOO_ITERATIONS_PER_CHAIN"]] else ("6")))))
         trace_main <- trace_main[iterations_used_of_the_fit, , , drop = FALSE]
         rm(draws_of_the_fit)
         gc()
@@ -1035,7 +1140,7 @@ if (marginal_loo_fit_path != "") {
 if ((marginal_loo_fit_path == "") && (test_order_given != "")) test_perm_override_of_this_fit <- as.integer(strsplit(test_order_given, ",")[[1]])
 ## (APMS_TEST_ORDER_OF_THE_DGM: a simulation-study fit in the test order of the real fit its DGM was drawn from, every seed the same
 ##  order, instead of the order its own short pre-burnin estimates; its outputs stay in the sim study's folder)
-test_order_of_the_DGM <- Sys.getenv("APMS_TEST_ORDER_OF_THE_DGM", unset = "")
+test_order_of_the_DGM <- (if (exists("inputs") && !is.null(inputs[["APMS_TEST_ORDER_OF_THE_DGM"]])) inputs[["APMS_TEST_ORDER_OF_THE_DGM"]] else (""))
 if ((marginal_loo_fit_path == "") && (test_order_given == "") && (simulated_dataset_path != "") && (test_order_of_the_DGM != "")) {
         test_perm_override_of_this_fit <- as.integer(strsplit(test_order_of_the_DGM, ",")[[1]])
         cat("test order: that of the DGM's real fit,", test_order_of_the_DGM, "\n")
@@ -1045,7 +1150,7 @@ if ((marginal_loo_fit_path == "") && (test_order_given == "") && (simulated_data
 ##  (BAYESMVP_SAVE_THE_STATE_OF_THE_SAMPLER_TO and BAYESMVP_CONTINUE_FROM_THE_STATE_OF_THE_SAMPLER_IN are read by BayesMVP's own
 ##   sampling call, R/zz_sampling_call_of_a_fit_in_pieces.R: the state is everything the sampling call was given, eps, tau, the
 ##   metric and the model's arguments, and the LAST position of each chain)
-file_of_the_state_to_continue_from <- Sys.getenv("BAYESMVP_CONTINUE_FROM_THE_STATE_OF_THE_SAMPLER_IN", unset = "")
+file_of_the_state_to_continue_from <- (if (exists("inputs") && !is.null(inputs[["BAYESMVP_CONTINUE_FROM_THE_STATE_OF_THE_SAMPLER_IN"]])) inputs[["BAYESMVP_CONTINUE_FROM_THE_STATE_OF_THE_SAMPLER_IN"]] else (""))
 if (file_of_the_state_to_continue_from != "") {
         if (marginal_loo_fit_path != "") stop("a marginal LOO run is not a continued piece")
         test_perm_override_of_this_fit <- as.integer(readRDS(file_of_the_state_to_continue_from)$test_perm)
@@ -1246,7 +1351,7 @@ if (starts_from_the_best_fit && (binary_references == 0) && (perfect_references 
 ## ---- APMS_INITS_FROM_THE_DGM (a calibrated DGM .rds of the simulation study, with dgm_list$beta_list and $cutpoints_list, the model's
 ##      own covariates): every chain starts with the DGM's betas and cutpoints, inside the label constraint by the
 ##      DGM's own margins, in the original test order (sample() re-lays them into the fitted order)
-file_of_the_DGM_of_the_inits <- Sys.getenv("APMS_INITS_FROM_THE_DGM", unset = "")
+file_of_the_DGM_of_the_inits <- (if (exists("inputs") && !is.null(inputs[["APMS_INITS_FROM_THE_DGM"]])) inputs[["APMS_INITS_FROM_THE_DGM"]] else (""))
 if (file_of_the_DGM_of_the_inits != "") {
         dgm_of_the_inits <- readRDS(file = file_of_the_DGM_of_the_inits)$dgm_list
         for (chain_index in seq_along(init_lists_per_chain)) {
@@ -1383,7 +1488,7 @@ run_tag <- paste0(sprintf(fmt = "CLC_MVOP_%s_%s_lbl%d_real_APMS_N%d", config_nam
 run_tag <- sub(pattern = "_lbl1_", replacement = "_lbl1LB_", x = run_tag, fixed = TRUE)
 ## (APMS_SIM_RUN_TAG: the name of a simulation-study fit's files, given by the simulation's runner from its cell and seed: the name
 ##  from the settings alone is the same for the same seed in two cells, and with a cell's name added it can go over 255 characters)
-if ((simulated_dataset_path != "") && (Sys.getenv("APMS_SIM_RUN_TAG", unset = "") != "")) run_tag <- Sys.getenv("APMS_SIM_RUN_TAG")
+if ((simulated_dataset_path != "") && ((if (exists("inputs") && !is.null(inputs[["APMS_SIM_RUN_TAG"]])) inputs[["APMS_SIM_RUN_TAG"]] else ("")) != "")) run_tag <- (if (exists("inputs") && !is.null(inputs[["APMS_SIM_RUN_TAG"]])) inputs[["APMS_SIM_RUN_TAG"]] else (""))
 if (nchar(paste0(run_tag, "_marginal_loo_progress.log")) > 255) run_tag <- sub(pattern = "_prior_on_B_given_not_A", replacement = "_PrBnotA", x = run_tag, fixed = TRUE)
 if (nchar(paste0(run_tag, "_marginal_loo_progress.log")) > 255) run_tag <- sub(pattern = "_Se_Sp_on_marginal", replacement = "_SeSpMarg", x = run_tag, fixed = TRUE)   ## (the second short form, "_SeSpMarg": no table script reads that part of the name)
 if (nchar(paste0(run_tag, "_marginal_loo_progress.log")) > 255) run_tag <- sub(pattern = "_popmed4_C_kappa([0-9.]+)_SD([0-9.]+)", replacement = "_popmed4K\\1SD\\2", x = run_tag)   ## (third short form, then the fourth and fifth, each only when the name is still over 255)
@@ -1405,7 +1510,7 @@ t_start <- proc.time()[["elapsed"]]
 ## the nuisance blocks, by name (APMS_NUISANCE_PARAMS, comma-separated, any order; unset = u_raw alone): u_raw, the latent u the C++
 ## holds chunk by chunk, and any other parameter block of the skeleton sampled with it by diffusion HMC, e.g. "u_raw,C_unc_vec"
 ## (unset: NULL, as every fit before it, so a library whose NicoStan takes no nuisance_params for a built-in model runs it unchanged)
-nuisance_params_of_this_fit <- if (Sys.getenv("APMS_NUISANCE_PARAMS", unset = "") == "") NULL else strsplit(x = Sys.getenv("APMS_NUISANCE_PARAMS"), split = ",", fixed = TRUE)[[1]]
+nuisance_params_of_this_fit <- if ((if (exists("inputs") && !is.null(inputs[["APMS_NUISANCE_PARAMS"]])) inputs[["APMS_NUISANCE_PARAMS"]] else ("")) == "") NULL else strsplit(x = (if (exists("inputs") && !is.null(inputs[["APMS_NUISANCE_PARAMS"]])) inputs[["APMS_NUISANCE_PARAMS"]] else ("")), split = ",", fixed = TRUE)[[1]]
 ## (every named block but u_raw is kept in the trace, so the summary's Se, Sp and other generated quantities read each draw's own values)
 nuisance_to_track_of_this_fit <- if (length(setdiff(nuisance_params_of_this_fit, "u_raw")) > 0) setdiff(nuisance_params_of_this_fit, "u_raw") else "none"
 model_obj <- BayesMVP::MVP_model$new( Model_type = "CLC_MVOP",
@@ -1415,7 +1520,7 @@ model_obj <- BayesMVP::MVP_model$new( Model_type = "CLC_MVOP",
 ## ---- APMS_LP_GRAD_CHECK_OF_THE_NUISANCE_BLOCKS=1: one log density and gradient at the first chain's starting values, with u_raw alone
 ##      as nuisance, with u_raw and C_unc_vec, and with u_raw, C_unc_vec and beta_vec; each value is matched by its BridgeStan name, and
 ##      the largest differences from u_raw alone are printed; then the run stops (no sampling)
-if (Sys.getenv("APMS_LP_GRAD_CHECK_OF_THE_NUISANCE_BLOCKS", unset = "0") == "1") {
+if ((if (exists("inputs") && !is.null(inputs[["APMS_LP_GRAD_CHECK_OF_THE_NUISANCE_BLOCKS"]])) inputs[["APMS_LP_GRAD_CHECK_OF_THE_NUISANCE_BLOCKS"]] else ("0")) == "1") {
         sets_of_nuisance_blocks <- list(c("u_raw"), c("u_raw", "C_unc_vec"), c("u_raw", "C_unc_vec", "beta_vec"))
         ## (the chunk layout of u_raw, BayesMVP's, as sample() reads it)
         fn_nuisance_chunk_layout_positions <- BayesMVP:::fn_nuisance_chunk_layout_positions
@@ -1469,7 +1574,7 @@ if (Sys.getenv("APMS_LP_GRAD_CHECK_OF_THE_NUISANCE_BLOCKS", unset = "0") == "1")
 ##      the Jensen-adjusted population prior on Pr(A) and its Jacobian) against central finite differences of the same C++ log density, at
 ##      the first chain's starting values, for every prevalence parameter (mu, sigma, z, beta_prevalence of A and B, log_OR); the nuisance
 ##      values held fixed; then the run stops (no sampling)
-if (Sys.getenv("APMS_FD_GRADIENT_CHECK_OF_THE_PREVALENCE_PARAMETERS", unset = "0") == "1") {
+if ((if (exists("inputs") && !is.null(inputs[["APMS_FD_GRADIENT_CHECK_OF_THE_PREVALENCE_PARAMETERS"]])) inputs[["APMS_FD_GRADIENT_CHECK_OF_THE_PREVALENCE_PARAMETERS"]] else ("0")) == "1") {
         init_of_the_check <- model_obj$init_object
         starting_values_of_the_check <- NicoStan:::R_fn_init_initial_values( Model_type = "CLC_MVOP",
                                                                              bs_model = init_of_the_check$bs_model,
@@ -1519,8 +1624,8 @@ if (Sys.getenv("APMS_FD_GRADIENT_CHECK_OF_THE_PREVALENCE_PARAMETERS", unset = "0
 }
 ## ---- APMS_SAVE_THE_WHOLE_STAN_DATA_TO (a file path): the whole Stan data this run would sample with (every prior, every switch) is
 ##      saved there, and the run stops before sampling
-if (Sys.getenv("APMS_SAVE_THE_WHOLE_STAN_DATA_TO", unset = "") != "") {
-        saveRDS(stan_data, Sys.getenv("APMS_SAVE_THE_WHOLE_STAN_DATA_TO"))
+if ((if (exists("inputs") && !is.null(inputs[["APMS_SAVE_THE_WHOLE_STAN_DATA_TO"]])) inputs[["APMS_SAVE_THE_WHOLE_STAN_DATA_TO"]] else ("")) != "") {
+        saveRDS(stan_data, (if (exists("inputs") && !is.null(inputs[["APMS_SAVE_THE_WHOLE_STAN_DATA_TO"]])) inputs[["APMS_SAVE_THE_WHOLE_STAN_DATA_TO"]] else ("")))
         stop("the whole Stan data is saved; no sampling in this run")
 }
 t_init <- proc.time()[["elapsed"]] - t_start
@@ -1542,12 +1647,12 @@ t_init <- proc.time()[["elapsed"]] - t_start
 n_adapt <- as.integer(x = n_burnin - round(x = n_burnin / 10.0))
 ## the sampling N_chunks: APMS_NUM_CHUNKS_SAMPLING (1 or a power of two), the fastest found by the chunk search of this machine
 ## at this layout (ALICE devel nodes, the full CLC fit at 32 chains x 1 thread: 16); 0 = chosen in sample()
-num_chunks_sampling_given <- as.numeric(Sys.getenv("APMS_NUM_CHUNKS_SAMPLING", unset = "0"))
+num_chunks_sampling_given <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_NUM_CHUNKS_SAMPLING"]])) inputs[["APMS_NUM_CHUNKS_SAMPLING"]] else ("0")))
 if ((num_chunks_sampling_given > 0) && (2^round(log2(num_chunks_sampling_given)) != num_chunks_sampling_given)) stop("APMS_NUM_CHUNKS_SAMPLING must be 1 or a power of two")
 num_chunks_sampling_of_this_fit <- if (num_chunks_sampling_given > 0) as.integer(num_chunks_sampling_given) else NULL
 ## the burn-in N_chunks: APMS_NUM_CHUNKS_BURNIN (1 or a power of two; the NicoStan on ALICE needs it given with the burn-in threads);
 ## 0 = Paper 1's equations in sample() (16 at 4 burn-in chains x 1 thread)
-num_chunks_burnin_given <- as.numeric(Sys.getenv("APMS_NUM_CHUNKS_BURNIN", unset = "0"))
+num_chunks_burnin_given <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_NUM_CHUNKS_BURNIN"]])) inputs[["APMS_NUM_CHUNKS_BURNIN"]] else ("0")))
 if ((num_chunks_burnin_given > 0) && (2^round(log2(num_chunks_burnin_given)) != num_chunks_burnin_given)) stop("APMS_NUM_CHUNKS_BURNIN must be 1 or a power of two")
 num_chunks_burnin_of_this_fit <- if (num_chunks_burnin_given > 0) as.integer(num_chunks_burnin_given) else NULL
 
@@ -1556,30 +1661,30 @@ t_samp_start <- proc.time()[["elapsed"]]
 ##      number one, densefastlr0375blkmainsnaperrescT: the dense main metric, learning rate 0.0375, tau adapted on the main
 ##      parameters, SNAPER, and tau rescaled at each metric update; 1.53x the old burn-in in gradients to min ESS 1000 over 5 seeds.
 ##      The old burn-in of the fits before it is ESJD, joint, 0.05, diag and no rescale of tau, each set explicitly)
-tau_initial_of_this_fit <- if (Sys.getenv("APMS_TAU_INITIAL", unset = "pi") == "adaptive") "adaptive" else pi
-burnin_algorithm_of_this_fit <- Sys.getenv("APMS_BURNIN_ALGORITHM", unset = "ESJD")
-tau_adaptation_block_of_this_fit <- Sys.getenv("APMS_TAU_ADAPTATION_BLOCK", unset = "main")
-learning_rate_of_this_fit <- as.numeric(Sys.getenv("APMS_LEARNING_RATE", unset = "0.05"))
-tau_learning_rate_restart_at_metric_end_of_this_fit <- (Sys.getenv("APMS_TAU_LEARNING_RATE_RESTART_AT_METRIC_END", unset = "0") == "1")
-metric_update_rescales_eps_and_tau_of_this_fit <- (Sys.getenv("APMS_METRIC_UPDATE_RESCALES_EPS_AND_TAU", unset = "1") == "1")
-metric_update_rescales_tau_of_this_fit <- (Sys.getenv("APMS_METRIC_UPDATE_RESCALES_TAU", unset = "1") == "1")
-eps_reinit_at_ChEES_handover_of_this_fit <- (Sys.getenv("APMS_EPS_REINIT_AT_HANDOVER", unset = "0") == "1")
-eps_reinit_after_pre_burnin_of_this_fit <- (Sys.getenv("APMS_EPS_REINIT_AFTER_PRE_BURNIN", unset = "1") == "1")
-metric_shape_main_of_this_fit <- Sys.getenv("APMS_METRIC_SHAPE_MAIN", unset = "dense")
+tau_initial_of_this_fit <- if ((if (exists("inputs") && !is.null(inputs[["APMS_TAU_INITIAL"]])) inputs[["APMS_TAU_INITIAL"]] else ("pi")) == "adaptive") "adaptive" else pi
+burnin_algorithm_of_this_fit <- (if (exists("inputs") && !is.null(inputs[["APMS_BURNIN_ALGORITHM"]])) inputs[["APMS_BURNIN_ALGORITHM"]] else ("ESJD"))
+tau_adaptation_block_of_this_fit <- (if (exists("inputs") && !is.null(inputs[["APMS_TAU_ADAPTATION_BLOCK"]])) inputs[["APMS_TAU_ADAPTATION_BLOCK"]] else ("main"))
+learning_rate_of_this_fit <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_LEARNING_RATE"]])) inputs[["APMS_LEARNING_RATE"]] else ("0.05")))
+tau_learning_rate_restart_at_metric_end_of_this_fit <- ((if (exists("inputs") && !is.null(inputs[["APMS_TAU_LEARNING_RATE_RESTART_AT_METRIC_END"]])) inputs[["APMS_TAU_LEARNING_RATE_RESTART_AT_METRIC_END"]] else ("0")) == "1")
+metric_update_rescales_eps_and_tau_of_this_fit <- ((if (exists("inputs") && !is.null(inputs[["APMS_METRIC_UPDATE_RESCALES_EPS_AND_TAU"]])) inputs[["APMS_METRIC_UPDATE_RESCALES_EPS_AND_TAU"]] else ("1")) == "1")
+metric_update_rescales_tau_of_this_fit <- ((if (exists("inputs") && !is.null(inputs[["APMS_METRIC_UPDATE_RESCALES_TAU"]])) inputs[["APMS_METRIC_UPDATE_RESCALES_TAU"]] else ("1")) == "1")
+eps_reinit_at_ChEES_handover_of_this_fit <- ((if (exists("inputs") && !is.null(inputs[["APMS_EPS_REINIT_AT_HANDOVER"]])) inputs[["APMS_EPS_REINIT_AT_HANDOVER"]] else ("0")) == "1")
+eps_reinit_after_pre_burnin_of_this_fit <- ((if (exists("inputs") && !is.null(inputs[["APMS_EPS_REINIT_AFTER_PRE_BURNIN"]])) inputs[["APMS_EPS_REINIT_AFTER_PRE_BURNIN"]] else ("1")) == "1")
+metric_shape_main_of_this_fit <- (if (exists("inputs") && !is.null(inputs[["APMS_METRIC_SHAPE_MAIN"]])) inputs[["APMS_METRIC_SHAPE_MAIN"]] else ("dense"))
 ## (APMS_RATIO_M_MAIN and APMS_INTERVAL_WIDTH_MAIN: the weight of each new estimate of the main metric and the burn-in iterations
 ##  between two updates of it, 0.90 and 1 unless set, as every fit so far)
-ratio_M_main_of_this_fit <- as.numeric(Sys.getenv("APMS_RATIO_M_MAIN", unset = "0.90"))
-interval_width_main_of_this_fit <- as.integer(Sys.getenv("APMS_INTERVAL_WIDTH_MAIN", unset = "1"))
+ratio_M_main_of_this_fit <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_RATIO_M_MAIN"]])) inputs[["APMS_RATIO_M_MAIN"]] else ("0.90")))
+interval_width_main_of_this_fit <- as.integer((if (exists("inputs") && !is.null(inputs[["APMS_INTERVAL_WIDTH_MAIN"]])) inputs[["APMS_INTERVAL_WIDTH_MAIN"]] else ("1")))
 ## (APMS_METRIC_OFFDIAGONAL_SHRINKAGE: the pooled dense metric's off-diagonal shrinkage fixed at this value in place of the
 ##  adaptive one; unset = "adaptive", as every fit so far)
-offdiagonal_shrinkage_of_this_fit <- if (Sys.getenv("APMS_METRIC_OFFDIAGONAL_SHRINKAGE", unset = "") == "") "adaptive" else as.numeric(Sys.getenv("APMS_METRIC_OFFDIAGONAL_SHRINKAGE"))
-theta_hat_us_rule_of_this_fit <- Sys.getenv("APMS_THETA_HAT_US_RULE", unset = "running_mean_frozen")
+offdiagonal_shrinkage_of_this_fit <- if ((if (exists("inputs") && !is.null(inputs[["APMS_METRIC_OFFDIAGONAL_SHRINKAGE"]])) inputs[["APMS_METRIC_OFFDIAGONAL_SHRINKAGE"]] else ("")) == "") "adaptive" else as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_METRIC_OFFDIAGONAL_SHRINKAGE"]])) inputs[["APMS_METRIC_OFFDIAGONAL_SHRINKAGE"]] else ("")))
+theta_hat_us_rule_of_this_fit <- (if (exists("inputs") && !is.null(inputs[["APMS_THETA_HAT_US_RULE"]])) inputs[["APMS_THETA_HAT_US_RULE"]] else ("running_mean_frozen"))
 ## (APMS_TAU_INTEREST_ONLY=1: tau adapts on the parameters of interest only, NicoStan's interest_only, the main parameter families
 ##  that Se, Sp and the prevalences are made from, BayesMVP's own set for CLC_MVOP (R_fn_parameter_families_of_the_reported_quantities_
 ##  of_built_in_models.R:33-46), each kept under the name it has in this skeleton (e.g. sigma_logit_A_raw for sigma_logit_A); the
 ##  block is then "interest_only", which NicoStan runs as the main block with only those rows in the criterion)
 interest_only_of_this_fit <- NULL
-if (Sys.getenv("APMS_TAU_INTEREST_ONLY", unset = "0") == "1") {
+if ((if (exists("inputs") && !is.null(inputs[["APMS_TAU_INTEREST_ONLY"]])) inputs[["APMS_TAU_INTEREST_ONLY"]] else ("0")) == "1") {
         families_of_interest_of_the_model <- BayesMVP:::fn_parameter_families_of_the_reported_quantities("CLC_MVOP")
         main_families_of_the_skeleton <- unique(sub(pattern = "(\\.|\\[).*$", replacement = "", x = model_obj$init_object$bs_main_param_names))
         if (length(main_families_of_the_skeleton) == 0) stop("no main parameter names (init_object$bs_main_param_names) to choose the parameters of interest from")
@@ -1590,7 +1695,7 @@ if (Sys.getenv("APMS_TAU_INTEREST_ONLY", unset = "0") == "1") {
 }
 model_samples <- model_obj$sample( init_lists_per_chain = init_lists_per_chain,
                                    seed = seed_value,
-                                   stream = if (Sys.getenv("APMS_STREAM", unset = "") != "") as.integer(Sys.getenv("APMS_STREAM")) else as.integer(x = Sys.getpid()),   ## (a replicate's own stream: the paired repeats of two samplers share it)
+                                   stream = if ((if (exists("inputs") && !is.null(inputs[["APMS_STREAM"]])) inputs[["APMS_STREAM"]] else ("")) != "") as.integer((if (exists("inputs") && !is.null(inputs[["APMS_STREAM"]])) inputs[["APMS_STREAM"]] else (""))) else as.integer(x = Sys.getpid()),   ## (a replicate's own stream: the paired repeats of two samplers share it)
                                    parallel_method = "RcppParallel",
                                    n_chains_burnin = n_chains_burnin,
                                    n_threads_WCP_burnin = if (!is.null(num_chunks_burnin_of_this_fit)) max(1L, as.integer(floor(max_threads_of_this_fit / n_chains_burnin))) else NULL,   ## NULL when chunks unset so NicoStan picks burn-in threads; when APMS_NUM_CHUNKS_BURNIN is fixed explicitly, pass matching WCP threads (1 for 4-chain/4-thread sim workers)
@@ -1600,7 +1705,7 @@ model_samples <- model_obj$sample( init_lists_per_chain = init_lists_per_chain,
                                    n_threads_WCP_sampling = 1,   ## one thread per sampling chain, so 64 chains use the 64 threads and no more; burn-in's threads (NULL) and both chunk counts come from Paper 1's equations
                                    num_chunks_sampling = num_chunks_sampling_of_this_fit,
                                    choose_num_chunks_and_n_threads_WCP_with_Paper_1_algorithm = TRUE,
-                                   time_the_layout_choice = (Sys.getenv("APMS_TIME_THE_LAYOUT_CHOICE", unset = "0") == "1"),   ## 1 = the chunk search of this machine: Paper 1's equations' N_chunks, then halved and doubled, outward whilst faster (BayesMVP's functions, burn-in and sampling), printed before the burn-in; unset = the equations alone
+                                   time_the_layout_choice = ((if (exists("inputs") && !is.null(inputs[["APMS_TIME_THE_LAYOUT_CHOICE"]])) inputs[["APMS_TIME_THE_LAYOUT_CHOICE"]] else ("0")) == "1"),   ## 1 = the chunk search of this machine: Paper 1's equations' N_chunks, then halved and doubled, outward whilst faster (BayesMVP's functions, burn-in and sampling), printed before the burn-in; unset = the equations alone
                                    max_threads = max_threads_of_this_fit,
                                    n_burnin = n_burnin,
                                    n_adapt = n_adapt,
@@ -1643,7 +1748,7 @@ model_samples <- model_obj$sample( init_lists_per_chain = init_lists_per_chain,
                                    force_multi_attempts_for_metric = FALSE,
                                    tau_initial = tau_initial_of_this_fit,
                                    tau_adaptation_block = tau_adaptation_block_of_this_fit,   ## ("joint" unless the sweep sets it: tau adapts to every parameter, main and nuisance, so it never changes with the blocks named in nuisance_params)
-                                   diffusion_rotation_A_equals_identity = (Sys.getenv("APMS_SAMPLER_TAG", unset = "") == "I"),   ## (the paired test only: I = the split with A = I; otherwise A = M, the default)
+                                   diffusion_rotation_A_equals_identity = ((if (exists("inputs") && !is.null(inputs[["APMS_SAMPLER_TAG"]])) inputs[["APMS_SAMPLER_TAG"]] else ("")) == "I"),   ## (the paired test only: I = the split with A = I; otherwise A = M, the default)
                                    interest_only = interest_only_of_this_fit,
                                    tau_sampling_scale = "none",
                                    tau_jitter_burnin = "uniform",
@@ -1681,7 +1786,7 @@ model_samples <- model_obj$sample( init_lists_per_chain = init_lists_per_chain,
                                    metric_pooled_window_resets = "none",   ## (never the Stan windows: no resets, ONE window from metric_start_iter to the final metric update)
                                    metric_pooled_offdiagonal_shrinkage = offdiagonal_shrinkage_of_this_fit,   ## ("adaptive" unless APMS_METRIC_OFFDIAGONAL_SHRINKAGE fixes it)
                                    pre_burnin_L = if ((marginal_loo_fit_path != "") || (file_of_the_state_to_continue_from != "")) 1 else NULL,
-                                   esjd_jump_power = as.numeric(Sys.getenv("APMS_ESJD_JUMP_POWER", unset = "3")),   ## (the power b of the jump in the ESJD criterion, 3 unless set)
+                                   esjd_jump_power = as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_ESJD_JUMP_POWER"]])) inputs[["APMS_ESJD_JUMP_POWER"]] else ("3"))),   ## (the power b of the jump in the ESJD criterion, 3 unless set)
                                    tau_cost_exponent = 1.0,
                                    metric_update_rescales_eps_and_tau = metric_update_rescales_eps_and_tau_of_this_fit,
                                    nuisance_jitter_scale = 0,
@@ -1691,7 +1796,7 @@ model_samples <- model_obj$sample( init_lists_per_chain = init_lists_per_chain,
                                    calibrate_eps_on_sampling_chains_before_sampling = FALSE,
                                    pooled_metric_warm_up = 16,
                                    metric_start_iter = as.integer(x = round(x = n_burnin / 10.0)),
-                                   reorder_cols_MVP = if (!is.null(test_perm_override_of_this_fit)) TRUE else if (Sys.getenv("APMS_REORDER", unset = "1") == "0") FALSE else NULL,   ## (APMS_REORDER=0: the tests in their own order, the simulation study's fits, until BayesMVP's re-ordering is fixed)
+                                   reorder_cols_MVP = if (!is.null(test_perm_override_of_this_fit)) TRUE else if ((if (exists("inputs") && !is.null(inputs[["APMS_REORDER"]])) inputs[["APMS_REORDER"]] else ("1")) == "0") FALSE else NULL,   ## (APMS_REORDER=0: the tests in their own order, the simulation study's fits, until BayesMVP's re-ordering is fixed)
                                    test_perm_override = test_perm_override_of_this_fit,
                                    ## ---- every other argument of $sample(), set here and never left to a default of NicoStan (the values NicoStan had)
                                    gap = NULL,
@@ -1786,7 +1891,7 @@ t_samp <- proc.time()[["elapsed"]] - t_samp_start
 
 t_sum_start <- proc.time()[["elapsed"]]
 ## (a fit in pieces: the test order of this run goes into the state saved by the sampling call, for the pieces that continue it)
-file_the_state_of_the_sampler_was_saved_to <- Sys.getenv("BAYESMVP_SAVE_THE_STATE_OF_THE_SAMPLER_TO", unset = "")
+file_the_state_of_the_sampler_was_saved_to <- (if (exists("inputs") && !is.null(inputs[["BAYESMVP_SAVE_THE_STATE_OF_THE_SAMPLER_TO"]])) inputs[["BAYESMVP_SAVE_THE_STATE_OF_THE_SAMPLER_TO"]] else (""))
 if (file_the_state_of_the_sampler_was_saved_to != "") {
         state_of_the_sampler <- readRDS(file_the_state_of_the_sampler_was_saved_to)
         if (is.null(state_of_the_sampler$test_perm)) {
@@ -1798,7 +1903,7 @@ if (file_the_state_of_the_sampler_was_saved_to != "") {
         cat("STATE OF THE SAMPLER: piece", state_of_the_sampler$piece, "| test order", state_of_the_sampler$test_perm, "\n")
         ## (the burn-in of the first piece, as the sampler returned it, saved for the later pieces: NicoStan's sample function then
         ##  takes it in place of a burn-in of its own, NICOSTAN_REUSE_THE_BURNIN_SAVED_IN, so a continued piece makes no burn-in)
-        file_to_save_the_burnin_to <- Sys.getenv("APMS_SAVE_THE_BURNIN_OF_THIS_RUN_TO", unset = "")
+        file_to_save_the_burnin_to <- (if (exists("inputs") && !is.null(inputs[["APMS_SAVE_THE_BURNIN_OF_THIS_RUN_TO"]])) inputs[["APMS_SAVE_THE_BURNIN_OF_THIS_RUN_TO"]] else (""))
         if ((file_to_save_the_burnin_to != "") && !is.null(model_samples$result$burnin_object)) {
                 saveRDS(model_samples$result$burnin_object, paste0(file_to_save_the_burnin_to, ".being_written"))
                 file.rename(paste0(file_to_save_the_burnin_to, ".being_written"), file_to_save_the_burnin_to)
@@ -1896,7 +2001,7 @@ if (marginal_loo_fit_path != "") {
         n_people <- as.integer(stan_data$N)
         ## ---- APMS_COUNT_LABEL_CONSTRAINT_VIOLATIONS = 1: the fit's draws where the label constraint (Model_args_ints row 15,
         ##      use_label_constraint) would make the log density -Inf, instead of the LOO
-        if (Sys.getenv("APMS_COUNT_LABEL_CONSTRAINT_VIOLATIONS", unset = "0") == "1") {
+        if ((if (exists("inputs") && !is.null(inputs[["APMS_COUNT_LABEL_CONSTRAINT_VIOLATIONS"]])) inputs[["APMS_COUNT_LABEL_CONSTRAINT_VIOLATIONS"]] else ("0")) == "1") {
                 args_with_the_constraint <- model_args_rcpp
                 args_with_the_constraint$Model_args_ints[15, 1] <- 1L
                 n_draws_checked <- 0
@@ -1910,16 +2015,16 @@ if (marginal_loo_fit_path != "") {
                 }
                 cat("LABEL CONSTRAINT ON EVERY TEST: the log density is -Inf at", n_draws_violated, "of", n_draws_checked, "draws of the fit\n")
         }
-        kept_iterations <- if (Sys.getenv("APMS_COUNT_LABEL_CONSTRAINT_VIOLATIONS", unset = "0") == "1") integer(0) else seq_len(dim(trace_main)[1])   ## (the 6 iterations per chain kept when the draws were read)
+        kept_iterations <- if ((if (exists("inputs") && !is.null(inputs[["APMS_COUNT_LABEL_CONSTRAINT_VIOLATIONS"]])) inputs[["APMS_COUNT_LABEL_CONSTRAINT_VIOLATIONS"]] else ("0")) == "1") integer(0) else seq_len(dim(trace_main)[1])   ## (the 6 iterations per chain kept when the draws were read)
         ## (APMS_MARGINAL_LOO_FRESH_NUISANCE_VALUES: the fresh nuisance values averaged over at each draw, 200 unless set; with more
         ##  than 200, the average over the first 200 is kept too, so the two show whether the average has settled, and the LOO is
         ##  saved as _marginal_loo_<n>_fresh.rds beside the fit)
-        n_fresh <- as.numeric(Sys.getenv("APMS_MARGINAL_LOO_FRESH_NUISANCE_VALUES", unset = "200"))
+        n_fresh <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_MARGINAL_LOO_FRESH_NUISANCE_VALUES"]])) inputs[["APMS_MARGINAL_LOO_FRESH_NUISANCE_VALUES"]] else ("200")))
         log_lik_marginal <- matrix(NA_real_, nrow = length(kept_iterations) * dim(trace_main)[2], ncol = n_people)
         log_lik_marginal_first_200 <- log_lik_marginal
         chain_of_each_row <- integer(nrow(log_lik_marginal))
         ## (APMS_MARGINAL_LOO_THREADS: the threads of BayesMVP's C++ marginal log-likelihood, 16 unless set)
-        n_processes_of_the_loo <- as.numeric(Sys.getenv("APMS_MARGINAL_LOO_THREADS", unset = "16"))
+        n_processes_of_the_loo <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_MARGINAL_LOO_THREADS"]])) inputs[["APMS_MARGINAL_LOO_THREADS"]] else ("16")))
         chain_of_each_row <- rep(seq_len(dim(trace_main)[2]), each = length(kept_iterations))
         iteration_of_each_row <- rep(kept_iterations, times = dim(trace_main)[2])
         ## (the marginal log-likelihood of every draw is always BayesMVP's Rcpp_marginal_log_lik_of_each_draw, all in C++: one block of
@@ -2027,7 +2132,7 @@ all_traces <- model_fit$get_all_traces()
 ## ---- every draw of the fit, saved: the main parameters and the generated quantities, at every iteration of every sampling chain
 ##      (the transformed parameters are a deterministic function of the main parameters, so they follow from these draws), with
 ##      the burn-in chain (superchain) of each sampling chain in hmc_info$nested_rhat_grouping, for any later summary or nested R-hat
-if ((simulated_dataset_path == "") || (test_order_given != "") || (Sys.getenv("APMS_SAVE_THE_DRAWS_OF_A_SIM_FIT", unset = "0") == "1")) {   ## (a simulation-study fit keeps only its summaries: its draws would be about 0.5 GB per seed; a fit of the reordering check, or one run with APMS_SAVE_THE_DRAWS_OF_A_SIM_FIT=1, keeps its draws)
+if ((simulated_dataset_path == "") || (test_order_given != "") || ((if (exists("inputs") && !is.null(inputs[["APMS_SAVE_THE_DRAWS_OF_A_SIM_FIT"]])) inputs[["APMS_SAVE_THE_DRAWS_OF_A_SIM_FIT"]] else ("0")) == "1")) {   ## (a simulation-study fit keeps only its summaries: its draws would be about 0.5 GB per seed; a fit of the reordering check, or one run with APMS_SAVE_THE_DRAWS_OF_A_SIM_FIT=1, keeps its draws)
         saveRDS( object = list( trace_params_main = all_traces$traces_as_arrays$trace_params_main,
                                 trace_generated_quantities = all_traces$traces_as_arrays$trace_generated_quantities,
                                 names_params_main = summary_main$parameter,
@@ -2045,10 +2150,10 @@ if ((simulated_dataset_path == "") || (test_order_given != "") || (Sys.getenv("A
 ## ---- a simulation-study fit that may be topped up (APMS_SAVE_THE_ESTIMAND_DRAWS_TO set by the simulation): the draws of its
 ##      estimands only (one name a line in APMS_ESTIMAND_NAMES_FILE), [iteration, chain, estimand], about 1 MB per 500 iterations of
 ##      4 chains, which the simulation joins to the draws of its top-up (CLC_MVOP_sim_helpers.R) and deletes once the fit is kept
-file_of_the_estimand_draws <- Sys.getenv("APMS_SAVE_THE_ESTIMAND_DRAWS_TO", unset = "")
+file_of_the_estimand_draws <- (if (exists("inputs") && !is.null(inputs[["APMS_SAVE_THE_ESTIMAND_DRAWS_TO"]])) inputs[["APMS_SAVE_THE_ESTIMAND_DRAWS_TO"]] else (""))
 if (file_of_the_estimand_draws != "") {
         trace_gq_of_the_fit <- all_traces$traces_as_arrays$trace_generated_quantities
-        estimands_in_the_trace <- intersect(readLines(Sys.getenv("APMS_ESTIMAND_NAMES_FILE")), dimnames(trace_gq_of_the_fit)[[3]])
+        estimands_in_the_trace <- intersect(readLines((if (exists("inputs") && !is.null(inputs[["APMS_ESTIMAND_NAMES_FILE"]])) inputs[["APMS_ESTIMAND_NAMES_FILE"]] else (""))), dimnames(trace_gq_of_the_fit)[[3]])
         saveRDS(list(draws = trace_gq_of_the_fit[, , estimands_in_the_trace, drop = FALSE], n_divergent = as.numeric(divergences$n_divs)),
                 paste0(file_of_the_estimand_draws, ".being_written"))
         file.rename(paste0(file_of_the_estimand_draws, ".being_written"), file_of_the_estimand_draws)

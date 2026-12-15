@@ -18,9 +18,14 @@
 ## (lines 68-130): the COVID-19 binary data (6 tests) for MVP and LC_MVP at N = 500, the mixed binary / ordinal data (1 binary and
 ## 2 ordinal tests, 28 and 31 categories) for MVOP and LC_MVOP at N = 1000, data seed 123 (its line 39); 16 sampling chains (run as
 ## its own user unit with APMS_N_CHAINS_SAMPLING=16 in its environment, so the CLC drivers count its 16 threads).
+## ---- Script inputs (named R list) ---------------------------------------------------------------------------
+if (!exists("inputs")) {
+        inputs <- list( REORDER_CHECK_MODEL_TYPE = NULL)
+}
+
 .libPaths(c(.libPaths()[1], .libPaths()))
 suppressMessages({ library(BayesMVP); library(loo) })
-reorder_check_model_type <- Sys.getenv("REORDER_CHECK_MODEL_TYPE", unset = "")
+reorder_check_model_type <- (if (exists("inputs") && !is.null(inputs[["REORDER_CHECK_MODEL_TYPE"]])) inputs[["REORDER_CHECK_MODEL_TYPE"]] else (""))
 if (reorder_check_model_type == "") {
 folder <-"proof_that_the_marginal_LOO_of_BayesMVP_matches_Stan"
 if (!dir.exists(folder)) dir.create(folder)

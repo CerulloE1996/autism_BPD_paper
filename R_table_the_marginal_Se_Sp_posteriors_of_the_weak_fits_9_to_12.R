@@ -1,8 +1,13 @@
 ## the posterior marginal Se / Sp (Se_overall_ord / Sp_overall_ord) of the real weak fits 9 to 12 at the 3 prior cut-offs of
 ## every test, median [2.5%, 97.5%] in percent, one column per fit
+## ---- Script inputs (named R list) ---------------------------------------------------------------------------
+if (!exists("inputs")) {
+        inputs <- list( APMS_TAIL_OF_THE_NAME = NULL)
+}
+
 repo_dir <- getwd()
 setwd(file.path(repo_dir, "real_APMS_CLC_MVOP_fits"))
-tail_of_the_name <- Sys.getenv("APMS_TAIL_OF_THE_NAME", unset = "_corr_lbl0_real_APMS_N7403_iter1000_chains32_no_pooling_LKJ_4_4_4_4_prior_on_B_given_not_A_PrAgivenB_Se_Sp_on_marginal_marginal_priors_modern.rds")   ## APMS_TAIL_OF_THE_NAME picks another round
+tail_of_the_name <- (if (exists("inputs") && !is.null(inputs[["APMS_TAIL_OF_THE_NAME"]])) inputs[["APMS_TAIL_OF_THE_NAME"]] else ("_corr_lbl0_real_APMS_N7403_iter1000_chains32_no_pooling_LKJ_4_4_4_4_prior_on_B_given_not_A_PrAgivenB_Se_Sp_on_marginal_marginal_priors_modern.rds"))   ## APMS_TAIL_OF_THE_NAME picks another round
 ## the stated marginal priors (95% intervals, percent) these fits ran with: priors_modern and third_cutoff_rows of
 ## R_run_APMS_CLC_real_data_BayesMVP.R before the four lower Se priors (SCID-II >= 5, BPD screen >= 7, ADOS-4 >= 7, AQ-20 >= 13)
 stated_priors <- data.frame(test = c(1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 1, 1, 2, 2, 3, 3, 4, 4),

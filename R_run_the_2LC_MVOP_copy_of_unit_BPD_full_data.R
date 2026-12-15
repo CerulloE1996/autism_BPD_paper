@@ -16,12 +16,21 @@
 ## matrix, so the class without the condition takes LKJ(9) and the class with it LKJ(5).
 ## Burn-in: the sweep's number one (dense metric, LR 0.0375, tau on the main parameters, SNAPER, eps and tau rescaled), with
 ## the CLC runner's other sampler arguments (R_run_APMS_CLC_real_data_BayesMVP.R:1169-1272).
+## ---- Script inputs (named R list) ---------------------------------------------------------------------------
+if (!exists("inputs")) {
+        inputs <- list( APMS_2LC_CONDITION = NULL,
+                        APMS_2LC_N_CHAINS_SAMPLING = NULL,
+                        APMS_2LC_N_ITER = NULL,
+                        APMS_2LC_PRIOR_ONLY = NULL,
+                        APMS_2LC_CLC_FIT_FILE = NULL)
+}
+
 options(warning.length = 8170)
-condition <- Sys.getenv("APMS_2LC_CONDITION")
+condition <- (if (exists("inputs") && !is.null(inputs[["APMS_2LC_CONDITION"]])) inputs[["APMS_2LC_CONDITION"]] else (""))
 if (!(condition %in% c("autism", "BPD"))) stop("APMS_2LC_CONDITION must be autism or BPD")
-if (Sys.getenv("APMS_2LC_N_CHAINS_SAMPLING") == "" || Sys.getenv("APMS_2LC_N_ITER") == "") stop("APMS_2LC_N_CHAINS_SAMPLING and APMS_2LC_N_ITER must be set")
-n_chains_sampling <- as.integer(Sys.getenv("APMS_2LC_N_CHAINS_SAMPLING"))
-n_iter <- as.integer(Sys.getenv("APMS_2LC_N_ITER"))
+if ((if (exists("inputs") && !is.null(inputs[["APMS_2LC_N_CHAINS_SAMPLING"]])) inputs[["APMS_2LC_N_CHAINS_SAMPLING"]] else ("")) == "" || (if (exists("inputs") && !is.null(inputs[["APMS_2LC_N_ITER"]])) inputs[["APMS_2LC_N_ITER"]] else ("")) == "") stop("APMS_2LC_N_CHAINS_SAMPLING and APMS_2LC_N_ITER must be set")
+n_chains_sampling <- as.integer((if (exists("inputs") && !is.null(inputs[["APMS_2LC_N_CHAINS_SAMPLING"]])) inputs[["APMS_2LC_N_CHAINS_SAMPLING"]] else ("")))
+n_iter <- as.integer((if (exists("inputs") && !is.null(inputs[["APMS_2LC_N_ITER"]])) inputs[["APMS_2LC_N_ITER"]] else ("")))
 library_T5 <- .libPaths()[1]
 .libPaths(c(library_T5, .libPaths()))
 library(NicoStan)
@@ -31,8 +40,8 @@ if (getNamespaceInfo("BayesMVP", "path") != file.path(library_T5, "BayesMVP")) s
 output_dir <- "real_APMS_CLC_MVOP_fits"
 ## (APMS_2LC_PRIOR_ONLY = 0: the full model on the data of the CLC fit APMS_2LC_CLC_FIT_FILE (in real_APMS_CLC_MVOP_fits), its rows,
 ##  y and priors, e.g. model (13)'s fit on the 7,403 respondents for DGM 3; 1 or unset: the prior-only check on the CLC prior-only fit)
-prior_only_of_this_fit <- (Sys.getenv("APMS_2LC_PRIOR_ONLY") != "0")
-file_of_the_CLC_prior_only_fit <- if (Sys.getenv("APMS_2LC_CLC_FIT_FILE") != "") file.path(output_dir, Sys.getenv("APMS_2LC_CLC_FIT_FILE")) else file.path(output_dir, paste0("CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N100_iter500_chains48_prior_only_no_pooling_",
+prior_only_of_this_fit <- ((if (exists("inputs") && !is.null(inputs[["APMS_2LC_PRIOR_ONLY"]])) inputs[["APMS_2LC_PRIOR_ONLY"]] else ("")) != "0")
+file_of_the_CLC_prior_only_fit <- if ((if (exists("inputs") && !is.null(inputs[["APMS_2LC_CLC_FIT_FILE"]])) inputs[["APMS_2LC_CLC_FIT_FILE"]] else ("")) != "") file.path(output_dir, (if (exists("inputs") && !is.null(inputs[["APMS_2LC_CLC_FIT_FILE"]])) inputs[["APMS_2LC_CLC_FIT_FILE"]] else (""))) else file.path(output_dir, paste0("CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N100_iter500_chains48_prior_only_no_pooling_",
                                                                "LKJ_8_4_4_4_mainlib_num1_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4_ASPD_cells_consent_",
                                                                "marginal_priors_modern_ClinGaps.rds"))
 CLC_fit <- readRDS(file = file_of_the_CLC_prior_only_fit)

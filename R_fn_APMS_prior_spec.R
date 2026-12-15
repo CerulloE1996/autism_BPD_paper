@@ -428,7 +428,7 @@ fn_APMS_accuracy_prior_spec <-  function( fn_alpha_from_target,
           ##
           PRIOR_BETA_COV_SD = 0.50,            ## sd of the (inactive in the pooled run) accuracy-covariate slopes
           ##
-          spec_version = "2026-09-17")
+          spec_version = "locked_v1")
 ##
 }
 

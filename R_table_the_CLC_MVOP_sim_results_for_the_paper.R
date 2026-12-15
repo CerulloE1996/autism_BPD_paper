@@ -10,17 +10,27 @@
 ##   CLC_SIM_OUTPUT_DIR=/path/to/sim_dir Rscript R_table_the_CLC_MVOP_sim_results_for_the_paper.R
 ## Optional: CLC_SIM_TABLE_OUT_DIR=/path/to/out_dir (defaults to CLC_SIM_OUTPUT_DIR).
 ##
-script_dir_use <- Sys.getenv("CLC_SIM_SCRIPT_DIR", unset = getwd())
-output_dir <- Sys.getenv("CLC_SIM_OUTPUT_DIR", unset = file.path(script_dir_use, "sim_study_CLC_MVOP"))
-table_out_dir <- Sys.getenv("CLC_SIM_TABLE_OUT_DIR", unset = output_dir)
+## ---- Script inputs (named R list) ---------------------------------------------------------------------------
+if (!exists("inputs")) {
+        inputs <- list( CLC_SIM_SCRIPT_DIR = NULL,
+                        CLC_SIM_OUTPUT_DIR = NULL,
+                        CLC_SIM_TABLE_OUT_DIR = NULL,
+                        CLC_SIM_INCLUDE_PILOTS = NULL,
+                        CLC_SIM_ALLOWED_NS = NULL,
+                        CLC_SIM_MAKE_FIGURES = NULL)
+}
+
+script_dir_use <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_SCRIPT_DIR"]])) inputs[["CLC_SIM_SCRIPT_DIR"]] else (getwd()))
+output_dir <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_OUTPUT_DIR"]])) inputs[["CLC_SIM_OUTPUT_DIR"]] else (file.path(script_dir_use, "sim_study_CLC_MVOP")))
+table_out_dir <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_TABLE_OUT_DIR"]])) inputs[["CLC_SIM_TABLE_OUT_DIR"]] else (output_dir))
 if (!dir.exists(output_dir)) stop(paste0("Simulation output directory does not exist: ", output_dir))
 if (!dir.exists(table_out_dir)) dir.create(table_out_dir)
 source(file.path(script_dir_use, "R_locked_APMS_middle_bands.R"))
 locked_bands <- fn_get_locked_APMS_middle_bands()$by_index
 ##
-include_pilots <- (Sys.getenv("CLC_SIM_INCLUDE_PILOTS", unset = "0") == "1")
-allowed_Ns_raw <- trimws(Sys.getenv("CLC_SIM_ALLOWED_NS", unset = "500,7500"))
-allowed_Ns <- if (nzchar(allowed_Ns_raw) && (tolower(allowed_Ns_raw) != "all")) as.integer(strsplit(allowed_Ns_raw, ",")[[1]]) else integer(0)
+include_pilots <- ((if (exists("inputs") && !is.null(inputs[["CLC_SIM_INCLUDE_PILOTS"]])) inputs[["CLC_SIM_INCLUDE_PILOTS"]] else ("0")) == "1")
+allowed_Ns_raw <- gsub("^\\s+|\\s+$", "", (if (exists("inputs") && !is.null(inputs[["CLC_SIM_ALLOWED_NS"]])) inputs[["CLC_SIM_ALLOWED_NS"]] else ("500,7500")))
+allowed_Ns <- if (((allowed_Ns_raw) != "") && (tolower(allowed_Ns_raw) != "all")) as.integer(strsplit(allowed_Ns_raw, ",")[[1]]) else integer(0)
 metrics_files <- list.files(path = output_dir, pattern = "^metrics_of_.+_N[0-9]+_V[0-9]+_.+_it[0-9]+_AD[0-9.]+_LR[0-9.]+[.]csv$", full.names = TRUE)
 if (!include_pilots) metrics_files <- metrics_files[!grepl(pattern = "^metrics_of_pilot_", x = basename(metrics_files))]
 stem_list <- sub(pattern = "^metrics_of_", replacement = "", x = sub(pattern = "[.]csv$", replacement = "", x = basename(metrics_files)))
@@ -344,7 +354,7 @@ conv_tex_out <- file.path(table_out_dir, "table_of_the_sim_convergence_for_the_p
 writeLines(text = conv_latex, con = conv_tex_out)
 cat(sprintf("Wrote %d cells across %d scenarios:\n  CSV:        %s\n  LaTeX:      %s\n  Prev LaTeX: %s\n  Conv LaTeX: %s\n", nrow(summary_df), nrow(scenarios), csv_out, tex_out, prev_tex_out, conv_tex_out))
 
-if (Sys.getenv("CLC_SIM_MAKE_FIGURES", unset = "0") == "1") {
+if ((if (exists("inputs") && !is.null(inputs[["CLC_SIM_MAKE_FIGURES"]])) inputs[["CLC_SIM_MAKE_FIGURES"]] else ("0")) == "1") {
   library(ggplot2)
   fig_dir <- file.path(table_out_dir, "figures_for_the_paper")
   if (!dir.exists(fig_dir)) dir.create(fig_dir)
@@ -394,7 +404,7 @@ if (Sys.getenv("CLC_SIM_MAKE_FIGURES", unset = "0") == "1") {
           panel.grid.minor = element_blank())
   n_dgms <- length(unique(pf$DGM_label))
 
-  ## Figure 1: Primary metric (RMSE in pp) — estimands on rows so every estimand has its own y-scale
+  ## Figure 1: Primary metric (RMSE in pp) - estimands on rows so every estimand has its own y-scale
   rmse_long <- rbind(data.frame(pf[, c("DGM_label", "model_label", "prior_label", "design_cell")], estimand = "Sensitivity\n(clinical)", RMSE = pf$Se_RMSE, stringsAsFactors = FALSE),
                      data.frame(pf[, c("DGM_label", "model_label", "prior_label", "design_cell")], estimand = "Specificity\n(clinical)", RMSE = pf$Sp_RMSE, stringsAsFactors = FALSE),
                      data.frame(pf[, c("DGM_label", "model_label", "prior_label", "design_cell")], estimand = "Pr(autism)", RMSE = pf$PrA_RMSE, stringsAsFactors = FALSE),
@@ -411,7 +421,7 @@ if (Sys.getenv("CLC_SIM_MAKE_FIGURES", unset = "0") == "1") {
   ggsave(file.path(fig_dir, "fig_1_sim_RMSE_overview.png"), g1, width = w1, height = 10.5, dpi = 300)
   ggsave(file.path(fig_dir, "fig_1_sim_RMSE_overview.pdf"), g1, width = w1, height = 10.5)
 
-  ## Figure 2: Three-truth comparison (matched self-recovery model per DGM) — metrics on rows so RMSE, Bias, and Coverage each have their own y-scale
+  ## Figure 2: Three-truth comparison (matched self-recovery model per DGM) - metrics on rows so RMSE, Bias, and Coverage each have their own y-scale
   ## (as override_settings_for_LKJ3_3_final.R:29-30: DGM_1 from the poolCorr_poolCut real fit, DGM_2 from the sepCorr_poolCut one)
   matched_model_of_dgm <- c("DGM_1" = "CLC_poolCorr_poolCut",
                             "DGM_2" = "CLC_sepCorr_poolCut",
@@ -447,7 +457,7 @@ if (Sys.getenv("CLC_SIM_MAKE_FIGURES", unset = "0") == "1") {
   ggsave(file.path(fig_dir, "fig_2_sim_three_truths_prevalence.png"), g2, width = w2, height = 8.5, dpi = 300)
   ggsave(file.path(fig_dir, "fig_2_sim_three_truths_prevalence.pdf"), g2, width = w2, height = 8.5)
 
-  ## Figure 3: Clinical-band Se, Sp, and pi_11 — metrics on rows so every panel has its own y-scale
+  ## Figure 3: Clinical-band Se, Sp, and pi_11 - metrics on rows so every panel has its own y-scale
   acc_df <- rbind(data.frame(pf[, c("DGM_label", "model_label", "prior_label", "design_cell")], panel = "Se\nMean |Bias| (pp)", value = pf$Se_abs_bias, ref_line = 0.0, stringsAsFactors = FALSE),
                   data.frame(pf[, c("DGM_label", "model_label", "prior_label", "design_cell")], panel = "Se\n95% CrI Cvg (%)", value = pf$Se_cov, ref_line = 95.0, stringsAsFactors = FALSE),
                   data.frame(pf[, c("DGM_label", "model_label", "prior_label", "design_cell")], panel = "Sp\nMean |Bias| (pp)", value = pf$Sp_abs_bias, ref_line = 0.0, stringsAsFactors = FALSE),

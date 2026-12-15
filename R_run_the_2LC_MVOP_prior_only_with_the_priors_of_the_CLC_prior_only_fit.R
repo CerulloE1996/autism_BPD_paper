@@ -16,25 +16,50 @@
 ## matrix, so the class without the condition takes LKJ(9) and the class with it LKJ(5).
 ## Burn-in: the sweep's number one (dense metric, LR 0.0375, tau on the main parameters, SNAPER, eps and tau rescaled), with
 ## the CLC runner's other sampler arguments (R_run_APMS_CLC_real_data_BayesMVP.R:1169-1272).
+## ---- Script inputs (named R list) ---------------------------------------------------------------------------
+if (!exists("inputs")) {
+        inputs <- list( APMS_2LC_CONDITION = NULL,
+                        APMS_2LC_N_CHAINS_SAMPLING = NULL,
+                        APMS_2LC_N_ITER = NULL,
+                        APMS_FROZEN_LIBRARY = NULL,
+                        APMS_SCRIPT_DIR = NULL,
+                        APMS_2LC_PRIOR_ONLY = NULL,
+                        APMS_2LC_CLC_FIT_FILE = NULL,
+                        APMS_2LC_SIMULATED_DATASET = NULL,
+                        APMS_2LC_ADAPT_DELTA = NULL,
+                        APMS_2LC_LEARNING_RATE = NULL,
+                        APMS_2LC_OUTPUT_TAG = NULL,
+                        CLC_SIM_OUTPUT_DIR = NULL,
+                        APMS_2LC_OTHER_CONDITION_COVARIATES = NULL,
+                        APMS_2LC_PREVALENCE_REGRESSION = NULL,
+                        APMS_2LC_CI = NULL,
+                        APMS_2LC_SEED = NULL,
+                        BAYESMVP_CONTINUE_FROM_THE_STATE_OF_THE_SAMPLER_IN = NULL,
+                        APMS_2LC_SIM_FIT_FILE = NULL,
+                        BAYESMVP_SAVE_THE_STATE_OF_THE_SAMPLER_TO = NULL,
+                        APMS_2LC_JOIN_THE_MAIN_DRAWS_IN = NULL,
+                        APMS_2LC_SAVE_THE_MAIN_DRAWS_TO = NULL)
+}
+
 options(warning.length = 8170)
-condition <- Sys.getenv("APMS_2LC_CONDITION")
+condition <- (if (exists("inputs") && !is.null(inputs[["APMS_2LC_CONDITION"]])) inputs[["APMS_2LC_CONDITION"]] else (""))
 if (!(condition %in% c("autism", "BPD"))) stop("APMS_2LC_CONDITION must be autism or BPD")
-if (Sys.getenv("APMS_2LC_N_CHAINS_SAMPLING") == "" || Sys.getenv("APMS_2LC_N_ITER") == "") stop("APMS_2LC_N_CHAINS_SAMPLING and APMS_2LC_N_ITER must be set")
-n_chains_sampling <- as.integer(Sys.getenv("APMS_2LC_N_CHAINS_SAMPLING"))
-n_iter <- as.integer(Sys.getenv("APMS_2LC_N_ITER"))
-library_of_this_fit <- path.expand(Sys.getenv("APMS_FROZEN_LIBRARY", unset = .libPaths()[1]))
+if ((if (exists("inputs") && !is.null(inputs[["APMS_2LC_N_CHAINS_SAMPLING"]])) inputs[["APMS_2LC_N_CHAINS_SAMPLING"]] else ("")) == "" || (if (exists("inputs") && !is.null(inputs[["APMS_2LC_N_ITER"]])) inputs[["APMS_2LC_N_ITER"]] else ("")) == "") stop("APMS_2LC_N_CHAINS_SAMPLING and APMS_2LC_N_ITER must be set")
+n_chains_sampling <- as.integer((if (exists("inputs") && !is.null(inputs[["APMS_2LC_N_CHAINS_SAMPLING"]])) inputs[["APMS_2LC_N_CHAINS_SAMPLING"]] else ("")))
+n_iter <- as.integer((if (exists("inputs") && !is.null(inputs[["APMS_2LC_N_ITER"]])) inputs[["APMS_2LC_N_ITER"]] else ("")))
+library_of_this_fit <- path.expand((if (exists("inputs") && !is.null(inputs[["APMS_FROZEN_LIBRARY"]])) inputs[["APMS_FROZEN_LIBRARY"]] else (.libPaths()[1])))
 .libPaths(c(library_of_this_fit, .libPaths()))
 library(NicoStan)
 library(BayesMVP)
 cat("NicoStan loaded from", getNamespaceInfo("NicoStan", "path"), "| BayesMVP loaded from", getNamespaceInfo("BayesMVP", "path"), "\n")
 if (normalizePath(getNamespaceInfo("BayesMVP", "path"), mustWork = FALSE) != normalizePath(file.path(library_of_this_fit, "BayesMVP"), mustWork = FALSE)) stop("BayesMVP is not from ", library_of_this_fit)
 ## (APMS_SCRIPT_DIR: the folder of the paper's files, as the CLC runner takes it; this machine's otherwise)
-paper_dir <- if (Sys.getenv("APMS_SCRIPT_DIR") != "") Sys.getenv("APMS_SCRIPT_DIR") else getwd()
+paper_dir <- if ((if (exists("inputs") && !is.null(inputs[["APMS_SCRIPT_DIR"]])) inputs[["APMS_SCRIPT_DIR"]] else ("")) != "") (if (exists("inputs") && !is.null(inputs[["APMS_SCRIPT_DIR"]])) inputs[["APMS_SCRIPT_DIR"]] else ("")) else getwd()
 output_dir <- file.path(paper_dir, "real_APMS_CLC_MVOP_fits")
 ## (APMS_2LC_PRIOR_ONLY = 0: the full model on the data of the CLC fit APMS_2LC_CLC_FIT_FILE (in real_APMS_CLC_MVOP_fits), its rows,
 ##  y and priors, e.g. model (13)'s fit on the 7,403 respondents for DGM 3; 1 or unset: the prior-only check on the CLC prior-only fit)
-prior_only_of_this_fit <- (Sys.getenv("APMS_2LC_PRIOR_ONLY") != "0")
-file_of_the_CLC_prior_only_fit <- if (Sys.getenv("APMS_2LC_CLC_FIT_FILE") != "") file.path(output_dir, Sys.getenv("APMS_2LC_CLC_FIT_FILE")) else file.path(output_dir, paste0("CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N100_iter500_chains48_prior_only_no_pooling_",
+prior_only_of_this_fit <- ((if (exists("inputs") && !is.null(inputs[["APMS_2LC_PRIOR_ONLY"]])) inputs[["APMS_2LC_PRIOR_ONLY"]] else ("")) != "0")
+file_of_the_CLC_prior_only_fit <- if ((if (exists("inputs") && !is.null(inputs[["APMS_2LC_CLC_FIT_FILE"]])) inputs[["APMS_2LC_CLC_FIT_FILE"]] else ("")) != "") file.path(output_dir, (if (exists("inputs") && !is.null(inputs[["APMS_2LC_CLC_FIT_FILE"]])) inputs[["APMS_2LC_CLC_FIT_FILE"]] else (""))) else file.path(output_dir, paste0("CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N100_iter500_chains48_prior_only_no_pooling_",
                                                                "LKJ_8_4_4_4_mainlib_num1_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4_ASPD_cells_consent_",
                                                                "marginal_priors_modern_ClinGaps.rds"))
 CLC_fit <- readRDS(file = file_of_the_CLC_prior_only_fit)
@@ -45,21 +70,21 @@ s <- CLC_fit$stan_data
 ##      their simulated results (-1 where not observed). The priors stay those of the CLC fit APMS_2LC_CLC_FIT_FILE (the prior set
 ##      of the simulation cell). APMS_2LC_ADAPT_DELTA, APMS_2LC_LEARNING_RATE and APMS_2LC_OUTPUT_TAG (the cell) must be set; the
 ##      fit keeps its summaries only, in sim_study_CLC_MVOP
-simulated_dataset_path <- Sys.getenv("APMS_2LC_SIMULATED_DATASET")
+simulated_dataset_path <- (if (exists("inputs") && !is.null(inputs[["APMS_2LC_SIMULATED_DATASET"]])) inputs[["APMS_2LC_SIMULATED_DATASET"]] else (""))
 in_the_simulation <- (simulated_dataset_path != "")
 if (in_the_simulation) {
         if (prior_only_of_this_fit) stop("a simulation-study fit is never prior-only: set APMS_2LC_PRIOR_ONLY = 0")
-        if (Sys.getenv("APMS_2LC_ADAPT_DELTA") == "" || Sys.getenv("APMS_2LC_LEARNING_RATE") == "" || Sys.getenv("APMS_2LC_OUTPUT_TAG") == "") stop("APMS_2LC_ADAPT_DELTA, APMS_2LC_LEARNING_RATE and APMS_2LC_OUTPUT_TAG must be set for a simulation-study fit")
+        if ((if (exists("inputs") && !is.null(inputs[["APMS_2LC_ADAPT_DELTA"]])) inputs[["APMS_2LC_ADAPT_DELTA"]] else ("")) == "" || (if (exists("inputs") && !is.null(inputs[["APMS_2LC_LEARNING_RATE"]])) inputs[["APMS_2LC_LEARNING_RATE"]] else ("")) == "" || (if (exists("inputs") && !is.null(inputs[["APMS_2LC_OUTPUT_TAG"]])) inputs[["APMS_2LC_OUTPUT_TAG"]] else ("")) == "") stop("APMS_2LC_ADAPT_DELTA, APMS_2LC_LEARNING_RATE and APMS_2LC_OUTPUT_TAG must be set for a simulation-study fit")
         simulated_dataset <- readRDS(file = simulated_dataset_path)
         rows_of_this_fit <- as.integer(simulated_dataset$drawn_rows)
         if (!identical(dim(simulated_dataset$y), c(length(rows_of_this_fit), as.integer(s$n_tests)))) stop("the simulated results are not N x the number of tests")
-        output_dir <- Sys.getenv("CLC_SIM_OUTPUT_DIR", unset = file.path(paper_dir, "sim_study_CLC_MVOP"))
+        output_dir <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_OUTPUT_DIR"]])) inputs[["CLC_SIM_OUTPUT_DIR"]] else (file.path(paper_dir, "sim_study_CLC_MVOP")))
         if (!dir.exists(output_dir)) dir.create(output_dir, recursive = TRUE)
 } else {
         rows_of_this_fit <- seq_len(s$N)
 }
-adapt_delta_of_this_fit <- if (in_the_simulation) as.numeric(Sys.getenv("APMS_2LC_ADAPT_DELTA")) else if (nzchar(Sys.getenv("APMS_2LC_ADAPT_DELTA"))) as.numeric(Sys.getenv("APMS_2LC_ADAPT_DELTA")) else 0.80
-learning_rate_of_this_fit <- if (in_the_simulation) as.numeric(Sys.getenv("APMS_2LC_LEARNING_RATE")) else if (nzchar(Sys.getenv("APMS_2LC_LEARNING_RATE"))) as.numeric(Sys.getenv("APMS_2LC_LEARNING_RATE")) else 0.0375
+adapt_delta_of_this_fit <- if (in_the_simulation) as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_2LC_ADAPT_DELTA"]])) inputs[["APMS_2LC_ADAPT_DELTA"]] else (""))) else if ((((if (exists("inputs") && !is.null(inputs[["APMS_2LC_ADAPT_DELTA"]])) inputs[["APMS_2LC_ADAPT_DELTA"]] else (""))) != "")) as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_2LC_ADAPT_DELTA"]])) inputs[["APMS_2LC_ADAPT_DELTA"]] else (""))) else 0.80
+learning_rate_of_this_fit <- if (in_the_simulation) as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_2LC_LEARNING_RATE"]])) inputs[["APMS_2LC_LEARNING_RATE"]] else (""))) else if ((((if (exists("inputs") && !is.null(inputs[["APMS_2LC_LEARNING_RATE"]])) inputs[["APMS_2LC_LEARNING_RATE"]] else (""))) != "")) as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_2LC_LEARNING_RATE"]])) inputs[["APMS_2LC_LEARNING_RATE"]] else (""))) else 0.0375
 ##
 ## ---- the tests and the CLC classes of this condition
 tests <- which(s$test_condition == (if (condition == "autism") 1 else 2))
@@ -94,7 +119,7 @@ if (any(abs(s$baseline_case[CLC_classes, tests, 1] - 1) > 0) || any(s$baseline_c
 ##           depended on the screens)
 ##      (autism 2LC: the SCID-II and the BPD screen; BPD 2LC: the ADOS-4 and the AQ-20; tests 1:2 are the references, 3:4 the screens)
 ##      in X of both classes and every test, prior N(0, 0.5) on the probit scale; in X_prev below, prior N(0, 1.0) on the logit scale
-use_other_condition_covariates <- (Sys.getenv("APMS_2LC_OTHER_CONDITION_COVARIATES", unset = "1") == "1")
+use_other_condition_covariates <- ((if (exists("inputs") && !is.null(inputs[["APMS_2LC_OTHER_CONDITION_COVARIATES"]])) inputs[["APMS_2LC_OTHER_CONDITION_COVARIATES"]] else ("1")) == "1")
 if (use_other_condition_covariates) {
         y_of_every_test <- if (in_the_simulation) matrix(as.integer(simulated_dataset$y), nrow = N) else s$y[rows_of_this_fit, , drop = FALSE]
         tests_of_the_other_condition <- which(s$test_condition == (if (condition == "autism") 2 else 1))
@@ -156,7 +181,7 @@ model_args_list <- list( y = y,
 ##      partially-centred group logits, z ~ N(0, 1), sigma ~ half-normal(0, the CLC's SD), beta_prev ~ the CLC's N(mean, SD), and
 ##      the CLC's prior on the population-standardised prevalence (its standardisation rows and weights): autism the CLC's Pr(A)
 ##      prior; BPD the marginal logit Pr(B) that the CLC fit's own prevalence priors imply (worked out below from its stan_data)
-prevalence_regression_of_this_fit <- (Sys.getenv("APMS_2LC_PREVALENCE_REGRESSION") == "1")
+prevalence_regression_of_this_fit <- ((if (exists("inputs") && !is.null(inputs[["APMS_2LC_PREVALENCE_REGRESSION"]])) inputs[["APMS_2LC_PREVALENCE_REGRESSION"]] else ("")) == "1")
 if (prevalence_regression_of_this_fit) {
         for (name in c("X_prevalence", "standardisation_index", "standardisation_weight", "n_prevalence_covariates", "prior_mu_logit_A_mean", "prior_mu_logit_A_sd",
                        "prior_sigma_logit_A_sd", "prior_sigma_logit_B_sd", "prior_beta_prevalence_A_mean", "prior_beta_prevalence_A_sd",
@@ -230,7 +255,7 @@ if (prevalence_regression_of_this_fit) {
 }
 ## (APMS_2LC_CI = 1: full conditional independence, every correlation of both classes known to be 0, the 2LC-CI model;
 ##  BayesMVP then sets CI from known_values_indicator_list and drops the correlation parameters)
-conditional_independence <- (Sys.getenv("APMS_2LC_CI") == "1")
+conditional_independence <- ((if (exists("inputs") && !is.null(inputs[["APMS_2LC_CI"]])) inputs[["APMS_2LC_CI"]] else ("")) == "1")
 if (conditional_independence) {
         known_indicator <- matrix(1L, nrow = n_tests, ncol = n_tests)
         diag(known_indicator) <- 0L
@@ -245,7 +270,7 @@ cat("intercept prior mean / SD [class, test]:\n"); print(sapply(prior_coeffs_mea
 seed_value <- if (in_the_simulation) as.integer(simulated_dataset$seed) else 123
 ## (a top-up of a simulation fit, continued from its saved state by BayesMVP's own sampling call (BAYESMVP_CONTINUE_FROM_THE_STATE_OF
 ##  _THE_SAMPLER_IN, R/zz_sampling_call_of_a_fit_in_pieces.R), needs a seed of its own: APMS_2LC_SEED, set by fn_fit_a_seed)
-if (Sys.getenv("APMS_2LC_SEED") != "") seed_value <- as.integer(Sys.getenv("APMS_2LC_SEED"))
+if ((if (exists("inputs") && !is.null(inputs[["APMS_2LC_SEED"]])) inputs[["APMS_2LC_SEED"]] else ("")) != "") seed_value <- as.integer((if (exists("inputs") && !is.null(inputs[["APMS_2LC_SEED"]])) inputs[["APMS_2LC_SEED"]] else ("")))
 init_object <- BayesMVP::initialise_model( Model_type = "LC_MVOP",
                                            stream = seed_value,
                                            sample_nuisance = TRUE,
@@ -307,7 +332,7 @@ model_obj <- BayesMVP::MVP_model$new( Model_type = "LC_MVOP",
 n_burnin <- 500
 ## (a continued piece: its burn-in is not used (the saved eps, tau, metric and last positions are), so the fewest the burn-in
 ##  schedule takes with clip_iter = 70, as the CLC runner's continued piece, R_run_APMS_CLC_real_data_BayesMVP.R:1036)
-is_a_continued_piece <- (Sys.getenv("BAYESMVP_CONTINUE_FROM_THE_STATE_OF_THE_SAMPLER_IN", unset = "") != "")
+is_a_continued_piece <- ((if (exists("inputs") && !is.null(inputs[["BAYESMVP_CONTINUE_FROM_THE_STATE_OF_THE_SAMPLER_IN"]])) inputs[["BAYESMVP_CONTINUE_FROM_THE_STATE_OF_THE_SAMPLER_IN"]] else ("")) != "")
 if (is_a_continued_piece) n_burnin <- 100
 ## (a continued piece runs in the test order of its first piece, as the CLC runner's continued piece does
 ##  (R_run_APMS_CLC_real_data_BayesMVP.R:1034-1035, 1677-1678): the order the saved state holds, or, for a state saved before the
@@ -315,9 +340,9 @@ if (is_a_continued_piece) n_burnin <- 100
 ##  columns of another order)
 test_perm_override_of_this_fit <- NULL
 if (is_a_continued_piece) {
-        test_perm_override_of_this_fit <- as.integer(readRDS(Sys.getenv("BAYESMVP_CONTINUE_FROM_THE_STATE_OF_THE_SAMPLER_IN"))$test_perm)
+        test_perm_override_of_this_fit <- as.integer(readRDS((if (exists("inputs") && !is.null(inputs[["BAYESMVP_CONTINUE_FROM_THE_STATE_OF_THE_SAMPLER_IN"]])) inputs[["BAYESMVP_CONTINUE_FROM_THE_STATE_OF_THE_SAMPLER_IN"]] else ("")))$test_perm)
         if ((length(test_perm_override_of_this_fit) == 0) && in_the_simulation) {
-                first_piece <- readRDS(file = sub(pattern = "_top_up_[0-9]+[.]rds$", replacement = ".rds", x = Sys.getenv("APMS_2LC_SIM_FIT_FILE")))
+                first_piece <- readRDS(file = sub(pattern = "_top_up_[0-9]+[.]rds$", replacement = ".rds", x = (if (exists("inputs") && !is.null(inputs[["APMS_2LC_SIM_FIT_FILE"]])) inputs[["APMS_2LC_SIM_FIT_FILE"]] else (""))))
                 test_perm_override_of_this_fit <- as.integer(if (!is.null(first_piece$hmc_info$test_perm)) first_piece$hmc_info$test_perm else first_piece$test_perm)
                 ## (a first piece that recorded no order ran with reorder_cols_MVP = FALSE, so in the tests' own order)
                 if (length(test_perm_override_of_this_fit) == 0) test_perm_override_of_this_fit <- seq_len(n_tests)
@@ -420,7 +445,7 @@ model_samples <- model_obj$sample( init_lists_per_chain = init_lists_per_chain,
                                    store_log_lik_trace = FALSE,
                                    run_in_fresh_R_process = FALSE)
 ## (the test order this piece ran in, written into its saved state for the next piece, as R_run_APMS_CLC_real_data_BayesMVP.R:1772-1781)
-file_the_state_of_the_sampler_was_saved_to <- Sys.getenv("BAYESMVP_SAVE_THE_STATE_OF_THE_SAMPLER_TO", unset = "")
+file_the_state_of_the_sampler_was_saved_to <- (if (exists("inputs") && !is.null(inputs[["BAYESMVP_SAVE_THE_STATE_OF_THE_SAMPLER_TO"]])) inputs[["BAYESMVP_SAVE_THE_STATE_OF_THE_SAMPLER_TO"]] else (""))
 if ((file_the_state_of_the_sampler_was_saved_to != "") && file.exists(file_the_state_of_the_sampler_was_saved_to)) {
         state_of_the_sampler <- readRDS(file_the_state_of_the_sampler_was_saved_to)
         if (is.null(state_of_the_sampler$test_perm)) {
@@ -467,7 +492,7 @@ if (in_the_simulation) {
         ##      (APMS_2LC_SAVE_THE_MAIN_DRAWS_TO) for the next top-up, so the estimands below are those of the whole fit
         trace_of_the_fit <- all_traces$traces_as_arrays$trace_params_main
         n_divs_of_the_fit <- as.numeric(divergences$n_divs)
-        file_of_the_earlier_draws <- Sys.getenv("APMS_2LC_JOIN_THE_MAIN_DRAWS_IN", unset = "")
+        file_of_the_earlier_draws <- (if (exists("inputs") && !is.null(inputs[["APMS_2LC_JOIN_THE_MAIN_DRAWS_IN"]])) inputs[["APMS_2LC_JOIN_THE_MAIN_DRAWS_IN"]] else (""))
         if (file_of_the_earlier_draws != "") {
                 earlier <- readRDS(file_of_the_earlier_draws)
                 if (!identical(dim(earlier$trace_params_main)[2:3], dim(trace_of_the_fit)[2:3])) stop("the earlier pieces' draws have not this piece's chains and parameters: ", file_of_the_earlier_draws)
@@ -484,7 +509,7 @@ if (in_the_simulation) {
         }
         divergences$n_divs <- n_divs_of_the_fit
         hmc_info$n_iter <- dim(trace_of_the_fit)[1]
-        file_to_save_the_draws_to <- Sys.getenv("APMS_2LC_SAVE_THE_MAIN_DRAWS_TO", unset = "")
+        file_to_save_the_draws_to <- (if (exists("inputs") && !is.null(inputs[["APMS_2LC_SAVE_THE_MAIN_DRAWS_TO"]])) inputs[["APMS_2LC_SAVE_THE_MAIN_DRAWS_TO"]] else (""))
         if (file_to_save_the_draws_to != "") {
                 saveRDS(list(trace_params_main = trace_of_the_fit, n_divs = n_divs_of_the_fit), paste0(file_to_save_the_draws_to, ".being_written"))
                 file.rename(paste0(file_to_save_the_draws_to, ".being_written"), file_to_save_the_draws_to)
@@ -504,16 +529,16 @@ if (in_the_simulation) {
                                                                                        index_of_the_whole_population = as.integer(s$n_pops) + 1L,
                                                                                        X_prev = if (prevalence_regression_of_this_fit) model_args_list$X_prev else NULL)
         print(summary_of_the_sim_estimands, row.names = FALSE, digits = 3)
-        run_tag <- paste0("LC_MVOP_2LC_", condition, "_", Sys.getenv("APMS_2LC_OUTPUT_TAG"), "_iter", n_iter, "_chains", n_chains_sampling, "_sim_N", N, "_seed_", simulated_dataset$seed)
+        run_tag <- paste0("LC_MVOP_2LC_", condition, "_", (if (exists("inputs") && !is.null(inputs[["APMS_2LC_OUTPUT_TAG"]])) inputs[["APMS_2LC_OUTPUT_TAG"]] else ("")), "_iter", n_iter, "_chains", n_chains_sampling, "_sim_N", N, "_seed_", simulated_dataset$seed)
         ## (a top-up's file is named from the first piece's, by fn_fit_a_seed: APMS_2LC_SIM_FIT_FILE)
-        if (Sys.getenv("APMS_2LC_SIM_FIT_FILE") != "") run_tag <- sub("[.]rds$", "", basename(Sys.getenv("APMS_2LC_SIM_FIT_FILE")))
+        if ((if (exists("inputs") && !is.null(inputs[["APMS_2LC_SIM_FIT_FILE"]])) inputs[["APMS_2LC_SIM_FIT_FILE"]] else ("")) != "") run_tag <- sub("[.]rds$", "", basename((if (exists("inputs") && !is.null(inputs[["APMS_2LC_SIM_FIT_FILE"]])) inputs[["APMS_2LC_SIM_FIT_FILE"]] else (""))))
         saveRDS(object = list(summary_of_the_sim_estimands = summary_of_the_sim_estimands, min_ess = min_ess, summary_main = summary_main, divergences = divergences, hmc_info = hmc_info,
                               adapt_delta = adapt_delta_of_this_fit, learning_rate = learning_rate_of_this_fit, file_of_the_CLC_fit_of_the_priors = file_of_the_CLC_prior_only_fit,
                               simulated_dataset = list(path = simulated_dataset_path, seed = simulated_dataset$seed, drawn_rows = rows_of_this_fit)),
                 file = file.path(output_dir, paste0(run_tag, ".rds")))
         cat("Saved", file.path(output_dir, paste0(run_tag, ".rds")), "\n")
 } else {
-        real_tag_suffix <- if (nzchar(Sys.getenv("APMS_2LC_OUTPUT_TAG"))) paste0("_", Sys.getenv("APMS_2LC_OUTPUT_TAG")) else "_data_and_priors_of_the_CLC_model_13"
+        real_tag_suffix <- if ((((if (exists("inputs") && !is.null(inputs[["APMS_2LC_OUTPUT_TAG"]])) inputs[["APMS_2LC_OUTPUT_TAG"]] else (""))) != "")) paste0("_", (if (exists("inputs") && !is.null(inputs[["APMS_2LC_OUTPUT_TAG"]])) inputs[["APMS_2LC_OUTPUT_TAG"]] else (""))) else "_data_and_priors_of_the_CLC_model_13"
         run_tag <- if (prior_only_of_this_fit) paste0("LC_MVOP_2LC_", condition, "_prior_only_N100_iter", n_iter, "_chains", n_chains_sampling, "_priors_of_the_CLC_model_13_prior_only") else paste0("LC_MVOP_2LC_", condition, "_real_APMS_N", N, "_iter", n_iter, "_chains", n_chains_sampling, real_tag_suffix, if (conditional_independence) "_CI" else "")
         saveRDS(object = list(table_of_the_Se_Sp = table_of_the_Se_Sp, min_ess = min_ess, summary_main = summary_main, summary_transformed = summary_tp, summary_generated_quantities = summary_gq,
                               divergences = divergences, hmc_info = hmc_info, model_args_list = model_args_list, file_of_the_CLC_prior_only_fit = file_of_the_CLC_prior_only_fit),

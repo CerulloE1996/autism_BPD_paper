@@ -272,7 +272,7 @@ for (name_of_the_table in names(labels_of_each_table)) {
         x <- effects_of_the_top_set[(effects_of_the_top_set$outcome == outcome) & (effects_of_the_top_set$class == class) & (effects_of_the_top_set$label == label), ]
         if (nrow(x) == 0) next
         expected_n_models <- if (outcome <= 2) {
-          sum(vapply(X = as.character(models_of_the_top_set), FUN = function(m_id) label %in% prev_labels_of_each_model[[m_id]], FUN.VALUE = logical(1L)))
+          sum(sapply(X = as.character(models_of_the_top_set), FUN = function(m_id) label %in% prev_labels_of_each_model[[m_id]]))
         } else {
           length(models_of_the_top_set)
         }

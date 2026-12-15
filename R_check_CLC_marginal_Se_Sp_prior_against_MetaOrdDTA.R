@@ -5,10 +5,16 @@
 ## Se there, the Dirichlet alphas, the intercept prior). Its Se / Sp at every threshold are then set beside the CLC
 ## prior-only fit's marginal Se / Sp (Se_overall_ord / Sp_overall_ord). A mismatch is more than 0.05 on the probability
 ## scale; neither fit's min ESS may be under 10000.
+## ---- Script inputs (named R list) ---------------------------------------------------------------------------
+if (!exists("inputs")) {
+        inputs <- list( APMS_CLC_PRIOR_ONLY_RUN = NULL,
+                        APMS_CHECK_TAG = NULL)
+}
+
 repo_dir <- getwd()
 setwd(file.path(repo_dir, "real_APMS_CLC_MVOP_fits"))
-clc_run <- Sys.getenv("APMS_CLC_PRIOR_ONLY_RUN", unset = "CLC_MVOP_set1_weak_tightened_modern_SW06_corr_lbl0_real_APMS_N7403_iter1100_chains32_prior_only_no_pooling_LKJ_8_4_4_4_prior_on_B_given_not_A_PrAgivenB_Se_Sp_on_marginal_acc_step_4_ASPD_cells_consent_marginal_priors_modern")   ## the CLC prior-only fit to check (three prior cut-offs, step 4)
-tag_of_the_check <- Sys.getenv("APMS_CHECK_TAG", unset = "modern")   ## modern or old2007, in the names of the files written
+clc_run <- (if (exists("inputs") && !is.null(inputs[["APMS_CLC_PRIOR_ONLY_RUN"]])) inputs[["APMS_CLC_PRIOR_ONLY_RUN"]] else ("CLC_MVOP_set1_weak_tightened_modern_SW06_corr_lbl0_real_APMS_N7403_iter1100_chains32_prior_only_no_pooling_LKJ_8_4_4_4_prior_on_B_given_not_A_PrAgivenB_Se_Sp_on_marginal_acc_step_4_ASPD_cells_consent_marginal_priors_modern"))   ## the CLC prior-only fit to check (three prior cut-offs, step 4)
+tag_of_the_check <- (if (exists("inputs") && !is.null(inputs[["APMS_CHECK_TAG"]])) inputs[["APMS_CHECK_TAG"]] else ("modern"))   ## modern or old2007, in the names of the files written
 n_chains <- 20     ## 20 chains on the local HPC
 n_burnin <- 500
 n_iter <- 1000     ## 20 x 1000 = 20000 draws, for min ESS >= 10000 in a prior-only check (never more than 1000 iterations)

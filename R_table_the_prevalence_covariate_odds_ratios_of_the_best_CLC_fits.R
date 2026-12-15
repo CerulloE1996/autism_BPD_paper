@@ -1,12 +1,18 @@
 ## the prevalence covariates of the best CLC-MVOP fits side by side, one column per fit (the fits of the side-by-side table, in
 ## its order): the odds ratio of each covariate on Pr(autism) and on Pr(BPD | no autism), posterior median (2.5%, 97.5%);
 ## printed as the rows of the paper's appendix table (pasted into the live Overleaf project)
+## ---- Script inputs (named R list) ---------------------------------------------------------------------------
+if (!exists("inputs")) {
+        inputs <- list( APMS_FILES_OF_THE_FITS = NULL,
+                        APMS_LOCKED_BASELINE = NULL)
+}
+
 repo_dir <- getwd()
 setwd(file.path(repo_dir, "real_APMS_CLC_MVOP_fits"))
-files_from_env <- Sys.getenv("APMS_FILES_OF_THE_FITS", unset = "")
-locked_baseline_mode <- (Sys.getenv("APMS_LOCKED_BASELINE", unset = "0") == "1")
+files_from_env <- (if (exists("inputs") && !is.null(inputs[["APMS_FILES_OF_THE_FITS"]])) inputs[["APMS_FILES_OF_THE_FITS"]] else (""))
+locked_baseline_mode <- ((if (exists("inputs") && !is.null(inputs[["APMS_LOCKED_BASELINE"]])) inputs[["APMS_LOCKED_BASELINE"]] else ("0")) == "1")
 ranking_file <- if (locked_baseline_mode) "ranking_of_every_locked_baseline_CLC_MVOP_fit_by_marginal_LOO.rds" else "ranking_of_every_lbl1LB_CLC_MVOP_fit_by_marginal_LOO.rds"
-if (nzchar(files_from_env)) {
+if (((files_from_env) != "")) {
   files_of_the_fits <- strsplit(files_from_env, ":", fixed = TRUE)[[1]]
 } else if (file.exists(ranking_file)) {
   ranking <- readRDS(file = ranking_file)
@@ -27,7 +33,7 @@ for (i in 1:length(files_of_the_fits)) fits[[i]] <- readRDS(file = files_of_the_
 ##      recontact (the last column, APMS_CONSENT_ON_PREVALENCE = 1); reduced prevalence-ladder fits drop middle columns
 labels_of_the_sheet <- readRDS(file = file.path(repo_dir, "real_apms_wider_PrBA/all4_P2_PrBA_1_to_35.rds"))$stan_data_by_model[[1]]$stan_data$prevalence_covariate_labels
 labels_of_the_covariates <- c(as.character(labels_of_the_sheet), "consent_to_recontact")
-has_pop1own <- any(vapply(fits, function(ft) as.integer(ft$stan_data$n_prevalence_covariates) == 28L, logical(1L)))
+has_pop1own <- any(sapply(fits, function(ft) as.integer(ft$stan_data$n_prevalence_covariates) == 28L))
 if (has_pop1own) labels_of_the_covariates <- c(labels_of_the_covariates, "in_a_high_ASPD_group")
 keep_prev_of_each_fit <- vector("list", length(fits))
 for (i in 1:length(fits)) {

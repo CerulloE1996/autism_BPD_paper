@@ -17,6 +17,15 @@
 ####   Rscript R_verify_CLC_MVOP_simulator_MC1000.R <fit_rds_path> <output_dir> <n_datasets> <base_seed>
 #### -------------------------------------------------------------------------------------
 
+## ---- Script inputs (named R list) ---------------------------------------------------------------------------
+if (!exists("inputs")) {
+        inputs <- list( APMS_DGM_NAME = NULL,
+                        APMS_DGM_STAT = NULL,
+                        APMS_DGM_NOT_CALIBRATED = NULL,
+                        APMS_DGM_FILE = NULL,
+                        APMS_DGM_FIT_FILE = NULL)
+}
+
 fn_build_X_list_from_stan_data <- function( stan_data) {
 
         n_class   <- 4L
@@ -84,7 +93,7 @@ fn_run_MC_verification <- function( fit_rds_path,
 
         fit_obj    <- readRDS(file = fit_rds_path)
         ## (APMS_DGM_NAME: the short name of this DGM in its output files, as a fit's run tag can make a file name over 255 characters)
-        name_of_the_DGM <- if (Sys.getenv("APMS_DGM_NAME") != "") Sys.getenv("APMS_DGM_NAME") else fit_obj$run_tag
+        name_of_the_DGM <- if ((if (exists("inputs") && !is.null(inputs[["APMS_DGM_NAME"]])) inputs[["APMS_DGM_NAME"]] else ("")) != "") (if (exists("inputs") && !is.null(inputs[["APMS_DGM_NAME"]])) inputs[["APMS_DGM_NAME"]] else ("")) else fit_obj$run_tag
         stan_data  <- fit_obj$stan_data
         n_obs      <- as.integer(x = stan_data$N)
         n_tests    <- as.integer(x = stan_data$n_tests)
@@ -107,7 +116,7 @@ fn_run_MC_verification <- function( fit_rds_path,
 
         ## (APMS_DGM_STAT = mean: the DGM is the posterior means of the raw parameters; unset: their posterior medians)
         dgm_list <- fn_extract_CLC_DGM_from_saved_fit( fit_rds_path = fit_rds_path,
-                                                       stat_col = if (Sys.getenv("APMS_DGM_STAT") == "mean") "mean" else "50%",
+                                                       stat_col = if ((if (exists("inputs") && !is.null(inputs[["APMS_DGM_STAT"]])) inputs[["APMS_DGM_STAT"]] else ("")) == "mean") "mean" else "50%",
                                                        n_tests = n_tests,
                                                        n_cat_per_test = n_cat_vec,
                                                        n_covariates_max = n_cov_max,
@@ -168,10 +177,10 @@ fn_run_MC_verification <- function( fit_rds_path,
         ## (APMS_DGM_NOT_CALIBRATED = 1: the DGM is the raw posterior medians of the parameters (beta, cut-points, correlations,
         ##  prevalence coefficients), not shifted to the posterior medians of the prevalences and Se / Sp, so the Monte Carlo below
         ##  checks that the data the DGM makes have the prevalences and Se / Sp of the fit's own summary)
-        dgm_not_calibrated <- (Sys.getenv("APMS_DGM_NOT_CALIBRATED") == "1")
+        dgm_not_calibrated <- ((if (exists("inputs") && !is.null(inputs[["APMS_DGM_NOT_CALIBRATED"]])) inputs[["APMS_DGM_NOT_CALIBRATED"]] else ("")) == "1")
         ## (APMS_DGM_FILE: the DGM made beforehand, e.g. the posterior medians adjusted for the posterior spread; its parameters
         ##  replace the medians', the correlations stay the fit's)
-        dgm_file <- Sys.getenv("APMS_DGM_FILE")
+        dgm_file <- (if (exists("inputs") && !is.null(inputs[["APMS_DGM_FILE"]])) inputs[["APMS_DGM_FILE"]] else (""))
         if (dgm_file != "") {
                 dgm_made_beforehand <- readRDS(dgm_file)
                 for (name_of_the_part in names(dgm_made_beforehand$dgm_list)) dgm_list[[name_of_the_part]] <- dgm_made_beforehand$dgm_list[[name_of_the_part]]
@@ -404,7 +413,7 @@ fn_run_MC_verification <- function( fit_rds_path,
 script_dir_use <- getwd()
 ## (APMS_DGM_FIT_FILE: the file name, in real_APMS_CLC_MVOP_fits, of the fit whose posterior medians are the DGM: DGM 1 is model (3)
 ##  of the paper's 15-fit table, cut-points pooled; DGM 2 is model (13), not pooled. Unset = the earlier DGM below)
-if (Sys.getenv("APMS_DGM_FIT_FILE") != "") fit_rds_path_of_the_DGM <- file.path(script_dir_use, "real_APMS_CLC_MVOP_fits", Sys.getenv("APMS_DGM_FIT_FILE")) else fit_rds_path_of_the_DGM <- file.path(script_dir_use, "real_APMS_CLC_MVOP_fits",
+if ((if (exists("inputs") && !is.null(inputs[["APMS_DGM_FIT_FILE"]])) inputs[["APMS_DGM_FIT_FILE"]] else ("")) != "") fit_rds_path_of_the_DGM <- file.path(script_dir_use, "real_APMS_CLC_MVOP_fits", (if (exists("inputs") && !is.null(inputs[["APMS_DGM_FIT_FILE"]])) inputs[["APMS_DGM_FIT_FILE"]] else (""))) else fit_rds_path_of_the_DGM <- file.path(script_dir_use, "real_APMS_CLC_MVOP_fits",
                                      "CLC_MVOP_set3_clin_modern_free_corr_lbl0_real_APMS_N7403_iter2000_chains64_no_pooling_LKJ_8_4_4_4_SDx2_PrA_2_10_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4_ASPD_cells_consent_marginal_priors_modern_with_loo.rds")
 output_dir_of_the_check <- file.path(script_dir_use, "sim_study_CLC_MVOP")
 n_datasets_of_the_check <- 1000

@@ -12,6 +12,11 @@
 ####   Rscript R_make_results_tables_of_the_locked_APMS_real_fits.R <folder_of_the_fits> <output_folder>
 #### -------------------------------------------------------------------------------------
 
+## ---- Script inputs (named R list) ---------------------------------------------------------------------------
+if (!exists("inputs")) {
+        inputs <- list( APMS_SCRIPT_DIR = NULL)
+}
+
 cli_args <- character(0)
 if (!(length(x = cli_args) == 2L)) stop("length(x = cli_args) == 2L is not TRUE")
 folder_of_the_fits <- cli_args[1L]
@@ -20,8 +25,7 @@ dir.create( path = output_folder,
             recursive = TRUE,
             showWarnings = FALSE)
 
-script_dir_use <- Sys.getenv( x = "APMS_SCRIPT_DIR",
-                              unset = getwd())
+script_dir_use <- (if (exists("inputs") && !is.null(inputs[["APMS_SCRIPT_DIR"]])) inputs[["APMS_SCRIPT_DIR"]] else (getwd()))
 source(file = file.path(script_dir_use, "R_locked_APMS_middle_bands.R"))
 locked_bands <- fn_get_locked_APMS_middle_bands()
 

@@ -1,7 +1,14 @@
 ## The ESS per gradient of each CLC fit named in APMS_ESS_PER_GRADIENT_FITS (the paths of its .rds files, comma-separated): the min ESS
 ## of interest (the prevalences and the Se / Sp at the clinical bands, the runner's min_ess_interest), the gradients of sampling
 ## (chains x iterations x L, L = tau_main / eps_main, the leapfrog steps of one iteration) and the seconds of sampling
-files_of_the_fits <- strsplit(x = Sys.getenv("APMS_ESS_PER_GRADIENT_FITS"), split = ",", fixed = TRUE)[[1]]
+## ---- Script inputs (named R list) ---------------------------------------------------------------------------
+if (!exists("inputs")) {
+        inputs <- list( APMS_ESS_PER_GRADIENT_FITS = NULL,
+                        APMS_ESS_PER_GRADIENT_TSV = NULL,
+                        APMS_ESS_PER_GRADIENT_REPLICATE = NULL)
+}
+
+files_of_the_fits <- strsplit(x = (if (exists("inputs") && !is.null(inputs[["APMS_ESS_PER_GRADIENT_FITS"]])) inputs[["APMS_ESS_PER_GRADIENT_FITS"]] else ("")), split = ",", fixed = TRUE)[[1]]
 rows <- list()
 for (file_of_the_fit in files_of_the_fits) {
         fit <- readRDS(file = file_of_the_fit)
@@ -24,9 +31,9 @@ for (file_of_the_fit in files_of_the_fits) {
 table_of_the_fits <- do.call(rbind, rows)
 print(table_of_the_fits, row.names = FALSE)
 ## (APMS_ESS_PER_GRADIENT_TSV given: the rows are also added to that file, with the replicate named in APMS_ESS_PER_GRADIENT_REPLICATE)
-tsv_file <- Sys.getenv("APMS_ESS_PER_GRADIENT_TSV", unset = "")
+tsv_file <- (if (exists("inputs") && !is.null(inputs[["APMS_ESS_PER_GRADIENT_TSV"]])) inputs[["APMS_ESS_PER_GRADIENT_TSV"]] else (""))
 if (tsv_file != "") {
-        table_of_the_fits$replicate <- Sys.getenv("APMS_ESS_PER_GRADIENT_REPLICATE", unset = "")
+        table_of_the_fits$replicate <- (if (exists("inputs") && !is.null(inputs[["APMS_ESS_PER_GRADIENT_REPLICATE"]])) inputs[["APMS_ESS_PER_GRADIENT_REPLICATE"]] else (""))
         write.table(x = table_of_the_fits, file = tsv_file, sep = "\t", row.names = FALSE, quote = FALSE,
                     append = file.exists(tsv_file), col.names = !file.exists(tsv_file))
 }

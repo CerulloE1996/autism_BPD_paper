@@ -17,6 +17,11 @@
 #### of the class; the marginal Se and Sp the class mixture of these with the weighted class probabilities (the CLC skeleton's
 #### Se_overall_ord); the prevalences the weighted means of the class probabilities. Named as the CLC fit's estimands.
 #### -------------------------------------------------------------------------------------
+## ---- Script inputs (named R list) ---------------------------------------------------------------------------
+if (!exists("inputs")) {
+        inputs <- list( CLC_SIM_SCRIPT_DIR = NULL)
+}
+
 fn_true_values_of_a_DGM <- function( dgm_list,
                                      class_probs_full,
                                      X_list_full,
@@ -1092,7 +1097,7 @@ check_MCSE_status_CLC <- function( file_name_string,
         n_crashed <- 0
         if (length(per_seed_gate_files) > 0L) {
                 gate_rows <- lapply(per_seed_gate_files, function(gf) try(read.csv(gf, stringsAsFactors = FALSE), silent = TRUE))
-                gate_rows <- gate_rows[!vapply(gate_rows, inherits, logical(1), "try-error")]
+                gate_rows <- gate_rows[!sapply(gate_rows, inherits, "try-error")]
                 if (length(gate_rows) > 0L) {
                         gate_log <- do.call(rbind, gate_rows)
                         gate_log <- gate_log[order(gate_log$seed), , drop = FALSE]
@@ -1135,7 +1140,7 @@ check_MCSE_status_CLC <- function( file_name_string,
         ##  over the kept seeds, since one seed's errors move together across estimands; the cell's MCSE is the largest of the 3)
         bands_file <- file.path(dirname(output_dir), "R_locked_APMS_middle_bands.R")
         if (!file.exists(bands_file)) {
-                fallback_script_dir <- if (exists("script_dir_use", inherits = TRUE)) get("script_dir_use", inherits = TRUE) else Sys.getenv("CLC_SIM_SCRIPT_DIR", unset = getwd())
+                fallback_script_dir <- if (exists("script_dir_use", inherits = TRUE)) get("script_dir_use", inherits = TRUE) else (if (exists("inputs") && !is.null(inputs[["CLC_SIM_SCRIPT_DIR"]])) inputs[["CLC_SIM_SCRIPT_DIR"]] else (getwd()))
                 bands_file <- file.path(fallback_script_dir, "R_locked_APMS_middle_bands.R")
         }
         source(bands_file, local = TRUE)

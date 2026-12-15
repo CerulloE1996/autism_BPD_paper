@@ -4,11 +4,21 @@
 ##   DGM_2 = ladder_prev_IQ_qual_socio (LOO #2, elpd -2.4)  : pooled corr LKJ(1)/LKJ(2)/Beta(2,3), pooled cut-points kappa 50 / SD 1
 ##   DGM_3 = lb_ne_pc_sepC            (LOO #10, elpd -11.3) : pooled corr LKJ(1)/LKJ(2)/Beta(2,3), separate cut-points
 ##   DGM_4 = lb_ne_sep_sepC           (LOO #11, elpd -11.5) : separate corr LKJ(3,3,3,3), separate cut-points
-script_dir_use <- Sys.getenv("CLC_SIM_SCRIPT_DIR", unset = getwd())
-rscript_path <- Sys.getenv("CLC_SIM_RSCRIPT", unset = file.path(R.home("bin"), "Rscript"))
-n_threads <- as.integer(Sys.getenv("CLC_SIM_N_THREADS", unset = "160"))   ## 40 fits x 4 chains = 160 threads (32 left free for desktop)
+## ---- Script inputs (named R list) ---------------------------------------------------------------------------
+if (!exists("inputs")) {
+        inputs <- list( CLC_SIM_SCRIPT_DIR = NULL,
+                        CLC_SIM_RSCRIPT = NULL,
+                        CLC_SIM_N_THREADS = NULL,
+                        CLC_SIM_PORT_START = NULL,
+                        CLC_SIM_2LC_LIB = NULL,
+                        CLC_SIM_MAIN_LIB = NULL)
+}
+
+script_dir_use <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_SCRIPT_DIR"]])) inputs[["CLC_SIM_SCRIPT_DIR"]] else (getwd()))
+rscript_path <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_RSCRIPT"]])) inputs[["CLC_SIM_RSCRIPT"]] else (file.path(R.home("bin"), "Rscript")))
+n_threads <- as.integer((if (exists("inputs") && !is.null(inputs[["CLC_SIM_N_THREADS"]])) inputs[["CLC_SIM_N_THREADS"]] else ("160")))   ## 40 fits x 4 chains = 160 threads (32 left free for desktop)
 n_chains_per_worker <- 4
-port_start <- as.integer(Sys.getenv("CLC_SIM_PORT_START", unset = "11800"))
+port_start <- as.integer((if (exists("inputs") && !is.null(inputs[["CLC_SIM_PORT_START"]])) inputs[["CLC_SIM_PORT_START"]] else ("11800")))
 ##
 ## ---- Real fits (for DGM building and exact 34/34 prior_* parity checks)
 file_of_DGM_1 <- "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter2000_no_pooling_LKJ_3_3_3_3_popmed4K50SD1_lb_ne_sep_pooledC_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4_ASPD_cells_consent_MargPrMod_prev_IQ_qual_socio.rds"
@@ -39,8 +49,8 @@ table_of_the_models <- data.frame(model = c("CLC_sepCorr_poolCut", "CLC_poolCorr
                                                             "APMS_POOL_CORR=1 APMS_POOL_CUTPOINTS=1 APMS_PRIOR_LKJ_GLOBAL=1 APMS_PRIOR_LKJ_DEPARTURE=2 APMS_PRIOR_LAMBDA_SHAPES=2:3",
                                                             "APMS_POOL_CORR=1 APMS_POOL_CUTPOINTS=0 APMS_PRIOR_LKJ_GLOBAL=1 APMS_PRIOR_LKJ_DEPARTURE=2 APMS_PRIOR_LAMBDA_SHAPES=2:3",
                                                             "APMS_POOL_CORR=0 APMS_POOL_CUTPOINTS=0",
-                                                            paste0("APMS_2LC_CI=0 APMS_2LC_PREVALENCE_REGRESSION=1 APMS_2LC_OTHER_CONDITION_COVARIATES=0 APMS_FROZEN_LIBRARY=", Sys.getenv("CLC_SIM_2LC_LIB", unset = .libPaths()[1]), " R_LIBS_SITE=", Sys.getenv("CLC_SIM_2LC_LIB", unset = .libPaths()[1])),
-                                                            paste0("APMS_2LC_CI=1 APMS_2LC_PREVALENCE_REGRESSION=1 APMS_2LC_OTHER_CONDITION_COVARIATES=0 APMS_FROZEN_LIBRARY=", Sys.getenv("CLC_SIM_2LC_LIB", unset = .libPaths()[1]), " R_LIBS_SITE=", Sys.getenv("CLC_SIM_2LC_LIB", unset = .libPaths()[1])),
+                                                            paste0("APMS_2LC_CI=0 APMS_2LC_PREVALENCE_REGRESSION=1 APMS_2LC_OTHER_CONDITION_COVARIATES=0 APMS_FROZEN_LIBRARY=", (if (exists("inputs") && !is.null(inputs[["CLC_SIM_2LC_LIB"]])) inputs[["CLC_SIM_2LC_LIB"]] else (.libPaths()[1])), " R_LIBS_SITE=", (if (exists("inputs") && !is.null(inputs[["CLC_SIM_2LC_LIB"]])) inputs[["CLC_SIM_2LC_LIB"]] else (.libPaths()[1]))),
+                                                            paste0("APMS_2LC_CI=1 APMS_2LC_PREVALENCE_REGRESSION=1 APMS_2LC_OTHER_CONDITION_COVARIATES=0 APMS_FROZEN_LIBRARY=", (if (exists("inputs") && !is.null(inputs[["CLC_SIM_2LC_LIB"]])) inputs[["CLC_SIM_2LC_LIB"]] else (.libPaths()[1])), " R_LIBS_SITE=", (if (exists("inputs") && !is.null(inputs[["CLC_SIM_2LC_LIB"]])) inputs[["CLC_SIM_2LC_LIB"]] else (.libPaths()[1]))),
                                                             ## (the 2LC models load the library whose LC_MVOP_cpp_skeleton.stan has the prevalence regression and takes
                                                             ##  -1 for a missing reference test; the T5 library's LC_MVOP_cpp_skeleton.stan has neither)
                                                             "APMS_POOL_CORR=0 APMS_POOL_CUTPOINTS=1 APMS_LABEL_CONSTRAINT=0 APMS_PERFECT_REFERENCES=2",
@@ -66,7 +76,7 @@ table_of_the_prior_sets <- data.frame(prior_set = c("clin", "weak"),
                                       stringsAsFactors = FALSE)
 ##
 ## ---- Locked baseline hyperpriors and winning covariate configuration (prev = all but eth/mar, acc = all)
-main_library <- Sys.getenv("CLC_SIM_MAIN_LIB", unset = .libPaths()[1])
+main_library <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_MAIN_LIB"]])) inputs[["CLC_SIM_MAIN_LIB"]] else (.libPaths()[1]))
 settings_of_every_fit <- c("APMS_SE_SP_ON_MARGINAL=1",
                            "APMS_MARGINAL_PRIORS_MODERN=1",
                            "APMS_FULL_ASPD_STRATA=1",

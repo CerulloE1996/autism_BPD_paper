@@ -74,15 +74,15 @@ ESTIMAND_TARGET <- "phase_one_weighted"
     PRIOR_CHECK_SAMPLING <- 200
     ## PRIOR_CHECK_ROWS:
     ## What it does: prior_only = 1 bypasses the likelihood, so the number of rows doesn't affect the log density at all. 
-    ## It only affects the generated-quantities pass — prev_subject gets built for every row, and the standardisation set has 
+    ## It only affects the generated-quantities pass - prev_subject gets built for every row, and the standardisation set has 
     ## one profile per distinct covariate pattern, which on the full data is ~7,390. So a full-N prior run does 40 minutes of GQ
     ## to compute the same thing a subsample gets in seconds.
     ##
-    ## It takes a PPS-weighted sample of rows first, so the population quantities stay unbiased — 
+    ## It takes a PPS-weighted sample of rows first, so the population quantities stay unbiased - 
     ## which is why the prev_A, Pr(B|A) and the Se/Sp figures are trustworthy at 196 rows.
     ##
     ## Where it isn't good enough is the per-group table. At 200 draws, pop 6 (0.56% of the weight) has a
-    ## ~32% chance of not appearing at all, and it didn't — hence 0.00%.
+    ## ~32% chance of not appearing at all, and it didn't - hence 0.00%.
     ## PRIOR_CHECK_ROWS <- 2000L would fix that and still be far quicker than full N.
     ##
     PRIOR_CHECK_ROWS     <- 1000   ## prior_only bypasses the likelihood, so N only costs GQ time
@@ -861,7 +861,7 @@ ub_corr[1, , ] ## class 1
           ## Exchangeable stratum margins. Hypermeans are not guaranteed population-weighted means.
           ## These centres are contextual prior choices; inspect the induced overall prior.
           ##
-          prior_mu_logit_A_mean = qlogis(0.05), ## ---- Background/sample prev of ASD (TRUE/LATENT PREV - NOT DIAGNOSED PREV!!!)
+          prior_mu_logit_A_mean = qlogis(0.05), ## ---- Background/sample prev of ASD (TRUE/LATENT PREV - NOT DIAGNOSED PREV)
           prior_mu_logit_A_sd   = 0.5, ## ---- mu_logit_A -> prevalence of autism in each of the 6 subgroups
           ## under USE_COND_PREV_PRIOR this centre is the BACKGROUND Pr(B | not A), not the marginal:
           prior_mu_logit_B_mean = qlogis(if (USE_COND_PREV_PRIOR) PREV_B_BACKGROUND_CENTRE else 0.02), 

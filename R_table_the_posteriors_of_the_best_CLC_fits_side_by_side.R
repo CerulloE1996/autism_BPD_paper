@@ -1,6 +1,11 @@
 ## the posteriors of the best CLC-MVOP fits side by side, one column per fit (the fits the LOO table does not mark as worse than
 ## the best): marginal Se of every test at its three prior cut-offs, then the marginal Sp, then the prevalences; median
 ## (2.5%, 97.5%), percent; printed as the rows of the paper's table (pasted into the live Overleaf project)
+## ---- Script inputs (named R list) ---------------------------------------------------------------------------
+if (!exists("inputs")) {
+        inputs <- list( APMS_LOCKED_BASELINE = NULL)
+}
+
 repo_dir <- getwd()
 setwd(file.path(repo_dir, "real_APMS_CLC_MVOP_fits"))
 library(loo)
@@ -10,7 +15,7 @@ library(loo)
 ##      the best 7 of those with the weaker pooling prior log(kappa) ~ t(1000, log 100, 1.00); the refits with the weak prior set
 ##      (set1) of the same settings, as they finish. A model's number is its rank. The top set: rank 1 and every fit within 1.96
 ##      SE of it
-locked_baseline_mode <- (Sys.getenv("APMS_LOCKED_BASELINE", unset = "0") == "1")
+locked_baseline_mode <- ((if (exists("inputs") && !is.null(inputs[["APMS_LOCKED_BASELINE"]])) inputs[["APMS_LOCKED_BASELINE"]] else ("0")) == "1")
 if (locked_baseline_mode) {
   all_rds <- list.files(".", pattern = "^CLC_MVOP_.*[.]rds$")
   all_rds <- all_rds[!grepl("_draws[.]rds$|_loo|_s[78][0-9]*_", all_rds)]
@@ -110,9 +115,9 @@ for (i in 1:length(files_of_every_fit)) {
   has_corr_bounds <- FALSE
   if (!is.null(fit$stan_data$lb_corr) && length(dim(fit$stan_data$lb_corr)) == 3L) {
     lt_cb <- lower.tri(fit$stan_data$lb_corr[1, , ])
-    has_corr_bounds <- any(vapply(seq_len(dim(fit$stan_data$lb_corr)[1]), function(cc) {
+    has_corr_bounds <- any(sapply(seq_len(dim(fit$stan_data$lb_corr)[1]), function(cc) {
       any(fit$stan_data$lb_corr[cc, , ][lt_cb] > -1) || any(fit$stan_data$ub_corr[cc, , ][lt_cb] < 1)
-    }, logical(1L)))
+    }))
   }
   bounds_suffix <- if (has_corr_bounds) " (clinically bounded)" else ""
   corr_label <- if (!is.null(fit$stan_data$pool_correlations_across_classes) && (as.integer(fit$stan_data$pool_correlations_across_classes) == 1L)) paste0("pooled correlations", bounds_suffix, ", ") else if (is_ci_fit) "conditional independence, " else paste0("free correlations", bounds_suffix, ", ")

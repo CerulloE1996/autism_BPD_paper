@@ -7,9 +7,7 @@
 #### comorbidity quantities, and population-averaged Se/Sp at the dual anchor cutoffs
 #### and all 42 locked middle-band thresholds.
 ####
-#### Usage:
-####   APMS_PRIOR_CHECK_ARGS="<config_name> <corr_mode> <output_dir> <n_burnin> <n_iter> <seed>" \
-####     Rscript --vanilla R_run_APMS_CLC_prior_only_check.R
+#### Inputs are specified via the named R list `inputs` below (or defined before source()).
 #### -------------------------------------------------------------------------------------
 
 library(NicoStan)
@@ -17,12 +15,16 @@ library(BayesMVP)
 library(dplyr)
 library(tibble)
 
-script_dir_env <- Sys.getenv("APMS_SCRIPT_DIR", unset = "")
-script_dir_use <- if (script_dir_env != "") {
-        script_dir_env
-} else {
-        getwd()
+if (!exists("inputs")) {
+        inputs <- list( script_dir  = getwd(),
+                        config_name = "set1_weak_tightened_modern",
+                        corr_mode   = "SW06_corr",
+                        output_dir  = file.path(getwd(), "prior_outputs"),
+                        n_burnin    = 500L,
+                        n_iter      = 2000L,
+                        seed_value  = 1L)
 }
+script_dir_use <- if (!is.null(inputs$script_dir) && inputs$script_dir != "") inputs$script_dir else getwd()
 
 source(file.path(script_dir_use, "R_fn_build_locked_APMS_4_prior_sets.R"))
 source(file.path(script_dir_use, "R_locked_APMS_middle_bands.R"))
@@ -122,15 +124,12 @@ fn_build_prior_only_inits <- function( stan_data,
 
 }
 
-cli_args <- strsplit(x = Sys.getenv("APMS_PRIOR_CHECK_ARGS"), split = " ")[[1L]]
-if (!(length(cli_args) == 6L)) stop("APMS_PRIOR_CHECK_ARGS must hold 6 values: config_name corr_mode output_dir n_burnin n_iter seed")
-
-config_name <- as.character(cli_args[1L])
-corr_mode   <- as.character(cli_args[2L])
-output_dir  <- as.character(cli_args[3L])
-n_burnin    <- as.integer(cli_args[4L])
-n_iter      <- as.integer(cli_args[5L])
-seed_value  <- as.integer(cli_args[6L])
+config_name <- as.character(inputs$config_name)
+corr_mode   <- as.character(inputs$corr_mode)
+output_dir  <- as.character(inputs$output_dir)
+n_burnin    <- as.integer(inputs$n_burnin)
+n_iter      <- as.integer(inputs$n_iter)
+seed_value  <- as.integer(inputs$seed_value)
 
 if (!all(corr_mode %in% c("SW06_corr", "free_corr"))) stop("corr_mode %in% c(\"SW06_corr\", \"free_corr\") is not TRUE")
 free_corr_flag <- (corr_mode == "free_corr")

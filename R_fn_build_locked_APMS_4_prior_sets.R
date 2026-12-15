@@ -26,6 +26,12 @@
 ####   sigma_logit_A half-normal(0, 1.0) -> half-normal(0, 0.75); sigma_logit_B stays half-normal(0, 1.0); LKJ(4) in every class
 #### -------------------------------------------------------------------------------------
 
+## ---- Script inputs (named R list) ---------------------------------------------------------------------------
+if (!exists("inputs")) {
+        inputs <- list( APMS_FULL_ASPD_STRATA = NULL,
+                        APMS_CONSENT_ON_PREVALENCE = NULL)
+}
+
 fn_build_locked_APMS_4_prior_set <- function( prior_set_name,
                                               free_corr,
                                               prior_only,
@@ -46,7 +52,7 @@ fn_build_locked_APMS_4_prior_set <- function( prior_set_name,
         apms_rds <- readRDS( file = apms_rds_path)
         sd_ref <- apms_rds$stan_data_by_model[[1L]]$stan_data
 
-        full_ASPD_strata <- as.numeric(Sys.getenv("APMS_FULL_ASPD_STRATA", unset = "0"))
+        full_ASPD_strata <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_FULL_ASPD_STRATA"]])) inputs[["APMS_FULL_ASPD_STRATA"]] else ("0")))
         ## ---- APMS_FULL_ASPD_STRATA = 1: the phase-one groups follow the APMS 2007 phase-two selection cells exactly. Selection was the
         ##      highest of four probabilities (autism report section 3.2.6, Figure 3A): psychosis (0 or 1), AQ-20 and the BPD screen
         ##      (both in the likelihood) and the antisocial stratum 1 to 9 (0, 0.13, 0.18, 0.29, 0.38, 0.54, 0.76, 1, 1). The six
@@ -62,7 +68,7 @@ fn_build_locked_APMS_4_prior_set <- function( prior_set_name,
         ##      unrelated to the classes given the screens and covariates. With consent in the model the missing references depend
         ##      only on what the model sees. The indicator is centred at its wt_ints1-weighted share, as every other column, and is
         ##      the last column of X_prevalence, prior N(0, 0.375) logit on both conditions.
-        consent_on_prevalence <- as.numeric(Sys.getenv("APMS_CONSENT_ON_PREVALENCE", unset = "0"))
+        consent_on_prevalence <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_CONSENT_ON_PREVALENCE"]])) inputs[["APMS_CONSENT_ON_PREVALENCE"]] else ("0")))
         if (full_ASPD_strata == 1 || consent_on_prevalence == 1) {
                 sim_file_path <- "R_fn_sim_4class_joint_LC_MVOP_data.R"
                 if (!file.exists(sim_file_path)) sim_file_path <- file.path(getwd(), "R_fn_sim_4class_joint_LC_MVOP_data.R")   ## on ALICE beside the runner

@@ -4,7 +4,13 @@
 ##   DGM_2 = lb_ne_sep_pooledC (LKJ 6,6,6,6)      (LOO #5, elpd -4.0, min ESS 1835)
 ##   DGM_3 = lb_ne_pc_sepC_LKJ3_3_B23             (LOO #10, elpd -11.5, min ESS 2221)
 ##   DGM_4 = lb_ne_sep_sepC (LKJ 6,6,6,6)         (LOO #11, elpd -11.7, min ESS 2422)
-source(file.path(Sys.getenv("CLC_SIM_SCRIPT_DIR", unset = getwd()),
+## ---- Script inputs (named R list) ---------------------------------------------------------------------------
+if (!exists("inputs")) {
+        inputs <- list( CLC_SIM_SCRIPT_DIR = NULL,
+                        CLC_SIM_PORT_START = NULL)
+}
+
+source(file.path((if (exists("inputs") && !is.null(inputs[["CLC_SIM_SCRIPT_DIR"]])) inputs[["CLC_SIM_SCRIPT_DIR"]] else (getwd())),
                  "settings_of_the_CLC_MVOP_sim_study_every_cell_on_the_local_HPC.R"), local = TRUE)
 
 file_of_DGM_1 <- "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1250_chains32_popmed4K50SD1_ladder_prev_IQ_qual_socio_LKJ3_3_B23_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4_ASPD_cells_consent_MargPrMod_prev_IQ_qual_socio.rds"
@@ -60,7 +66,7 @@ table_of_the_models$fit_of_the_weak_priors[table_of_the_models$model == "CLC_poo
 table_of_the_prior_sets$settings_of_the_prior_set <- gsub("APMS_PRIOR_LKJ_GLOBAL=1 APMS_PRIOR_LKJ_DEPARTURE=2", "APMS_PRIOR_LKJ_GLOBAL=3 APMS_PRIOR_LKJ_DEPARTURE=3", table_of_the_prior_sets$settings_of_the_prior_set)
 table_of_the_prior_sets$fit_of_the_prior_set <- c(file_of_DGM_1, file_of_weak_prior_ref)
 settings_of_every_fit <- sub("^APMS_PRIOR_LKJ=3,3,3,3$", "APMS_PRIOR_LKJ=6,6,6,6", settings_of_every_fit)
-port_start <- as.integer(Sys.getenv("CLC_SIM_PORT_START", unset = "12800"))
+port_start <- as.integer((if (exists("inputs") && !is.null(inputs[["CLC_SIM_PORT_START"]])) inputs[["CLC_SIM_PORT_START"]] else ("12800")))
 ## (top-ups of a fit not kept go on to 10,000 iterations at most, in place of 5,000)
 max_n_iter <- 10000
 rm(file_of_DGM_1, file_of_DGM_2, file_of_DGM_3, file_of_DGM_4, file_of_weak_prior_ref)
