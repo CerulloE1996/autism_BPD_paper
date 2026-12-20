@@ -250,7 +250,11 @@ model_order <- c("CLC_poolCorr_poolCut", "CLC_sepCorr_poolCut", "CLC_poolCorr_se
                  "CLC_pc_pC", "CLC_pc_sC", "CLC_sep_pC", "CLC_sep_sC", "CLCpool", "CLCunpool", "2LCcorr", "2LCCI", "BRdep", "GSdep", "GSCI")
 model_rank <- match(summary_df$model, model_order)
 model_rank[is.na(model_rank)] <- length(model_order) + 1L
-summary_df <- summary_df[order(summary_df$DGM, summary_df$N, summary_df$V, summary_df$prior_set, model_rank, summary_df$model), , drop = FALSE]
+## (Enzo 22:20Z order: N ascending 500 -> 7500, V ascending 10 -> 50, weak priors before clinical)
+prior_rank <- match(summary_df$prior_set, c("weak", "clin"))
+prior_rank[is.na(prior_rank)] <- 3L
+summary_df <- summary_df[order(summary_df$DGM, summary_df$N, summary_df$V,
+                               prior_rank, model_rank, summary_df$model), , drop = FALSE]
 csv_out <- file.path(table_out_dir, "summary_of_every_cell_for_the_paper.csv")
 utils::write.csv(x = summary_df, file = csv_out, row.names = FALSE)
 ##
@@ -263,11 +267,18 @@ for (i in seq_len(nrow(scenarios))) {
   sub_df <- summary_df[(summary_df$DGM == sc$DGM) & (summary_df$N == sc$N) & (summary_df$V == sc$V) & (summary_df$prior_set == sc$prior_set), , drop = FALSE]
   cap <- sprintf("Simulation results for %s, $N = %d$, $V = %d\\%%$, %s priors (percentage points; mean RMSE and $95\\%%$ coverage across locked middle-band Se, Sp, and 5 prevalences, plus $\\Pr(\\text{autism})$).",
                  gsub(pattern = "_", replacement = "\\\\_", x = sc$DGM), sc$N, sc$V, sc$prior_set)
-  latex_lines <- c(latex_lines, "\\begin{table}[H]", "\\centering", paste0("\\caption{", cap, "}"),
-                   "\\footnotesize", "\\setlength{\\tabcolsep}{3.5pt}",
-                   "\\begin{tabular}{lrr|cc|cc|cc|ccc}", "\\toprule",
+  ## (the paper's table layout: 4 %%%% before/after, [H], %%%% between blocks, \caption{\footnotesize{...}},
+  ##  \label, \resizebox, double \hline top/header/bottom, \scriptfootnotesize bottom note, %%%% around blocks)
+  latex_lines <- c(latex_lines, "%%%%", "%%%%", "%%%%", "%%%%",
+                   "\\begin{table}[H]", "%%%%", "\\centering", "%%%%",
+                   "\\caption{\\footnotesize{", paste0("    ", cap), "}}",
+                   sprintf("\\label{table_simulation_results_%s_N%d_V%d_%s}",
+                           sc$DGM, sc$N, sc$V, sc$prior_set), "%%%%",
+                   "\\resizebox{\\textwidth}{!}{", "%%%%",
+                   "\\begin{tabular}{lrr|cc|cc|cc|ccc}", "%%%%", "\\hline", "\\hline",
                    "\\textbf{Model} & $n$ & \\textbf{MCSE} & \\multicolumn{2}{c|}{\\textbf{Se}} & \\multicolumn{2}{c|}{\\textbf{Sp}} & \\multicolumn{2}{c|}{\\textbf{Prev. (5)}} & \\multicolumn{3}{c}{$\\Pr(\\text{autism})$} \\\\",
-                   "& & & RMSE & Cvg. & RMSE & Cvg. & RMSE & Cvg. & RMSE & Bias & Cvg. \\\\", "\\midrule")
+                   "& & & RMSE & Cvg. & RMSE & Cvg. & RMSE & Cvg. & RMSE & Bias & Cvg. \\\\",
+                   "%%%%", "\\hline", "\\hline", "%%%%")
   for (r in seq_len(nrow(sub_df))) {
     row <- sub_df[r, ]
     vals <- c(if (is.finite(row$MCSE_max)) sprintf("%.3f", row$MCSE_max) else "--",
@@ -282,7 +293,14 @@ for (i in seq_len(nrow(scenarios))) {
               if (is.finite(row$PrA_cov)) sprintf("%.1f", row$PrA_cov) else "--")
     latex_lines <- c(latex_lines, sprintf("%s & %d & %s \\\\", gsub(pattern = "_", replacement = "\\\\_", x = row$model), row$n_kept, paste(vals, collapse = " & ")))
   }
-  latex_lines <- c(latex_lines, "\\bottomrule", "\\end{tabular}", "\\end{table}", "")
+  latex_lines <- c(latex_lines, "%%%%", "\\hline", "\\hline", "%%%%", "\\end{tabular}}",
+                   "%%%%", "\\par\\vspace{2pt}", "%%%%",
+                   "{\\raggedright\\scriptfootnotesize",
+                   "    $N$ = number of individuals; $V$ = verification fraction (i.e., the share of",
+                   "    individuals receiving a reference test); clinical = the clinically informed priors",
+                   "    of the APMS 2007 application; weak = the weakly informative priors of the APMS 2007",
+                   "    application, with the prior standard deviations of Se and Sp multiplied by $1.5$.",
+                   "\\par}", "%%%%", "\\end{table}", "%%%%", "%%%%", "%%%%", "%%%%", "")
 }
 tex_out <- file.path(table_out_dir, "table_of_the_sim_results_for_the_paper_in_LaTeX.txt")
 writeLines(text = latex_lines, con = tex_out)
@@ -294,11 +312,16 @@ for (i in seq_len(nrow(scenarios))) {
   sub_df <- summary_df[(summary_df$DGM == sc$DGM) & (summary_df$N == sc$N) & (summary_df$V == sc$V) & (summary_df$prior_set == sc$prior_set), , drop = FALSE]
   cap_p <- sprintf("Prevalence and comorbidity recovery for %s, $N = %d$, $V = %d\\%%$, %s priors (percentage points; population (a), realised finite-sample (b), and sample-expected (c) truths for $\\Pr(A)$ and $\\Pr(B)$, plus $\\pi_{11}$, $\\Pr(A\\mid B)$, and $\\Pr(B\\mid A)$).",
                    gsub(pattern = "_", replacement = "\\\\_", x = sc$DGM), sc$N, sc$V, sc$prior_set)
-  prev_latex <- c(prev_latex, "\\begin{table}[H]", "\\centering", paste0("\\caption{", cap_p, "}"),
-                  "\\scriptsize", "\\setlength{\\tabcolsep}{2.8pt}",
-                  "\\begin{tabular}{lr|ccc|cc|ccc|cc|cc|cc|cc}", "\\toprule",
+  prev_latex <- c(prev_latex, "%%%%", "%%%%", "%%%%", "%%%%",
+                  "\\begin{table}[H]", "%%%%", "\\centering", "%%%%",
+                  "\\caption{\\footnotesize{", paste0("    ", cap_p), "}}",
+                  sprintf("\\label{table_simulation_prevalences_%s_N%d_V%d_%s}",
+                          sc$DGM, sc$N, sc$V, sc$prior_set), "%%%%",
+                  "\\resizebox{\\textwidth}{!}{", "%%%%",
+                  "\\begin{tabular}{lr|ccc|cc|ccc|cc|cc|cc|cc}", "%%%%", "\\hline", "\\hline",
                   "\\textbf{Model} & $n$ & \\multicolumn{3}{c|}{$\\Pr(A)$ Pop (a)} & \\multicolumn{2}{c|}{$\\Pr(A)$ Cvg} & \\multicolumn{3}{c|}{$\\Pr(B)$ Pop (a)} & \\multicolumn{2}{c|}{$\\Pr(B)$ Cvg} & \\multicolumn{2}{c|}{$\\pi_{11}$} & \\multicolumn{2}{c|}{$\\Pr(A\\mid B)$} & \\multicolumn{2}{c}{$\\Pr(B\\mid A)$} \\\\",
-                  "& & RMSE & Bias & Cvg. & (b) & (c) & RMSE & Bias & Cvg. & (b) & (c) & RMSE & Cvg. & RMSE & Cvg. & RMSE & Cvg. \\\\", "\\midrule")
+                  "& & RMSE & Bias & Cvg. & (b) & (c) & RMSE & Bias & Cvg. & (b) & (c) & RMSE & Cvg. & RMSE & Cvg. & RMSE & Cvg. \\\\",
+                  "%%%%", "\\hline", "\\hline", "%%%%")
   for (r in seq_len(nrow(sub_df))) {
     row <- sub_df[r, ]
     pvals <- c(if (is.finite(row$PrA_RMSE)) sprintf("%.2f", row$PrA_RMSE) else "--",
@@ -319,7 +342,14 @@ for (i in seq_len(nrow(scenarios))) {
                if (is.finite(row$PrBA_cov)) sprintf("%.1f", row$PrBA_cov) else "--")
     prev_latex <- c(prev_latex, sprintf("%s & %d & %s \\\\", gsub(pattern = "_", replacement = "\\\\_", x = row$model), row$n_kept, paste(pvals, collapse = " & ")))
   }
-  prev_latex <- c(prev_latex, "\\bottomrule", "\\end{tabular}", "\\end{table}", "")
+  prev_latex <- c(prev_latex, "%%%%", "\\hline", "\\hline", "%%%%", "\\end{tabular}}",
+                  "%%%%", "\\par\\vspace{2pt}", "%%%%",
+                  "{\\raggedright\\scriptfootnotesize",
+                  "    $N$ = number of individuals; $V$ = verification fraction (i.e., the share of",
+                  "    individuals receiving a reference test); clinical = the clinically informed priors",
+                  "    of the APMS 2007 application; weak = the weakly informative priors of the APMS 2007",
+                  "    application, with the prior standard deviations of Se and Sp multiplied by $1.5$.",
+                  "\\par}", "%%%%", "\\end{table}", "%%%%", "%%%%", "%%%%", "%%%%", "")
 }
 prev_tex_out <- file.path(table_out_dir, "table_of_the_sim_prevalences_three_truths_in_LaTeX.txt")
 writeLines(text = prev_latex, con = prev_tex_out)
@@ -331,10 +361,15 @@ for (i in seq_len(nrow(scenarios))) {
   sub_df <- summary_df[(summary_df$DGM == sc$DGM) & (summary_df$N == sc$N) & (summary_df$V == sc$V) & (summary_df$prior_set == sc$prior_set), , drop = FALSE]
   cap_c <- sprintf("MCMC convergence diagnostics for %s, $N = %d$, $V = %d\\%%$, %s priors (share of fitted seeds passing $\\widehat{R} \\le 1.05$, divergences $\\le 1\\%%$, locked middle-band ESS target, and full gate, plus median $\\max \\widehat{R}$ and median locked middle-band ESS).",
                    gsub(pattern = "_", replacement = "\\\\_", x = sc$DGM), sc$N, sc$V, sc$prior_set)
-  conv_latex <- c(conv_latex, "\\begin{table}[H]", "\\centering", paste0("\\caption{", cap_c, "}"),
-                  "\\footnotesize", "\\setlength{\\tabcolsep}{4pt}",
-                  "\\begin{tabular}{lrrr|rrrr|rr}", "\\toprule",
-                  "\\textbf{Model} & \\textbf{Iter} & $\\delta$ & $n_{\\text{fit}}$ & $\\widehat{R}\\le 1.05$ & $\\text{Div}\\le 1\\%$ & \\textbf{ESS ok} & \\textbf{Kept} & \\textbf{Med. $\\widehat{R}$} & \\textbf{Med. ESS} \\\\", "\\midrule")
+  conv_latex <- c(conv_latex, "%%%%", "%%%%", "%%%%", "%%%%",
+                  "\\begin{table}[H]", "%%%%", "\\centering", "%%%%",
+                  "\\caption{\\footnotesize{", paste0("    ", cap_c), "}}",
+                  sprintf("\\label{table_simulation_convergence_%s_N%d_V%d_%s}",
+                          sc$DGM, sc$N, sc$V, sc$prior_set), "%%%%",
+                  "\\resizebox{\\textwidth}{!}{", "%%%%",
+                  "\\begin{tabular}{lrrr|rrrr|rr}", "%%%%", "\\hline", "\\hline",
+                  "\\textbf{Model} & \\textbf{Iter} & $\\delta$ & $n_{\\text{fit}}$ & $\\widehat{R}\\le 1.05$ & $\\text{Div}\\le 1\\%$ & \\textbf{ESS ok} & \\textbf{Kept} & \\textbf{Med. $\\widehat{R}$} & \\textbf{Med. ESS} \\\\",
+                  "%%%%", "\\hline", "\\hline", "%%%%")
   for (r in seq_len(nrow(sub_df))) {
     row <- sub_df[r, ]
     cvals <- c(sprintf("%d", as.integer(row$n_iter)),
@@ -348,7 +383,14 @@ for (i in seq_len(nrow(scenarios))) {
                if (is.finite(row$med_ess)) sprintf("%.0f", row$med_ess) else "--")
     conv_latex <- c(conv_latex, sprintf("%s & %s \\\\", gsub(pattern = "_", replacement = "\\\\_", x = row$model), paste(cvals, collapse = " & ")))
   }
-  conv_latex <- c(conv_latex, "\\bottomrule", "\\end{tabular}", "\\end{table}", "")
+  conv_latex <- c(conv_latex, "%%%%", "\\hline", "\\hline", "%%%%", "\\end{tabular}}",
+                  "%%%%", "\\par\\vspace{2pt}", "%%%%",
+                  "{\\raggedright\\scriptfootnotesize",
+                  "    $N$ = number of individuals; $V$ = verification fraction (i.e., the share of",
+                  "    individuals receiving a reference test); clinical = the clinically informed priors",
+                  "    of the APMS 2007 application; weak = the weakly informative priors of the APMS 2007",
+                  "    application, with the prior standard deviations of Se and Sp multiplied by $1.5$.",
+                  "\\par}", "%%%%", "\\end{table}", "%%%%", "%%%%", "%%%%", "%%%%", "")
 }
 conv_tex_out <- file.path(table_out_dir, "table_of_the_sim_convergence_for_the_paper_in_LaTeX.txt")
 writeLines(text = conv_latex, con = conv_tex_out)
@@ -362,18 +404,18 @@ if ((if (exists("inputs") && !is.null(inputs[["CLC_SIM_MAKE_FIGURES"]])) inputs[
                   "DGM_2" = "DGM 2 (sep corr, pool cut)",
                   "DGM_3" = "DGM 3 (pool corr, sep cut)",
                   "DGM_4" = "DGM 4 (sep corr, sep cut)",
-                  "DGM_5" = "DGM 5 (2LC corr)",
-                  "DGM_6" = "DGM 6 (2LC CI)")
-  model_labels <- c("CLC_poolCorr_poolCut" = "CLC (poolC, poolK)",
-                    "CLC_sepCorr_poolCut"  = "CLC (sepC, poolK)",
-                    "CLC_poolCorr_sepCut"  = "CLC (poolC, sepK)",
-                    "CLC_sepCorr_sepCut"   = "CLC (sepC, sepK)",
-                    "2LCcorr"              = "2LC-corr",
-                    "2LCCI"                = "2LC-CI",
+                  "DGM_5" = "DGM 5 (2LC-MVOP corr)",
+                  "DGM_6" = "DGM 6 (2LC-MVOP CI)")
+  model_labels <- c("CLC_poolCorr_poolCut" = "CLC-MVOP (poolC, poolK)",
+                    "CLC_sepCorr_poolCut"  = "CLC-MVOP (sepC, poolK)",
+                    "CLC_poolCorr_sepCut"  = "CLC-MVOP (poolC, sepK)",
+                    "CLC_sepCorr_sepCut"   = "CLC-MVOP (sepC, sepK)",
+                    "2LCcorr"              = "2LC-MVOP-corr",
+                    "2LCCI"                = "2LC-MVOP-CI",
                     "BRdep"                = "BR-dep",
                     "GSdep"                = "GS-dep",
                     "GSCI"                 = "GS-CI")
-  prior_labels <- c("clin" = "Clinical (SD x 1)", "weak" = "Weak (SD x 1.5)")
+  prior_labels <- c("weak" = "Weak (SD x 1.5)", "clin" = "Clinical (SD x 1)")
   pf <- summary_df
   md <- unname(dgm_labels[pf$DGM])
   md[is.na(md)] <- pf$DGM[is.na(md)]
@@ -391,7 +433,7 @@ if ((if (exists("inputs") && !is.null(inputs[["CLC_SIM_MAKE_FIGURES"]])) inputs[
 
   mp <- unname(prior_labels[pf$prior_set])
   mp[is.na(mp)] <- pf$prior_set[is.na(mp)]
-  pf$prior_label <- factor(mp, levels = c("Clinical (SD x 1)", "Weak (SD x 1.5)"))
+  pf$prior_label <- factor(mp, levels = c("Weak (SD x 1.5)", "Clinical (SD x 1)"))
   dc_tab <- unique(pf[, c("N", "V"), drop = FALSE])
   dc_tab <- dc_tab[order(dc_tab$N, dc_tab$V), , drop = FALSE]
   dc_levels <- sprintf("N=%d, V=%d%%", as.integer(dc_tab$N), as.integer(dc_tab$V))
@@ -404,7 +446,7 @@ if ((if (exists("inputs") && !is.null(inputs[["CLC_SIM_MAKE_FIGURES"]])) inputs[
           panel.grid.minor = element_blank())
   n_dgms <- length(unique(pf$DGM_label))
 
-  ## Figure 1: Primary metric (RMSE in pp) - estimands on rows so every estimand has its own y-scale
+  ## Figure 1: Primary metric (RMSE in pp) -estimands on rows so every estimand has its own y-scale
   rmse_long <- rbind(data.frame(pf[, c("DGM_label", "model_label", "prior_label", "design_cell")], estimand = "Sensitivity\n(clinical)", RMSE = pf$Se_RMSE, stringsAsFactors = FALSE),
                      data.frame(pf[, c("DGM_label", "model_label", "prior_label", "design_cell")], estimand = "Specificity\n(clinical)", RMSE = pf$Sp_RMSE, stringsAsFactors = FALSE),
                      data.frame(pf[, c("DGM_label", "model_label", "prior_label", "design_cell")], estimand = "Pr(autism)", RMSE = pf$PrA_RMSE, stringsAsFactors = FALSE),
@@ -421,7 +463,7 @@ if ((if (exists("inputs") && !is.null(inputs[["CLC_SIM_MAKE_FIGURES"]])) inputs[
   ggsave(file.path(fig_dir, "fig_1_sim_RMSE_overview.png"), g1, width = w1, height = 10.5, dpi = 300)
   ggsave(file.path(fig_dir, "fig_1_sim_RMSE_overview.pdf"), g1, width = w1, height = 10.5)
 
-  ## Figure 2: Three-truth comparison (matched self-recovery model per DGM) - metrics on rows so RMSE, Bias, and Coverage each have their own y-scale
+  ## Figure 2: Three-truth comparison (matched self-recovery model per DGM) -metrics on rows so RMSE, Bias, and Coverage each have their own y-scale
   ## (as override_settings_for_LKJ3_3_final.R:29-30: DGM_1 from the poolCorr_poolCut real fit, DGM_2 from the sepCorr_poolCut one)
   matched_model_of_dgm <- c("DGM_1" = "CLC_poolCorr_poolCut",
                             "DGM_2" = "CLC_sepCorr_poolCut",
@@ -457,7 +499,7 @@ if ((if (exists("inputs") && !is.null(inputs[["CLC_SIM_MAKE_FIGURES"]])) inputs[
   ggsave(file.path(fig_dir, "fig_2_sim_three_truths_prevalence.png"), g2, width = w2, height = 8.5, dpi = 300)
   ggsave(file.path(fig_dir, "fig_2_sim_three_truths_prevalence.pdf"), g2, width = w2, height = 8.5)
 
-  ## Figure 3: Clinical-band Se, Sp, and pi_11 - metrics on rows so every panel has its own y-scale
+  ## Figure 3: Clinical-band Se, Sp, and pi_11 -metrics on rows so every panel has its own y-scale
   acc_df <- rbind(data.frame(pf[, c("DGM_label", "model_label", "prior_label", "design_cell")], panel = "Se\nMean |Bias| (pp)", value = pf$Se_abs_bias, ref_line = 0.0, stringsAsFactors = FALSE),
                   data.frame(pf[, c("DGM_label", "model_label", "prior_label", "design_cell")], panel = "Se\n95% CrI Cvg (%)", value = pf$Se_cov, ref_line = 95.0, stringsAsFactors = FALSE),
                   data.frame(pf[, c("DGM_label", "model_label", "prior_label", "design_cell")], panel = "Sp\nMean |Bias| (pp)", value = pf$Sp_abs_bias, ref_line = 0.0, stringsAsFactors = FALSE),
@@ -477,31 +519,5 @@ if ((if (exists("inputs") && !is.null(inputs[["CLC_SIM_MAKE_FIGURES"]])) inputs[
   cat(sprintf("  Figures: %s (3 PNG + 3 PDF)\n", fig_dir))
 }
 ##
-## ---- the gap of the 2 2LC models to the best model of each scenario (the overall RMSE, the RMSE of the prevalences and their
-##      mean absolute bias, in percentage points), averaged over the 8 scenarios of each DGM (N x V x prior set), from the
-##      table file the paper's RMSE and bias tables are made from; then the largest gap of each measure
-paper_table_values <- read.csv("sim_study_CLC_MVOP_LKJ3_3_final/value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv")
-paper_table_values$scenario <- paste(paper_table_values$measure, paper_table_values$DGM, paper_table_values$N, paper_table_values$V, paper_table_values$prior)
-paper_table_values$gap <- paper_table_values$value - ave(paper_table_values$value, paper_table_values$scenario, FUN = min)
-gap_rows <- c()
-for (dgm in sort(unique(paper_table_values$DGM))) {
-  cells <- c()
-  for (measure in c("overall", "prev", "prev_abs_bias")) {
-    for (model in c("2LCcorr", "2LCCI")) {
-      g <- paper_table_values[(paper_table_values$DGM == dgm) & (paper_table_values$measure == measure) & (paper_table_values$model == model), ]
-      if (nrow(g) != 8) stop(paste0(dgm, " ", measure, " ", model, " has not got exactly 8 scenarios"))
-      cells <- c(cells, sprintf("$%.2f$", mean(g$gap)))
-    }
-  }
-  gap_rows <- c(gap_rows, paste0("DGM ", sub("DGM_", "", dgm), " & ", paste(cells, collapse = " & "), " \\\\"))
-}
-largest <- c()
-for (measure in c("overall", "prev", "prev_abs_bias")) {
-  for (model in c("2LCcorr", "2LCCI")) {
-    g <- paper_table_values[(paper_table_values$measure == measure) & (paper_table_values$model == model), ]
-    largest <- c(largest, sprintf("$%.2f$", max(g$gap)))
-  }
-}
-gap_rows <- c(gap_rows, "\\hline", paste0("Largest, any scenario & ", paste(largest, collapse = " & "), " \\\\"))
-cat("==== ROWS FOR THE PAPER: THE GAP OF THE 2LC MODELS TO THE BEST MODEL ====\n")
-cat(gap_rows, sep = "\n")
+## The rows of the paper's table of the gap of each model to the best model are written by
+## R_table_the_CLC_MVOP_sim_ranking_tables.R, which reads the same CSV.

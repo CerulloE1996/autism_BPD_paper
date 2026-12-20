@@ -32,48 +32,162 @@ fn_interval <- function(g, parameter, two_figures) {
   }
   return(sprintf("$%.1f$ $(%.1f, %.1f)$", q[1], q[2], q[3]))
 }
-fn_row <- function(label, file_of_the_fit, loo_of_the_fit, loo_of_fit_1) {
-  fit <- readRDS(file = file_of_the_fit)
-  g <- as.data.frame(fit$summary_generated_quantities, check.names = FALSE)
-  ## (the largest nRhat of exactly the same Se, Sp and prevalences as the min ESS: the same function on minus the nRhat)
-  g_nRhat <- g
-  g_nRhat$n_eff <- -g$n_Rhat
-  max_nRhat <- -fn_min_ESS_over_the_clinical_bands_and_the_prevalences(g_nRhat)
-  est <- loo_of_the_fit$estimates
-  if (is.null(loo_of_fit_1)) {
-    difference <- "$0.0$ & $0.0$"
-  } else {
-    comparison <- loo_compare(list(fit_1 = loo_of_fit_1, sensitivity = loo_of_the_fit))
-    d <- comparison["sensitivity", "elpd_diff"] - comparison["fit_1", "elpd_diff"]
-    difference <- sprintf("$%.1f$ & $%.1f$", d, max(comparison[, "se_diff"]))
-  }
-  row <- sprintf("%s & $%.0f$ / $%.3f$ & $%.1f$ $(%.1f)$ & %s & $%.1f$ & $%.1f$ & %s & %s & %s \\\\",
-                 label, fn_min_ESS_over_the_clinical_bands_and_the_prevalences(g), max_nRhat,
-                 est["elpd_loo", "Estimate"], est["elpd_loo", "SE"], difference, est["p_loo", "Estimate"], est["looic", "Estimate"],
-                 fn_interval(g, "prev_A_overall", TRUE), fn_interval(g, "prev_B_overall", TRUE), fn_interval(g, "Pr_A_given_B_overall", FALSE))
-  rm(fit)
-  gc()
-  return(row)
+##
+## ---- The marginal score and the sensitivity analysis for one fit -------------------------------------------------------------------
+##
+fn_row <- function(label,
+                   file_of_the_fit,
+                   flags,
+                   folder,
+                   loo_of_fit_1) {
+
+      if (length(file_of_the_fit) != 1L || anyNA(flags[, c("file", "rank", "i", "k", "elpd")])) {
+            stop("invalid manifest or fit")
+      }
+      selected <- flags[flags$file == basename(file_of_the_fit), , drop = FALSE]
+      if (nrow(selected)) {
+
+            if (length(unique(selected$rank)) != 1L || anyDuplicated(selected$i) ||
+                !identical(unique(selected$fit_md5), unname(tools::md5sum(file_of_the_fit)))) {
+                  stop("manifest fit mismatch")
+            }
+
+      }
+      fit <- readRDS(file_of_the_fit)
+      x <- readRDS(sub("[.]rds$", "_marginal_loo.rds", file_of_the_fit))
+      ans <- x$loo
+      p <- ans$pointwise
+      cols <- rownames(ans$estimates)
+      n <- nrow(x$log_lik_marginal)
+      k <- p[, "influence_pareto_k"]
+      cutoff <- min(1 - 1 / log10(n), 0.7)
+      rows <- which(!is.finite(k) | k >= cutoff)
+      if (n != x$draws || !all(selected$draws == n) || !all(selected$threshold == cutoff) ||
+          nrow(p) != nrow(fit$stan_data$y) || ncol(x$log_lik_marginal) != nrow(p) ||
+          !identical(as.integer(fit$test_perm), as.integer(x$test_perm)) ||
+          !identical(as.integer(rows), as.integer(selected$i)) ||
+          !all(k[rows] == selected$k) || !all(p[rows, "elpd_loo"] == selected$elpd) ||
+          !identical(loo:::table_of_estimates(p[, cols, drop = FALSE]), ans$estimates)) {
+            stop("marginal LOO check failed")
+      }
+      empty <- rowSums(fit$stan_data$y[rows, , drop = FALSE] != -1L) == 0L
+      if (anyNA(empty)) stop("NA in observed test check")
+      p[rows[empty], c(cols, "mcse_elpd_loo")] <- 0
+      tier <- rep("PSIS", nrow(p))
+      tier[rows[empty]] <- "No observed test"
+      expected <- sprintf("re_LOO_r%d_i%d_result.rds", selected$rank, rows)
+      if (!identical(file.exists(file.path(folder, expected)), !unname(empty))) {
+            stop("re-LOO result file presence mismatch")
+      }
+      for (j in which(!empty)) {
+
+            i <- rows[j]
+            one <- readRDS(file.path(folder, expected[j]))
+            fields <- c("rank", "person", "file_of_the_full_fit", "fit_md5", "pareto_k", "threshold",
+                        "n_chains", "n_draws", "n_iter", "fresh_nuisance_values_per_draw", "elpd_loo_exact",
+                        "elpd_loo_psis_of_the_full_fit", "mcse", "min_ESS", "percent_divergent")
+            if (!all(lengths(one[fields]) == 1L) || !all(is.finite(one$log_lik_of_the_person)) ||
+                !all(c("n_eff", "n_eff_tail", "n_eff_sd") %in% names(one$diagnostics))) {
+                  stop("invalid re-LOO result fields")
+            }
+            ll <- one$log_lik_of_the_person
+            d <- one$diagnostics
+            used <- as.integer(round(seq(1, one$n_iter, length.out = one$n_draws / one$n_chains)))
+            if (one$rank != selected$rank[j] || one$person != i || one$pareto_k != k[i] ||
+                !identical(one$file_of_the_full_fit, selected$file[j]) ||
+                !identical(one$fit_md5, selected$fit_md5[j]) || one$threshold != cutoff ||
+                !identical(as.integer(one$test_perm), as.integer(fit$test_perm)) ||
+                one$elpd_loo_psis_of_the_full_fit != p[i, "elpd_loo"] ||
+                !identical(as.integer(one$iterations_used), used) ||
+                one$n_chains != 4L || one$n_draws != 1024L || one$fresh_nuisance_values_per_draw != 200L ||
+                length(ll) != one$n_draws || !is.finite(one$elpd_loo_exact) ||
+                one$elpd_loo_exact != max(ll) + log(mean(exp(ll - max(ll)))) ||
+                !is.finite(one$min_ESS) || one$min_ESS != min(d$n_eff, d$n_eff_tail, d$n_eff_sd) ||
+                one$min_ESS <= 100 || one$percent_divergent < 0 || one$percent_divergent > 3 ||
+                !is.finite(one$mcse) || one$mcse < 0) stop("re-LOO result check failed")
+            if (one$percent_divergent > 1) {
+
+                  message(expected[j], ": ", one$percent_divergent, "% divergent")
+
+            }
+            p[i, "p_loo"] <- p[i, "p_loo"] + (p[i, "elpd_loo"] - one$elpd_loo_exact)
+            p[i, "elpd_loo"] <- one$elpd_loo_exact
+            p[i, "mcse_elpd_loo"] <- one$mcse
+            p[i, "looic"] <- -2 * one$elpd_loo_exact
+            tier[i] <- "Exact re-LOO"
+
+      }
+      ans$pointwise <- p
+      ans$estimates <- loo:::table_of_estimates(p[, cols, drop = FALSE])
+      for (term in cols) {
+
+            ans[[term]] <- ans$estimates[term, "Estimate"]
+            ans[[paste0("se_", term)]] <- ans$estimates[term, "SE"]
+
+      }
+      ans$tier <- tier
+      if (is.null(label)) return(ans)
+
+      g <- as.data.frame(fit$summary_generated_quantities, check.names = FALSE)
+      ## The largest nested R-hat for the same quantities as the minimum ESS.
+      g_nRhat <- g
+      g_nRhat$n_eff <- -g$n_Rhat
+      max_nRhat <- -fn_min_ESS_over_the_clinical_bands_and_the_prevalences(g_nRhat)
+      est <- ans$estimates
+      if (is.null(loo_of_fit_1)) {
+        difference <- "$0.0$ & $0.0$"
+      } else {
+        comparison <- loo_compare(list(fit_1 = loo_of_fit_1, sensitivity = ans))
+        d <- comparison["sensitivity", "elpd_diff"] - comparison["fit_1", "elpd_diff"]
+        difference <- sprintf("$%.1f$ & $%.1f$", d, max(comparison[, "se_diff"]))
+      }
+      row <- sprintf("%s & $%.0f$ / $%.3f$ & $%.1f$ $(%.1f)$ & %s & $%.1f$ & $%.1f$ & %s & %s & %s \\\\",
+                     label, fn_min_ESS_over_the_clinical_bands_and_the_prevalences(g), max_nRhat,
+                     est["elpd_loo", "Estimate"], est["elpd_loo", "SE"], difference,
+                     est["p_loo", "Estimate"], est["looic", "Estimate"],
+                     fn_interval(g, "prev_A_overall", TRUE), fn_interval(g, "prev_B_overall", TRUE),
+                     fn_interval(g, "Pr_A_given_B_overall", FALSE))
+      return(list(row = row, loo = ans))
+
 }
-loo_of_fit_1 <- readRDS(file = sub(pattern = "[.]rds$", replacement = "_marginal_loo.rds", x = file_of_fit_1))$loo
-rows <- fn_row("(1) itself", file_of_fit_1, loo_of_fit_1, NULL)
-for (i in 1:length(tags)) {
-  ## (the tag followed by the Pr(autism) part of the name, so that L1_sepL4 never finds L1_sepL4_bd)
-  ## (the sigma fits have "_sigma_logit_sd_<SD>_" between their tag and the Pr(autism) part)
-  candidates <- list.files(".", pattern = paste0("^CLC_MVOP_.*_", tags[i], "_(sigma_logit_sd_[0-9.]+_)?PrA.*[.]rds$"))
-  candidates <- candidates[!grepl("_draws[.]rds$|_loo[.]rds$|_N100_", candidates)]
-  candidates <- candidates[file.exists(sub(pattern = "[.]rds$", replacement = "_marginal_loo.rds", x = candidates))]
-  if (length(candidates) == 0) {
-    cat(tags[i], ": no fit with its marginal LOO yet\n")
-    next
-  }
-  file_of_the_fit <- candidates[order(file.mtime(candidates), decreasing = TRUE)][1]
-  loo_of_the_fit <- readRDS(file = sub(pattern = "[.]rds$", replacement = "_marginal_loo.rds", x = file_of_the_fit))$loo
-  rows <- c(rows, fn_row(words[i], file_of_the_fit, loo_of_the_fit, loo_of_fit_1))
-  cat(tags[i], ":", file_of_the_fit, "\n")
+##
+## ---- Changes from the original reference model -------------------------------------------------------------------------------------
+##
+flags <- readRDS(file.path(repo_dir, "inputs_of_applied_re_LOO", "marginal_re_LOO_of_the_flagged_people.rds"))
+folder_of_the_re_LOO <- file.path(repo_dir, "re_LOO_of_the_applied_CLC_paper_17_Dec_ALICE_results")
+if (!all(flags$file[flags$rank == 1L] == file_of_fit_1) ||
+    !all(flags$rank[flags$file == file_of_fit_1] == 1L)) {
+      stop("rank 1 mismatch")
 }
-## (the sensitivity analysis LOO-IC table is ranked by elpd, the highest first: the elpd is the row's third cell, "$-28294.9$ $(150.4)$")
-elpd_of_each_row <- as.numeric(sub("^ *[$]([-0-9.]+)[$].*$", "\\1", sapply(strsplit(rows, " & ", fixed = TRUE), function(cells) cells[3])))
+first <- fn_row("(1) itself", file_of_fit_1, flags, folder_of_the_re_LOO, NULL)
+rows <- first$row
+elpd_of_each_row <- first$loo$estimates["elpd_loo", "Estimate"]
+tested <- unique(flags$model[flags$rank > 25L])
+if (!all(tested %in% tags) || anyDuplicated(tags)) stop("sensitivity tags mismatch")
+for (i in seq_along(tags)) {
+
+      pattern <- paste0("^CLC_MVOP_.*_", tags[i], "_(sigma_logit_sd_[0-9.]+_)?PrA.*[.]rds$")
+      candidates <- list.files(".", pattern = pattern)
+      candidates <- candidates[!grepl("_draws[.]rds$|_loo[.]rds$|_N100_", candidates)]
+      candidates <- candidates[file.exists(sub("[.]rds$", "_marginal_loo.rds", candidates))]
+      if (!length(candidates)) {
+
+            if (tags[i] %in% tested) stop("missing sensitivity fit in manifest: ", tags[i])
+            message(tags[i], ": no full-data fit with a saved marginal LOO")
+            next
+
+      }
+      file_of_the_fit <- candidates[order(file.mtime(candidates), decreasing = TRUE)][1L]
+      if (!all(flags$file[flags$model == tags[i] & flags$rank > 25L] == file_of_the_fit)) {
+            stop("sensitivity fit mismatch: ", tags[i])
+      }
+      current <- fn_row(words[i], file_of_the_fit, flags, folder_of_the_re_LOO, first$loo)
+      rows <- c(rows, current$row)
+      elpd_of_each_row <- c(elpd_of_each_row, current$loo$estimates["elpd_loo", "Estimate"])
+      cat(tags[i], ":", file_of_the_fit, "\n")
+
+}
+if (length(rows) < length(tested) + 1L || !all(is.finite(elpd_of_each_row))) stop("sensitivity rows incomplete")
 rows <- rows[order(elpd_of_each_row, decreasing = TRUE)]
 cat("==== ROWS FOR THE PAPER, THE SENSITIVITY FITS OF (1) ====\n")
 cat(rows, sep = "\n")

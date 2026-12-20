@@ -23,11 +23,11 @@ fit_file_of_each_model <- c(ladder_prev_IQ_qual_socio_LKJ3_3_B23 = "CLC_MVOP_set
                             lb_ne_sep_pooledC = "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter2500_no_pooling_LKJ_6_6_6_6_popmed4K50SD1_lb_ne_sep_pooledC_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4_ASPD_cells_consent_MargPrMod_prev_IQ_qual_socio.rds",
                             lb_CI_pooledC = "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter2000_no_pooling_LKJ_3_3_3_3_popmed4_C_kappa50_SD1_lb_CI_pooledC_PrA_2_10_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4_ASPD_cells_consent_marginal_priors_modern_CI.rds")
 words_of_each_model <- c(ladder_prev_IQ_qual_socio_LKJ3_3_B23 = "(1) clinical, pooled LKJ 3/3",
-                         lb_ne_sp_pC_w = "(2) weak, separate LKJ(6)",
+                         lb_ne_sp_pC_w = "(4) weak, separate LKJ(6)",
                          lb_ne_pc_pC_w_LKJ3_3_B23 = "(3) weak, pooled LKJ 3/3",
-                         lb_sep_pooledC = "(4) clinical, separate LKJ(6), all prevalence covariates",
+                         lb_sep_pooledC = "(5) clinical, separate LKJ(6), all prevalence covariates (just outside noise)",
                          lb_PopSe_pc_pC_LKJ3_3_B23 = "(6) clinical, pooled LKJ 3/3, rate-informed Se, all prevalence covariates",
-                         lb_ne_sep_pooledC = "(5) clinical, separate LKJ(6) (just outside noise)",
+                         lb_ne_sep_pooledC = "(2) clinical, separate LKJ(6)",
                          lb_CI_pooledC = "(21) conditional independence")
 DGMs <- readRDS(file.path(d, "sim_study_CLC_MVOP_one_intact_draw", "DGMs_of_the_CLC_MVOP_sim_study_one_intact_draw.rds"))
 common <- DGMs$common
@@ -42,8 +42,18 @@ fn_correlations_of_a_dataset <- function(y, seen) {
         }
         return(r)
 }
-every_result <- data.frame()
-for (m in models) {
+## (once made, the residuals are read back from their own file and nothing is simulated again: no seed is set below, so a second
+##  simulation would change the numbers of the paper's table; this lets the plot be redrawn with the same numbers)
+file_of_the_results <- file.path(out_dir, "correlation_residuals_of_each_fit.rds")
+every_result <- if (file.exists(file_of_the_results)) readRDS(file_of_the_results) else data.frame()
+## (the saved residuals carry the model labels of the run that made them; they are matched to the labels above on their words,
+##  without the model number and the note, so the paper's model numbers (table 19) are printed without a new simulation)
+if (nrow(every_result) > 0) {
+        stored_words <- sub(" \\(just outside noise\\)$", "", sub("^\\([0-9]+\\) ", "", as.character(every_result$model)))
+        current_words <- sub(" \\(just outside noise\\)$", "", sub("^\\([0-9]+\\) ", "", words_of_each_model))
+        every_result$model <- unname(words_of_each_model[match(stored_words, current_words)])
+}
+for (m in if (file.exists(file_of_the_results)) character(0) else models) {
         file_of_the_100 <- file.path(out_dir, paste0("DGM_100_random_posterior_draws_of_", m, ".rds"))
         if (!file.exists(file_of_the_100)) { cat(m, ": its 100 draws are not made yet, left out\n"); next }
         draws_100 <- readRDS(file_of_the_100)
@@ -133,10 +143,17 @@ capture.output(print(ranking, digits = 3, row.names = FALSE), file = file.path(o
 print(ranking, digits = 3, row.names = FALSE)
 g <- ggplot(every_result, aes(x = pair, y = residual, colour = model)) +
         geom_hline(yintercept = 0) +
-        geom_point(size = 3, position = position_dodge(0.6)) +
-        geom_errorbar(aes(ymin = lower, ymax = upper), width = 0.4, position = position_dodge(0.6)) +
+        geom_point(size = 2.4, position = position_dodge(0.6)) +
+        geom_errorbar(aes(ymin = lower, ymax = upper), width = 0.4, linewidth = 0.6, position = position_dodge(0.6)) +
         facet_grid(. ~ kind_of_pair, scales = "free_x", space = "free_x") +
-        theme_bw() + ylab("Correlation residual (observed - expected)") + xlab("Test pair") + labs(colour = "Model") +
-        theme(text = element_text(size = 13), axis.text.x = element_text(angle = 20, hjust = 1), plot.margin = margin(5.5, 5.5, 5.5, 36),
-              legend.position = "bottom") + guides(colour = guide_legend(ncol = 1, title.position = "top"))
-ggsave(file.path(out_dir, "correlation_residuals_of_each_fit.png"), g, width = 11, height = 8.5, dpi = 200)
+        theme_bw(base_size = 11) + ylab("Correlation residual (observed - expected)") + xlab("Test pair") + labs(colour = "Model") +
+        theme(axis.text.x = element_text(size = 10, angle = 20, hjust = 1), axis.text.y = element_text(size = 10),
+              strip.text = element_text(size = 10.5, face = "bold"), legend.text = element_text(size = 10),
+              plot.margin = margin(5.5, 5.5, 5.5, 30), legend.position = "bottom") +
+        ## (the legend in 2 columns, the 2 longest names broken before "all prevalence covariates", so it stays a small strip under the plot)
+        scale_colour_discrete(labels = sub(" \\(just outside noise\\)", "\n(just outside noise)",
+                                           sub(", all prevalence covariates", ",\nall prevalence covariates", levels(every_result$model)))) +
+        theme(legend.text = element_text(size = 9), legend.key.height = unit(0.85, "lines"), legend.margin = margin(0, 0, 0, 0)) +
+        guides(colour = guide_legend(ncol = 2, byrow = TRUE, title.position = "left"))
+## 7.5 in wide prints at about 0.84 of its size at the text width, so every label prints at about 8.5pt
+ggsave(file.path(out_dir, "correlation_residuals_of_each_fit.png"), g, width = 7.5, height = 6.2, dpi = 300)

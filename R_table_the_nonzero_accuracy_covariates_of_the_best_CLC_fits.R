@@ -115,10 +115,10 @@ for (test in 1:4) {
     }
   }
   if (length(rows_of_the_test) > 0) {
-    row_lines <- c(row_lines, paste0("\\multicolumn{", n_model_columns_in_the_paper + 2, "}{l}{\\textbf{", names_of_the_tests[test], "}} \\\\"), rows_of_the_test, "\\midrule")
+    row_lines <- c(row_lines, "%%%%", paste0("\\multicolumn{", n_model_columns_in_the_paper + 2, "}{l}{\\textbf{", names_of_the_tests[test], "}} \\\\"), "%%%%", rows_of_the_test, "%%%%", "\\hline")
   }
 }
-row_lines <- row_lines[-length(row_lines)]
+row_lines <- row_lines[-((length(row_lines) - 1):length(row_lines))]
 cat("kept", n_kept, "of", 4 * 4 * 48, "coefficients\n")
 cat("==== ROWS FOR THE PAPER ====\n")
 cat(row_lines, sep = "\n")
@@ -244,7 +244,7 @@ for (m in 1:length(files_of_each_model)) {
       }
     }
     rows_of_the_outcome[1] <- paste0(c("Pr(autism)", "Pr(BPD $|$ no autism)", names_of_the_tests)[outcome], rows_of_the_outcome[1])
-    row_lines <- c(row_lines, rows_of_the_outcome, if (outcome < 6) "\\midrule" else NULL)
+    row_lines <- c(row_lines, rows_of_the_outcome, if (outcome < 6) c("%%%%", "\\hline", "%%%%") else NULL)
   }
   cat("==== ROWS FOR THE PAPER, THE COVARIATES OF MODEL (", model_numbers[m], "), ", n_kept, " EFFECTS KEPT ====\n", sep = "")
   cat(row_lines, sep = "\n")
@@ -272,7 +272,7 @@ for (name_of_the_table in names(labels_of_each_table)) {
         x <- effects_of_the_top_set[(effects_of_the_top_set$outcome == outcome) & (effects_of_the_top_set$class == class) & (effects_of_the_top_set$label == label), ]
         if (nrow(x) == 0) next
         expected_n_models <- if (outcome <= 2) {
-          sum(sapply(X = as.character(models_of_the_top_set), FUN = function(m_id) label %in% prev_labels_of_each_model[[m_id]]))
+          sum(vapply(X = as.character(models_of_the_top_set), FUN = function(m_id) label %in% prev_labels_of_each_model[[m_id]], FUN.VALUE = logical(1L)))
         } else {
           length(models_of_the_top_set)
         }
@@ -307,9 +307,9 @@ for (name_of_the_table in names(labels_of_each_table)) {
     }
     if (length(rows_of_the_outcome) == 0) next
     rows_of_the_outcome[1] <- paste0(c("Pr(autism)", "Pr(BPD $|$ no autism)", names_of_the_tests)[outcome], rows_of_the_outcome[1])
-    row_lines <- c(row_lines, rows_of_the_outcome, "\\midrule")
+    row_lines <- c(row_lines, rows_of_the_outcome, "%%%%", "\\hline", "%%%%")
   }
-  row_lines <- row_lines[-length(row_lines)]
+  row_lines <- row_lines[-((length(row_lines) - 2):length(row_lines))]
   cat("==== ROWS FOR THE PAPER, THE ", name_of_the_table, " EFFECTS ACROSS THE TOP SET ====\n", sep = "")
   cat(row_lines, sep = "\n")
 }

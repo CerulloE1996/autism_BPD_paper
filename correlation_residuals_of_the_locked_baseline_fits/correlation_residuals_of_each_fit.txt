@@ -1,0 +1,129 @@
+                                                                           model
+1                                                   (1) clinical, pooled LKJ 3/3
+2                                                   (1) clinical, pooled LKJ 3/3
+3                                                   (1) clinical, pooled LKJ 3/3
+4                                                   (1) clinical, pooled LKJ 3/3
+5                                                   (1) clinical, pooled LKJ 3/3
+6                                                   (1) clinical, pooled LKJ 3/3
+7                                                      (4) weak, separate LKJ(6)
+8                                                      (4) weak, separate LKJ(6)
+9                                                      (4) weak, separate LKJ(6)
+10                                                     (4) weak, separate LKJ(6)
+11                                                     (4) weak, separate LKJ(6)
+12                                                     (4) weak, separate LKJ(6)
+13                                                      (3) weak, pooled LKJ 3/3
+14                                                      (3) weak, pooled LKJ 3/3
+15                                                      (3) weak, pooled LKJ 3/3
+16                                                      (3) weak, pooled LKJ 3/3
+17                                                      (3) weak, pooled LKJ 3/3
+18                                                      (3) weak, pooled LKJ 3/3
+19 (5) clinical, separate LKJ(6), all prevalence covariates (just outside noise)
+20 (5) clinical, separate LKJ(6), all prevalence covariates (just outside noise)
+21 (5) clinical, separate LKJ(6), all prevalence covariates (just outside noise)
+22 (5) clinical, separate LKJ(6), all prevalence covariates (just outside noise)
+23 (5) clinical, separate LKJ(6), all prevalence covariates (just outside noise)
+24 (5) clinical, separate LKJ(6), all prevalence covariates (just outside noise)
+25     (6) clinical, pooled LKJ 3/3, rate-informed Se, all prevalence covariates
+26     (6) clinical, pooled LKJ 3/3, rate-informed Se, all prevalence covariates
+27     (6) clinical, pooled LKJ 3/3, rate-informed Se, all prevalence covariates
+28     (6) clinical, pooled LKJ 3/3, rate-informed Se, all prevalence covariates
+29     (6) clinical, pooled LKJ 3/3, rate-informed Se, all prevalence covariates
+30     (6) clinical, pooled LKJ 3/3, rate-informed Se, all prevalence covariates
+31                                                 (2) clinical, separate LKJ(6)
+32                                                 (2) clinical, separate LKJ(6)
+33                                                 (2) clinical, separate LKJ(6)
+34                                                 (2) clinical, separate LKJ(6)
+35                                                 (2) clinical, separate LKJ(6)
+36                                                 (2) clinical, separate LKJ(6)
+37                                                 (21) conditional independence
+38                                                 (21) conditional independence
+39                                                 (21) conditional independence
+40                                                 (21) conditional independence
+41                                                 (21) conditional independence
+42                                                 (21) conditional independence
+                    pair observed expected residual    lower  upper p_PPC
+1      ADOS-4 vs SCID-II   0.1935   0.1613  0.03215 -0.05969 0.1382  0.29
+2        ADOS-4 vs AQ-20   0.2451   0.2279  0.01711 -0.08895 0.1112  0.39
+3   ADOS-4 vs BPD screen   0.0605   0.0339  0.02665 -0.05477 0.1070  0.29
+4       SCID-II vs AQ-20   0.0678   0.0302  0.03753 -0.04997 0.1429  0.22
+5  SCID-II vs BPD screen   0.4576   0.4441  0.01344 -0.07089 0.1203  0.36
+6    AQ-20 vs BPD screen   0.1957   0.1975 -0.00186 -0.03664 0.0219  0.55
+7      ADOS-4 vs SCID-II   0.1935   0.1730  0.02050 -0.08771 0.1247  0.35
+8        ADOS-4 vs AQ-20   0.2451   0.2226  0.02245 -0.05044 0.1132  0.32
+9   ADOS-4 vs BPD screen   0.0605   0.0211  0.03946 -0.06995 0.1290  0.33
+10      SCID-II vs AQ-20   0.0678   0.0270  0.04081 -0.06603 0.1636  0.19
+11 SCID-II vs BPD screen   0.4576   0.4215  0.03610 -0.04785 0.1325  0.21
+12   AQ-20 vs BPD screen   0.1957   0.1968 -0.00118 -0.02836 0.0244  0.55
+13     ADOS-4 vs SCID-II   0.1935   0.1657  0.02782 -0.08632 0.1307  0.30
+14       ADOS-4 vs AQ-20   0.2451   0.2350  0.01008 -0.08925 0.1152  0.40
+15  ADOS-4 vs BPD screen   0.0605   0.0302  0.03035 -0.08483 0.1240  0.32
+16      SCID-II vs AQ-20   0.0678   0.0215  0.04630 -0.05053 0.1286  0.25
+17 SCID-II vs BPD screen   0.4576   0.4266  0.03097 -0.05098 0.1181  0.29
+18   AQ-20 vs BPD screen   0.1957   0.2016 -0.00592 -0.03284 0.0219  0.63
+19     ADOS-4 vs SCID-II   0.1935   0.1609  0.03255 -0.06871 0.1528  0.33
+20       ADOS-4 vs AQ-20   0.2451   0.2286  0.01649 -0.08550 0.1019  0.36
+21  ADOS-4 vs BPD screen   0.0605   0.0304  0.03010 -0.08186 0.1478  0.31
+22      SCID-II vs AQ-20   0.0678   0.0216  0.04613 -0.06188 0.1359  0.20
+23 SCID-II vs BPD screen   0.4576   0.4310  0.02656 -0.04594 0.1206  0.24
+24   AQ-20 vs BPD screen   0.1957   0.2018 -0.00611 -0.03090 0.0341  0.64
+25     ADOS-4 vs SCID-II   0.1935   0.1619  0.03161 -0.05874 0.1252  0.22
+26       ADOS-4 vs AQ-20   0.2451   0.2253  0.01976 -0.06237 0.0942  0.34
+27  ADOS-4 vs BPD screen   0.0605   0.0303  0.03019 -0.07233 0.1136  0.30
+28      SCID-II vs AQ-20   0.0678   0.0354  0.03234 -0.06484 0.1242  0.24
+29 SCID-II vs BPD screen   0.4576   0.4353  0.02228 -0.06234 0.1068  0.35
+30   AQ-20 vs BPD screen   0.1957   0.2025 -0.00687 -0.03584 0.0303  0.65
+31     ADOS-4 vs SCID-II   0.1935   0.1577  0.03582 -0.09406 0.1257  0.28
+32       ADOS-4 vs AQ-20   0.2451   0.2289  0.01614 -0.07624 0.1159  0.36
+33  ADOS-4 vs BPD screen   0.0605   0.0328  0.02776 -0.07344 0.1339  0.28
+34      SCID-II vs AQ-20   0.0678   0.0284  0.03939 -0.03602 0.1438  0.17
+35 SCID-II vs BPD screen   0.4576   0.4424  0.01513 -0.06021 0.1278  0.37
+36   AQ-20 vs BPD screen   0.1957   0.1997 -0.00408 -0.03066 0.0271  0.59
+37     ADOS-4 vs SCID-II   0.1935   0.1314  0.06207 -0.01446 0.1752  0.07
+38       ADOS-4 vs AQ-20   0.2451   0.1750  0.07006 -0.01833 0.1827  0.05
+39  ADOS-4 vs BPD screen   0.0605   0.1145 -0.05394 -0.16638 0.0330  0.86
+40      SCID-II vs AQ-20   0.0678   0.0453  0.02243 -0.08246 0.1062  0.38
+41 SCID-II vs BPD screen   0.4576   0.4024  0.05520 -0.02824 0.1261  0.12
+42   AQ-20 vs BPD screen   0.1957   0.1597  0.03593  0.00393 0.0689  0.00
+   n_both_seen                        kind_of_pair
+1          604 Cross-condition (comorbidity) pairs
+2          616              Within-condition pairs
+3          615 Cross-condition (comorbidity) pairs
+4          605 Cross-condition (comorbidity) pairs
+5          604              Within-condition pairs
+6         7349 Cross-condition (comorbidity) pairs
+7          604 Cross-condition (comorbidity) pairs
+8          616              Within-condition pairs
+9          615 Cross-condition (comorbidity) pairs
+10         605 Cross-condition (comorbidity) pairs
+11         604              Within-condition pairs
+12        7349 Cross-condition (comorbidity) pairs
+13         604 Cross-condition (comorbidity) pairs
+14         616              Within-condition pairs
+15         615 Cross-condition (comorbidity) pairs
+16         605 Cross-condition (comorbidity) pairs
+17         604              Within-condition pairs
+18        7349 Cross-condition (comorbidity) pairs
+19         604 Cross-condition (comorbidity) pairs
+20         616              Within-condition pairs
+21         615 Cross-condition (comorbidity) pairs
+22         605 Cross-condition (comorbidity) pairs
+23         604              Within-condition pairs
+24        7349 Cross-condition (comorbidity) pairs
+25         604 Cross-condition (comorbidity) pairs
+26         616              Within-condition pairs
+27         615 Cross-condition (comorbidity) pairs
+28         605 Cross-condition (comorbidity) pairs
+29         604              Within-condition pairs
+30        7349 Cross-condition (comorbidity) pairs
+31         604 Cross-condition (comorbidity) pairs
+32         616              Within-condition pairs
+33         615 Cross-condition (comorbidity) pairs
+34         605 Cross-condition (comorbidity) pairs
+35         604              Within-condition pairs
+36        7349 Cross-condition (comorbidity) pairs
+37         604 Cross-condition (comorbidity) pairs
+38         616              Within-condition pairs
+39         615 Cross-condition (comorbidity) pairs
+40         605 Cross-condition (comorbidity) pairs
+41         604              Within-condition pairs
+42        7349 Cross-condition (comorbidity) pairs

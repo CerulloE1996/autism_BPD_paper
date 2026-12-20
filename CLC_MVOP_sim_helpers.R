@@ -2,9 +2,10 @@
 ## check_MCSE_status, run_MULTIPLE_MetaOrd_simulation.R run_multiple_sims, sim_study_redo_on_ALICE/set_the_sampling_iterations_of_
 ## every_cell_from_the_pilot.R): FUNCTIONS ONLY, nothing is run when it is sourced. CLC_MVOP_run_sims.R and each of its workers
 ## source it, and so does the 2LC runner (fn_survey_standardised_estimands_of_a_2LC_fit).
-## The design: 4 DGMs x N (500, 3000) x verification fraction (10%, 50%), every dataset fitted by 4 models (the CLC-MVOP with the
+## The design: 4 DGMs x N (500, 7500) x verification fraction (10%, 50%), every dataset fitted by 4 models (the CLC-MVOP with the
 ## cut-points pooled and not pooled, the 2LC-MVOP with its correlations and fully conditionally independent) under 2 prior sets
-## (clinical: model (3)'s; weak: the clinical Se / Sp SDs x 2, zero-centred gaps and covariates).
+## (clinical: APMS fit 6, Se / Sp SDs x 1; weak: APMS fit 10, Se / Sp SDs x 1.5; settings_of_the_CLC_MVOP_sim_study_every_cell_on_
+## the_local_HPC.R:27,60-63).
 ## A fit is dropped when its largest R-hat is 1.05 or more or more than 1% of its transitions are divergent; the smallest ESS of
 ## each fit is kept in the gate log and sets each cell's iterations from its pilot (MetaOrdDTA's pilot rule, at most 1000
 ## iterations); the RMSE is the primary measure, the bias second, the coverage third.

@@ -17,18 +17,32 @@ library(loo)
 ##      SE of it
 locked_baseline_mode <- ((if (exists("inputs") && !is.null(inputs[["APMS_LOCKED_BASELINE"]])) inputs[["APMS_LOCKED_BASELINE"]] else ("0")) == "1")
 if (locked_baseline_mode) {
-  all_rds <- list.files(".", pattern = "^CLC_MVOP_.*[.]rds$")
-  all_rds <- all_rds[!grepl("_draws[.]rds$|_loo|_s[78][0-9]*_", all_rds)]
-  all_rds <- all_rds[grepl("_(ladder_|lb_)", all_rds) & !grepl("_lb_(GS|BR)|_SW06_corr_|_bounds_|_LKJ[124]_|_LKJ2_4_|_LKJ1_4_|_sigmaA|_CommSe|_pop1own", all_rds)]
-  all_rds <- all_rds[file.exists(sub(pattern = "[.]rds$", replacement = "_marginal_loo.rds", x = all_rds))]
-  tags_found <- sub("^.*_(ladder_[A-Za-z0-9_]+|lb_[A-Za-z0-9_]+)_(SDx[0-9.]+_)?(PrA_2_10|PrBnotA|prior_on).*$", "\\1", all_rds)
-  tags_found <- sub("_PrA_2_10.*$", "", tags_found)
-  tags_found <- sub("_LKJ[0-9_]+_B[0-9]+$", "", tags_found)
-  files_of_every_fit <- character(0)
-  for (tg in unique(tags_found)) {
-    cand <- all_rds[tags_found == tg]
-    files_of_every_fit <- c(files_of_every_fit, cand[order(file.mtime(cand), decreasing = TRUE)][1L])
-  }
+
+      source_rows <- parse(file = file.path(repo_dir, "R_table_the_sensitivity_fits_of_LOO_1.R"))
+      definition <- grep("^fn_row <-", as.character(source_rows))
+      stopifnot(length(definition) == 1L)
+      eval(source_rows[[definition]])
+      flags <- readRDS(file.path(repo_dir, "inputs_of_applied_re_LOO",
+                                 "marginal_re_LOO_of_the_flagged_people.rds"))
+      folder_of_the_re_LOO <- file.path(repo_dir, "re_LOO_of_the_applied_CLC_paper_17_Dec_ALICE_results")
+      all_rds <- list.files(".", pattern = "^CLC_MVOP_.*[.]rds$")
+      all_rds <- all_rds[!grepl("_draws[.]rds$|_loo|_s[78][0-9]*_", all_rds)]
+      exclude <- "_lb_(GS|BR)|_SW06_corr_|_bounds_|_LKJ[124]_|_LKJ2_4_|_LKJ1_4_|_sigmaA|_CommSe|_pop1own"
+      all_rds <- all_rds[grepl("_(ladder_|lb_)", all_rds) & !grepl(exclude, all_rds)]
+      all_rds <- all_rds[file.exists(sub("[.]rds$", "_marginal_loo.rds", all_rds))]
+      tag <- "^.*_(ladder_[A-Za-z0-9_]+|lb_[A-Za-z0-9_]+)_(SDx[0-9.]+_)?(PrA_2_10|PrBnotA|prior_on).*$"
+      tags_found <- sub(tag, "\\1", all_rds)
+      tags_found <- sub("_PrA_2_10.*$", "", tags_found)
+      tags_found <- sub("_LKJ[0-9_]+_B[0-9]+$", "", tags_found)
+      files_of_every_fit <- character(0)
+      for (tg in unique(tags_found)) {
+
+            cand <- all_rds[tags_found == tg]
+            files_of_every_fit <- c(files_of_every_fit, cand[order(file.mtime(cand), decreasing = TRUE)][1L])
+
+      }
+      stopifnot(length(files_of_every_fit) == 25L, all(flags$file[flags$rank <= 25L] %in% files_of_every_fit))
+
 } else {
 start_of_the_name <- "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_"
 end_of_the_name <- "_ASPD_cells_consent_marginal_priors_modern"
@@ -77,9 +91,19 @@ files_of_every_fit <- files_of_every_fit[file.exists(files_of_every_fit) & file.
 files_of_every_fit <- files_of_every_fit[grepl(pattern = "PrA_2_10", x = files_of_every_fit) | grepl(pattern = "old2007", x = files_of_every_fit)]
 }
 loos_of_every_fit <- list()
-for (i in 1:length(files_of_every_fit)) {
-  loos_of_every_fit[[i]] <- readRDS(file = sub(pattern = "[.]rds$", replacement = "_marginal_loo.rds", x = files_of_every_fit[i]))$loo
-  gc()
+for (i in seq_along(files_of_every_fit)) {
+
+      file <- files_of_every_fit[i]
+      if (locked_baseline_mode) {
+
+            loos_of_every_fit[[i]] <- fn_row(NULL, file, flags, folder_of_the_re_LOO, NULL)
+
+      } else {
+
+            loos_of_every_fit[[i]] <- readRDS(sub("[.]rds$", "_marginal_loo.rds", file))$loo
+
+      }
+
 }
 names(loos_of_every_fit) <- as.character(1:length(files_of_every_fit))
 comparison_of_every_fit <- loo_compare(loos_of_every_fit)
@@ -115,9 +139,9 @@ for (i in 1:length(files_of_every_fit)) {
   has_corr_bounds <- FALSE
   if (!is.null(fit$stan_data$lb_corr) && length(dim(fit$stan_data$lb_corr)) == 3L) {
     lt_cb <- lower.tri(fit$stan_data$lb_corr[1, , ])
-    has_corr_bounds <- any(sapply(seq_len(dim(fit$stan_data$lb_corr)[1]), function(cc) {
+    has_corr_bounds <- any(vapply(seq_len(dim(fit$stan_data$lb_corr)[1]), function(cc) {
       any(fit$stan_data$lb_corr[cc, , ][lt_cb] > -1) || any(fit$stan_data$ub_corr[cc, , ][lt_cb] < 1)
-    }))
+    }, logical(1L)))
   }
   bounds_suffix <- if (has_corr_bounds) " (clinically bounded)" else ""
   corr_label <- if (!is.null(fit$stan_data$pool_correlations_across_classes) && (as.integer(fit$stan_data$pool_correlations_across_classes) == 1L)) paste0("pooled correlations", bounds_suffix, ", ") else if (is_ci_fit) "conditional independence, " else paste0("free correlations", bounds_suffix, ", ")
@@ -208,7 +232,7 @@ tests_of_the_ordinal_slots <- which(stan_data$is_perfect_ref == 0)
 n_columns <- length(fits)
 row_lines <- c()
 for (accuracy in c("Se", "Sp")) {
-  row_lines <- c(row_lines, paste0("\\multicolumn{", n_columns + 2, "}{l}{\\textbf{", if (accuracy == "Se") "Sensitivity" else "Specificity", "}} \\\\"))
+  row_lines <- c(row_lines, paste0("\\multicolumn{", n_columns + 2, "}{l}{\\textbf{", if (accuracy == "Se") "Sensitivity" else "Specificity", "}} \\\\"), "%%%%")
   for (slot in 1:length(tests_of_the_ordinal_slots)) {
     cutoffs <- stan_data$chosen_cutoffs[1, slot, ]
     for (j in 1:length(cutoffs)) {
@@ -216,9 +240,9 @@ for (accuracy in c("Se", "Sp")) {
                                        parameter = paste0(accuracy, "_overall_ord[", stan_data$n_pops + 1, ",", slot, ",", cutoffs[j], "]")))
     }
   }
-  row_lines <- c(row_lines, "\\hline")
+  row_lines <- c(row_lines, "%%%%", "\\hline", "%%%%")
 }
-row_lines <- c(row_lines, paste0("\\multicolumn{", n_columns + 2, "}{l}{\\textbf{Prevalence}} \\\\"))
+row_lines <- c(row_lines, paste0("\\multicolumn{", n_columns + 2, "}{l}{\\textbf{Prevalence}} \\\\"), "%%%%")
 prevalence_labels <- c("Autism", "BPD", "BPD $|$ no autism", "Both", "Autism $|$ BPD", "BPD $|$ autism")
 prevalence_parameters <- c("prev_A_overall", "prev_B_overall", "Pr_B_given_not_A_overall", "pi_11_overall", "Pr_A_given_B_overall", "Pr_B_given_A_overall")
 for (i in 1:length(prevalence_labels)) {
@@ -325,8 +349,8 @@ for (q in 1:length(parameters)) {
 row_lines <- c()
 for (q in 1:length(parameters)) {
   if ((q == 1) || (kinds[q] != kinds[q - 1])) {
-    if (q > 1) row_lines <- c(row_lines, "\\hline")
-    row_lines <- c(row_lines, paste0("\\multicolumn{6}{l}{\\textbf{", if (kinds[q] == "Se") "Sensitivity" else if (kinds[q] == "Sp") "Specificity" else "Prevalence", "}} \\\\"))
+    if (q > 1) row_lines <- c(row_lines, "%%%%", "\\hline", "%%%%")
+    row_lines <- c(row_lines, paste0("\\multicolumn{6}{l}{\\textbf{", if (kinds[q] == "Se") "Sensitivity" else if (kinds[q] == "Sp") "Specificity" else "Prevalence", "}} \\\\"), "%%%%")
   }
   lowest <- models_of_the_best_fits[which.min(medians[q, models_of_the_best_fits])]
   highest <- models_of_the_best_fits[which.max(medians[q, models_of_the_best_fits])]
@@ -385,8 +409,8 @@ for (q in 1:length(parameters)) {
 row_lines <- c()
 for (q in 1:length(parameters)) {
   if ((q == 1) || (kinds[q] != kinds[q - 1])) {
-    if (q > 1) row_lines <- c(row_lines, "\\hline")
-    row_lines <- c(row_lines, paste0("\\multicolumn{", length(models_of_each_group) + 1, "}{l}{\\textbf{", if (kinds[q] == "Se") "Se" else if (kinds[q] == "Sp") "Sp" else "Prevalence", "}} \\\\"))
+    if (q > 1) row_lines <- c(row_lines, "%%%%", "\\hline", "%%%%")
+    row_lines <- c(row_lines, paste0("\\multicolumn{", length(models_of_each_group) + 1, "}{l}{\\textbf{", if (kinds[q] == "Se") "Se" else if (kinds[q] == "Sp") "Sp" else "Prevalence", "}} \\\\"), "%%%%")
   }
   cells_of_the_groups <- c()
   for (group in 1:length(models_of_each_group)) {
@@ -509,7 +533,7 @@ for (j in seq_along(models_of_the_best_fits)) {
 }
 row_lines <- c()
 for (class in 1:4) {
-  row_lines <- c(row_lines, paste0("\\multicolumn{6}{l}{\\textbf{", names_of_the_classes[class], "}} \\\\"))
+  row_lines <- c(row_lines, paste0("\\multicolumn{6}{l}{\\textbf{", names_of_the_classes[class], "}} \\\\"), "%%%%")
   for (pair in pairs_of_the_tests) {
     parameter <- paste0("Omega_orig[", class, ",", pair[1], ",", pair[2], "]")
     q <- matrix(NA, nrow = length(models_of_the_best_fits), ncol = 3)
@@ -522,7 +546,7 @@ for (class in 1:4) {
     for (j in c(which.min(q[, 1]), which.max(q[, 1]))) cells <- c(cells, sprintf("$%.2f$ $(%.2f, %.2f)$", q[j, 1], q[j, 2], q[j, 3]), paste0("(", models_of_the_best_fits[j], ")"))
     row_lines <- c(row_lines, paste0(" & ", test_names[pair[1]], " -- ", test_names[pair[2]], " & ", paste(cells, collapse = " & "), " \\\\"))
   }
-  if (class < 4) row_lines <- c(row_lines, "\\hline")
+  if (class < 4) row_lines <- c(row_lines, "%%%%", "\\hline", "%%%%")
 }
 cat("==== ROWS FOR THE PAPER, TABLE 6 (THE WITHIN-CLASS CORRELATIONS ACROSS THE TOP SET) ====\n")
 cat(row_lines, sep = "\n")
@@ -550,7 +574,7 @@ for (test in 1:4) {
     }
     row_lines <- c(row_lines, paste0(if (j == 1) test_names[test] else "", " & $\\geq ", cutoffs[j], "$ & ", if (test %in% c(1, 3)) "BPD only" else "autism only", " & ", paste(cells, collapse = " & "), " \\\\"))
   }
-  if (test < 4) row_lines <- c(row_lines, "\\hline")
+  if (test < 4) row_lines <- c(row_lines, "%%%%", "\\hline", "%%%%")
 }
 cat("==== ROWS FOR THE PAPER, TABLE 7 (THE SPECIFICITY AMONG THE ADULTS WITH THE OTHER CONDITION ACROSS THE TOP SET) ====\n")
 cat(row_lines, sep = "\n")
@@ -582,7 +606,7 @@ for (group in 1:stan_data$n_pops) {
   row_lines <- c(row_lines, paste0(names_of_the_groups[group], " & $", sum(stan_data$pop == group), "$ & $", sum(interviewed & stan_data$pop == group), "$ & $",
                                    sprintf("%.1f", 100 * weights_of_each_group[group] / sum(weights_of_each_group)), "$ & ", paste(cells, collapse = " & "), " \\\\"))
 }
-row_lines <- c(row_lines, "\\hline", paste0("All groups & $", length(stan_data$pop), "$ & $", sum(interviewed), "$ & $100$ & & & \\\\"))
+row_lines <- c(row_lines, "%%%%", "\\hline", "%%%%", paste0("All groups & $", length(stan_data$pop), "$ & $", sum(interviewed), "$ & $100$ & & & \\\\"))
 cat("==== ROWS FOR THE PAPER, TABLE 8 (THE PREVALENCES OF EACH GROUP ACROSS THE TOP SET) ====\n")
 cat(row_lines, sep = "\n")
 ##

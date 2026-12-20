@@ -154,7 +154,7 @@ for (rank in 1:nrow(comparison)) {
                           comparison[rank, "se_diff"], estimates["p_loo", "Estimate"], estimates["looic", "Estimate"]))
 }
 if (length(files_not_compared) > 0) {
-  latex_rows <- c(latex_rows, "%%%%", "\\midrule", "%%%%", "\\multicolumn{8}{l}{\\textit{Not converged (minimum ESS under $500$, or over $1\\%$ divergent transitions): LOO shown, not compared}} \\\\", "%%%%")
+  latex_rows <- c(latex_rows, "%%%%", "\\hline", "%%%%", "\\multicolumn{8}{l}{\\textit{Not converged (minimum ESS under $500$, or over $1\\%$ divergent transitions): LOO shown, not compared}} \\\\", "%%%%")
   for (i in order(min_ess_not_compared, decreasing = TRUE)) {
     tag <- basename(files_not_compared[i])
     loo_of_the_fit <- readRDS(file = files_not_compared[i])
@@ -283,7 +283,7 @@ if (length(files_of_the_marginal_loo) > 0) {
   }
   rows_not_mixed <- which((!marginal_rows$compared) & (!grepl(pattern = "_GS", x = marginal_rows$file)) & (!marginal_rows$degenerate))
   if (length(rows_not_mixed) > 0) {
-    latex_rows_marginal <- c(latex_rows_marginal, "%%%%", "\\midrule", "%%%%", "\\multicolumn{8}{l}{\\textit{Not converged (minimum ESS under $500$, or over $1\\%$ divergent transitions): LOO shown, not compared}} \\\\", "%%%%")
+    latex_rows_marginal <- c(latex_rows_marginal, "%%%%", "\\hline", "%%%%", "\\multicolumn{8}{l}{\\textit{Not converged (minimum ESS under $500$, or over $1\\%$ divergent transitions): LOO shown, not compared}} \\\\", "%%%%")
     for (i in rows_not_mixed[order(-marginal_rows$min_ess[rows_not_mixed])]) {
       tag_of_the_name <- sub(pattern = "_marginal_loo[.]rds$", replacement = "_loo.rds", x = basename(marginal_rows$file[i]))
       latex_rows_marginal <- c(latex_rows_marginal,
