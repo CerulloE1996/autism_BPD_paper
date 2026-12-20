@@ -120,6 +120,7 @@ cat("the top set (rank 1 and every fit within 1.96 SE of it):", models_of_the_be
 ##
 ## ---- the LOO table: one row a fit, best first
 rows_of_the_LOO_table <- c()
+rows_of_table_17 <- c()
 words_of_every_fit <- c()
 for (i in 1:length(files_of_every_fit)) {
   fit <- readRDS(file = files_of_every_fit[i])
@@ -176,10 +177,29 @@ for (i in 1:length(files_of_every_fit)) {
                                                             i, words, ess_reported, rhat_reported,
                                                             estimates["elpd_loo", "Estimate"], estimates["elpd_loo", "SE"], comparison_of_every_fit[i, "elpd_diff"], star,
                                                             comparison_of_every_fit[i, "se_diff"], estimates["p_loo", "Estimate"], estimates["looic", "Estimate"]))
+  ## (table 17 of the paper: the same numbers, the model in the short words of the table (only what differs from the defaults, from
+  ##  the same flags as the long words above), and the people refitted by the re-LOO, as fn_row counts them: a flagged person of
+  ##  this fit with a re-LOO result file)
+  if (locked_baseline_mode) {
+    short_words <- c(if (is_weak[i]) "Weak", if (is_2007[i]) "Old def.", if (!grepl(pattern = "PrA_2_10", x = files_of_every_fit[i])) "default Pr(autism) prior",
+                     if (is_ci_fit) "CI" else if (!grepl(pattern = "^pooled", x = corr_label)) "Sep Corr", if (is_PopSe[i]) "Rate-informed Se", if (!is_pooled[i]) "No Cut pooling",
+                     if (grepl("_prev_none", files_of_every_fit[i])) "No Prev cov" else if (grepl("_prev_core", files_of_every_fit[i])) "Prev cov core" else if (grepl("_prev_IQ_qual_socio", files_of_every_fit[i])) "Prev cov $-$E,M" else if (grepl("_prev_IQ_qual", files_of_every_fit[i])) "Prev cov IQ, Qual",
+                     if (grepl("_acc_none", files_of_every_fit[i])) "No Acc cov" else if (grepl("_acc_core", files_of_every_fit[i])) "Acc cov core" else if (grepl("_acc_IQ_qual_socio", files_of_every_fit[i])) "Acc cov $-$E,M" else if (grepl("_acc_IQ_qual", files_of_every_fit[i])) "Acc cov IQ, Qual")
+    selected <- flags[flags$file == basename(files_of_every_fit[i]), , drop = FALSE]
+    refits <- sum(file.exists(file.path(folder_of_the_re_LOO, sprintf("re_LOO_r%d_i%d_result.rds", selected$rank, selected$i))))
+    rows_of_table_17 <- c(rows_of_table_17, sprintf("$%d$ & %s & $%.0f$ / $%.3f$ & $%.1f$ $(%.1f)$ & $%.1f$%s & $%.1f$ & $%.1f$ & $%.1f$ & $%d$ \\\\",
+                                                    i, if (length(short_words) == 0) "(defaults)" else paste(short_words, collapse = "; "), ess_reported, rhat_reported,
+                                                    estimates["elpd_loo", "Estimate"], estimates["elpd_loo", "SE"], comparison_of_every_fit[i, "elpd_diff"], star,
+                                                    comparison_of_every_fit[i, "se_diff"], estimates["p_loo", "Estimate"], estimates["looic", "Estimate"], refits))
+  }
   rm(fit)
 }
 cat("==== ROWS FOR THE PAPER, THE LOO TABLE ====\n")
 cat(rows_of_the_LOO_table, sep = "\n")
+if (locked_baseline_mode) {
+  cat("==== ROWS FOR THE PAPER, TABLE 17 (RANK, MODEL VS. THE DEFAULTS, MIN ESS / NESTED R-HAT, ELPD_LOO (SE), ELPD DIFF, SE OF DIFF, P_LOO, LOO-IC, REFITS) ====\n")
+  cat(rows_of_table_17, sep = "\n")
+}
 ##
 ## ---- the side-by-side tables of the appendix, one column a fit, by rank: (1) the top-set fits with the default pooling prior
 ##      (kappa median 50), (2) the top-set fits with the weaker pooling prior (kappa median 100), (3) the other fits under the

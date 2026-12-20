@@ -1,0 +1,94 @@
+%% Table 14: Covariate constructs and prior SDs for the APMS 2007 models.
+Construct & Coding & Prior SD, prevalence & Prior SD, accuracy \\
+\hline
+Sex & Female vs. male (recorded sex) & 0.5 & 0.5 \\
+Age & (age $-$ 45) / 10 & 0.125 (A); 0.5 (B) & 0.25 (ADOS-4, AQ-20); 0.5 (SCID-II, BPD screen) \\
+Ethnic group & 4 contrasts against White British & 0.375; missing: 0.5 & 0.3; missing: 0.225 \\
+Marital status & 5 contrasts against married & 0.5 & 0.25 \\
+Highest qualification & 5 contrasts against degree & 0.25; missing: 0.25 & 0.125; missing: 0.125 \\
+Household income & Equivalised income quintiles, against the middle quintile & 0.5; missing: 0.5 & 0.225; missing: 0.225 \\
+Economic activity & Unemployed and inactive, against in employment & 0.5 & 0.225 \\
+Receipt of benefits & Any reported benefit, against none & 0.75; missing: 0.5 & 0.225; missing: 0.225 \\
+Housing tenure & Social renter and private renter, against home owner & 0.5; missing: 0.5 & 0.225; missing: 0.225 \\
+Area deprivation & Deprivation quintiles, against the middle quintile & 0.5 & 0.225 \\
+Verbal IQ & (predicted verbal IQ $-$ 100) / 15 & 0.25; missing: 0.375 & 0.125; missing: 0.1875 \\
+%% note:
+Logit scale for prevalence; probit scale for accuracy. Consent to recontact: SD 0.375 (prevalence), 0.225 (accuracy); 11 stratum indicators: SD 1 on accuracy.
+
+%% Table 15: Clinical and weak priors of the APMS 2007 CLC-MVOP models.
+Quantity & Clinical set & Weak (zero-centred) set \\
+\hline
+\multicolumn{3}{l}{Prevalences and their association (the whole population)} \\
+Prevalence of autism & logit-normal($-$3.045, 0.432): 4.5\% (2\%, 10\%) & the same \\
+Prevalence of BPD amongst non-autistic people & logit-normal($-$4.181, 0.360): 1.5\% (0.75\%, 3\%) & the same \\
+Pr(autism $\mid$ BPD) & logit-normal($-$1.589, 0.811): 17\% (4\%, 50\%) & the same \\
+12 phase-one group intercepts & $z_{A,\text{stratum}}, z_{B,\text{stratum}} \sim \text{normal}(0, 1)$; $\sigma_A \sim \text{normal}^{+}(0, 0.75)$; $\sigma_B \sim \text{normal}^{+}(0, 1.0)$ & the same \\
+\multicolumn{3}{l}{Marginal accuracy at the 3 prior cut-offs of each test (probit-normal; 95\% interval, \%)} \\
+%% ADOS-4, score $\geq$ 4; $\geq$ 7; $\geq$ 10 & (Se and Sp intervals as typed in the paper) \\
+%% SCID-II, score $\geq$ 2; $\geq$ 3; $\geq$ 5 & (Se and Sp intervals as typed in the paper) \\
+%% AQ-20, score $\geq$ 5; $\geq$ 10; $\geq$ 13 & (Se and Sp intervals as typed in the paper) \\
+%% BPD screen, score $\geq$ 2; $\geq$ 4; $\geq$ 7 & (Se and Sp intervals as typed in the paper) \\
+\multicolumn{3}{l}{Gap priors (probit; the same at every cut-off of a test)} \\
+Every Se and Sp gap of every test & normal(centre, 0.5), centres (modern / old definition): ADOS-4 Sp +0.25 / +0.25, Se $-$0.25 / $-$0.125; SCID-II Sp +0.50 / +0.25, Se +0.125 / $-$0.125; AQ-20 Sp +0.50 / +0.50, Se +0.25 / +0.125; BPD screen Sp +0.50 / +0.25, Se +0.25 / $-$0.25 & normal(0, $\sqrt{2}$), every gap \\
+\multicolumn{3}{l}{Cutpoints and within-class correlations} \\
+Cutpoints of every test and class & induced-accuracy prior (the priors above at the three cut-offs per test; $\alpha_t^{[d]} = (1, \ldots, 1)$ separate per class when the cutpoints are not pooled, or $\alpha_t^{[d]} = \alpha_t = 0.01 + \kappa_t \phi_t$ shared across the classes when they are pooled) & the same \\
+Partial pooling of the cutpoints across the 4 classes & $\log \kappa_t \sim$ Student-t(1000, log 50, 1) (pooled models only) & the same \\
+Within-class correlations & pooled: $\Omega^{[d]} = (1 - \lambda^{[d]}) \Omega^{\text{global}} + \lambda^{[d]} \Omega^{\text{dep},[d]}$, LKJ(3) on both, $\lambda^{[d]} \sim$ Beta(2, 3); separate: LKJ(6) in each class; every correlation free in ($-$1, 1) & the same \\
+%% Table 15 (continued)
+Quantity & Clinical set & Weak (zero-centred) set \\
+\hline
+\multicolumn{3}{l}{Prevalence covariates (logit): SD, then the clinical means that are not zero (autism / BPD)} \\
+Sex (female) & 0.5; means 0 & SD as clinical, means 0 \\
+Age (per decade, centred at 45) & autism 0.125; BPD 0.5; BPD mean $-$0.25 & SD as clinical, means 0 \\
+Verbal IQ (per 15 points) & 0.25; missing 0.375 & SD as clinical, means 0 \\
+Ethnic group (4 contrasts) & 0.375; missing 0.5 & SD as clinical, means 0 \\
+Marital status (5 contrasts) & 0.5; single +0.25 (both); divorced, separated +0.5 (BPD) & SD as clinical, means 0 \\
+Highest qualification (5 contrasts) & 0.25; missing 0.25; none +0.0625 (BPD) & SD as clinical, means 0 \\
+Household income (4 contrasts vs. the middle quintile) & 0.5; missing 0.5; highest $-$0.25, lowest +0.25 (both) & SD as clinical, means 0 \\
+Economic activity (2 contrasts) & 0.5; unemployed +0.25, inactive +0.125 (both) & SD as clinical, means 0 \\
+Housing tenure (2 contrasts) & 0.5; missing 0.5; social renter +0.125 (both) & SD as clinical, means 0 \\
+Area deprivation (4 contrasts vs. the middle quintile) & 0.5; most deprived +0.125 (BPD) & SD as clinical, means 0 \\
+Any reported benefit & 0.75; missing 0.5 & SD as clinical, means 0 \\
+Consent to recontact & 0.375 & SD as clinical, means 0 \\
+\multicolumn{3}{l}{Accuracy covariates (probit, every test and class): SD, then the clinical means that are not zero} \\
+Sex (female) & 0.5; ADOS-4 $-$0.5 (autistic classes); SCID-II +0.25 (BPD classes); AQ-20 $-$0.25 (non-autistic classes); BPD screen +0.25 & SD as clinical, means 0 \\
+Age (per decade) & ADOS-4, AQ-20 0.25; SCID-II, BPD screen 0.5; SCID-II, BPD screen $-$0.15 & SD as clinical, means 0 \\
+Verbal IQ (per 15 points) & 0.125; missing 0.1875; ADOS-4 $-$0.125 (non-autistic), $-$0.0625 (autistic); AQ-20 +0.0625 (autistic) & SD as clinical, means 0 \\
+Ethnic group (4 contrasts) & 0.3; missing 0.225; South Asian +0.15 on the AQ-20 (non-autistic) & SD as clinical, means 0 \\
+Marital status (5 contrasts) & 0.25; single +0.0625 on the AQ-20 (non-autistic); divorced, separated +0.125 on the SCID-II and BPD screen & SD as clinical, means 0 \\
+Highest qualification (5 contrasts) & 0.125; missing 0.125; none +0.03125 on the 2 screens (without the condition) & SD as clinical, means 0 \\
+Household income (4 contrasts) & 0.225; missing 0.225; highest $-$0.1125, lowest +0.1125 on the 2 screens (without the condition) & SD as clinical, means 0 \\
+Economic activity (2 contrasts) & 0.225; unemployed +0.1125 on the 2 screens (without the condition) & SD as clinical, means 0 \\
+Housing tenure (2 contrasts) & 0.225; missing 0.225; social renter +0.05625 on the 2 screens (without the condition) & SD as clinical, means 0 \\
+Area deprivation (4 contrasts) & 0.225; most deprived +0.05625 on the 2 screens (without the condition) & SD as clinical, means 0 \\
+Any reported benefit & 0.225; missing 0.225 & SD as clinical, means 0 \\
+Consent to recontact & 0.225 & SD as clinical, means 0 \\
+11 phase-one group shifts & 1.0 & the same \\
+%% note (its numbers; the Se / Sp intervals of the old definition and of the rate-informed Se model are left as typed in the paper):
+Weak set zeroes covariate/gap means, widens gap SDs (0.5 $\rightarrow$ $\sqrt{2}$), and scales marginal Se/Sp probit SDs by 1.5.
+Old definition: the Pr(autism) prior (1\% to 4\%), the Pr(autism $\mid$ BPD) prior (1\% to 25\%); ADOS-4 at score $\geq$ 4; $\geq$ 7; $\geq$ 10; AQ-20 at score $\geq$ 5; $\geq$ 10; $\geq$ 13.
+Model (6) replaces every Se prior with a rate-informed one, at the same three cut-offs.
+
+%% Table 16: Clinical gap priors (Panel A) and correlation bounds (Panel B).
+%% Panel A: Gap priors of the clinically-informative prior sets, and their evidence
+Gap & Modern & Old & Evidence and reasoning \\
+\hline
+ADOS-4 Sp & +0.25 & +0.25 & BPD features (unstable relationships, affective dysregulation) raise the clinician-rated social and communication items in non-autistic adults; hence, a few more false positives with BPD. \\
+ADOS-4 Se & $-$0.25 & $-$0.125 & The ADOS-4 rates observed behaviour; the emotional expressiveness of BPD can mask autistic signs; hence, a lower Se with BPD. Smaller under the narrow (old) definition, whose more severe autistic adults are nearer the ceiling. \\
+SCID-II Sp & +0.50 & +0.25 & Autistic adults without BPD meet SCID-II BPD criteria through autistic features (identity disturbance, emptiness, unstable relationships) that are misread as BPD. Smaller under the narrow definition: its more impaired autistic adults mask less and have less insight; hence, they describe fewer BPD-like experiences. \\
+SCID-II Se & +0.125 & $-$0.125 & Autistic features add to the BPD criteria counted in people with BPD (small positive); under the narrow definition, clinicians discount criteria explained by obvious autism (small negative). \\
+AQ-20 Sp & +0.50 & +0.50 & BPD raises self-reported AQ scores in non-autistic adults (social difficulty, rigidity, emotional distress; Dudas 2017, Dell'Osso 2018). \\
+AQ-20 Se & +0.25 & +0.125 & The same self-reported difficulties add to the AQ-20 in autistic adults with BPD; smaller under the narrow definition, whose AQ-20 scores are nearer the ceiling. \\
+BPD screen Sp & +0.50 & +0.25 & Autistic adults without BPD endorse many BPD screen items; the main clinical claim of the paper. Smaller under the narrow definition (less insight, less masking, fewer items endorsed). \\
+BPD screen Se & +0.25 & $-$0.25 & Self-report: autistic features add endorsed items in people with BPD; under the narrow definition, less insight means fewer items endorsed. \\
+%% Panel B: Bounds on the within-class residual correlations (lower, upper)
+Pair of tests & 00 & 10 & 01 & 11 \\
+\hline
+ADOS-4 and AQ-20 (same condition: autism) & ($-$1, 1) & ($-$0.5, 0.75) & ($-$0.5, 0.75) & ($-$0.5, 0.75) \\
+SCID-II and BPD screen (same condition: BPD) & ($-$1, 1) & ($-$0.5, 1) & ($-$0.25, 1) & ($-$0.25, 1) \\
+ADOS-4 and SCID-II (both clinician-administered) & ($-$1, 1) & ($-$0.5, 0.75) & ($-$0.5, 0.75) & ($-$0.5, 0.75) \\
+AQ-20 and BPD screen (both self-report) & ($-$1, 1) & ($-$0.25, 0.75) & ($-$0.25, 0.75) & ($-$0.25, 0.75) \\
+ADOS-4 and BPD screen (different type and condition) & ($-$1, 1) & ($-$0.75, 0.75) & ($-$0.75, 0.75) & ($-$0.75, 0.75) \\
+SCID-II and AQ-20 (different type and condition) & ($-$1, 1) & ($-$0.5, 0.75) & ($-$0.5, 0.75) & ($-$0.5, 0.75) \\
+%% note:
+Panel A: probit gap normal(centre, 0.50) at clinical cut-offs (weak: normal(0, $\sqrt{2}$)); positive = higher Se or lower Sp. Panel B: bounds per pair and class (00 neither, 10 autism, 01 BPD, 11 both); free fits use ($-$1, 1).

@@ -157,3 +157,24 @@ g <- ggplot(every_result, aes(x = pair, y = residual, colour = model)) +
         guides(colour = guide_legend(ncol = 2, byrow = TRUE, title.position = "left"))
 ## 7.5 in wide prints at about 0.84 of its size at the text width, so every label prints at about 8.5pt
 ggsave(file.path(out_dir, "correlation_residuals_of_each_fit.png"), g, width = 7.5, height = 6.2, dpi = 300)
+## ---- table 19 of the paper, its LaTeX rows: the ranking above, with the words of the table for each model ((5) and (6) both have
+##      every prevalence covariate, as their fit files and the LOO table say); a two-sided p of 0 over the 100 draws of a fit prints as
+##      below the smallest p that 100 draws can give (2 / 100)
+words_of_each_model_in_table_19 <- c(ladder_prev_IQ_qual_socio_LKJ3_3_B23 = "(1) clinical priors, pooled correlations",
+                                     lb_ne_sep_pooledC = "(2) clinical priors, separate correlations",
+                                     lb_PopSe_pc_pC_LKJ3_3_B23 = "(6) clinical priors, pooled correlations, rate-informed Se priors, every prevalence covariate",
+                                     lb_ne_pc_pC_w_LKJ3_3_B23 = "(3) weak priors, pooled correlations",
+                                     lb_sep_pooledC = "(5) clinical priors, separate correlations, every prevalence covariate",
+                                     lb_ne_sp_pC_w = "(4) weak priors, separate correlations",
+                                     lb_CI_pooledC = "(21) conditional independence")
+smallest_p_of_100_draws <- 2 / 100
+lines_of_table_19 <- c("%% Table 19: APMS 2007 models ranked by comorbidity correlation residuals.",
+                       "Model & Pairs holding 0 & Mean $|$residual$|$ & Largest $|$residual$|$ & Smallest two-sided p \\\\",
+                       "\\hline",
+                       sprintf("%s & %d/%d & %.4f & %.4f & %s \\\\", words_of_each_model_in_table_19[names(words_of_each_model)[match(ranking$model, words_of_each_model)]],
+                               ranking$pairs_holding_0, nrow(pairs), ranking$mean_abs_residual, ranking$largest_abs_residual,
+                               ifelse(ranking$smallest_two_sided_p < smallest_p_of_100_draws, sprintf("$<$ %.2f", smallest_p_of_100_draws), sprintf("%.2f", ranking$smallest_two_sided_p))),
+                       "%% note:",
+                       "Number of pairs whose 95\\% posterior predictive interval includes 0, mean/max absolute median residual, and smallest two-sided p-value (2 min(p, 1 $-$ p)).")
+writeLines(text = lines_of_table_19, con = file.path(out_dir, "table_19_of_the_paper_in_LaTeX.txt"))
+cat(lines_of_table_19, sep = "\n")
