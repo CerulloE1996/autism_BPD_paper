@@ -471,17 +471,17 @@ colours_of_the_outcomes <- c("Pr(autism)"       = "#0072B2",
 plot_A <- ggplot(data = difference_summary, mapping = aes(x = median, y = contrast, colour = outcome)) +
           geom_vline(xintercept = 0, linetype = "dashed", colour = "grey40", linewidth = 0.6) +
           geom_errorbarh(mapping = aes(xmin = lower, xmax = upper), height = 0.0, linewidth = 0.5) +
-          geom_errorbarh(mapping = aes(xmin = lower_90, xmax = upper_90), height = 0.0, linewidth = 1.6) +
-          geom_point(size = 2.4) +
+          geom_errorbarh(mapping = aes(xmin = lower_90, xmax = upper_90), height = 0.0, linewidth = 1.9) +
+          geom_point(size = 3.0) +
           facet_wrap(~ outcome, scales = "free_x", ncol = 2) +
           scale_colour_manual(values = colours_of_the_outcomes, breaks = outcome_labels, guide = "none") +
           labs(tag = "A",
-               x   = "Change in the true (latent) prevalence, percentage points\n(standardised over the APMS 2007 population; thick bars 90% CrI, thin bars 95% CrI)",
+               x   = "Change in the true (latent) prevalence, percentage points",
                y   = NULL) +
-          theme_minimal(base_size = 11) +
-          theme(plot.tag           = element_text(face = "bold", size = 14),
+          theme_minimal(base_size = 14) +
+          theme(plot.tag           = element_text(face = "bold", size = 18),
                 strip.background   = element_rect(fill = "grey94", colour = NA),
-                strip.text         = element_text(face = "bold", size = 10.5),
+                strip.text         = element_text(face = "bold", size = 13.5),
                 axis.title.x       = element_text(face = "bold"),
                 panel.grid.minor   = element_blank(),
                 panel.grid.major.y = element_blank())
@@ -490,40 +490,41 @@ plot_B <- ggplot(data = accuracy_change_summary, mapping = aes(x = median, y = t
           geom_vline(xintercept = 0, linetype = "dashed", colour = "grey40", linewidth = 0.6) +
           geom_errorbarh(mapping = aes(xmin = lower, xmax = upper), height = 0.0, linewidth = 0.5,
                          position = position_dodge(width = 0.75)) +
-          geom_errorbarh(mapping = aes(xmin = lower_90, xmax = upper_90), height = 0.0, linewidth = 1.4,
+          geom_errorbarh(mapping = aes(xmin = lower_90, xmax = upper_90), height = 0.0, linewidth = 1.7,
                          position = position_dodge(width = 0.75)) +
-          geom_point(size = 2.6, position = position_dodge(width = 0.75)) +
-          facet_wrap(~ covariate, scales = "free_x", ncol = 1) +
+          geom_point(size = 3.0, position = position_dodge(width = 0.75)) +
+          facet_wrap(~ covariate, scales = "free_x", ncol = 2) +
           scale_colour_manual(values = colours_of_the_latent_classes, breaks = names(latent_classes_shown),
                               name = "Latent class") +
           scale_shape_manual(values = c("Sensitivity" = 16, "Specificity" = 17), name = "Test accuracy") +
           labs(tag = "B",
-               x   = "Change in test Se / Sp at the cut-off, percentage points\n(at the model's baseline case; thick bars 90% CrI, thin bars 95% CrI)",
+               x   = "Change in test Se / Sp at the cut-off, percentage points",
                y   = NULL) +
-          theme_minimal(base_size = 11) +
-          theme(plot.tag           = element_text(face = "bold", size = 14),
+          theme_minimal(base_size = 14) +
+          theme(plot.tag           = element_text(face = "bold", size = 18),
                 strip.background   = element_rect(fill = "grey94", colour = NA),
-                strip.text         = element_text(face = "bold", size = 10.5),
+                strip.text         = element_text(face = "bold", size = 13.5),
                 axis.title.x       = element_text(face = "bold"),
                 legend.position    = "bottom",
                 legend.title       = element_text(face = "bold"),
                 panel.grid.minor   = element_blank(),
                 panel.grid.major.y = element_blank()) +
-          theme(legend.box = "vertical") +
-          guides(colour = guide_legend(nrow = 2, byrow = TRUE), shape = guide_legend(nrow = 1))
+          theme(legend.box = "horizontal") +
+          guides(colour = guide_legend(nrow = 2, byrow = TRUE, title.position = "top"),
+                 shape  = guide_legend(nrow = 2, title.position = "top"))
 ##
-plot_of_figure_4 <- plot_A + plot_B + plot_layout(widths = c(1.35, 1))
+plot_of_figure_4 <- plot_A / plot_B + plot_layout(heights = c(1.9, 1))   ## panel A above panel B, so the text stays readable at the text width
 ##
 ggsave(filename = file.path(path_of_the_figures_folder, "fig_4_APMS_sex_age_and_covariate_effects.png"),
        plot     = plot_of_figure_4,
-       width    = 16,
-       height   = 9,
+       width    = 10,
+       height   = 12,
        dpi      = 300,
        bg       = "white")
 ggsave(filename = file.path(path_of_the_figures_folder, "fig_4_APMS_sex_age_and_covariate_effects.pdf"),
        plot     = plot_of_figure_4,
-       width    = 16,
-       height   = 9,
+       width    = 10,
+       height   = 12,
        bg       = "white")
 
 
