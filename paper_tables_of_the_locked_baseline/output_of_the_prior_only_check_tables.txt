@@ -73,7 +73,7 @@ BPD screen & $\geq 3$ & Se &  & 92.5 (74.9, 98.6) \\
  & $\geq 7$ & Sp & 98.7 (95.0, 99.8) & 98.8 (95.7, 99.8) \\
 %%%%
 %%%% old_autism_priors_model_22: CLC_MVOP_set4_clin_old2007_free_corr_lbl1LB_real_APMS_N100_iter500_chains48_prior_only_popmed4K50SD1_nuisance__po_m22_K50SD1_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4_ASPD_cells_consent_marginal_priors_modern_explicit_clinical_gaps
-%%%% N = 100, 48 x 500 iterations, min ESS 4534
+%%%% N = 100, 48 x 500 iterations, min ESS 3575
 %%%%
 ADOS-4 & $\geq 5$ & Se &  & 94.0 (81.0, 98.9) \\
  & $\geq 5$ & Sp &  & 95.3 (89.0, 98.7) \\

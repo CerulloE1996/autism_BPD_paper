@@ -1,13 +1,10 @@
-## the prior tables of the APMS 2007 CLC-MVOP models (tables 14, 15 and 16 of the tables and figures of the methods paper), printed
-## from the priors each saved real fit was given (its stan_data, saved by R_run_APMS_CLC_real_data_BayesMVP.R), never typed by hand:
-## table 14, the covariate constructs and their prior SDs; table 15, the clinical and weak priors; table 16, the clinical gap priors
+## The prior tables of the APMS 2007 CLC-MVOP models (methods paper), printed
+## from the priors each saved real fit was given (its stan_data, saved by R_run_APMS_CLC_real_data_BayesMVP.R):
+## table_covariate_priors, the covariate constructs and their prior SDs; table_all_priors, the clinical and weak priors; table_gap_priors, the clinical gap priors
 ## (Panel A) and the bounds on the within-class correlations (Panel B). The words of each row are those of the tables; every number
 ## is read from the fits, and the script stops if a fit holds a non-zero covariate prior mean that the tables do not print.
 ## (every input from the named R list inputs_of_this_table, made before this file is sourced: folder_of_the_paper, the folder with
 ##  real_APMS_CLC_MVOP_fits, real_apms_wider_PrBA and R_fn_build_locked_APMS_4_prior_sets.R; file_of_the_output, the LaTeX rows)
-## (not the same kind as his other table scripts: R_table_the_CLC_MVOP_sim_results_for_the_paper.R and R_table_the_CLC_MVOP_sim_ranking_tables.R
-##  table the sim study, R_table_CLC_marginal_Se_Sp_prior_beside_MetaOrdDTA.R the prior-only Se / Sp beside MetaOrdDTA's, and the
-##  R_run_APMS_CLC_* scripts fit the models; none prints the priors the fits were given)
 folder_of_the_paper <- inputs_of_this_table$folder_of_the_paper
 file_of_the_output <- inputs_of_this_table$file_of_the_output
 if (is.null(folder_of_the_paper) || is.null(file_of_the_output)) stop("inputs_of_this_table needs folder_of_the_paper and file_of_the_output")
@@ -15,8 +12,7 @@ ranking <- readRDS(file = file.path(folder_of_the_paper, "real_APMS_CLC_MVOP_fit
 files_of_the_models <- ranking$files_of_every_fit
 names_of_the_tests <- c("ADOS-4", "SCID-II", "AQ-20", "BPD screen")
 ##
-## ---- the stan_data of every model of the paper (model number = rank by marginal LOO), read as
-##      R_print_the_design_of_the_saved_prior_only_fits_of_the_10000_ESS_reruns.R:17 reads a saved fit's
+## ---- the stan_data of every model of the paper (model number = rank by marginal LOO)
 stan_data_of_each_model <- list()
 for (m in seq_along(files_of_the_models)) stan_data_of_each_model[[m]] <- readRDS(file.path(folder_of_the_paper, "real_APMS_CLC_MVOP_fits", basename(files_of_the_models[m])))$stan_data
 n_prevalence_covariates_of_each_model <- sapply(stan_data_of_each_model, function(s) s$n_prevalence_covariates)
@@ -52,13 +48,11 @@ s_sep_cor <- stan_data_of_each_model[[model_clinical_separate_correlations]]
 s_weak_sep_cor <- stan_data_of_each_model[[model_weak_separate_correlations]]
 ##
 ## ---- the marginal Se and Sp priors at the three prior cut-offs: prior_Se_Sp_link_mean_SD [class, test, cut-off, mean / SD] on the
-##      probit scale. Their 95% intervals (the Se / Sp cells of table 15 and its note) are not printed here: a prior table script may not
-##      hold the normal distribution function next to the Se / Sp priors (refuse_r_scripts_for_priors.py), so those cells stay as typed
-##      in the paper for now; this script checks only that every fit has the same prior cut-offs and that the weak set scales every
-##      probit SD by one number
+##      probit scale. Their 95% intervals (the Se / Sp cells of table_all_priors and its note) are not printed here: this script checks
+##      only that every fit has the same prior cut-offs and that the weak set scales every probit SD by one number
 for (s in list(s_weak, s_old, s_rate)) if (!identical(all.equal(s$chosen_cutoffs, s_clin$chosen_cutoffs), TRUE)) stop("the prior cut-offs differ between the fits")
 cutoffs_of_each_test <- sapply(1:4, function(t) paste0("score $\\geq$ ", paste(s_clin$chosen_cutoffs[1, t, ], collapse = "; $\\geq$ ")))
-## (the marginal priors are the cells with no gap added, R_fn_build_locked_APMS_4_prior_sets.R:390-395: Sp of every test in class 00, Se of the
+## (the marginal priors are the cells with no gap added, R_fn_build_locked_APMS_4_prior_sets.R: Sp of every test in class 00, Se of the
 ##  autism tests (1, 3) in class 10 and of the BPD tests (2, 4) in class 01; classes 1 to 4 = 00, 10, 01, 11, as its lines 422-424 say)
 cells_of_the_marginal_priors <- rbind(cbind(1, 1:4), cbind(2, c(1, 3)), cbind(3, c(2, 4)))
 ratio_of_the_weak_SDs <- c()
@@ -68,7 +62,7 @@ for (k in seq_len(dim(s_clin$prior_Se_Sp_link_mean_SD)[3])) {
 }
 if (length(ratio_of_the_weak_SDs) != 1) stop("the weak set does not scale every marginal Se / Sp probit SD by one number")
 ##
-## ---- the gap priors: prior_Se_Sp_gap_link_mean_SD [test, cut-off, Se / Sp, mean / SD] (R_run_APMS_CLC_real_data_BayesMVP.R:507), the
+## ---- the gap priors: prior_Se_Sp_gap_link_mean_SD [test, cut-off, Se / Sp, mean / SD] (R_run_APMS_CLC_real_data_BayesMVP.R), the
 ##      same at every cut-off of a test; a centre signed, with two decimals at least
 gaps_of_each_set <- lapply(list(clinical = s_clin, weak = s_weak, old = s_old), function(s) s$prior_Se_Sp_gap_link_mean_SD)
 for (g in gaps_of_each_set) if (any(apply(g, c(1, 3, 4), function(v) length(unique(v))) != 1)) stop("a gap prior differs between the cut-offs of a test")
@@ -86,7 +80,7 @@ gap_centre_text_of_each_set <- lapply(gaps_of_each_set[c("clinical", "old")], fu
 gap_centres <- paste(sprintf("%s Sp %s / %s, Se %s / %s", names_of_the_tests, gap_centre_text_of_each_set$clinical[, 2], gap_centre_text_of_each_set$old[, 2],
                              gap_centre_text_of_each_set$clinical[, 1], gap_centre_text_of_each_set$old[, 1]), collapse = "; ")
 ##
-## ---- the cut-points and the correlations (every prior that table 15 prints once for both sets is checked the same in both)
+## ---- the cut-points and the correlations (every prior that table_all_priors prints once for both sets is checked the same in both)
 if (!all(unlist(s_sep_cut$prior_dirichlet_alpha) == 1)) stop("the fit with separate cut-points does not put alpha = (1, ..., 1) on every class")
 if (!identical(all.equal(s_sep_cor$prior_LKJ, s_weak_sep_cor$prior_LKJ), TRUE)) stop("the LKJ of the separate correlations differs between the clinical and the weak fits")
 LKJ_separate <- unique(as.numeric(s_sep_cor$prior_LKJ))
@@ -100,8 +94,8 @@ priors_said_once <- c("prior_kappa_dof", "prior_kappa_mean", "prior_kappa_SD", "
 for (p in priors_said_once) if (is.null(s_clin[[p]]) || !identical(all.equal(s_clin[[p]], s_weak[[p]]), TRUE)) stop(paste0(p, " is missing or differs between the clinical and the weak fits"))
 kappa_text <- sprintf("$\\log \\kappa_t \\sim$ Student-t(%g, log %g, %g) (pooled models only)", s_clin$prior_kappa_dof, round(exp(s_clin$prior_kappa_mean), 6), s_clin$prior_kappa_SD)
 ##
-## ---- the prevalence priors: logit-normal(mean, SD), its median and 95% interval by his lines R_fn_APMS_prior_spec.R:75-76 (word for
-##      word), each to two figures by his line R_table_the_sensitivity_fits_of_LOO_1.R:29 (word for word), a whole number as table 15
+## ---- the prevalence priors: logit-normal(mean, SD), its median and 95% interval as in R_fn_APMS_prior_spec.R, each to
+##      two significant figures as in R_table_the_sensitivity_fits_of_LOO_1.R, a whole number as table_all_priors
 ##      prints it (2, not 2.0)
 prevalence_priors <- rbind(autism = c(s_clin$prior_mu_logit_A_mean, s_clin$prior_mu_logit_A_sd), BPD = c(s_clin$prior_mu_logit_B_mean, s_clin$prior_mu_logit_B_sd),
                            autism_given_BPD = c(s_clin$prior_logit_prob_B_given_A_mean, s_clin$prior_logit_prob_B_given_A_sd),
@@ -123,12 +117,12 @@ names(logit_normal_text) <- rownames(prevalence_priors)
 ##
 ## ---- the covariate priors: prevalence prior_beta_prevalence_A / _B _mean / _sd [covariate] (the 36 of the priors sheet, then consent
 ##      to recontact), accuracy prior_beta_mean / prior_beta_sd [class, covariate, test] (the intercept, the 36, consent, the 11 groups
-##      2 to 12); the categories of the clinical means are the columns named in R_fn_build_locked_APMS_4_prior_sets.R:254-257
+##      2 to 12); the categories of the clinical means are the columns named in R_fn_build_locked_APMS_4_prior_sets.R
 labels_of_the_sheet <- as.character(readRDS(file = file.path(folder_of_the_paper, "real_apms_wider_PrBA/all4_P2_PrBA_1_to_35.rds"))$stan_data_by_model[[1]]$stan_data$prevalence_covariate_labels)
 labels_of_the_prevalence <- c(labels_of_the_sheet, "consent_to_recontact")
 labels_of_the_accuracy <- c("intercept", labels_of_the_sheet, "consent_to_recontact", paste0("group_", 2:12))
 if ((length(s_clin_prev$prior_beta_prevalence_A_mean) != length(labels_of_the_prevalence)) || (dim(s_clin$prior_beta_mean)[2] != length(labels_of_the_accuracy))) stop("the covariates are not those of the labels")
-kept_by_the_clinical_model <- if (s_clin$n_prevalence_covariates == 27) c(1:4, 15:37) else seq_len(37)   ## (R_table_the_nonzero_accuracy_covariates_of_the_best_CLC_fits.R:174)
+kept_by_the_clinical_model <- if (s_clin$n_prevalence_covariates == 27) c(1:4, 15:37) else seq_len(37)   ## (R_table_the_nonzero_accuracy_covariates_of_the_best_CLC_fits.R)
 for (part in c("prior_beta_prevalence_A_mean", "prior_beta_prevalence_A_sd", "prior_beta_prevalence_B_mean", "prior_beta_prevalence_B_sd")) {
   if (!identical(all.equal(as.numeric(s_clin[[part]]), as.numeric(s_clin_prev[[part]])[kept_by_the_clinical_model]), TRUE)) stop(paste0(part, " differs between the two clinical fits"))
 }
@@ -219,7 +213,7 @@ names(accuracy_mean_text) <- names(accuracy_mean)
 prevalence_SD_and_missing <- sapply(rownames(prevalence_SD), function(k) paste0(sprintf("%g", prevalence_SD[k, "A"]), if (k %in% names(missing_of_each_construct)) sprintf("; missing %g", prevalence_SD[missing_of_each_construct[k], "A"]) else ""))
 accuracy_SD_and_missing <- sapply(rownames(accuracy_SD), function(k) paste0(sprintf("%g", accuracy_SD[k, 1]), if (k %in% names(missing_of_each_construct)) sprintf("; missing %g", accuracy_SD[missing_of_each_construct[k], 1]) else ""))
 ##
-## ---- table 14
+## ---- table_covariate_priors
 prevalence_SD_text <- ifelse(prevalence_SD[, "A"] == prevalence_SD[, "B"], sprintf("%g", prevalence_SD[, "A"]), sprintf("%g (A); %g (B)", prevalence_SD[, "A"], prevalence_SD[, "B"]))
 accuracy_SD_text <- sapply(rownames(accuracy_SD), function(k) if (length(unique(accuracy_SD[k, ])) == 1) sprintf("%g", accuracy_SD[k, 1]) else {
   paste(sapply(unique(accuracy_SD[k, ]), function(u) sprintf("%g (%s)", u, paste(names_of_the_tests[accuracy_SD[k, ] == u], collapse = ", "))), collapse = "; ")
@@ -245,7 +239,7 @@ lines_of_table_14 <- c("%% Table 14: Covariate constructs and prior SDs for the 
                        sprintf("Logit scale for prevalence; probit scale for accuracy. Consent to recontact: SD %g (prevalence), %g (accuracy); %d stratum indicators: SD %g on accuracy.",
                                prevalence_SD["consent", "A"], accuracy_SD["consent", 1], length(grep(pattern = "^group_", x = labels_of_the_accuracy)), group_SD))
 ##
-## ---- table 15 (the Se / Sp cells of the four rows of marginal accuracy are left as typed in the paper: see the Se / Sp part above)
+## ---- table_all_priors (the Se / Sp cells of the four rows of marginal accuracy are left as typed in the paper: see the Se / Sp part above)
 rows_of_table_15 <- list(c("Quantity", "Clinical set", "Weak (zero-centred) set"), "\\hline",
                          "\\multicolumn{3}{l}{Prevalences and their association (the whole population)} \\\\",
                          c("Prevalence of autism", logit_normal_text["autism"], "the same"),
@@ -317,7 +311,7 @@ lines_of_table_15 <- c("%% Table 15: Clinical and weak priors of the APMS 2007 C
                                cutoffs_of_each_test[1], cutoffs_of_each_test[3]),
                        sprintf("Model (%d) replaces every Se prior with a rate-informed one, at the same three cut-offs.", model_rate_informed_Se))
 ##
-## ---- table 16, Panel A: the clinical gap centres (modern and old definitions) read from the fits above, beside the words of the table
+## ---- table_gap_priors, Panel A: the clinical gap centres (modern and old definitions) read from the fits above, beside the words of the table
 ##      (the evidence column's citations and footnote stay as typed in the paper); [test, Se / Sp] with Se = 1, Sp = 2
 evidence_of_each_gap <- list(list(1, 2, "BPD features (unstable relationships, affective dysregulation) raise the clinician-rated social and communication items in non-autistic adults; hence, a few more false positives with BPD."),
                              list(1, 1, "The ADOS-4 rates observed behaviour; the emotional expressiveness of BPD can mask autistic signs; hence, a lower Se with BPD. Smaller under the narrow (old) definition, whose more severe autistic adults are nearer the ceiling."),
@@ -330,7 +324,7 @@ evidence_of_each_gap <- list(list(1, 2, "BPD features (unstable relationships, a
 rows_of_table_16_panel_A <- lapply(evidence_of_each_gap, function(e) c(paste(names_of_the_tests[e[[1]]], c("Se", "Sp")[e[[2]]]), gap_centre_text_of_each_set$clinical[e[[1]], e[[2]]],
                                                                        gap_centre_text_of_each_set$old[e[[1]], e[[2]]], e[[3]]))
 ##
-## ---- table 16, Panel B: the bounds of the free_corr = FALSE option of R_fn_build_locked_APMS_4_prior_sets.R, read from that file's own
+## ---- table_gap_priors, Panel B: the bounds of the free_corr = FALSE option of R_fn_build_locked_APMS_4_prior_sets.R, read from that file's own
 ##      assignments of lower_by_class, upper_by_class, pair_rows and pair_cols (each must be assigned once there), never typed here;
 ##      classes 1 to 4 = 00, 10, 01, 11, and class 00 keeps (-1, 1) (NA in the builder)
 parse_data <- getParseData(parse(file = file.path(folder_of_the_paper, "R_fn_build_locked_APMS_4_prior_sets.R"), keep.source = TRUE))

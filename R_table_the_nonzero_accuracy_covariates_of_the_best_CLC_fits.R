@@ -8,21 +8,10 @@
 ## groups 2 to 12 against group 1
 repo_dir <- getwd()
 setwd(file.path(repo_dir, "real_APMS_CLC_MVOP_fits"))
-locked_baseline_mode <- TRUE   ## (the locked-baseline fits, the paper's; FALSE = the older lbl1LB fits)
-ranking_file <- if (locked_baseline_mode) "ranking_of_every_locked_baseline_CLC_MVOP_fit_by_marginal_LOO.rds" else "ranking_of_every_lbl1LB_CLC_MVOP_fit_by_marginal_LOO.rds"
-if (locked_baseline_mode && file.exists(ranking_file)) {
-  ranking_top <- readRDS(file = ranking_file)
-  files_of_the_fits <- ranking_top$files_of_every_fit[ranking_top$models_of_the_best_fits]
-} else {
-  end_of_the_name <- "_prior_on_B_given_not_A_PrAgivenB_Se_Sp_on_marginal_acc_step_4_ASPD_cells_consent_marginal_priors_modern_with_loo.rds"
-  files_of_the_fits <- c("CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains32_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_SDx2_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4_ASPD_cells_consent_marginal_priors_modern.rds",
-                         "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains45_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_SDx2_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4_ASPD_cells_consent_marginal_priors_modern_PopSe.rds",
-                         "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains32_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4_ASPD_cells_consent_marginal_priors_modern_PopSe.rds",
-                         "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains32_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_PrA_2_10_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4_ASPD_cells_consent_marginal_priors_modern.rds",
-                         "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains32_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_SDx2_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4_ASPD_cells_consent_marginal_priors_modern.rds",
-                         "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains32_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4_ASPD_cells_consent_marginal_priors_modern.rds",
-                         "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains90_no_pooling_LKJ_8_4_4_4_popmed4K50SD0.5_mainlib_SDx2_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4_ASPD_cells_consent_marginal_priors_modern_PopSe.rds")
-}
+ranking_file <- "ranking_of_every_locked_baseline_CLC_MVOP_fit_by_marginal_LOO.rds"
+if (!file.exists(ranking_file)) stop("Missing ", ranking_file)
+ranking_top <- readRDS(file = ranking_file)
+files_of_the_fits <- ranking_top$files_of_every_fit[ranking_top$models_of_the_best_fits]
 ## (the coefficients in the ORIGINAL test order: the skeleton's transformed beta[c, t, k], which is beta_vec mapped back through the
 ##  fit's own test order; each fit chose its own test order before burn-in, so beta_vec of a fit saved before the re-indexing is in
 ##  that fitted order, see R_put_the_saved_CLC_fits_in_the_original_test_order.R)
@@ -79,9 +68,6 @@ names_of_the_classes <- c("neither", "autism only", "BPD only", "both")
 ##
 ## ---- every coefficient (not the intercepts) whose 95% interval excludes 0 in at least one fit
 n_columns <- length(summaries)
-## (the paper's table has 8 model columns; the ones without a fit yet stay empty)
-n_model_columns_in_the_paper <- n_columns
-empty_cells <- paste(rep(" &", n_model_columns_in_the_paper - n_columns), collapse = "")
 row_lines <- c()
 n_kept <- 0
 for (test in 1:4) {
@@ -108,14 +94,18 @@ for (test in 1:4) {
         cells <- c(cells, sprintf("$%.2f$ $(%.2f, %.2f)$", q[1], q[2], q[3]))
       }
       if (excludes_zero) {
-        rows_of_the_test <- c(rows_of_the_test, paste0(names_of_the_classes[class], " & ", fn_label_in_words(label = labels_of_the_covariates[k]), " & ",
-                                                       paste(cells, collapse = " & "), empty_cells, " \\\\"))
+        rows_of_the_test <- c(rows_of_the_test,
+                              paste0(names_of_the_classes[class], " & ",
+                                     fn_label_in_words(label = labels_of_the_covariates[k]), " & ",
+                                     paste(cells, collapse = " & "), " \\\\"))
         n_kept <- n_kept + 1
       }
     }
   }
   if (length(rows_of_the_test) > 0) {
-    row_lines <- c(row_lines, "%%%%", paste0("\\multicolumn{", n_model_columns_in_the_paper + 2, "}{l}{\\textbf{", names_of_the_tests[test], "}} \\\\"), "%%%%", rows_of_the_test, "%%%%", "\\hline")
+    row_lines <- c(row_lines, "%%%%",
+                   paste0("\\multicolumn{", n_columns + 2, "}{l}{\\textbf{", names_of_the_tests[test], "}} \\\\"),
+                   "%%%%", rows_of_the_test, "%%%%", "\\hline")
   }
 }
 row_lines <- row_lines[-((length(row_lines) - 1):length(row_lines))]
@@ -146,11 +136,8 @@ model_numbers <- sort(unique(c(models_of_the_top_set, unlist(ranking$models_with
 model_numbers <- model_numbers[!is.na(model_numbers) & (model_numbers <= length(ranking$files_of_every_fit))]
 ## (only the models with every accuracy covariate and either all prevalence covariates or the winning all-but-ethnicity/marital-status
 ##  set (_prev_IQ_qual_socio) in locked-baseline mode; strictly smaller ladder steps have different covariate blocks)
-model_numbers <- if (locked_baseline_mode) {
-  model_numbers[!grepl(pattern = "_prev_(none|core|IQ_qual([^_]|$))|_acc_(none|core|IQ_qual)", x = ranking$files_of_every_fit[model_numbers])]
-} else {
-  model_numbers[!grepl(pattern = "_prev_|_acc_(none|core|IQ_qual)", x = ranking$files_of_every_fit[model_numbers])]
-}
+model_numbers <- model_numbers[!grepl(pattern = "_prev_(none|core|IQ_qual([^_]|$))|_acc_(none|core|IQ_qual)",
+                                      x = ranking$files_of_every_fit[model_numbers])]
 models_of_the_top_set <- intersect(models_of_the_top_set, model_numbers)
 files_of_each_model <- ranking$files_of_every_fit[model_numbers]
 every_effect <- data.frame()

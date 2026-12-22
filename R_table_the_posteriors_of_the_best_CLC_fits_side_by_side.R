@@ -1,109 +1,40 @@
 ## the posteriors of the best CLC-MVOP fits side by side, one column per fit (the fits the LOO table does not mark as worse than
 ## the best): marginal Se of every test at its three prior cut-offs, then the marginal Sp, then the prevalences; median
 ## (2.5%, 97.5%), percent; printed as the rows of the paper's table (pasted into the live Overleaf project)
-## ---- Script inputs (named R list) ---------------------------------------------------------------------------
-if (!exists("inputs")) {
-        inputs <- list( APMS_LOCKED_BASELINE = NULL)
-}
-
 repo_dir <- getwd()
 setwd(file.path(repo_dir, "real_APMS_CLC_MVOP_fits"))
 library(loo)
+source(file.path(repo_dir, "R_locked_APMS_middle_bands.R"))
+source(file.path(repo_dir, "R_min_ESS_over_the_clinical_bands_and_the_prevalences.R"))
 ##
-## ---- every lbl1LB fit, ranked together by paired loo_compare of the marginal LOOs (GHK nuisance values integrated out): the 18
-##      with clinical priors and the cut-point pooling prior log(kappa) ~ t(1000, log 50, 0.50); the 7 refits of the settings of
-##      the best 7 of those with the weaker pooling prior log(kappa) ~ t(1000, log 100, 1.00); the refits with the weak prior set
-##      (set1) of the same settings, as they finish. A model's number is its rank. The top set: rank 1 and every fit within 1.96
-##      SE of it
-locked_baseline_mode <- ((if (exists("inputs") && !is.null(inputs[["APMS_LOCKED_BASELINE"]])) inputs[["APMS_LOCKED_BASELINE"]] else ("0")) == "1")
-if (locked_baseline_mode) {
-
-      source_rows <- parse(file = file.path(repo_dir, "R_table_the_sensitivity_fits_of_LOO_1.R"))
-      definition <- grep("^fn_row <-", as.character(source_rows))
-      stopifnot(length(definition) == 1L)
-      eval(source_rows[[definition]])
-      flags <- readRDS(file.path(repo_dir, "inputs_of_applied_re_LOO",
-                                 "marginal_re_LOO_of_the_flagged_people.rds"))
-      folder_of_the_re_LOO <- file.path(repo_dir, "re_LOO_of_the_applied_CLC_paper_17_Dec_ALICE_results")
-      all_rds <- list.files(".", pattern = "^CLC_MVOP_.*[.]rds$")
-      all_rds <- all_rds[!grepl("_draws[.]rds$|_loo|_s[78][0-9]*_", all_rds)]
-      exclude <- "_lb_(GS|BR)|_SW06_corr_|_bounds_|_LKJ[124]_|_LKJ2_4_|_LKJ1_4_|_sigmaA|_CommSe|_pop1own"
-      all_rds <- all_rds[grepl("_(ladder_|lb_)", all_rds) & !grepl(exclude, all_rds)]
-      all_rds <- all_rds[file.exists(sub("[.]rds$", "_marginal_loo.rds", all_rds))]
-      tag <- "^.*_(ladder_[A-Za-z0-9_]+|lb_[A-Za-z0-9_]+)_(SDx[0-9.]+_)?(PrA_2_10|PrBnotA|prior_on).*$"
-      tags_found <- sub(tag, "\\1", all_rds)
-      tags_found <- sub("_PrA_2_10.*$", "", tags_found)
-      tags_found <- sub("_LKJ[0-9_]+_B[0-9]+$", "", tags_found)
-      files_of_every_fit <- character(0)
-      for (tg in unique(tags_found)) {
-
-            cand <- all_rds[tags_found == tg]
-            files_of_every_fit <- c(files_of_every_fit, cand[order(file.mtime(cand), decreasing = TRUE)][1L])
-
-      }
-      stopifnot(length(files_of_every_fit) == 25L, all(flags$file[flags$rank <= 25L] %in% files_of_every_fit))
-
-} else {
-start_of_the_name <- "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_"
-end_of_the_name <- "_ASPD_cells_consent_marginal_priors_modern"
-start_of_the_kappa_100_name <- "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains90_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa100_SD1_mainlib_"
-start_of_the_weak_name <- "CLC_MVOP_set1_weak_tightened_modern_free_corr_lbl1LB_real_APMS_N7403_iter1500_chains60_no_pooling_LKJ_8_4_4_4_"
-files_of_every_fit <- c(paste0(start_of_the_name, "chains45_no_pooling_LKJ_8_4_4_4_mainlib_prior_on_B_given_not_A_PrAgivenB_Se_Sp_on_marginal_acc_step_4", end_of_the_name, ".rds"),
-                        paste0(start_of_the_name, "chains32_no_pooling_LKJ_8_4_4_4_mainlib_PrA_2_10_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4", end_of_the_name, ".rds"),
-                        paste0(start_of_the_name, "chains32_no_pooling_LKJ_8_4_4_4_mainlib_SDx2_prior_on_B_given_not_A_PrAgivenB_Se_Sp_on_marginal_acc_step_4", end_of_the_name, ".rds"),
-                        paste0(start_of_the_name, "chains32_no_pooling_LKJ_8_4_4_4_mainlib_SDx2_PrA_2_10_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4", end_of_the_name, "_with_loo.rds"),
-                        paste0(start_of_the_name, "chains32_no_pooling_LKJ_8_4_4_4_prior_on_B_given_not_A_PrAgivenB_Se_Sp_on_marginal_acc_step_4", end_of_the_name, "_PopSe.rds"),
-                        paste0(start_of_the_name, "chains32_no_pooling_LKJ_8_4_4_4_mainlib_PrA_2_10_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4", end_of_the_name, "_PopSe.rds"),
-                        paste0(start_of_the_name, "chains32_no_pooling_LKJ_8_4_4_4_mainlib_SDx2_prior_on_B_given_not_A_PrAgivenB_Se_Sp_on_marginal_acc_step_4", end_of_the_name, "_PopSe.rds"),
-                        paste0(start_of_the_name, "chains32_no_pooling_LKJ_8_4_4_4_mainlib_SDx2_PrA_2_10_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4", end_of_the_name, "_PopSe_with_loo.rds"),
-                        paste0(start_of_the_name, "chains32_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4", end_of_the_name, ".rds"),
-                        paste0(start_of_the_name, "chains32_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_PrA_2_10_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4", end_of_the_name, ".rds"),
-                        paste0(start_of_the_name, "chains32_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_SDx2_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4", end_of_the_name, ".rds"),
-                        paste0(start_of_the_name, "chains32_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_SDx2_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4", end_of_the_name, ".rds"),
-                        paste0(start_of_the_name, "chains32_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4", end_of_the_name, "_PopSe.rds"),
-                        paste0(start_of_the_name, "chains45_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4", end_of_the_name, "_PopSe.rds"),
-                        paste0(start_of_the_name, "chains45_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_SDx2_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4", end_of_the_name, "_PopSe.rds"),
-                        paste0(start_of_the_name, "chains90_no_pooling_LKJ_8_4_4_4_popmed4K50SD0.5_mainlib_SDx2_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4", end_of_the_name, "_PopSe.rds"),
-                        "CLC_MVOP_set4_clin_old2007_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains32_no_pooling_LKJ_8_4_4_4_mainlib_prior_on_B_given_not_A_PrAgivenB_Se_Sp_on_marginal_acc_step_4_ASPD_cells_consent_marginal_priors_modern.rds",
-                        "CLC_MVOP_set4_clin_old2007_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains32_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4_ASPD_cells_consent_marginal_priors_modern.rds",
-                        paste0(start_of_the_kappa_100_name, "SDx2_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4", end_of_the_name, ".rds"),
-                        paste0(start_of_the_kappa_100_name, "SDx2_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4", end_of_the_name, "_PopSe.rds"),
-                        paste0(start_of_the_kappa_100_name, "PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4", end_of_the_name, "_PopSe.rds"),
-                        paste0(start_of_the_kappa_100_name, "PrA_2_10_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4", end_of_the_name, ".rds"),
-                        paste0(start_of_the_kappa_100_name, "SDx2_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4", end_of_the_name, ".rds"),
-                        paste0(start_of_the_kappa_100_name, "PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4", end_of_the_name, ".rds"),
-                        "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains90_no_pooling_LKJ_8_4_4_4_popmed4K100SD1_mainlib_SDx2_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4_ASPD_cells_consent_marginal_priors_modern_PopSe.rds")
-## (the weak-prior refits of the settings of the best 7: every one saved, so each joins the ranking once its fit and its marginal LOO
-##  are saved)
-files_of_every_fit <- c(files_of_every_fit, Sys.glob(paste0(start_of_the_weak_name, "*", end_of_the_name, ".rds")), Sys.glob(paste0(start_of_the_weak_name, "*", end_of_the_name, "_PopSe.rds")))
-## (the last fits of the paper, with the sweep's number one burn-in and 24 chains: the weak-prior refit of the 7th setting, and the
-##  covariate fits with the Pr(autism) prior of 2-10%; prevalence 3 / accuracy 2 is not here, since its min ESS stayed under 500;
-##  the two fits with no accuracy covariates (prevalence 2 / accuracy 4 and prevalence 0 / accuracy 4) are not here either: their
-##  latent classes are not identified (posterior Pr(autism) about a half) and the paper leaves them out of the model comparison)
-files_of_every_fit <- c(files_of_every_fit,
-                        "CLC_MVOP_set1_weak_tightened_modern_free_corr_lbl1LB_real_APMS_N7403_iter2000_chains24_no_pooling_LKJ_8_4_4_4_popmed4K50SD0.5_mainlib_num1_SDx2_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4_ASPD_cells_consent_MargPrMod_PopSe.rds",
-                        "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains24_no_pooling_LKJ_8_4_4_4_popmed4K50SD0.5_mainlib_num1_SDx2_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4_ASPD_cells_consent_MargPrMod_prev_IQ_qual.rds")
-## (a fit with no accuracy covariates but prevalence covariates never enters the ranking: its classes are not identified)
-files_of_every_fit <- files_of_every_fit[!grepl(pattern = "_acc_none", x = files_of_every_fit) | grepl(pattern = "_prev_none_acc_none", x = files_of_every_fit)]
-files_of_every_fit <- files_of_every_fit[file.exists(files_of_every_fit) & file.exists(sub(pattern = "[.]rds$", replacement = "_marginal_loo.rds", x = files_of_every_fit))]
-## (under the modern definition only the Pr(autism) prior of 2-10% is in the paper, so every modern fit with the default
-##  Pr(autism) prior is left out; the fits under the 2007 definition keep theirs)
-files_of_every_fit <- files_of_every_fit[grepl(pattern = "PrA_2_10", x = files_of_every_fit) | grepl(pattern = "old2007", x = files_of_every_fit)]
+## ---- the 25 locked-baseline fits of the paper, ranked together by paired loo_compare of the marginal LOOs (GHK nuisance
+##      values integrated out). A model's number is its rank. The top set: rank 1 and every fit within 1.96 SE of it
+source_rows <- parse(file = file.path(repo_dir, "R_table_the_sensitivity_fits_of_LOO_1.R"))
+definition <- grep("^fn_row <-", as.character(source_rows))
+stopifnot(length(definition) == 1L)
+eval(source_rows[[definition]])
+flags <- readRDS(file.path(repo_dir, "inputs_of_applied_re_LOO",
+                           "marginal_re_LOO_of_the_flagged_people_with_the_top_ups.rds"))
+folder_of_the_re_LOO <- file.path(repo_dir, "re_LOO_of_the_applied_CLC_paper_17_Dec_ALICE_results")
+all_rds <- list.files(".", pattern = "^CLC_MVOP_.*[.]rds$")
+all_rds <- all_rds[!grepl("_draws[.]rds$|_loo|_s[78][0-9]*_", all_rds)]
+exclude <- "_lb_(GS|BR)|_SW06_corr_|_bounds_|_LKJ[124]_|_LKJ2_4_|_LKJ1_4_|_sigmaA|_CommSe|_pop1own"
+all_rds <- all_rds[grepl("_(ladder_|lb_)", all_rds) & !grepl(exclude, all_rds)]
+all_rds <- all_rds[file.exists(sub("[.]rds$", "_marginal_loo.rds", all_rds))]
+tag <- "^.*_(ladder_[A-Za-z0-9_]+|lb_[A-Za-z0-9_]+)_(SDx[0-9.]+_)?(PrA_2_10|PrBnotA|prior_on).*$"
+tags_found <- sub(tag, "\\1", all_rds)
+tags_found <- sub("_PrA_2_10.*$", "", tags_found)
+tags_found <- sub("_(with_)?top_up_1$", "", tags_found)
+tags_found <- sub("_LKJ[0-9_]+_B[0-9]+$", "", tags_found)
+files_of_every_fit <- character(0)
+for (tg in unique(tags_found)) {
+      cand <- all_rds[tags_found == tg]
+      files_of_every_fit <- c(files_of_every_fit, cand[order(file.mtime(cand), decreasing = TRUE)][1L])
 }
+stopifnot(length(files_of_every_fit) == 25L, all(flags$file[flags$rank <= 25L] %in% files_of_every_fit))
 loos_of_every_fit <- list()
 for (i in seq_along(files_of_every_fit)) {
-
-      file <- files_of_every_fit[i]
-      if (locked_baseline_mode) {
-
-            loos_of_every_fit[[i]] <- fn_row(NULL, file, flags, folder_of_the_re_LOO, NULL)
-
-      } else {
-
-            loos_of_every_fit[[i]] <- readRDS(sub("[.]rds$", "_marginal_loo.rds", file))$loo
-
-      }
-
+      loos_of_every_fit[[i]] <- fn_row(NULL, files_of_every_fit[i], flags, folder_of_the_re_LOO, NULL)
 }
 names(loos_of_every_fit) <- as.character(1:length(files_of_every_fit))
 comparison_of_every_fit <- loo_compare(loos_of_every_fit)
@@ -159,47 +90,42 @@ for (i in 1:length(files_of_every_fit)) {
                          if (!grepl("_iter1000_", files_of_every_fit[i])) paste0(" $\\times$ ", sub(pattern = ".*_iter([0-9]+)_.*", replacement = "\\1", x = files_of_every_fit[i])) else "", ")"))
   words_of_every_fit <- c(words_of_every_fit, words)
   star <- if (i %in% models_of_the_best_fits) "" else "$^{*}$"
-  if (locked_baseline_mode) {
-    source(file.path(repo_dir, "R_locked_APMS_middle_bands.R"))
-    source(file.path(repo_dir, "R_min_ESS_over_the_clinical_bands_and_the_prevalences.R"))
-    gq_i <- as.data.frame(fit$summary_generated_quantities, check.names = FALSE)
-    ess_reported <- fn_min_ESS_over_the_clinical_bands_and_the_prevalences(gq_i)
-    ## (nested R-hat only: the largest nRhat of exactly the same Se, Sp and prevalences as the min ESS, by the same function on
-    ##  minus the nRhat)
-    gq_i_nRhat <- gq_i
-    gq_i_nRhat$n_eff <- -gq_i$n_Rhat
-    rhat_reported <- -fn_min_ESS_over_the_clinical_bands_and_the_prevalences(gq_i_nRhat)
-  } else {
-    ess_reported <- fit$interest_diagnostics$min_ess_interest
-    rhat_reported <- fit$interest_diagnostics$max_nrhat_interest
-  }
-  rows_of_the_LOO_table <- c(rows_of_the_LOO_table, sprintf("$%d$ & %s & $%.0f$ / $%.3f$ & $%.1f$ $(%.1f)$ & $%.1f$%s & $%.1f$ & $%.1f$ & $%.1f$ \\\\",
-                                                            i, words, ess_reported, rhat_reported,
-                                                            estimates["elpd_loo", "Estimate"], estimates["elpd_loo", "SE"], comparison_of_every_fit[i, "elpd_diff"], star,
-                                                            comparison_of_every_fit[i, "se_diff"], estimates["p_loo", "Estimate"], estimates["looic", "Estimate"]))
-  ## (table 17 of the paper: the same numbers, the model in the short words of the table (only what differs from the defaults, from
-  ##  the same flags as the long words above), and the people refitted by the re-LOO, as fn_row counts them: a flagged person of
-  ##  this fit with a re-LOO result file)
-  if (locked_baseline_mode) {
-    short_words <- c(if (is_weak[i]) "Weak", if (is_2007[i]) "Old def.", if (!grepl(pattern = "PrA_2_10", x = files_of_every_fit[i])) "default Pr(autism) prior",
-                     if (is_ci_fit) "CI" else if (!grepl(pattern = "^pooled", x = corr_label)) "Sep Corr", if (is_PopSe[i]) "Rate-informed Se", if (!is_pooled[i]) "No Cut pooling",
-                     if (grepl("_prev_none", files_of_every_fit[i])) "No Prev cov" else if (grepl("_prev_core", files_of_every_fit[i])) "Prev cov core" else if (grepl("_prev_IQ_qual_socio", files_of_every_fit[i])) "Prev cov $-$E,M" else if (grepl("_prev_IQ_qual", files_of_every_fit[i])) "Prev cov IQ, Qual",
-                     if (grepl("_acc_none", files_of_every_fit[i])) "No Acc cov" else if (grepl("_acc_core", files_of_every_fit[i])) "Acc cov core" else if (grepl("_acc_IQ_qual_socio", files_of_every_fit[i])) "Acc cov $-$E,M" else if (grepl("_acc_IQ_qual", files_of_every_fit[i])) "Acc cov IQ, Qual")
-    selected <- flags[flags$file == basename(files_of_every_fit[i]), , drop = FALSE]
-    refits <- sum(file.exists(file.path(folder_of_the_re_LOO, sprintf("re_LOO_r%d_i%d_result.rds", selected$rank, selected$i))))
-    rows_of_table_17 <- c(rows_of_table_17, sprintf("$%d$ & %s & $%.0f$ / $%.3f$ & $%.1f$ $(%.1f)$ & $%.1f$%s & $%.1f$ & $%.1f$ & $%.1f$ & $%d$ \\\\",
-                                                    i, if (length(short_words) == 0) "(defaults)" else paste(short_words, collapse = "; "), ess_reported, rhat_reported,
-                                                    estimates["elpd_loo", "Estimate"], estimates["elpd_loo", "SE"], comparison_of_every_fit[i, "elpd_diff"], star,
-                                                    comparison_of_every_fit[i, "se_diff"], estimates["p_loo", "Estimate"], estimates["looic", "Estimate"], refits))
-  }
+  gq_i <- as.data.frame(fit$summary_generated_quantities, check.names = FALSE)
+  clin_rows_i <- fn_min_ESS_over_the_clinical_bands_and_the_prevalences(summary_of_the_fit = gq_i,
+                                                                        return_clinical_rows = TRUE)
+  ess_reported <- fn_min_ESS_over_the_clinical_bands_and_the_prevalences(gq_i)
+  rhat_reported <- max(gq_i$n_Rhat[clin_rows_i])
+  rows_of_the_LOO_table <- c(rows_of_the_LOO_table,
+                             sprintf("$%d$ & %s & $%.0f$ / $%.3f$ & $%.1f$ $(%.1f)$ & $%.1f$%s & $%.1f$ & $%.1f$ & $%.1f$ \\\\",
+                                     i, words, ess_reported, rhat_reported,
+                                     estimates["elpd_loo", "Estimate"], estimates["elpd_loo", "SE"],
+                                     comparison_of_every_fit[i, "elpd_diff"], star,
+                                     comparison_of_every_fit[i, "se_diff"],
+                                     estimates["p_loo", "Estimate"], estimates["looic", "Estimate"]))
+  short_words <- c(if (is_weak[i]) "Weak",
+                   if (is_2007[i]) "Old def.",
+                   if (!grepl(pattern = "PrA_2_10", x = files_of_every_fit[i])) "default Pr(autism) prior",
+                   if (is_ci_fit) "CI" else if (!grepl(pattern = "^pooled", x = corr_label)) "Sep Corr",
+                   if (is_PopSe[i]) "Rate-informed Se",
+                   if (!is_pooled[i]) "No Cut pooling",
+                   if (grepl("_prev_none", files_of_every_fit[i])) "No Prev cov" else if (grepl("_prev_core", files_of_every_fit[i])) "Prev cov core" else if (grepl("_prev_IQ_qual_socio", files_of_every_fit[i])) "Prev cov $-$E,M" else if (grepl("_prev_IQ_qual", files_of_every_fit[i])) "Prev cov IQ, Qual",
+                   if (grepl("_acc_none", files_of_every_fit[i])) "No Acc cov" else if (grepl("_acc_core", files_of_every_fit[i])) "Acc cov core" else if (grepl("_acc_IQ_qual_socio", files_of_every_fit[i])) "Acc cov $-$E,M" else if (grepl("_acc_IQ_qual", files_of_every_fit[i])) "Acc cov IQ, Qual")
+  selected <- flags[flags$file == basename(files_of_every_fit[i]), , drop = FALSE]
+  refits <- sum(file.exists(file.path(folder_of_the_re_LOO, sprintf("re_LOO_r%d_i%d_result.rds", selected$rank, selected$i))))
+  rows_of_table_17 <- c(rows_of_table_17,
+                        sprintf("$%d$ & %s & $%.0f$ / $%.3f$ & $%.1f$ $(%.1f)$ & $%.1f$%s & $%.1f$ & $%.1f$ & $%.1f$ & $%d$ \\\\",
+                                i, if (length(short_words) == 0) "(defaults)" else paste(short_words, collapse = "; "),
+                                ess_reported, rhat_reported,
+                                estimates["elpd_loo", "Estimate"], estimates["elpd_loo", "SE"],
+                                comparison_of_every_fit[i, "elpd_diff"], star,
+                                comparison_of_every_fit[i, "se_diff"],
+                                estimates["p_loo", "Estimate"], estimates["looic", "Estimate"], refits))
   rm(fit)
 }
 cat("==== ROWS FOR THE PAPER, THE LOO TABLE ====\n")
 cat(rows_of_the_LOO_table, sep = "\n")
-if (locked_baseline_mode) {
-  cat("==== ROWS FOR THE PAPER, TABLE 17 (RANK, MODEL VS. THE DEFAULTS, MIN ESS / NESTED R-HAT, ELPD_LOO (SE), ELPD DIFF, SE OF DIFF, P_LOO, LOO-IC, REFITS) ====\n")
-  cat(rows_of_table_17, sep = "\n")
-}
+cat("==== ROWS FOR THE PAPER, TABLE 17 (RANK, MODEL VS. THE DEFAULTS, MIN ESS / NESTED R-HAT, ELPD_LOO (SE), ELPD DIFF, SE OF DIFF, P_LOO, LOO-IC, REFITS) ====\n")
+cat(rows_of_table_17, sep = "\n")
 ##
 ## ---- the side-by-side tables of the appendix, one column a fit, by rank: (1) the top-set fits with the default pooling prior
 ##      (kappa median 50), (2) the top-set fits with the weaker pooling prior (kappa median 100), (3) the other fits under the
@@ -286,37 +212,25 @@ cat(row_lines, sep = "\n")
 ##      come after the ranked fits; within a group, the fits within 1.96 SE of the best of the group by paired loo_compare of the
 ##      marginal LOOs; one fit gives its median (95% interval), two or more the lowest and the highest, each marked with the fit
 ##      it is from
-if (locked_baseline_mode) {
-  gs_candidates <- list.files(".", pattern = "^CLC_MVOP_.*_lb_GS(7|10)_dep_.*[.]rds$")
-  gs_candidates <- gs_candidates[!grepl("_draws[.]rds$|_loo|_s[78][0-9]*_", gs_candidates)]
-  gs7_file <- gs_candidates[grepl("_lb_GS7_dep_", gs_candidates)]
-  gs10_file <- gs_candidates[grepl("_lb_GS10_dep_", gs_candidates)]
-  gs_extra <- c(if (length(gs7_file) > 0) gs7_file[which.max(as.integer(sub("^.*_iter([0-9]+)_.*$", "\\1", gs7_file)))] else character(0),
-                if (length(gs10_file) > 0) gs10_file[which.max(as.integer(sub("^.*_iter([0-9]+)_.*$", "\\1", gs10_file)))] else character(0))
-  files_of_the_ranked_fits <- c(files_of_every_fit, gs_extra)
-} else {
-  files_of_the_ranked_fits <- c(files_of_every_fit,
-                                "CLC_MVOP_set3_clin_modern_free_corr_lbl0_real_APMS_N7403_iter1000_chains64_no_pooling_LKJ_8_4_4_4_prior_on_B_given_not_A_PrAgivenB_Se_Sp_on_marginal_acc_step_4_ASPD_cells_consent_marginal_priors_modern_with_loo_prev_none_GS7_CI.rds",
-                                "CLC_MVOP_set3_clin_modern_free_corr_lbl0_real_APMS_N7403_iter1000_chains64_no_pooling_LKJ_8_4_4_4_prior_on_B_given_not_A_PrAgivenB_Se_Sp_on_marginal_acc_step_4_ASPD_cells_consent_marginal_priors_modern_with_loo_prev_none_GS7_dep.rds")
-}
+gs_candidates <- list.files(".", pattern = "^CLC_MVOP_.*_lb_GS(7|10)_dep_.*[.]rds$")
+gs_candidates <- gs_candidates[!grepl("_draws[.]rds$|_loo|_s[78][0-9]*_", gs_candidates)]
+gs7_file <- gs_candidates[grepl("_lb_GS7_dep_", gs_candidates)]
+gs10_file <- gs_candidates[grepl("_lb_GS10_dep_", gs_candidates)]
+gs_extra <- c(if (length(gs7_file) > 0) gs7_file[which.max(as.integer(sub("^.*_iter([0-9]+)_.*$", "\\1", gs7_file)))] else character(0),
+              if (length(gs10_file) > 0) gs10_file[which.max(as.integer(sub("^.*_iter([0-9]+)_.*$", "\\1", gs10_file)))] else character(0))
+files_of_the_ranked_fits <- c(files_of_every_fit, gs_extra)
 n_ranked <- length(files_of_every_fit)
-## (a fit of the covariate ladder, with fewer covariates, is in no group but the top set: each group compares fits with every covariate;
-##  in locked-baseline mode, prevalence covariates = all but ethnicity and marital status (_prev_IQ_qual_socio) is the winning main
-##  covariate configuration of the 2x2x2 factorial, so only the strictly smaller ladder steps are excluded from the groups)
-is_of_the_covariate_ladder <- if (locked_baseline_mode) {
-  grepl(pattern = "_prev_(none|core|IQ_qual([^_]|$))|_acc_(none|core|IQ_qual)", x = files_of_every_fit)
-} else {
-  grepl(pattern = "_prev_|_acc_(none|core|IQ_qual)", x = files_of_every_fit)
-}
-if (locked_baseline_mode) {
-  models_of_each_group <- list(models_of_the_best_fits, which(!is_2007 & !is_weak & !is_PopSe & !is_of_the_covariate_ladder), which(!is_2007 & !is_weak & is_PopSe & !is_of_the_covariate_ladder), which(!is_pooled & !is_2007 & !is_weak & !is_of_the_covariate_ladder),
-                               which(is_2007), which(is_weak),
-                               if (length(files_of_the_ranked_fits) >= n_ranked + 1) n_ranked + 1 else integer(0),
-                               if (length(files_of_the_ranked_fits) >= n_ranked + 2) n_ranked + 2 else integer(0))
-} else {
-  models_of_each_group <- list(models_of_the_best_fits, which(!is_2007 & !is_weak & !is_PopSe & !is_of_the_covariate_ladder), which(!is_2007 & !is_weak & is_PopSe & !is_of_the_covariate_ladder), which(!is_pooled & !is_2007 & !is_weak & !is_of_the_covariate_ladder),
-                               which(is_2007), which(is_weak), n_ranked + 1, n_ranked + 2)
-}
+## Exclude strictly smaller covariate-ladder steps from per-family groups; _prev_IQ_qual_socio is the main 2x2x2 specification.
+is_of_the_covariate_ladder <- grepl(pattern = "_prev_(none|core|IQ_qual([^_]|$))|_acc_(none|core|IQ_qual)",
+                                    x = files_of_every_fit)
+models_of_each_group <- list(models_of_the_best_fits,
+                             which(!is_2007 & !is_weak & !is_PopSe & !is_of_the_covariate_ladder),
+                             which(!is_2007 & !is_weak & is_PopSe & !is_of_the_covariate_ladder),
+                             which(!is_pooled & !is_2007 & !is_weak & !is_of_the_covariate_ladder),
+                             which(is_2007),
+                             which(is_weak),
+                             if (length(files_of_the_ranked_fits) >= n_ranked + 1) n_ranked + 1 else integer(0),
+                             if (length(files_of_the_ranked_fits) >= n_ranked + 2) n_ranked + 2 else integer(0))
 fits <- list()
 for (i in 1:length(files_of_the_ranked_fits)) fits[[i]] <- readRDS(file = files_of_the_ranked_fits[i])
 parameters <- c()
@@ -631,6 +545,8 @@ cat("==== ROWS FOR THE PAPER, TABLE 8 (THE PREVALENCES OF EACH GROUP ACROSS THE 
 cat(row_lines, sep = "\n")
 ##
 ## ---- the ranking, for R_table_the_nonzero_accuracy_covariates_of_the_best_CLC_fits.R (its covariate tables are numbered by it)
-saveRDS(object = list(files_of_every_fit = files_of_every_fit, models_of_the_best_fits = models_of_the_best_fits, models_within_noise_of_each_group = models_within_noise_of_each_group,
+saveRDS(object = list(files_of_every_fit = files_of_every_fit,
+                      models_of_the_best_fits = models_of_the_best_fits,
+                      models_within_noise_of_each_group = models_within_noise_of_each_group,
                       comparison_of_every_fit = comparison_of_every_fit),
-        file = if (locked_baseline_mode) "ranking_of_every_locked_baseline_CLC_MVOP_fit_by_marginal_LOO.rds" else "ranking_of_every_lbl1LB_CLC_MVOP_fit_by_marginal_LOO.rds")
+        file = "ranking_of_every_locked_baseline_CLC_MVOP_fit_by_marginal_LOO.rds")

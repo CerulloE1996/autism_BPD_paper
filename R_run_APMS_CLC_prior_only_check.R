@@ -1,13 +1,9 @@
 #### -------------------------------------------------------------------------------------
 #### R_run_APMS_CLC_prior_only_check.R
 ####
-#### Prior-only check (prior_only = 1L, sample_nuisance = FALSE) for one of the 8
-#### locked APMS 2007 CLC_MVOP prior configurations (4 prior sets x 2 correlation specs),
-#### using BayesMVP Model_type = "CLC_MVOP" and saving summary tables for prevalences,
-#### comorbidity quantities, and population-averaged Se/Sp at the dual anchor cutoffs
-#### and all 42 locked middle-band thresholds.
-####
-#### Inputs are specified via the named R list `inputs` below (or defined before source()).
+#### Prior-only APMS check with BayesMVP. Summaries for prevalence,
+#### co-morbidity and test accuracy, including the clinical bands.
+#### Source this file from the project directory with the named R list inputs_of_this_fit.
 #### -------------------------------------------------------------------------------------
 
 library(NicoStan)
@@ -15,29 +11,36 @@ library(BayesMVP)
 library(dplyr)
 library(tibble)
 
-if (!exists("inputs")) {
-        inputs <- list( script_dir  = getwd(),
-                        config_name = "set1_weak_tightened_modern",
-                        corr_mode   = "SW06_corr",
-                        output_dir  = file.path(getwd(), "prior_outputs"),
-                        n_burnin    = 500L,
-                        n_iter      = 2000L,
-                        seed_value  = 1L)
+##
+## ---- Inputs of the fit -------------------------------------------------------------------------------------------------------------
+##
+required_inputs <- c("config_name", "corr_mode", "output_dir", "n_burnin", "n_iter", "seed")
+if (!exists("inputs_of_this_fit") || !is.list(inputs_of_this_fit) ||
+    anyDuplicated(names(inputs_of_this_fit)) || !all(required_inputs %in% names(inputs_of_this_fit))) {
+        stop("Supply inputs_of_this_fit with the named inputs: ", paste(required_inputs, collapse = ", "))
 }
-script_dir_use <- if (!is.null(inputs$script_dir) && inputs$script_dir != "") inputs$script_dir else getwd()
+if (any(lengths(inputs_of_this_fit[required_inputs]) != 1L) ||
+    anyNA(inputs_of_this_fit[required_inputs], recursive = TRUE)) {
+        stop("Each named input must have one non-missing value.")
+}
+config_name <- as.character(inputs_of_this_fit[["config_name"]])
+corr_mode <- as.character(inputs_of_this_fit[["corr_mode"]])
+output_dir <- as.character(inputs_of_this_fit[["output_dir"]])
+n_burnin <- as.integer(inputs_of_this_fit[["n_burnin"]])
+n_iter <- as.integer(inputs_of_this_fit[["n_iter"]])
+if (!is.finite(n_iter) || n_iter > 500L) stop("A prior-only fit uses at most 500 sampling iterations.")
+seed_value <- as.integer(inputs_of_this_fit[["seed"]])
 
+script_dir_use <- inputs_of_this_fit[["APMS_SCRIPT_DIR"]]
+if (is.null(script_dir_use) || identical(script_dir_use, "")) script_dir_use <- getwd()
+full_ASPD_strata <- inputs_of_this_fit[["APMS_FULL_ASPD_STRATA"]]
+consent_on_prevalence <- inputs_of_this_fit[["APMS_CONSENT_ON_PREVALENCE"]]
+if (is.null(full_ASPD_strata)) full_ASPD_strata <- 0L
+if (is.null(consent_on_prevalence)) consent_on_prevalence <- 0L
 source(file.path(script_dir_use, "R_fn_build_locked_APMS_4_prior_sets.R"))
 source(file.path(script_dir_use, "R_locked_APMS_middle_bands.R"))
-
-fn_cutpoint_raw_to_unc <- function( c_raw_val,
-                                    c_raw_lower,
-                                    c_raw_upper) {
-
-        z_scaled  <- 2.0 * (c_raw_val - c_raw_lower) / (c_raw_upper - c_raw_lower) - 1.0
-        z_clamped <- pmin(pmax(z_scaled, -0.999), 0.999)
-        return(atanh(z_clamped))
-
-}
+source(file.path(script_dir_use, "R_min_ESS_over_the_clinical_bands_and_the_prevalences.R"))
+source(file.path(script_dir_use, "R_fn_build_CLC_MVOP_inits.R"))
 
 fn_build_prior_only_inits <- function( stan_data,
                                        n_chains_burnin,
@@ -124,24 +127,22 @@ fn_build_prior_only_inits <- function( stan_data,
 
 }
 
-config_name <- as.character(inputs$config_name)
-corr_mode   <- as.character(inputs$corr_mode)
-output_dir  <- as.character(inputs$output_dir)
-n_burnin    <- as.integer(inputs$n_burnin)
-n_iter      <- as.integer(inputs$n_iter)
-seed_value  <- as.integer(inputs$seed_value)
-
 if (!all(corr_mode %in% c("SW06_corr", "free_corr"))) stop("corr_mode %in% c(\"SW06_corr\", \"free_corr\") is not TRUE")
 free_corr_flag <- (corr_mode == "free_corr")
 
-dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
+if (!dir.exists(output_dir) && !dir.create(output_dir)) stop("Could not create ", output_dir)
 run_tag <- sprintf("prior_only_%s_%s", config_name, corr_mode)
 
 t_script_start <- proc.time()[["elapsed"]]
-stan_data <- fn_build_APMS_4LC_real_data_spec( config_name          = config_name,
-                                               free_corr            = free_corr_flag,
-                                               use_label_constraint = 0L)
-stan_data$prior_only <- 1L
+stan_data <- fn_build_locked_APMS_4_prior_set( prior_set_name = config_name,
+                                               free_corr = free_corr_flag,
+                                               prior_only = 1L,
+                                               n_rows_kept = 100L,
+                                               n_standardisation_rows_kept = NULL,
+                                               use_label_constraint = 0L,
+                                               script_dir_use = script_dir_use,
+                                               full_ASPD_strata = as.numeric(full_ASPD_strata),
+                                               consent_on_prevalence = as.numeric(consent_on_prevalence))
 cat(sprintf("[%s] built stan_data (N=%d, n_std=%d)\n",
             run_tag, stan_data$N, stan_data$n_standardisation))
 flush.console()
@@ -195,6 +196,7 @@ model_samples <- model_obj$sample( init_lists_per_chain                         
                                    n_burnin                                                   = n_burnin,
                                    n_adapt                                                    = n_adapt,
                                    n_iter                                                     = n_iter,
+                                   metric_pooled_window_resets                                = "none",
                                    sample_nuisance                                            = FALSE,
                                    nuisance_to_track                                          = "none",
                                    reorder_cols_MVP                                           = FALSE,
@@ -242,7 +244,7 @@ key_params <- c( "prev_A_overall",
                  "Sp_without_the_other_condition_ord[4,7]")
 
 key_df <- all_sum[all_sum$parameter %in% key_params,
-                  c("parameter", "mean", "sd", "2.5%", "50%", "97.5%", "n_eff", "Rhat"),
+                  c("parameter", "mean", "sd", "2.5%", "50%", "97.5%", "n_eff", "n_eff_tail", "n_eff_sd", "Rhat"),
                   drop = FALSE]
 
 total_divs <- if (!is.null(divergences[["n_divs"]])) {
@@ -254,7 +256,9 @@ total_divs <- if (!is.null(divergences[["n_divs"]])) {
 out_txt <- file.path(output_dir, paste0(run_tag, "_prior_only_NicoStan_fit.txt"))
 out_rds <- file.path(output_dir, paste0(run_tag, "_prior_only_NicoStan_fit.rds"))
 
+min_ess_interest <- fn_min_ESS_over_the_clinical_bands_and_the_prevalences(as.data.frame(summary_gq))
 saveRDS( list( run_tag     = run_tag,
+               min_ess_interest = min_ess_interest,
                config_name = config_name,
                corr_mode   = corr_mode,
                total_sec   = t_total,
@@ -267,7 +271,8 @@ saveRDS( list( run_tag     = run_tag,
 
 report_lines <- c( sprintf("PRIOR-ONLY CHECK: %s | total=%.2fs | sample=%.2fs | divs=%d",
                            run_tag, t_total, t_samp, total_divs),
-                   "",
+                   sprintf("Minimum ESS over clinical-band Se, Sp and the five prevalences: %.1f", min_ess_interest),
+                   "Selected examples:",
                    utils::capture.output(print(key_df, row.names = FALSE)))
 writeLines(report_lines, con = out_txt)
 cat(paste(report_lines, collapse = "\n"), "\n")

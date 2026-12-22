@@ -48,24 +48,44 @@ fn_put_a_CLC_fit_in_the_original_test_order <- function(fit,
     }
     return(FALSE)
   }
+  rc_mode <- if (is.null(fit$stan_data$random_covariates)) 0L else as.integer(fit$stan_data$random_covariates)
+  if (length(rc_mode) != 1L || is.na(rc_mode) || (rc_mode == 1L)) {
+    stop("fn_put_a_CLC_fit_in_the_original_test_order: disabled random_covariates = 1 layout cannot be used")
+  }
+  is_random_covariates <- rc_mode %in% c(2L, 3L)
   fn_beta_vec_equals_beta <- function(summary_of_beta_vec) {
     for (c in 1:n_class) {
       for (t in which(is_perfect_ref == 0)) {
         a <- fn_medians_of(summary_of_beta_vec, fn_names_of_the_block("beta_vec", c, t))
         b <- fn_medians_of(summary_transformed, fn_names_of_the_block("beta", c, t))
-        kept <- if (fn_is_the_label_anchor(c, t)) -1 else seq_along(a)
-        if (!all(abs(a[kept] - b[kept]) < 1e-10)) return(FALSE)
+        if (is_random_covariates) {
+          ## Under random_covariates in {2, 3}, only k = 1 (intercept) is raw beta in beta_vec; k >= 2 hold orthogonal (u+, u-)
+          ## while constrained slopes live in summary_transformed beta[c, t, k].
+          if (fn_is_the_label_anchor(c, t)) next
+          if (!all(abs(a[1] - b[1]) < 1e-10)) return(FALSE)
+        } else {
+          kept <- if (fn_is_the_label_anchor(c, t)) -1 else seq_along(a)
+          if (!all(abs(a[kept] - b[kept]) < 1e-10)) return(FALSE)
+        }
       }
     }
     return(TRUE)
   }
   order_of_the_perfect_reference_tests_not_found <- FALSE
-  if (fn_beta_vec_equals_beta(summary_main)) {
+  if (!is_random_covariates && fn_beta_vec_equals_beta(summary_main)) {
     fit$test_perm <- if (is.null(test_perm_of_the_fit)) fit$test_perm else test_perm_of_the_fit
     fit$beta_vec_in_the_original_test_order <- TRUE
     return(fit)
   }
-  ## ---- the test order: as recorded, else found from the fit
+  ## ---- the test order: as recorded (required when random_covariates in {2, 3}), else found from the fit
+  if (is_random_covariates && is.null(test_perm_of_the_fit)) {
+    stop("fn_put_a_CLC_fit_in_the_original_test_order: random_covariates in {2, 3} requires recorded test_perm_of_the_fit")
+  }
+  if (is_random_covariates && fn_beta_vec_equals_beta(summary_main)) {
+    fit$test_perm <- as.integer(test_perm_of_the_fit)
+    fit$beta_vec_in_the_original_test_order <- TRUE
+    return(fit)
+  }
   test_perm <- if (is.null(test_perm_of_the_fit)) rep(NA_integer_, n_tests) else as.integer(test_perm_of_the_fit)
   if (is.null(test_perm_of_the_fit)) {
     for (j in 1:n_tests) {

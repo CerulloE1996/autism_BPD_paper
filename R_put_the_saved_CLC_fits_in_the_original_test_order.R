@@ -1,7 +1,7 @@
 ## every saved CLC-MVOP fit with beta_vec in the original test order (fn_put_a_CLC_fit_in_the_original_test_order(), which the
 ## runner also applies to each new fit before saving it); each file is rewritten in place, a fit already marked is left as it is
-source(file.path(repo_dir, "R_fn_put_a_CLC_fit_in_the_original_test_order.R"))
 repo_dir <- getwd()
+source(file.path(repo_dir, "R_fn_put_a_CLC_fit_in_the_original_test_order.R"))
 setwd(file.path(repo_dir, "real_APMS_CLC_MVOP_fits"))
 files_of_the_fits <- list.files(pattern = "^CLC_MVOP_.*\\.rds$")
 files_of_the_fits <- files_of_the_fits[!grepl(pattern = "_loo\\.rds$|_draws\\.rds$|_log_lik_draws\\.rds$|without_nested", x = files_of_the_fits)]

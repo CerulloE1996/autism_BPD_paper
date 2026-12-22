@@ -5,6 +5,8 @@
 ##   best_overall <settings>   the best fit of all (the covariate grid is refitted on it)
 ##   best_pooled <settings>    every pooled fit within 1.96 SE of the best pooled fit (the kappa sensitivity is run on each)
 repo_dir <- getwd()
+source(file.path(repo_dir, "R_locked_APMS_middle_bands.R"))
+source(file.path(repo_dir, "R_min_ESS_over_the_clinical_bands_and_the_prevalences.R"))
 setwd(file.path(repo_dir, "real_APMS_CLC_MVOP_fits"))
 files <- list.files(pattern = "^CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains[0-9]+_.*_marginal_loo[.]rds$")
 files <- files[!grepl("rho0|ADOSSe4and10|_prev_(core|IQ_qual|none)|_acc_(core|IQ_qual|none)|kappa100|K100", files)]
@@ -20,9 +22,13 @@ loos <- list()
 settings_done <- c()
 for (f in files) {
   if (fn_settings(f) %in% settings_done) next
-  report <- sub("_marginal_loo[.]rds$", "_report.txt", f)
-  line <- grep("INTEREST", readLines(report, warn = FALSE), value = TRUE)[1]
-  if (as.numeric(sub(".*min_ESS=([0-9.]+).*", "\\1", line)) < 500) { cat("left out (min ESS under 500):", f, "\n"); next }
+  fit_rds <- sub("_marginal_loo[.]rds$", ".rds", f)
+  if (!file.exists(fit_rds)) {
+    stop("Missing saved fit .rds with native 3-ESS summaries for ", f)
+  }
+  gq_f <- as.data.frame(readRDS(fit_rds)$summary_generated_quantities, check.names = FALSE)
+  min_ess_val <- fn_min_ESS_over_the_clinical_bands_and_the_prevalences(gq_f)
+  if (min_ess_val < 500) { cat("left out (min ESS under 500):", f, "\n"); next }
   m <- readRDS(f)
   loos[[f]] <- if (inherits(m, "loo")) m else m$loo
   settings_done <- c(settings_done, fn_settings(f))

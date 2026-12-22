@@ -130,6 +130,54 @@ ggsave(filename = file.path(path_of_the_figures_folder, paste0(name_of_figure_5,
        width    = 12.5,
        height   = 8.4,
        bg       = "white")
+##
+##
+##
+## ---- The same plot for the fits with partially pooled covariate effects, and for their prevalences ---------------------------------
+##
+path_of_the_tables_folder <- file.path(path_of_the_paper_folder, "sensitivity_fits_of_LOO_1")
+LOO_of_the_pooled_fits    <- read.delim(file.path(path_of_the_tables_folder, "LOO_of_the_pooled_covariate_effects_fits.tsv"))
+prevalences               <- read.delim(file.path(path_of_the_tables_folder, "clinical_estimates_of_the_pooled_covariate_effects_fits.tsv"))
+prevalences               <- prevalences[prevalences$test_code == "PREV", ]
+##
+slopes <- c(unpooled = "Separate", B384_h0.5 = "Local, h = 0.5", Bnorm_h0.5 = "Normal, h = 0.5", B384_h1 = "Local, h = 1")
+omegas <- c(poolOm_1 = "Across all four classes", blkOm2 = "Within marginal classes")
+LOO_of_the_pooled_fits$group     <- factor(slopes[LOO_of_the_pooled_fits$beta_type], levels = slopes)
+LOO_of_the_pooled_fits$label     <- paste0(omegas[LOO_of_the_pooled_fits$omega_type], "   |   LKJ(", LOO_of_the_pooled_fits$lkj_eta, ")   |   ",
+                                           LOO_of_the_pooled_fits$group, ifelse(LOO_of_the_pooled_fits$model_id == "M1", " (1)", ""))
+LOO_of_the_pooled_fits$label     <- factor(LOO_of_the_pooled_fits$label, levels = rev(LOO_of_the_pooled_fits$label))
+LOO_of_the_pooled_fits$elpd_diff <- LOO_of_the_pooled_fits$dELPD_vs_M1
+LOO_of_the_pooled_fits$lower     <- LOO_of_the_pooled_fits$dELPD_vs_M1 - 1.96 * LOO_of_the_pooled_fits$dSE_vs_M1
+LOO_of_the_pooled_fits$upper     <- LOO_of_the_pooled_fits$dELPD_vs_M1 + 1.96 * LOO_of_the_pooled_fits$dSE_vs_M1
+##
+plot_of_the_pooled_fits <- plot_of_figure_5 %+% LOO_of_the_pooled_fits +
+                           scale_colour_manual(values = c("#0072B2", "#009E73", "#D55E00", "#CC79A7")) +
+                           labs(x      = "Difference in elpd from model (1) (+/- 1.96 paired SE)",
+                                colour = "Covariate effects") +
+                           guides(colour = guide_legend())
+##
+prevalences$group   <- LOO_of_the_pooled_fits$group[match(prevalences$model_id, LOO_of_the_pooled_fits$model_id)]
+prevalences$label   <- LOO_of_the_pooled_fits$label[match(prevalences$model_id, LOO_of_the_pooled_fits$model_id)]
+prevalences$outcome <- factor(prevalences$parameter_in_rds,
+                              levels = c("prev_A_overall", "prev_B_overall", "pi_11_overall", "Pr_A_given_B_overall", "Pr_B_given_A_overall"),
+                              labels = c("ASD", "BPD", "Both", "ASD given BPD", "BPD given ASD"))
+prevalences[c("elpd_diff", "lower", "upper")] <- 100 * prevalences[c("median", "cri_low", "cri_high")]
+##
+plot_of_the_prevalences <- plot_of_the_pooled_fits %+% prevalences +
+                           facet_grid(. ~ outcome, scales = "free_x") +
+                           labs(x = "Prevalence (%) - posterior median and 95% credible interval")
+plot_of_the_prevalences$layers <- plot_of_the_prevalences$layers[-1]   ## (no line at 0)
+##
+ggsave(filename = file.path(path_of_the_paper_folder, "paper_tables_of_the_locked_baseline", "APMS_marginal_pooling_comparisons.pdf"),
+       plot     = plot_of_the_pooled_fits,
+       width    = 12.5,
+       height   = 8.4,
+       bg       = "white")
+ggsave(filename = file.path(path_of_the_paper_folder, "paper_tables_of_the_locked_baseline", "APMS_marginal_pooling_prevalences.pdf"),
+       plot     = plot_of_the_prevalences,
+       width    = 12.5,
+       height   = 8.4,
+       bg       = "white")
 
 
 

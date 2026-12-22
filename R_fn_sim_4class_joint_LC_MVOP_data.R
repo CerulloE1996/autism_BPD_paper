@@ -839,39 +839,51 @@ fn_complete_stan_data <-  function( stan_data,
 }
 ##
 fn_fit_gate <-  function( summary_table,
+                          stan_data_local,
                           diagnostics = NULL,
                           max_r_hat_threshold = 1.01,
                           min_effective_sample_size_threshold = 400,
                           max_divergent_fraction_threshold = 0.05,
                           n_sampling_per_chain = if (exists(x = "FIT_SAMPLING")) FIT_SAMPLING else NA_real_) {
 
-    ## Constant GQ entries (fixed correlations / perfect references / padding) have undefined
-    ## R-hat by construction. Nonconstant entries with missing diagnostics must not pass silently.
-    is_active_entry <-  if ("sd" %in% names(x = summary_table)) is.finite(x = summary_table$sd) & summary_table$sd > 0 else rep(
-        x = TRUE,
-        times = nrow(x = summary_table)
-    )
     ##
-    ## Correlation diagonals are exactly one mathematically; reconstruction can leave rounding noise.
-    ## Exclude only those known constants, not small but genuinely varying probabilities.
-    if (all(c("variable", "mean", "sd") %in% names(x = summary_table))) {
-        is_fixed_correlation_diagonal <-  grepl( pattern = "^Omega\\[[0-9]+,([0-9]+),\\1\\]$",
-                                                 x = gsub( pattern = " ",
-                                                           replacement = "",
-                                                           x = summary_table$variable),
-                                                 perl = TRUE) &
-            is.finite(x = summary_table$mean) & abs(x = summary_table$mean - 1.0) < 1e-10 &
-            is.finite(x = summary_table$sd) & summary_table$sd < 1e-12
-        is_active_entry <-  is_active_entry & !is_fixed_correlation_diagonal
+    ## ---- Clinical sensitivities, specificities and prevalences ---------------------------------------------------------------------
+    ##
+    if (!exists("fn_get_locked_APMS_middle_bands", mode = "function")) {
+
+        source("R_locked_APMS_middle_bands.R", local = TRUE)
+
     }
-    ##
-    is_monitored_entry <-  is_active_entry & !is.na(x = summary_table$rhat)
-    ##
-    max_r_hat <-  if (any(is_monitored_entry)) max(summary_table$rhat[is_monitored_entry]) else NA_real_
-    ##
-    min_effective_sample_size <-  if (any(is_monitored_entry)) min(summary_table$ess_bulk[is_monitored_entry]) else NA_real_
-    ##
-    has_missing_diagnostic <-  any(is_active_entry & (!is.finite(x = summary_table$rhat) | !is.finite(x = summary_table$ess_bulk)))
+    bands <- fn_get_locked_APMS_middle_bands()$by_index
+    n_binary <- stan_data_local$n_binary_tests
+    stopifnot(length(n_binary) == 1L, n_binary %in% seq.int(0L, length(bands)))
+    clinical <- c("prev_A_overall", "prev_B_overall", "pi_11_overall",
+                  "Pr_A_given_B_overall", "Pr_B_given_A_overall")
+    for (test in seq_along(bands)) {
+
+        if (test <= n_binary) {
+
+            if (stan_data_local$is_perfect_ref[test] == 1L) next
+            clinical <- c(clinical, sprintf("%s_bin[%d]", c("Se", "Sp"), test))
+
+        } else {
+
+            slot <- test - n_binary
+            clinical <- c(clinical, sprintf("Se_ord[%d,%d]", slot, bands[[test]]),
+                          sprintf("Sp_ord[%d,%d]", slot, bands[[test]]))
+
+        }
+
+    }
+    columns <- c("n_eff", "n_eff_tail", "n_eff_sd")
+    stopifnot(all(c("variable", "rhat", columns) %in% names(summary_table)),
+              !anyDuplicated(summary_table$variable), all(clinical %in% summary_table$variable))
+    rows <- match(clinical, summary_table$variable)
+    ess <- as.matrix(summary_table[rows, columns, drop = FALSE])
+    max_r_hat <- max(summary_table$rhat[rows])
+    min_effective_sample_size <- min(ess)
+    has_missing_diagnostic <- any(!is.finite(ess)) || any(ess <= 0) ||
+                              any(!is.finite(summary_table$rhat[rows]))
     ##
     n_divergent_transitions <-  if (is.null(x = diagnostics)) NA_real_ else sum(diagnostics$num_divergent)
     n_retained_draws_total <-  if (is.null(x = diagnostics)) NA_real_ else length(x = diagnostics$num_divergent) * n_sampling_per_chain
@@ -885,8 +897,12 @@ fn_fit_gate <-  function( summary_table,
         is.finite(x = divergent_fraction) && divergent_fraction <= max_divergent_fraction_threshold &&
         (is.na(x = min_energy_bfmi) || min_energy_bfmi >= 0.3)
     ##
-    c(gate_passed = gate_passed, max_r_hat = max_r_hat, min_effective_sample_size = min_effective_sample_size,
-      n_divergent = n_divergent_transitions, divergent_frac = divergent_fraction, min_ebfmi = min_energy_bfmi)
+    result <- c(gate_passed = gate_passed, max_r_hat = max_r_hat,
+                min_effective_sample_size = min_effective_sample_size,
+                n_divergent = n_divergent_transitions, divergent_frac = divergent_fraction,
+                min_ebfmi = min_energy_bfmi)
+    attr(result, "clinical_rows") <- rows
+    result
 
 }
 ##
@@ -1041,17 +1057,29 @@ fn_check_prior_accuracy <-  function( mod,
     ##
     if (!length(x = requested_variables)) stop("none of the requested variables exist in this model view.")
     ##
-    summary_table <-  fit_object$summary( variables = requested_variables,
-                                          "median",
-                                          "mean",
-                                          "sd",
-                                          ~quantile( x = .x,
-                                                     probs = c(0.025, 0.975)),
-                                          "rhat",
-                                          "ess_bulk")
+    draws <- fit_object$draws(variables = requested_variables,
+                               format = "array")
+    parameters <- dimnames(draws)[[3L]]
+    stopifnot(length(parameters) == dim(draws)[3L], !anyDuplicated(parameters))
+    summary_table <- NicoStan::generate_summary_tibble(
+            n_threads = dim(draws)[2L],
+            trace = aperm(unclass(draws), c(3L, 1L, 2L)),
+            param_names = parameters,
+            n_to_compute = length(parameters),
+            compute_nested_rhat = FALSE,
+            n_chains = dim(draws)[2L],
+            n_superchains = dim(draws)[2L])
+    rm(draws)
+    summary_table$variable <- summary_table$parameter
+    summary_table$median <- summary_table[["50%"]]
+    summary_table$rhat <- summary_table$Rhat
     ##
     convergence_gate <-  fn_fit_gate( summary_table = summary_table,
+                                      stan_data_local = stan_data_local,
+                                      n_sampling_per_chain = n_sampling,
                                       diagnostics = fit_object$diagnostic_summary())
+    rows <- attr(convergence_gate, "clinical_rows")
+    summary_table[-rows, c("n_eff", "n_eff_tail", "n_eff_sd", "Rhat", "rhat")] <- NA_real_
     ##
     cat( sprintf( fmt = "\n################ PRIOR-ONLY RUN: %s  (gate %s) ################\n",
                   label,
@@ -2697,6 +2725,7 @@ fn_report_fit <-  function( model_i,
     if (!is.null(x = diagnostics)) print(x = diagnostics)
     ##
     convergence_gate <-  fn_fit_gate( summary_table = summary_table,
+                                      stan_data_local = stan_data_local,
                                       diagnostics = diagnostics,
                                       max_r_hat_threshold = max_rhat_thr,
                                       min_effective_sample_size_threshold = min_ESS_thr)
@@ -2705,7 +2734,7 @@ fn_report_fit <-  function( model_i,
     ##
     min_effective_sample_size <-  convergence_gate[["min_effective_sample_size"]]
     ##
-    cat( sprintf( fmt = "  %.1f min   max rhat %.3f   min ess_bulk %.0f   divergences %.0f\n",
+    cat( sprintf( fmt = "  %.1f min   max rhat %.3f   min clinical ESS %.0f   divergences %.0f\n",
                   wall_time_minutes,
                   max_r_hat,
                   min_effective_sample_size,
@@ -2715,7 +2744,8 @@ fn_report_fit <-  function( model_i,
 
         cat("  *** CONVERGENCE GATE FAILED - retained for diagnosis, excluded from application / LOO / DGM results.\n")
         ##
-        worst_diagnostics <-  summary_table[!is.na(x = summary_table$rhat), c("variable", "rhat", "ess_bulk")]
+        rows <- attr(convergence_gate, "clinical_rows")
+        worst_diagnostics <- summary_table[rows, c("variable", "rhat", "n_eff", "n_eff_tail", "n_eff_sd")]
         ##
         print( x = utils::head( x = as.data.frame(x = worst_diagnostics[order(-worst_diagnostics$rhat),]),
                                 n = 8),
@@ -2838,7 +2868,7 @@ fn_report_fit <-  function( model_i,
 ## returned from one (it is a handle on files), so the parent compiles once and each worker
 ## re-attaches using the current source path and cached executable with threading options.
 ##
-## `summary_vars` is what gets rhat / ess; `other_vars` gets point summaries only. Either may be NULL.
+## The returned summaries keep the three ESS measures. Only clinical rows enter the minimum.
 ##
 fn_run_stan_jobs_parallel <-  function( jobs,
                                         n_workers = length(x = jobs),
@@ -2876,6 +2906,13 @@ fn_run_stan_jobs_parallel <-  function( jobs,
     worker_export_environment <-  list2env(list())
     ##
     worker_export_environment$fn_stan_input <-  fn_stan_input
+    if (!exists("fn_get_locked_APMS_middle_bands", mode = "function")) {
+
+        source("R_locked_APMS_middle_bands.R", local = TRUE)
+
+    }
+    worker_export_environment$fn_get_locked_APMS_middle_bands <- fn_get_locked_APMS_middle_bands
+    worker_export_environment$fn_fit_gate <- fn_fit_gate
     worker_export_environment$jobs <-  jobs
     worker_export_environment$EXE_FILE <-  EXE_FILE
     worker_export_environment$STAN_FILE <-  normalizePath( path = mod$stan_file(),
@@ -2903,8 +2940,6 @@ fn_run_stan_jobs_parallel <-  function( jobs,
                                   .errorhandling = "pass") %dopar% {
         tryCatch( expr = {
             require(package = cmdstanr)
-            require(package = posterior)
-            require(package = dplyr)
             ##
             cmdstanr::set_cmdstan_path()
             ##
@@ -2947,42 +2982,39 @@ fn_run_stan_jobs_parallel <-  function( jobs,
                                                          time2 = start_time,
                                                          units = "mins"))
             ##
-            summary_table <-  fit$summary( variables = summary_vars,
-                                           "median",
-                                           "mean",
-                                           "sd",
-                                           ~quantile( x = .x,
-                                                      probs = c(0.025, 0.975)),
-                                           "rhat",
-                                           "ess_bulk")
-            ##
-            if (length(x = other_vars) > 0L) {
-
-                summary_table_other <-  fit$summary( variables = other_vars,
-                                                     "median",
-                                                     "mean",
-                                                     "sd",
-                                                     ~quantile( x = .x,
-                                                                probs = c(0.025, 0.975)))
-                ##
-                summary_table_other$rhat <-  NA_real_
-                summary_table_other$ess_bulk <-  NA_real_
-                ##
-                summary_table <-  dplyr::bind_rows( summary_table,
-                                                    summary_table_other)
-
-            }
+            variables <- unique(c(summary_vars, other_vars))
+            if (!length(variables)) stop("No quantities selected for the fit.")
+            draws <- fit$draws(variables = variables,
+                                format = "array")
+            parameters <- dimnames(draws)[[3L]]
+            stopifnot(length(parameters) == dim(draws)[3L], !anyDuplicated(parameters))
+            summary_table <- NicoStan::generate_summary_tibble(
+                    n_threads = dim(draws)[2L],
+                    trace = aperm(unclass(draws), c(3L, 1L, 2L)),
+                    param_names = parameters,
+                    n_to_compute = length(parameters),
+                    compute_nested_rhat = FALSE,
+                    n_chains = dim(draws)[2L],
+                    n_superchains = dim(draws)[2L])
+            rm(draws)
+            summary_table$variable <- summary_table$parameter
+            summary_table$median <- summary_table[["50%"]]
+            summary_table$rhat <- summary_table$Rhat
             ##
             diagnostics <-  fit$diagnostic_summary()
+            clinical_gate <- fn_fit_gate(summary_table = summary_table,
+                                         stan_data_local = job$stan_data,
+                                         diagnostics = diagnostics,
+                                         n_sampling_per_chain = job$n_sampling)
+            rows <- attr(clinical_gate, "clinical_rows")
+            summary_table[-rows, c("n_eff", "n_eff_tail", "n_eff_sd", "Rhat", "rhat")] <- NA_real_
             ##
             cat( sprintf( fmt = "  [worker %2d] %-34s %5.1f min   max rhat %.3f   min ess %.0f   div %d\n",
                           job_index,
                           job$label,
                           elapsed_minutes,
-                          max( summary_table$rhat,
-                               na.rm = TRUE),
-                          min( summary_table$ess_bulk,
-                               na.rm = TRUE),
+                          clinical_gate[["max_r_hat"]],
+                          clinical_gate[["min_effective_sample_size"]],
                           sum(diagnostics$num_divergent)))
             ##
             list( label = job$label,
@@ -5758,17 +5790,21 @@ fn_print_all_posteriors <-  function( summary_table,
     ##
     fn_rule(title = "WORST-BEHAVED MONITORED ENTRIES")
     ##
-    monitored <-  summary_table[is.finite(x = summary_table$rhat),]
-    ##
-    flagged <-  monitored[monitored$rhat > flag_rhat_above | monitored$ess_bulk < flag_ess_below,]
+    clinical_gate <- fn_fit_gate(summary_table = summary_table,
+                                 stan_data_local = stan_data_local)
+    monitored <- summary_table[attr(clinical_gate, "clinical_rows"),
+                               c("variable", "rhat", "n_eff", "n_eff_tail", "n_eff_sd")]
+    monitored$min_ESS <- pmin(monitored$n_eff, monitored$n_eff_tail, monitored$n_eff_sd)
+    flagged <- monitored[!is.finite(monitored$rhat) | monitored$rhat > flag_rhat_above |
+                         !is.finite(monitored$min_ESS) | monitored$min_ESS < flag_ess_below, ]
     ##
     if (!nrow(x = flagged)) {
-        cat(sprintf( fmt = "  none: every monitored entry has rhat <= %.2f and ess_bulk >= %d\n",
+        cat(sprintf( fmt = "  none: every clinical entry has rhat <= %.2f and all three ESS >= %d\n",
                      flag_rhat_above,
                      flag_ess_below))
     } else {
 
-        flagged <-  flagged[order(-flagged$rhat), c("variable", "rhat", "ess_bulk")]
+        flagged <- flagged[order(flagged$min_ESS, -flagged$rhat, na.last = FALSE), ]
         ##
         print( x = utils::head( x = as.data.frame(x = flagged),
                                 n = 15),

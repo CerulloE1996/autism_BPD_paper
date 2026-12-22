@@ -45,11 +45,10 @@
 ##
 library(dplyr)
 library(cmdstanr)
-library(posterior)
 ##
 ## install.packages("haven", configure.vars = "INCLUDE_DIR=/usr/include LIB_DIR=/usr/lib/x86_64-linux-gnu")
 ##
-BASE_DIR  <- getwd()
+BASE_DIR <- getwd()
 DTA_FILE  <- file.path(BASE_DIR, "apms07arch.dta")
 ## ---- Stan variant. USE_REDUCE_SUM = TRUE uses the reduce_sum ("chunked") file: same model, same
 ## log-density, tape sliced into num_chunks pieces. THREADS_PER_CHAIN = 1 gives the chunking (no
@@ -68,30 +67,18 @@ ESTIMAND_TARGET <- "phase_one_weighted"
 {
     PHASE_ONE_WEIGHT_VAR <- "wt_ints1"          ## archive label: Weight to use with phase one data
     ##
-    RUN_PRIOR_CHECK <- TRUE  ## EDIT 4: the block that reads this is now un-commented, near the fits
+    RUN_PRIOR_CHECK <- TRUE
     PRIOR_CHECK_CHAINS   <- 4
     PRIOR_CHECK_WARMUP   <- 200
     PRIOR_CHECK_SAMPLING <- 200
-    ## PRIOR_CHECK_ROWS:
-    ## What it does: prior_only = 1 bypasses the likelihood, so the number of rows doesn't affect the log density at all. 
-    ## It only affects the generated-quantities pass - prev_subject gets built for every row, and the standardisation set has 
-    ## one profile per distinct covariate pattern, which on the full data is ~7,390. So a full-N prior run does 40 minutes of GQ
-    ## to compute the same thing a subsample gets in seconds.
-    ##
-    ## It takes a PPS-weighted sample of rows first, so the population quantities stay unbiased - 
-    ## which is why the prev_A, Pr(B|A) and the Se/Sp figures are trustworthy at 196 rows.
-    ##
-    ## Where it isn't good enough is the per-group table. At 200 draws, pop 6 (0.56% of the weight) has a
-    ## ~32% chance of not appearing at all, and it didn't - hence 0.00%.
-    ## PRIOR_CHECK_ROWS <- 2000L would fix that and still be far quicker than full N.
-    ##
-    PRIOR_CHECK_ROWS     <- 1000   ## prior_only bypasses the likelihood, so N only costs GQ time
+    PRIOR_CHECK_ROWS     <- 100L   ## Only the generated quantities use these rows.
 }
 ## Unique output directory; recovery must use recorded CSV paths, never a directory glob.
 {
-    dir.create(file.path(BASE_DIR, "cmdstan_out"), recursive = TRUE, showWarnings = FALSE)
-    RUN_DIR <- tempfile(pattern = "apms07_", tmpdir = file.path(BASE_DIR, "cmdstan_out"))
-    dir.create(RUN_DIR, recursive = TRUE)
+    output_dir <- file.path(BASE_DIR, "cmdstan_out")
+    if (!dir.exists(output_dir) && !dir.create(output_dir)) stop("Could not create ", output_dir)
+    RUN_DIR <- tempfile(pattern = "apms07_", tmpdir = output_dir)
+    if (!dir.create(RUN_DIR)) stop("Could not create ", RUN_DIR)
 }
 ##
 {
@@ -112,6 +99,7 @@ ESTIMAND_TARGET <- "phase_one_weighted"
 SEED <- 123                   ## used below for the fits and recorded in DGM_params
 ##
 ## fn_quick_test_fit() and fn_subset_stan_data() live in the sim file:
+source(file.path(BASE_DIR, "R_locked_APMS_middle_bands.R"))
 source(file.path(BASE_DIR, "R_fn_sim_4class_joint_LC_MVOP_data.R"))
 ##
 ## -| --------- EDIT 1: LABELS. Everything downstream is general and takes these as arguments, so a
@@ -481,26 +469,6 @@ GRID_THR_B <- c(3L, 4L, 5L, 6L, 7L)         ## borderline criterion count; 5 is 
 ##
 ## Explicit choices: no pooling is the default. No automatic binning or node change.
 ##
-# # COVARIATE_PROFILE <- "expanded_11"  ## optional
-# COVARIATE_PROFILE <- "expanded_11" 
-##
-# POOL_CORRELATIONS_ACROSS_CLASSES <- FALSE
-# CORRELATION_BOUNDS <- "pair_specific"  ## pair-specific bounds; "legacy" restores earlier -0.5/1 bounds
-# source(file.path(BASE_DIR, "R_bridge_covariates_v2.R"))
-##
-## -| --------- REPLACE THE WHOLE COVARIATE SECTION WITH THIS  ---------------------------------------
-##
-## In the bridge, DELETE these lines:
-##
-##     COVARIATE_PROFILE <- "expanded_11"
-##     POOL_CORRELATIONS_ACROSS_CLASSES <- FALSE
-##     CORRELATION_BOUNDS <- "pair_specific"
-##     source(file.path(BASE_DIR, "R_bridge_covariates_v2.R"))
-##
-## and paste this in their place. The bug was that the source() call ran unconditionally, so it
-## overwrote everything the pooled branch had just set and the "pooled" run silently fitted the full
-## covariate model. The source is now INSIDE the adjusted branch, and there is a hard check after it
-## that stops rather than letting that happen again silently.
 ##
 COVARIATE_MODEL <- "pooled"          ## "pooled" or "adjusted"
 ##
@@ -861,7 +829,7 @@ ub_corr[1, , ] ## class 1
           ## Exchangeable stratum margins. Hypermeans are not guaranteed population-weighted means.
           ## These centres are contextual prior choices; inspect the induced overall prior.
           ##
-          prior_mu_logit_A_mean = qlogis(0.05), ## ---- Background/sample prev of ASD (TRUE/LATENT PREV - NOT DIAGNOSED PREV)
+          prior_mu_logit_A_mean = qlogis(0.05), ## ---- Background/sample prev of ASD (TRUE/LATENT PREV - NOT DIAGNOSED PREV!!!)
           prior_mu_logit_A_sd   = 0.5, ## ---- mu_logit_A -> prevalence of autism in each of the 6 subgroups
           ## under USE_COND_PREV_PRIOR this centre is the BACKGROUND Pr(B | not A), not the marginal:
           prior_mu_logit_B_mean = qlogis(if (USE_COND_PREV_PRIOR) PREV_B_BACKGROUND_CENTRE else 0.02), 
@@ -1107,15 +1075,10 @@ fn_chains_for_parallel <- function(n_models, n_cores = N_CORES, threads = THREAD
     n_sampling_by_model <- list()
 }
 ##
-## -| --------- EDIT 4: THE PRIOR-ONLY RUN, now actually executed  ----------------------------------
+## ---- Prior-only fits ---------------------------------------------------------------------------------------------------------------
 ##
-## RUN_PRIOR_CHECK was TRUE but the block reading it was commented out, so it never ran. This is the
-## same report the posterior gets - population estimands, the full prior ROC curve, correlations,
-## covariate slopes, the PPV grid - so prior and posterior are directly comparable.
-##
-## n_prior_rows subsets FIRST: prior_only bypasses the likelihood entirely, so N buys nothing except
-## a bigger generated-quantities pass. The subsample is PPS-weighted, so the population quantities
-## stay unbiased.
+## Use the same report for the priors and the posteriors.
+## Only the generated quantities require the subsample.
 ##
 ## WHAT TO LOOK AT. Section 2 prints the covariate shift SD per test and slice directly under the
 ## Se / Sp table. Se_ord / Sp_ord are population-standardised, so every active covariate adds
@@ -1126,13 +1089,15 @@ fn_chains_for_parallel <- function(n_models, n_cores = N_CORES, threads = THREAD
 ## worth reporting.
 ##
 MODELS_TO_FIT_FOR_PRIOR_PRED_CHECK <- "M6_imperfect_ord"
-RUN_PRIOR_CHECK <- T
 ##
 prior_checks <- list()
 if (RUN_PRIOR_CHECK) {
+      if (PRIOR_CHECK_SAMPLING > 500L || PRIOR_CHECK_ROWS > 100L) {
+            stop("A prior-only fit uses at most 100 rows and 500 sampling iterations.")
+      }
       for (model_i in MODELS_TO_FIT_FOR_PRIOR_PRED_CHECK) {
             prior_dir <- file.path(RUN_DIR, paste0(model_i, "_prior"))
-            dir.create(prior_dir, recursive = TRUE, showWarnings = FALSE)
+            if (!dir.exists(prior_dir) && !dir.create(prior_dir)) stop("Could not create ", prior_dir)
             stan_data_subset <- fn_stan_data_for_model( model_i = model_i, 
                                                         use_subset = TRUE)
             stan_data_subset = fn_build_stan_data_real( base = stan_data_subset, 
@@ -1146,7 +1111,7 @@ if (RUN_PRIOR_CHECK) {
                                                                   seed              = SEED,
                                                                   output_dir        = prior_dir,
                                                                   threads_per_chain = THREADS_PER_CHAIN,
-                                                                  n_prior_rows      = PRIOR_CHECK_ROWS,   ## NULL keeps all 7,403 rows
+                                                                  n_prior_rows      = PRIOR_CHECK_ROWS,
                                                                   accuracy_window   = NULL,               ## NULL prints every threshold
                                                                   test_labels       = TEST_LABELS,
                                                                   condition_labels  = CONDITION_LABELS)
@@ -1205,7 +1170,9 @@ if (RUN_PARALLEL && length(MODELS_TO_FIT) > 1L) {
       ##
       for (mi in MODELS_TO_FIT) fn_print_alpha(jobs[[mi]]$stan_data, mi)
       cat("\n")
-      for (j in jobs) dir.create(j$output_dir, recursive = TRUE, showWarnings = FALSE)
+      for (j in jobs) {
+            if (!dir.exists(j$output_dir) && !dir.create(j$output_dir)) stop("Could not create ", j$output_dir)
+      }
       ##
       EXE_FILE <- mod$exe_file()
       if (!all(file.exists(EXE_FILE))) stop("file.exists(EXE_FILE) is not TRUE")
@@ -1216,6 +1183,8 @@ if (RUN_PARALLEL && length(MODELS_TO_FIT) > 1L) {
       minimal_env$EXE_FILE          <- EXE_FILE
       minimal_env$STAN_FILE         <- normalizePath(STAN_FILE, mustWork = TRUE)
       minimal_env$MAIN_VARS         <- MAIN_VARS
+      minimal_env$fn_fit_gate <- fn_fit_gate
+      minimal_env$fn_get_locked_APMS_middle_bands <- fn_get_locked_APMS_middle_bands
       minimal_env$OTHER_VARS        <- OTHER_VARS
       minimal_env$par_chains        <- par_chains
       minimal_env$THREADS_PER_CHAIN <- THREADS_PER_CHAIN
@@ -1236,7 +1205,8 @@ if (RUN_PARALLEL && length(MODELS_TO_FIT) > 1L) {
 
             tryCatch({
 
-                  require(cmdstanr); require(posterior); require(dplyr)
+                  require(cmdstanr)
+                  require(dplyr)
                   cmdstanr::set_cmdstan_path()
                   ##
                   job   <- jobs[[ii]]
@@ -1266,16 +1236,32 @@ if (RUN_PARALLEL && length(MODELS_TO_FIT) > 1L) {
                                       adapt_delta       = FIT_ADAPT_DELTA)
                   mins <- as.numeric(difftime(Sys.time(), t0, units = "mins"))
                   ##
-                  sm_main  <- fit$summary(variables = MAIN_VARS,
-                                          "median", "mean", "sd", ~quantile(.x, c(0.025, 0.975)), "rhat", "ess_bulk")
-                  sm <- sm_main
+                  draws <- fit$draws(variables = MAIN_VARS, format = "array")
+                  parameters <- dimnames(draws)[[3L]]
+                  stopifnot(length(parameters) == dim(draws)[3L], !anyDuplicated(parameters))
+                  sm <- NicoStan::generate_summary_tibble(
+                          n_threads = dim(draws)[2L],
+                          trace = aperm(unclass(draws), c(3L, 1L, 2L)),
+                          param_names = parameters,
+                          n_to_compute = length(parameters),
+                          compute_nested_rhat = FALSE,
+                          n_chains = dim(draws)[2L],
+                          n_superchains = dim(draws)[2L])
+                  rm(draws)
+                  sm$variable <- sm$parameter
+                  sm$median <- sm[["50%"]]
+                  sm$rhat <- sm$Rhat
+                  clinical_gate <- fn_fit_gate(summary_table = sm,
+                                               stan_data_local = job$stan_data,
+                                               diagnostics = fit$diagnostic_summary(),
+                                               n_sampling_per_chain = job$n_sampling)
+                  rows <- attr(clinical_gate, "clinical_rows")
+                  sm[-rows, c("n_eff", "n_eff_tail", "n_eff_sd", "Rhat", "rhat")] <- NA_real_
                   ##
                   saveRDS(list(summary = sm, stan_data = job$stan_data, wall_time_min = mins),
                           file = file.path(RUN_DIR, paste0("apms07_fit_Stan_", job$model_i, "subset_", subset, ".RDS")))
                   ##
-                  cat(sprintf("  [worker %d] %-22s done in %5.1f min   max rhat %.3f   min ess %.0f\n",
-                              ii, job$model_i, mins,
-                              max(sm_main$rhat, na.rm = TRUE), min(sm_main$ess_bulk, na.rm = TRUE)))
+                  cat(sprintf("  [worker %d] %-22s done in %5.1f min\n", ii, job$model_i, mins))
                   ##
                   list(model_i     = job$model_i,
                        status      = "completed",
@@ -1352,7 +1338,7 @@ for (model_i in MODELS_TO_FIT) {
       init_mc <- fn_make_inits(sd_mc, prev0 = c(0.985, 0.010, 0.004, 0.001))
       ##
       model_dir <- file.path(RUN_DIR, model_i)
-      dir.create(model_dir, recursive = TRUE, showWarnings = FALSE)
+      if (!dir.exists(model_dir) && !dir.create(model_dir)) stop("Could not create ", model_dir)
       t0 <- Sys.time()
       ##
       fits[[model_i]] <- mod$sample(data = fn_stan_input(sd_mc),
@@ -1370,12 +1356,30 @@ for (model_i in MODELS_TO_FIT) {
       ##
       wall_time[[model_i]] <- as.numeric(difftime(Sys.time(), t0, units = "mins"))
       ##
-      ## ---- Keep structural summaries as well as reported estimands. Both sets get diagnostics;
-      ## absent structural summaries would otherwise break DGM extraction after a successful fit.
+      ## ---- Keep the structural summaries for the DGMs and the diagnostics for clinical Se, Sp and prevalence. ----------------------------
       ##
-      sm_main  <- fits[[model_i]]$summary(variables = MAIN_VARS,
-                                          "median", "mean", "sd", ~quantile(.x, c(0.025, 0.975)), "rhat", "ess_bulk")
-      summary_list[[model_i]] <- sm_main
+      draws <- fits[[model_i]]$draws(variables = MAIN_VARS, format = "array")
+      parameters <- dimnames(draws)[[3L]]
+      stopifnot(length(parameters) == dim(draws)[3L], !anyDuplicated(parameters))
+      sm <- NicoStan::generate_summary_tibble(
+              n_threads = dim(draws)[2L],
+              trace = aperm(unclass(draws), c(3L, 1L, 2L)),
+              param_names = parameters,
+              n_to_compute = length(parameters),
+              compute_nested_rhat = FALSE,
+              n_chains = dim(draws)[2L],
+              n_superchains = dim(draws)[2L])
+      rm(draws)
+      sm$variable <- sm$parameter
+      sm$median <- sm[["50%"]]
+      sm$rhat <- sm$Rhat
+      clinical_gate <- fn_fit_gate(summary_table = sm,
+                                   stan_data_local = sd_mc,
+                                   diagnostics = fits[[model_i]]$diagnostic_summary(),
+                                   n_sampling_per_chain = FIT_SAMPLING)
+      rows <- attr(clinical_gate, "clinical_rows")
+      sm[-rows, c("n_eff", "n_eff_tail", "n_eff_sd", "Rhat", "rhat")] <- NA_real_
+      summary_list[[model_i]] <- sm
       ##
       ## ---- reporting and the convergence gate: the SAME function the parallel path uses.
       ##
@@ -1441,8 +1445,8 @@ app_tbl <- do.call(rbind, lapply(names(summary_list), function(model_i) {
                  xl_YA_abs  = if (nrow(g("delta_cross_out[1,3]"))) sprintf("%.2f", g("delta_cross_out[1,3]")$median) else "-",
                  xl_YB_abs  = if (nrow(g("delta_cross_out[1,4]"))) sprintf("%.2f", g("delta_cross_out[1,4]")$median) else "-",
                  Om34_c1    = sprintf("%.2f", g("Omega[1,3,4]")$median),
-                 max_rhat   = sprintf("%.3f", max(summary_list[[model_i]]$rhat, na.rm = TRUE)),
-                 min_ess    = sprintf("%.0f", min(summary_list[[model_i]]$ess_bulk, na.rm = TRUE)),
+                 max_rhat = sprintf("%.3f", fit_gate_by_model[[model_i]][["max_r_hat"]]),
+                 min_ess = sprintf("%.0f", fit_gate_by_model[[model_i]][["min_effective_sample_size"]]),
                  mins       = sprintf("%.1f", wall_time[[model_i]]),
                  stringsAsFactors = FALSE)
 }))
@@ -1455,8 +1459,8 @@ print(app_tbl, row.names = FALSE, right = FALSE)
 library(loo)
 loo_by_model <- list()
 for (model_i in reportable_models) {
-      ll_array <- fits[[model_i]]$draws("log_lik", format = "draws_array")
-      ll <- posterior::as_draws_matrix(ll_array)
+      ll_array <- fits[[model_i]]$draws("log_lik", format = "array")
+      ll <- matrix(ll_array, ncol = dim(ll_array)[3L], dimnames = list(NULL, dimnames(ll_array)[[3L]]))
       if (all(ll == 0)) next
       n_s <- dim(ll_array)[1]; n_ch <- dim(ll_array)[2]
       r_eff <- loo::relative_eff(exp(ll), chain_id = rep(seq_len(n_ch), each = n_s))

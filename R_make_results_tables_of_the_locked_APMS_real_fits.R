@@ -12,21 +12,20 @@
 ####   Rscript R_make_results_tables_of_the_locked_APMS_real_fits.R <folder_of_the_fits> <output_folder>
 #### -------------------------------------------------------------------------------------
 
-## ---- Script inputs (named R list) ---------------------------------------------------------------------------
-if (!exists("inputs")) {
-        inputs <- list( APMS_SCRIPT_DIR = NULL)
+inputs <- get0("inputs",
+               inherits = TRUE,
+               ifnotfound = list(folder_of_the_fits = "real_APMS_CLC_MVOP_fits",
+                                 output_folder = "paper_tables_of_the_locked_baseline",
+                                 script_dir = getwd()))
+folder_of_the_fits <- inputs$folder_of_the_fits
+output_folder <- inputs$output_folder
+if (!dir.exists(output_folder)) {
+        dir.create(path = output_folder, showWarnings = FALSE)
 }
 
-cli_args <- character(0)
-if (!(length(x = cli_args) == 2L)) stop("length(x = cli_args) == 2L is not TRUE")
-folder_of_the_fits <- cli_args[1L]
-output_folder <- cli_args[2L]
-dir.create( path = output_folder,
-            recursive = TRUE,
-            showWarnings = FALSE)
-
-script_dir_use <- (if (exists("inputs") && !is.null(inputs[["APMS_SCRIPT_DIR"]])) inputs[["APMS_SCRIPT_DIR"]] else (getwd()))
+script_dir_use <- if (is.null(inputs$script_dir)) getwd() else inputs$script_dir
 source(file = file.path(script_dir_use, "R_locked_APMS_middle_bands.R"))
+source(file = file.path(script_dir_use, "R_min_ESS_over_the_clinical_bands_and_the_prevalences.R"))
 locked_bands <- fn_get_locked_APMS_middle_bands()
 
 prevalence_names <- c( "prev_A_overall",
@@ -76,7 +75,7 @@ fn_Se_Sp_rows_of_the_middle_bands <- function( locked_bands,
 #### One summary table (main, transformed, generated quantities) of a saved fit
 #### -------------------------------------------------------------------------------------
 fn_all_summaries_of_a_fit <- function(fit) {
-        columns_kept <- c("parameter", "2.5%", "50%", "97.5%", "n_eff", "Rhat")
+        columns_kept <- c("parameter", "2.5%", "50%", "97.5%", "n_eff", "n_eff_tail", "n_eff_sd", "Rhat")
         tables_list <- list()
         for (table_name in c("summary_main", "summary_transformed", "summary_generated_quantities")) {
                 table_now <- fit[[table_name]]
@@ -86,6 +85,9 @@ fn_all_summaries_of_a_fit <- function(fit) {
                 table_now <- as.data.frame( x = table_now,
                                             check.names = FALSE,
                                             stringsAsFactors = FALSE)
+                for (col_ess in c("n_eff_tail", "n_eff_sd")) {
+                        if (!(col_ess %in% names(table_now))) table_now[[col_ess]] <- NA_real_
+                }
                 tables_list[[length(x = tables_list) + 1L]] <- table_now[, columns_kept, drop = FALSE]
         }
         all_summaries <- do.call(what = rbind, args = tables_list)
@@ -126,20 +128,39 @@ for (path_of_the_fit in paths_of_the_fits) {
                 as.integer(x = sum(fit$divergences$n_div))
         }
         found <- is.finite(x = results_now$n_eff)
-        rows_of_the_fits[[length(x = rows_of_the_fits) + 1L]] <- data.frame( prior_set = fit$config_name,
-                                                                           correlations = fit$corr_mode,
-                                                                           total_hours = fit$timing$total_sec / 3600.0,
-                                                                           divergences = total_divergences,
-                                                                           n_quantities_wanted = nrow(x = results_now),
-                                                                           n_quantities_found = sum(found),
-                                                                           min_ESS = min(results_now$n_eff[found]),
-                                                                           parameter_with_min_ESS = results_now$parameter[found][which.min(x = results_now$n_eff[found])],
-                                                                           max_Rhat = max(results_now$Rhat[found]),
-                                                                           stringsAsFactors = FALSE)
+        if (is.null(fit$summary_generated_quantities)) {
+                stop("Missing summary_generated_quantities in ", path_of_the_fit)
+        }
+        gq_now <- as.data.frame(fit$summary_generated_quantities, check.names = FALSE)
+        clin_rows <- fn_min_ESS_over_the_clinical_bands_and_the_prevalences(summary_of_the_fit = gq_now,
+                                                                            return_clinical_rows = TRUE)
+        clin_df <- gq_now[clin_rows, , drop = FALSE]
+        clin_ess <- as.matrix(clin_df[, c("n_eff", "n_eff_tail", "n_eff_sd"), drop = FALSE])
+        min_ess_val <- fn_min_ESS_over_the_clinical_bands_and_the_prevalences(gq_now)
+        worst_idx <- if (is.finite(min_ess_val)) {
+                which(clin_ess == min_ess_val, arr.ind = TRUE)[1L, "row"]
+        } else {
+                NA_integer_
+        }
+        worst_param <- if (!is.na(worst_idx)) as.character(clin_df$parameter[worst_idx]) else NA_character_
+        has_nrhat <- ("n_Rhat" %in% names(clin_df)) && all(is.finite(clin_df$n_Rhat))
+        max_rhat_val <- if (has_nrhat) max(clin_df$n_Rhat) else max(clin_df$Rhat)
+        rows_of_the_fits[[length(x = rows_of_the_fits) + 1L]] <- data.frame(prior_set = fit$config_name,
+                                                                            correlations = fit$corr_mode,
+                                                                            total_hours = fit$timing$total_sec / 3600.0,
+                                                                            divergences = total_divergences,
+                                                                            n_quantities_wanted = nrow(x = results_now),
+                                                                            n_quantities_found = sum(found),
+                                                                            min_ESS = min_ess_val,
+                                                                            parameter_with_min_ESS = worst_param,
+                                                                            max_Rhat = max_rhat_val,
+                                                                            stringsAsFactors = FALSE)
 }
 table_of_the_fits <- do.call(what = rbind, args = rows_of_the_fits)
 table_of_the_results <- do.call(what = rbind, args = rows_of_the_results)
-table_of_the_results <- table_of_the_results[, c("prior_set", "correlations", "quantity", "test", "threshold", "50%", "2.5%", "97.5%", "n_eff", "Rhat")]
+table_of_the_results <- table_of_the_results[, c("prior_set", "correlations", "quantity", "test",
+                                                 "threshold", "50%", "2.5%", "97.5%",
+                                                 "n_eff", "n_eff_tail", "n_eff_sd", "Rhat")]
 
 utils::write.csv( x = table_of_the_fits,
                   file = file.path(output_folder, "table_of_the_fits_run_time_divergences_min_ESS_max_Rhat.csv"),

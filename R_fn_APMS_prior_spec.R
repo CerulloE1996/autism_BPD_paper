@@ -1,13 +1,9 @@
 ##
-## -| --------- APMS 2007: the ONE accuracy-prior specification, shared by every bridge
+## -| --------- APMS 2007: the accuracy-prior specification of the Stan and BayesMVP fits
 ##  ---------------------------------------------
 ##
-## Both bridges (cmdstanr: R_bridge_APMS2007_styled.R; BayesMVP: R_bridge_APMS2007_BayesMVP.R)
-## used to carry their own copy of the ALPHA_PRESENT / ALPHA_ABSENT / binary-reference blocks,
-## and the copies drifted (different targets, floors, shapes and concentrations). For an
-## algorithm-efficiency comparison the two fits must use IDENTICAL priors, so the specification
-## lives here, once, and each bridge calls fn_APMS_accuracy_prior_spec() and passes the pieces
-## on explicitly. Nothing in here reads the global environment.
+## fn_APMS_accuracy_prior_spec() gives the ALPHA_PRESENT / ALPHA_ABSENT / binary-reference blocks, so that both
+## fits have the same priors.
 ##
 ## UNITS: shape_centre and default_cutoff are CATEGORY indices (1 = raw score 0).
 ##
@@ -428,7 +424,7 @@ fn_APMS_accuracy_prior_spec <-  function( fn_alpha_from_target,
           ##
           PRIOR_BETA_COV_SD = 0.50,            ## sd of the (inactive in the pooled run) accuracy-covariate slopes
           ##
-          spec_version = "locked_v1")
+          spec_version = "2026-09-17")
 ##
 }
 

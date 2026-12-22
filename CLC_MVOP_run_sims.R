@@ -1,37 +1,10 @@
 # ============================================================================================================
-# Main Execution Script for the CLC-MVOP Simulation Study (MetaOrdDTA's MetaOrdDTA_run_sims_ALICE.R, adapted to the CLC-MVOP)
+# Main Execution Script for the CLC-MVOP Simulation Study
 # ============================================================================================================
-##
-## Every cell: DGM x N x verification fraction x fitted model x prior set (the tables of the settings file). Each cell first runs
-## its pilot (n_pilot_seeds seeds at n_iter_of_the_pilot iterations); from its pilot, as MetaOrdDTA's
-## set_the_sampling_iterations_of_every_cell_from_the_pilot.R, the cell's own iterations (fn_settings_of_a_cell_from_its_pilot),
-## or, with more than max_share_dropped of its pilot fits dropped (R-hat or divergence), its pilot again at the fixing sampler
-## settings (adapt_delta 0.95, learning rate 0.025). Then its main run, one cell at a time, its seeds handed to the workers one at a
-## time until its MCSE target is met (check_MCSE_status_CLC); a cell with more than 10% of its fits dropped (from 30 on) goes back
-## to its pilot at the fixing settings, once; still over 10% there, it must be fixed and starts no more fits. Every decision is
-## written to the cells table (settings_of_every_cell_of_the_CLC_MVOP_sim.csv in the output folder), so a run that stops carries on
-## from there when it is started again; a seed already fitted is never fitted again.
-##
-## ---- The settings of this run: ONE file, named by CLC_SIM_SETTINGS_FILE in the environment. Every setting below is written out in
-##      that file; none has a value here, and the program stops if one is missing or one too many is given.
-##
-## ---- Script inputs (named R list) ---------------------------------------------------------------------------
-if (!exists("inputs")) {
-        inputs <- list( CLC_SIM_SETTINGS_FILE = NULL,
-                        CLC_SIM_OUTPUT_DIR = NULL,
-                        CLC_SIM_DGMS = NULL,
-                        CLC_SIM_MODELS = NULL,
-                        CLC_SIM_NS = NULL,
-                        CLC_SIM_PRIOR_SETS = NULL,
-                        CLC_SIM_PARTS = NULL,
-                        CLC_SIM_CELL_RANGE = NULL,
-                        CLC_SIM_ONE_PROCESS_PER_CELL = NULL,
-                        CLC_SIM_N_THREADS = NULL,
-                        CLC_SIM_PORT_START = NULL,
-                        CLC_SIM_PILOTS_ONLY = NULL)
-}
-
-settings_file_of_this_run <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_SETTINGS_FILE"]])) inputs[["CLC_SIM_SETTINGS_FILE"]] else (""))
+## Runs pilot iteration sizing and main replicate fits per cell (DGM x N x verification x model x prior)
+## until the jackknife MCSE target is met, saving resumable cell state to settings_of_every_cell_of_the_CLC_MVOP_sim.csv.
+## Inputs come from the settings file named in CLC_SIM_SETTINGS_FILE (strictly validated against names_of_the_settings).
+settings_file_of_this_run <- Sys.getenv("CLC_SIM_SETTINGS_FILE")
 if (!(nchar(settings_file_of_this_run) > 0)) stop("CLC_SIM_SETTINGS_FILE is not set")
 if (!all(file.exists(settings_file_of_this_run))) stop("file.exists(settings_file_of_this_run) is not TRUE")
 sim_settings <- list2env(list())
@@ -62,8 +35,8 @@ print(sim_settings)
 }
 ##
 script_dir_use <- sim_settings$script_dir_use
-output_dir <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_OUTPUT_DIR"]])) inputs[["CLC_SIM_OUTPUT_DIR"]] else (file.path(script_dir_use, "sim_study_CLC_MVOP")))
-if (!dir.exists(output_dir)) dir.create(output_dir, recursive = TRUE)
+output_dir <- Sys.getenv("CLC_SIM_OUTPUT_DIR", unset = file.path(script_dir_use, "sim_study_CLC_MVOP"))
+if (!dir.exists(output_dir)) dir.create(output_dir, recursive = FALSE)
 source(file.path(script_dir_use, "R_fn_simulate_CLC_MVOP_data.R"))
 source(file.path(script_dir_use, "CLC_MVOP_sim_helpers.R"))
 ##
@@ -76,7 +49,7 @@ if (file.exists(file_of_the_DGMs)) {
       DGMs <- readRDS(file_of_the_DGMs)
       ## (the file is checked on the DGMs this run fits, CLC_SIM_DGMS, else every DGM of the settings: a file that holds them as the
       ##  settings make them is this run's file, whatever other DGMs it holds or does not hold yet)
-      names_of_the_DGMs_of_this_run <- if ((if (exists("inputs") && !is.null(inputs[["CLC_SIM_DGMS"]])) inputs[["CLC_SIM_DGMS"]] else ("")) != "") strsplit(gsub(" ", "", (if (exists("inputs") && !is.null(inputs[["CLC_SIM_DGMS"]])) inputs[["CLC_SIM_DGMS"]] else (""))), ",")[[1]] else sim_settings$table_of_the_DGMs$name
+      names_of_the_DGMs_of_this_run <- if (Sys.getenv("CLC_SIM_DGMS", unset = "") != "") strsplit(gsub(" ", "", Sys.getenv("CLC_SIM_DGMS")), ",")[[1]] else sim_settings$table_of_the_DGMs$name
       rows_of_this_run <- sim_settings$table_of_the_DGMs[sim_settings$table_of_the_DGMs$name %in% names_of_the_DGMs_of_this_run, ]
       DGMs_made_with_these_settings <- all(rows_of_this_run$name %in% names(DGMs$by_DGM)) &&
                                        identical(as.character(sapply(DGMs$by_DGM[rows_of_this_run$name], function(d) d$DGM_file)), rows_of_this_run$DGM_file) &&
@@ -153,35 +126,35 @@ cells <- cells[order(match(cells$DGM, sim_settings$table_of_the_DGMs$name), cell
                      match(cells$model, sim_settings$table_of_the_models$model), match(cells$prior_set, sim_settings$table_of_the_prior_sets$prior_set)), ]
 cells$cell <- sprintf("%s_N%d_V%d_%s_%s", cells$DGM, cells$N, round(100 * cells$verification), cells$model, cells$prior_set)
 rownames(cells) <- cells$cell
-models_env <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_MODELS"]])) inputs[["CLC_SIM_MODELS"]] else (""))
+models_env <- Sys.getenv("CLC_SIM_MODELS", unset = "")
 shard_suffix <- ""
-if (((models_env) != "")) {
-      wanted_models <- gsub("^\\s+|\\s+$", "", strsplit(models_env, ",")[[1]])
+if (nzchar(models_env)) {
+      wanted_models <- trimws(strsplit(models_env, ",")[[1]])
       bad_models <- setdiff(wanted_models, unique(cells$model))
       if (length(bad_models) > 0L) stop(paste0("Invalid CLC_SIM_MODELS: ", paste(bad_models, collapse = ", ")))
       cells <- cells[cells$model %in% wanted_models, , drop = FALSE]
       shard_suffix <- paste0(shard_suffix, "_models_", paste(wanted_models, collapse = "_"))
       cat(sprintf("Model-filtered run: %s (%d cells)\n", paste(wanted_models, collapse = ","), nrow(cells)))
 }
-dgms_env <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_DGMS"]])) inputs[["CLC_SIM_DGMS"]] else (""))
-if (((dgms_env) != "")) {
-      wanted_dgms <- gsub("^\\s+|\\s+$", "", strsplit(dgms_env, ",")[[1]])
+dgms_env <- Sys.getenv("CLC_SIM_DGMS", unset = "")
+if (nzchar(dgms_env)) {
+      wanted_dgms <- trimws(strsplit(dgms_env, ",")[[1]])
       bad_dgms <- setdiff(wanted_dgms, unique(cells$DGM))
       if (length(bad_dgms) > 0L) stop(paste0("Invalid CLC_SIM_DGMS: ", paste(bad_dgms, collapse = ", ")))
       cells <- cells[cells$DGM %in% wanted_dgms, , drop = FALSE]
       shard_suffix <- paste0(shard_suffix, "_dgms_", paste(wanted_dgms, collapse = "_"))
       cat(sprintf("DGM-filtered run: %s (%d cells)\n", paste(wanted_dgms, collapse = ","), nrow(cells)))
 }
-ns_env <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_NS"]])) inputs[["CLC_SIM_NS"]] else (""))
-if (((ns_env) != "")) {
-      wanted_ns <- as.integer(gsub("^\\s+|\\s+$", "", strsplit(ns_env, ",")[[1]]))
+ns_env <- Sys.getenv("CLC_SIM_NS", unset = "")
+if (nzchar(ns_env)) {
+      wanted_ns <- as.integer(trimws(strsplit(ns_env, ",")[[1]]))
       bad_ns <- setdiff(wanted_ns, unique(as.integer(cells$N)))
       if (any(is.na(wanted_ns)) || (length(bad_ns) > 0L)) stop(paste0("Invalid CLC_SIM_NS: ", ns_env))
       cells <- cells[as.integer(cells$N) %in% wanted_ns, , drop = FALSE]
       shard_suffix <- paste0(shard_suffix, "_Ns_", paste(wanted_ns, collapse = "_"))
       cat(sprintf("N-filtered run: %s (%d cells)\n", paste(wanted_ns, collapse = ","), nrow(cells)))
 }
-prior_sets_env <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_PRIOR_SETS"]])) inputs[["CLC_SIM_PRIOR_SETS"]] else (""))
+prior_sets_env <- Sys.getenv("CLC_SIM_PRIOR_SETS", unset = "")
 if (prior_sets_env != "") {
       wanted_prior_sets <- strsplit(prior_sets_env, ",")[[1]]
       if (!all(wanted_prior_sets %in% cells$prior_set)) stop(paste0("Invalid CLC_SIM_PRIOR_SETS: ", prior_sets_env))
@@ -191,7 +164,7 @@ if (prior_sets_env != "") {
 }
 ## ---- CLC_SIM_PARTS: several "DGMs:models:Ns" parts in one queue of cells ("+" between parts, "," inside a field), so that a lane's
 ##      next part starts on the threads its earlier parts' finished cells free, never after the slowest cell of the part before it
-parts_env <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_PARTS"]])) inputs[["CLC_SIM_PARTS"]] else (""))
+parts_env <- Sys.getenv("CLC_SIM_PARTS", unset = "")
 if (parts_env != "") {
       parts <- strsplit(strsplit(parts_env, "+", fixed = TRUE)[[1]], ":", fixed = TRUE)
       keep <- rep(FALSE, nrow(cells))
@@ -203,8 +176,19 @@ if (parts_env != "") {
       shard_suffix <- paste0(shard_suffix, "_parts_", gsub("[^A-Za-z0-9]+", "_", gsub("CLC_", "", parts_env)))
       cat(sprintf("Part-filtered run: %s (%d cells)\n", parts_env, nrow(cells)))
 }
-cell_range_env <- (if (exists("inputs") && !is.null(inputs[["CLC_SIM_CELL_RANGE"]])) inputs[["CLC_SIM_CELL_RANGE"]] else (""))
-if (((cell_range_env) != "")) {
+cell_range_env <- Sys.getenv("CLC_SIM_CELL_RANGE", unset = "")
+fill_on_ALICE <- nzchar(Sys.getenv("SLURM_JOB_ID")) &&
+                 basename(settings_file_of_this_run) == "settings_4LC_3ESS_LKJ3_3_final.R"
+if (fill_on_ALICE) {
+
+      ## Use the same order as the saved tables of cells on the two accounts.
+      stopifnot(nzchar(cell_range_env), all(cells$runner == "CLC"),
+                sim_settings$min_runs_needed == 50, sim_settings$MCSE_target == 0.25)
+      cells <- cells[order(cells$DGM, cells$N, cells$verification, cells$model, cells$prior_set,
+                           method = "radix"), , drop = FALSE]
+
+}
+if (nzchar(cell_range_env)) {
       bounds <- as.integer(strsplit(cell_range_env, ":")[[1]])
       if ((length(bounds) != 2L) || any(is.na(bounds)) || (bounds[1] < 1L) || (bounds[2] > nrow(cells)) || (bounds[1] > bounds[2])) {
             stop(paste0("Invalid CLC_SIM_CELL_RANGE: ", cell_range_env, " (total cells = ", nrow(cells), ")"))
@@ -215,13 +199,13 @@ if (((cell_range_env) != "")) {
 }
 ## ---- CLC_SIM_ONE_PROCESS_PER_CELL=1: one driver per cell, all at once, each with its share of the threads and its own ports, so
 ##      that each cell goes from its own pilots to its own main run without waiting for the pilots of the other cells
-if (((if (exists("inputs") && !is.null(inputs[["CLC_SIM_ONE_PROCESS_PER_CELL"]])) inputs[["CLC_SIM_ONE_PROCESS_PER_CELL"]] else ("0")) == "1") && (cell_range_env == "") && (nrow(cells) > 1L)) {
+if ((Sys.getenv("CLC_SIM_ONE_PROCESS_PER_CELL", unset = "0") == "1") && (cell_range_env == "") && (nrow(cells) > 1L)) {
       ## (each driver gets at least one fit's chains; with more cells than the threads give drivers, e.g. 96 cells on 52 threads, the cells
       ##  queue and the next one starts as soon as any driver ends, so no thread waits for another cell's slowest fit)
-      n_threads_of_the_run <- as.integer((if (exists("inputs") && !is.null(inputs[["CLC_SIM_N_THREADS"]])) inputs[["CLC_SIM_N_THREADS"]] else ("")))
+      n_threads_of_the_run <- as.integer(Sys.getenv("CLC_SIM_N_THREADS"))
       n_threads_of_each_cell <- max(sim_settings$n_chains_per_worker, floor(n_threads_of_the_run / nrow(cells)))
       n_drivers_at_once <- max(1L, floor(n_threads_of_the_run / n_threads_of_each_cell))
-      port_start_of_the_run <- as.integer((if (exists("inputs") && !is.null(inputs[["CLC_SIM_PORT_START"]])) inputs[["CLC_SIM_PORT_START"]] else ("11800")))
+      port_start_of_the_run <- as.integer(Sys.getenv("CLC_SIM_PORT_START", unset = "11800"))
       cat(sprintf("%d cells, %d drivers at once, %d threads each\n", nrow(cells), n_drivers_at_once, n_threads_of_each_cell))
       fn_run_the_driver_of_a_cell <- function(i) {
             env_of_the_cell <- c(sprintf("CLC_SIM_CELL_RANGE=%d:%d", i, i), sprintf("CLC_SIM_N_THREADS=%d", n_threads_of_each_cell),
@@ -236,8 +220,15 @@ if (((if (exists("inputs") && !is.null(inputs[["CLC_SIM_ONE_PROCESS_PER_CELL"]])
       q(save = "no")
 }
 file_of_the_cells_table <-file.path(output_dir, paste0("settings_of_every_cell_of_the_CLC_MVOP_sim", shard_suffix, ".csv"))
+if (fill_on_ALICE) stopifnot(file.exists(file_of_the_cells_table))
 if (file.exists(file_of_the_cells_table)) {
       cells_table <- read.csv(file_of_the_cells_table, stringsAsFactors = FALSE)
+      if (fill_on_ALICE) {
+
+            stopifnot(!anyDuplicated(cells_table$cell), setequal(cells_table$cell, cells$cell),
+                      all(cells_table$stage %in% c("main", "done")))
+
+      }
       new_cells <- setdiff(cells$cell, cells_table$cell)
 } else {
       cells_table <- NULL
@@ -268,7 +259,8 @@ fn_run_the_seeds_on_the_workers <- function(jobs, name_of_the_log) {
             file_of_the_gate_log <- file.path(output_dir, paste0("gate_of_every_fit_", fns, ".csv"))
             if (!file.exists(file_of_the_gate_log)) {
                   writeLines(paste0("\"", c("seed", "min_ESS", "min_ESS_threshold", "n_divergent", "n_transitions", "percent_divergent", "max_Rhat", "kept",
-                                            "n_iter", "adapt_delta", "learning_rate", "status"), "\"", collapse = ","), con = file_of_the_gate_log)
+                                            "n_iter", "adapt_delta", "learning_rate", "status",
+                                            "min_ESS_bulk", "min_ESS_tail", "min_ESS_sd", "elapsed_sec"), "\"", collapse = ","), con = file_of_the_gate_log)
             }
       }
       ## (never more than 48 fits at once, whatever the thread count: more could overload the local HPC)
@@ -371,9 +363,8 @@ fn_run_the_seeds_on_the_workers <- function(jobs, name_of_the_log) {
       stopCluster(cl)
       gc(reset = TRUE, full = TRUE)
       n_errors <- sum(sapply(batch_results, inherits, what = "error"))
-      if (n_errors > 0) cat(sprintf("%d seeds ended with an error (log_of_the_workers_%s.txt)\n", n_errors, name_of_the_log))
-      ## (each different error message once, with how many seeds had it and the first seed's cell, so an error is never silent)
       if (n_errors > 0) {
+            cat(sprintf("%d seeds ended with an error (log_of_the_workers_%s.txt)\n", n_errors, name_of_the_log))
             which_errors <- which(sapply(batch_results, inherits, what = "error"))
             messages_of_the_errors <- sapply(batch_results[which_errors], conditionMessage)
             for (m in unique(messages_of_the_errors)) {
@@ -438,10 +429,7 @@ repeat {
                                                                  output_dir = output_dir)
                   cells_table[cell, "pilot_fits"] <- pilot$n_pilot_fits
                   cells_table[cell, "pilot_dropped"] <- pilot$n_dropped_by_Rhat_or_divergence
-                  ## (adapt_delta goes up only for divergences, never for ESS: the share of the pilot's fits dropped for divergences
-                  ##  alone decides it; a pilot with no fit left to set n_iter from must be fixed)
-                  ## (a pilot with no fit at all, e.g. every seed ended with an error, has no share: that cell must be fixed, and the
-                  ##  other cells go on)
+                  ## Adapt_delta increases only for divergences; cells with no finished pilot fits are flagged for fixing.
                   if (is.na(pilot$share_dropped_by_divergence)) {
                         cells_table[cell, "stage"] <- "must be fixed"
                         cells_table[cell, "note"] <- "pilot: no fit of the cell ended (every seed ended with an error): MUST BE FIXED"
@@ -476,7 +464,7 @@ repeat {
       }
 
       ## ---- Stop after pilots if CLC_SIM_PILOTS_ONLY=1
-      if ((if (exists("inputs") && !is.null(inputs[["CLC_SIM_PILOTS_ONLY"]])) inputs[["CLC_SIM_PILOTS_ONLY"]] else ("0")) == "1") {
+      if (Sys.getenv("CLC_SIM_PILOTS_ONLY", unset = "0") == "1") {
             cat("CLC_SIM_PILOTS_ONLY=1: all pilot stages finished; stopping before main runs.\n")
             break
       }
@@ -491,7 +479,8 @@ repeat {
             fns <- fn_file_name_string(cell, "main", n_iter, adapt_delta, learning_rate)
             cat(sprintf("\n========== Processing: %s, %d iterations a chain, adapt_delta %.2f, learning rate %s ==========\n", cell, n_iter, adapt_delta, format(learning_rate)))
             min_ESS_thr_cell <- sim_settings$min_ESS_aimed_at_of_each_N[[as.character(cells[cell, "N"])]]
-            source(file.path(script_dir_use, "CLC_MVOP_sim_helpers.R"))
+            ## Local N = 7500 runs cap at one round of 48 fits; ALICE four-class runs continue to MCSE_target.
+            one_round_only <- cells[cell, "N"] == 7500 && !fill_on_ALICE
             outs <- check_MCSE_status_CLC(file_name_string = fns, min_runs_needed = sim_settings$min_runs_needed, target_MCSE_RMSE = sim_settings$MCSE_target, output_dir = output_dir,
                                           min_ESS_threshold = min_ESS_thr_cell, max_Rhat = sim_settings$max_Rhat, max_percent_divergent = sim_settings$max_percent_divergent)
             if (!isTRUE(outs$mcse_met) && !isTRUE(outs$cell_must_be_fixed)) {
@@ -499,17 +488,23 @@ repeat {
                   prior_gate_files <- list.files(path = output_dir, pattern = pat_prior_gates, full.names = TRUE)
                   seeds_prior_iter <- if (length(prior_gate_files) > 0L) as.integer(sub("^gate_seed_([0-9]+)_.*$", "\\1", basename(prior_gate_files))) else integer(0)
                   seeds <- setdiff(sim_settings$first_seed_of_the_main_run:(sim_settings$first_seed_of_the_main_run + sim_settings$n_seeds_per_cell - 1), unique(c(fn_seeds_already_fitted(fns), seeds_prior_iter[!is.na(seeds_prior_iter)])))
-                  ## (N 7500: one full round of fits a cell at its n_iter, then the cell is left for a look at the end ("just do one full
-                  ##  round for N=7500, and then we can re-assess whether we need more at the end"); a round is the 48 fits the local
-                  ##  HPC runs at once (never more than 48 fits at once))
-                  if (cells[cell, "N"] == 7500) seeds <- head(seeds, max(0, 48 - length(fn_seeds_already_fitted(fns))))
+                  if (fill_on_ALICE) {
+
+                        ## Exclude seeds already attempted in the earlier study run.
+                        attempted <- read.csv(file.path(script_dir_use, "four_class_attempted_seeds.csv"),
+                                              stringsAsFactors = FALSE)
+                        stopifnot(identical(names(attempted), c("cell", "seed")), !anyNA(attempted),
+                                  is.integer(attempted$seed), cell %in% attempted$cell)
+                        seeds <- setdiff(seeds, attempted$seed[attempted$cell == cell])
+
+                  }
+                  if (one_round_only) seeds <- head(seeds, max(0, 48 - length(fn_seeds_already_fitted(fns))))
                   file_of_the_MCSE_target_met <- file.path(output_dir, paste0("MCSE_target_met_flag_", fns, ".flag"))
                   unlink(file_of_the_MCSE_target_met)
                   jobs <- list()
                   for (seed in seeds) jobs[[length(jobs) + 1]] <- fn_job(cell, seed, "main", n_iter, adapt_delta, learning_rate)
                   if (length(jobs) > 0) fn_run_the_seeds_on_the_workers(jobs, fns)
                   unlink(file_of_the_MCSE_target_met)
-                  source(file.path(script_dir_use, "CLC_MVOP_sim_helpers.R"))
                   outs <- check_MCSE_status_CLC(file_name_string = fns, min_runs_needed = sim_settings$min_runs_needed, target_MCSE_RMSE = sim_settings$MCSE_target, output_dir = output_dir,
                                                 min_ESS_threshold = min_ESS_thr_cell, max_Rhat = sim_settings$max_Rhat, max_percent_divergent = sim_settings$max_percent_divergent)
             }
@@ -519,7 +514,6 @@ repeat {
             if (isTRUE(outs$mcse_met)) {
                   cells_table[cell, "stage"] <- "done"
             } else if (isTRUE(outs$cell_needs_a_higher_adapt_delta) && fn_cell_can_take_the_fix(cell)) {
-                  ## (no pilot again: the main run goes on at once at the fix's adapt_delta and learning rate, its n_iter kept)
                   cells_table[cell, "note"] <- sprintf("main run at adapt_delta %.2f, learning rate %s: over 20%% of its %d fits dropped for divergences: main run again at %.2f, %s, no pilot",
                                                        adapt_delta, format(learning_rate), outs$n_fits,
                                                        sim_settings$adapt_delta_of_the_fix, format(sim_settings$learning_rate_of_the_fix))
@@ -527,13 +521,8 @@ repeat {
                   cells_table[cell, "adapt_delta"] <- sim_settings$adapt_delta_of_the_fix
                   cells_table[cell, "learning_rate"] <- sim_settings$learning_rate_of_the_fix
             } else if (isTRUE(outs$cell_must_be_fixed) && !grepl("iterations raised once", cells_table[cell, "note"]) && (n_iter < sim_settings$max_n_iter)) {
-                  ## (troublesome for anything but divergences (R-hat, min ESS): more iterations, once, no pilot: n_iter x (min ESS aimed
-                  ##  at / the 25% quantile of its fits' min ESS) x 1.2, at least 1.5 x n_iter, rounded up to 50, at most max_n_iter;
-                  ##  troublesome again after that, it is skipped)
+                  ## Raise n_iter once using the 25th percentile min-ESS of converged fits (max_Rhat <= max_Rhat).
                   gates_of_the_cell <- list.files(output_dir, pattern = paste0("^gate_seed_[0-9]+_", gsub("[.]", "[.]", fns), "[.]csv$"), full.names = TRUE)
-                  ## (the min ESS of the fits whose chains agree (R-hat at most max_Rhat) only: a fit with chains stuck apart has a min ESS
-                  ##  near 10 whatever its length, so it would drag the 25% quantile down and send n_iter to max_n_iter for nothing;
-                  ##  a fit that ended without a file has no min ESS and is not counted)
                   min_ESS_of_each_fit <- NULL
                   n_fitted_of_the_cell <- 0
                   for (g in gates_of_the_cell) {
@@ -549,9 +538,9 @@ repeat {
                   cells_table[cell, "n_iter"] <- n_iter_new
             } else if (isTRUE(outs$cell_must_be_fixed)) {
                   cells_table[cell, "stage"] <- "must be fixed"
-                  cells_table[cell, "note"] <- sprintf("main run at adapt_delta %.2f, learning rate %s: over 20%% of its %d fits dropped by R-hat, divergences or a crash: MUST BE FIXED",
+                  cells_table[cell, "note"] <- sprintf("main run at adapt_delta %.2f, learning rate %s: over 20%% of its %d fits dropped by R-hat or divergences: MUST BE FIXED",
                                                        adapt_delta, format(learning_rate), outs$n_fits)
-            } else if (cells[cell, "N"] == 7500) {
+            } else if (one_round_only) {
                   cells_table[cell, "stage"] <- "one round done"
             } else {
                   cells_table[cell, "stage"] <- "seeds used up"

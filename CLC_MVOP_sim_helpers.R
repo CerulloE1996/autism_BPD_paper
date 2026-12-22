@@ -1,14 +1,49 @@
-## The helpers of the CLC-MVOP simulation study, the CLC versions of MetaOrdDTA's (MetaOrdDTA/sim_study/MetaOrdDTA_sim_helpers_3.R
-## check_MCSE_status, run_MULTIPLE_MetaOrd_simulation.R run_multiple_sims, sim_study_redo_on_ALICE/set_the_sampling_iterations_of_
-## every_cell_from_the_pilot.R): FUNCTIONS ONLY, nothing is run when it is sourced. CLC_MVOP_run_sims.R and each of its workers
-## source it, and so does the 2LC runner (fn_survey_standardised_estimands_of_a_2LC_fit).
-## The design: 4 DGMs x N (500, 7500) x verification fraction (10%, 50%), every dataset fitted by 4 models (the CLC-MVOP with the
-## cut-points pooled and not pooled, the 2LC-MVOP with its correlations and fully conditionally independent) under 2 prior sets
-## (clinical: APMS fit 6, Se / Sp SDs x 1; weak: APMS fit 10, Se / Sp SDs x 1.5; settings_of_the_CLC_MVOP_sim_study_every_cell_on_
-## the_local_HPC.R:27,60-63).
-## A fit is dropped when its largest R-hat is 1.05 or more or more than 1% of its transitions are divergent; the smallest ESS of
-## each fit is kept in the gate log and sets each cell's iterations from its pilot (MetaOrdDTA's pilot rule, at most 1000
-## iterations); the RMSE is the primary measure, the bias second, the coverage third.
+## Helper functions for the CLC-MVOP simulation study (6 DGMs, 9 fitted models across CLC-MVOP,
+## 2LC-MVOP, BinRef, and PerfRef, 2 prior sets, 3-ESS diagnostic gate, and jackknife MCSE check).
+## Functions only: nothing executes when sourced.
+
+fn_build_X_list_from_stan_data <- function( stan_data) {
+
+        n_class   <- 4L
+        n_tests   <- as.integer(x = stan_data$n_tests)
+        n_cov_max <- as.integer(x = stan_data$n_covariates_max)
+        n_obs     <- as.integer(x = stan_data$N)
+        X_arr     <- stan_data$X
+        X_list    <- vector(mode = "list", length = n_class)
+
+        for (class_index in seq_len(length.out = n_class)) {
+                X_c <- vector(mode = "list", length = n_tests)
+                for (test_index in seq_len(length.out = n_tests)) {
+                        mat_ct <- matrix( data = as.numeric(x = X_arr[class_index, test_index, , ]),
+                                          nrow = n_obs,
+                                          ncol = n_cov_max)
+                        X_c[[test_index]] <- mat_ct
+                }
+                X_list[[class_index]] <- X_c
+        }
+
+        return(X_list)
+
+}
+
+fn_subset_X_list_rows <- function( X_list_full,
+                                   row_indices) {
+
+        n_class <- length(x = X_list_full)
+        n_tests <- length(x = X_list_full[[1L]])
+        X_out   <- vector(mode = "list", length = n_class)
+
+        for (class_index in seq_len(length.out = n_class)) {
+                X_c <- vector(mode = "list", length = n_tests)
+                for (test_index in seq_len(length.out = n_tests)) {
+                        X_c[[test_index]] <- X_list_full[[class_index]][[test_index]][row_indices, , drop = FALSE]
+                }
+                X_out[[class_index]] <- X_c
+        }
+
+        return(X_out)
+
+}
 
 
 #### -------------------------------------------------------------------------------------
@@ -18,11 +53,6 @@
 #### of the class; the marginal Se and Sp the class mixture of these with the weighted class probabilities (the CLC skeleton's
 #### Se_overall_ord); the prevalences the weighted means of the class probabilities. Named as the CLC fit's estimands.
 #### -------------------------------------------------------------------------------------
-## ---- Script inputs (named R list) ---------------------------------------------------------------------------
-if (!exists("inputs")) {
-        inputs <- list( CLC_SIM_SCRIPT_DIR = NULL)
-}
-
 fn_true_values_of_a_DGM <- function( dgm_list,
                                      class_probs_full,
                                      X_list_full,
@@ -162,11 +192,7 @@ fn_build_the_DGMs_of_the_sim_study <- function( table_of_the_DGMs,
                        standardisation_weight = as.numeric(stan_data$standardisation_weight),
                        aq20_observed = as.numeric(stan_data$y[, 3] > 0),
                        bpd_screen_observed = as.numeric(stan_data$y[, 4] > 0))
-        common$X_list_full <- list()
-        for (c in 1:4) {
-                common$X_list_full[[c]] <- list()
-                for (t in 1:common$n_tests) common$X_list_full[[c]][[t]] <- matrix(as.numeric(stan_data$X[c, t, , ]), nrow = common$N)
-        }
+        common$X_list_full <- fn_build_X_list_from_stan_data(stan_data = stan_data)
         archive <- foreign::read.dta(file.path(script_dir_use, "apms07arch.dta"), convert.factors = FALSE)
         grouping <- fn_apms_phase_one_groups(raw = archive)
         if (!(length(grouping$psych_crit) == common$N)) stop("the archive does not have the fit's rows")
@@ -305,21 +331,14 @@ fn_make_the_dataset_of_a_seed <- function( DGMs,
                 }
                 return(path)
         }
-        ## (one stream of 100,000 seeds per DGM, sample size and fraction; N = 500 and N = 7500 keep their exact original streams,
-        ##  while any other sample size e.g. N = 3000 gets its own disjoint block offset so streams never collide across 3+ sample sizes)
+        ## Disjoint 100,000-seed stream per (DGM, N, verification fraction), keeping seeds within 32-bit R integers.
         n_fractions <- nrow(the_DGM$top_up)
         index_of_the_fraction <- which(abs(the_DGM$top_up$verification_fraction - verification_fraction) < 1e-9)
         index_of_the_combination <- 2 * n_fractions * (match(name_of_the_DGM, names(DGMs$by_DGM)) - 1) + n_fractions * (n_people != 500) + index_of_the_fraction
-        ## (the block of a sample size is 1000 x (N / 500), so every seed, 100000 x index + seed + 50000000, stays an integer of R
-        ##  (under 2^31) up to N = 10000; 1000 x N itself went past it at N = 3000: 'supplied seed is not a valid integer')
         if (!(n_people %in% c(500, 7500))) index_of_the_combination <- index_of_the_combination + 1000L * (as.integer(n_people) %/% 500L)
         set.seed(100000 * index_of_the_combination + seed)
         drawn_rows <- sample(seq_len(common$N), size = n_people, replace = TRUE)
-        X_list_draw <- list()
-        for (c in 1:4) {
-                X_list_draw[[c]] <- list()
-                for (t in 1:common$n_tests) X_list_draw[[c]][[t]] <- common$X_list_full[[c]][[t]][drawn_rows, , drop = FALSE]
-        }
+        X_list_draw <- fn_subset_X_list_rows(X_list_full = common$X_list_full, row_indices = drawn_rows)
         fn_phase_two_of_this_dataset <- function(y_complete) {
                 verified <- fn_draw_the_APMS_2007_phase_two( y_complete = y_complete,
                                                              test_index_of_the_AQ20 = 3L,
@@ -391,111 +410,6 @@ fn_make_the_dataset_of_a_seed <- function( DGMs,
 
 
 #### -------------------------------------------------------------------------------------
-#### The estimands of a 2LC-MVOP fit (one condition), survey-standardised over the fit's people with their phase-one weights, as
-#### the CLC runner's simulation fits are (they rebuild the standardisation set from the drawn people's weights), draw by draw:
-#### the prevalence sum_i w_i prev[pop_i] / sum_i w_i; the Se of each test at each chosen cut-off k
-#### sum_i w_i prev[pop_i] Phi(x_i beta_1 - C_1k) / sum_i w_i prev[pop_i], its Sp 1 - the same with class 0 and 1 - prev (the 2LC's
-#### Se and Sp are marginal over the other condition, as the CLC's Se_overall_ord). The draws are rebuilt from the main
-#### parameters as DGM 3's and 4's scripts rebuild them (LC_MVOP_cpp_skeleton.stan: prev from p_raw through lb_ub, C from
-#### C_unc_vec through lb_ub and construct_C). Named as the CLC's estimands; the median, 2.5% and 97.5%, the bulk ESS and the
-#### rank-normalised R-hat (the posterior package) of each.
-#### -------------------------------------------------------------------------------------
-fn_survey_standardised_estimands_of_a_2LC_fit <- function( trace_params_main,
-                                                           names_params_main,
-                                                           X_of_each_class_and_test,
-                                                           pop,
-                                                           weight_of_each_person,
-                                                           n_pops,
-                                                           n_thr_per_ord_test,
-                                                           C_raw_lower,
-                                                           C_raw_upper,
-                                                           CLC_tests,
-                                                           chosen_cutoffs_of_each_CLC_test,
-                                                           name_of_the_prevalence,
-                                                           index_of_the_whole_population,
-                                                           X_prev) {
-
-        n_iter <- dim(trace_params_main)[1]
-        n_chains <- dim(trace_params_main)[2]
-        col_of <- seq_along(names_params_main)
-        names(col_of) <- names_params_main
-        ## (the draws of a block of parameters, one row per parameter, one column per draw: iteration within chain)
-        draws_of <- function(names_of_the_block) {
-                block <- trace_params_main[, , col_of[names_of_the_block], drop = FALSE]
-                return(matrix(aperm(block, c(3, 1, 2)), nrow = length(names_of_the_block)))
-        }
-        w <- as.numeric(weight_of_each_person)
-        if ("prevalence_regression_raw[1]" %in% names_params_main) {
-                n_prev_covs <- if (is.null(X_prev)) 0L else as.integer(ncol(X_prev))
-                pr_draws <- draws_of(paste0("prevalence_regression_raw[", seq_len(2L + n_pops + n_prev_covs), "]"))
-                mu_draws <- pr_draws[1L, ]
-                sigma_draws <- exp(pr_draws[2L, ])
-                p_mu <- stats::plogis(mu_draws)
-                pq <- p_mu * (1.0 - p_mu)
-                n_of_pop <- as.numeric(tabulate(as.integer(pop), nbins = as.integer(n_pops)))
-                intercept_draws <- matrix(NA_real_, nrow = as.integer(n_pops), ncol = ncol(pr_draws))
-                for (g in seq_len(as.integer(n_pops))) {
-                        w_pcp <- 1.0 / (1.0 + n_of_pop[g] * pq * sigma_draws * sigma_draws)
-                        tau_wt <- sigma_draws - w_pcp * (sigma_draws - 1.0)
-                        z_g <- (pr_draws[2L + g, ] - mu_draws * (1.0 - w_pcp)) / tau_wt
-                        intercept_draws[g, ] <- mu_draws + sigma_draws * z_g
-                }
-                eta_of_each_person <- intercept_draws[as.integer(pop), , drop = FALSE]
-                if (n_prev_covs > 0L) {
-                        eta_of_each_person <- eta_of_each_person + X_prev %*% pr_draws[(2L + n_pops + 1L):(2L + n_pops + n_prev_covs), , drop = FALSE]
-                }
-                prev_of_each_person <- stats::plogis(eta_of_each_person)
-        } else {
-                prev_draws <- 0.5 * (1 + tanh(draws_of(paste0("p_raw[", 1:n_pops, "]"))))
-                prev_of_each_person <- prev_draws[pop, , drop = FALSE]
-        }
-        values <- list()
-        values[[name_of_the_prevalence]] <- colSums(w * prev_of_each_person) / sum(w)
-        first_C <- c(0, cumsum(n_thr_per_ord_test))
-        K <- ncol(X_of_each_class_and_test[[1]][[1]])
-        for (t in seq_along(CLC_tests)) {
-                for (c in 1:2) {
-                        beta_draws <- draws_of(sprintf("beta[%d,%d,%d]", c, 1:K, t))
-                        C_raw <- C_raw_lower + (C_raw_upper - C_raw_lower) * 0.5 * (1 + tanh(draws_of(sprintf("C_unc_vec[%d,%d]", c, first_C[t] + 1:n_thr_per_ord_test[t]))))
-                        C_draws <- matrix(apply(C_raw, 2, function(v) cumsum(c(v[1], exp(v[-1])))), nrow = n_thr_per_ord_test[t])
-                        L <- X_of_each_class_and_test[[c]][[t]] %*% beta_draws
-                        weight_of_the_class <- w * (if (c == 2) prev_of_each_person else 1 - prev_of_each_person)
-                        cutoffs_of_t <- if (is.list(chosen_cutoffs_of_each_CLC_test)) chosen_cutoffs_of_each_CLC_test[[CLC_tests[t]]] else chosen_cutoffs_of_each_CLC_test[CLC_tests[t], ]
-                        for (k in cutoffs_of_t) {
-                                Pr_positive <- colSums(weight_of_the_class * stats::pnorm(sweep(L, 2, C_draws[k, ]))) / colSums(weight_of_the_class)
-                                if (c == 2) values[[sprintf("Se_overall_ord[%d,%d,%d]", index_of_the_whole_population, CLC_tests[t], k)]] <- Pr_positive
-                                if (c == 1) values[[sprintf("Sp_overall_ord[%d,%d,%d]", index_of_the_whole_population, CLC_tests[t], k)]] <- 1 - Pr_positive
-                        }
-                }
-        }
-        rows <- list()
-        for (name_of_the_estimand in names(values)) {
-                v <- values[[name_of_the_estimand]]
-                draws_by_chain <- matrix(v, nrow = n_iter, ncol = n_chains)
-                rows[[length(rows) + 1]] <- data.frame(parameter = name_of_the_estimand,
-                                                       mean = mean(v),
-                                                       `2.5%` = stats::quantile(v, 0.025, names = FALSE),
-                                                       `50%` = stats::median(v),
-                                                       `97.5%` = stats::quantile(v, 0.975, names = FALSE),
-                                                       n_eff = posterior::ess_bulk(draws_by_chain),
-                                                       Rhat = posterior::rhat(draws_by_chain),
-                                                       check.names = FALSE)
-        }
-        out_2lc <- do.call(rbind, rows)
-        ## (the person-level prevalence draws kept for the seed's joint estimands are thinned to at most about 1000 draws, every
-        ##  k-th iteration of each chain, so a fit file stays small at N 7500; the columns stay in iteration-within-chain order)
-        k_thin <- max(1L, ceiling(n_iter * n_chains / 1000))
-        its_kept <- seq(1L, n_iter, by = k_thin)
-        cols_kept <- as.vector(outer(its_kept, (seq_len(n_chains) - 1L) * n_iter, "+"))
-        prev_of_each_person <- prev_of_each_person[, cols_kept, drop = FALSE]
-        n_iter <- length(its_kept)
-        attr(out_2lc, "prev_of_each_person") <- prev_of_each_person
-        attr(out_2lc, "weight_of_each_person") <- w
-        attr(out_2lc, "n_iter") <- n_iter
-        attr(out_2lc, "n_chains") <- n_chains
-        return(out_2lc)
-
-}
 
 
 #### -------------------------------------------------------------------------------------
@@ -560,7 +474,6 @@ fn_fit_a_seed <- function( cell,
                 ##  that its seed can be topped up)
                 if (file.exists(files_of_the_fit[j]) && !((cell$runner == "2LC") && (top_up_number == 0) && !file.exists(states_of_the_2LC_fits[j]))) next
                 copy_of_the_runner <- file.path(tempdir(), sprintf("%s_copy_of_%s%s_seed_%d_pid_%d.R", sub("[.]R$", "", name_of_the_runner), file_name_string, conditions[j], seed, Sys.getpid()))
-                file.copy(file.path(script_dir_use, name_of_the_runner), copy_of_the_runner, overwrite = TRUE)
                 log_of_the_fit <- file.path(output_dir, sprintf("log_of_the_fit_%s%s_seed_%d.txt", file_name_string, conditions[j], seed))
                 ## (a top-up whose job ended after it saved its state but before its fit file was written: that state already carries
                 ##  the top-up's seed, so the top-up goes on from that state with a seed of its own)
@@ -579,6 +492,7 @@ fn_fit_a_seed <- function( cell,
                                             paste0("APMS_NUM_CHUNKS_BURNIN=", n_chunks_for_N),
                                             paste0("APMS_NUM_CHUNKS_SAMPLING=", n_chunks_for_N),
                                             sprintf("APMS_ADAPT_DELTA=%.2f", adapt_delta),
+                                            if ((adapt_delta >= 0.95) && (learning_rate <= 0.025)) "APMS_N_BURNIN=1000" else character(0),
                                             paste0("APMS_LEARNING_RATE=", learning_rate),
                                             paste0("APMS_SIMULATED_DATASET=", dataset_path),
                                             if (isTRUE(cell$check_the_priors)) paste0("APMS_PRIORS_OF_THE_FIT=", cell$fit_of_the_prior_set) else character(0),
@@ -611,16 +525,30 @@ fn_fit_a_seed <- function( cell,
                                             paste0("BAYESMVP_SAVE_THE_STATE_OF_THE_SAMPLER_TO=", states_of_the_2LC_fits[j]),
                                             paste0("APMS_2LC_SAVE_THE_MAIN_DRAWS_TO=", main_draws_of_the_2LC_fits[j]),
                                             paste0("APMS_2LC_SIM_FIT_FILE=", files_of_the_fit[j]),
+                                            paste0("APMS_2LC_AUTISM_DRAWS=", main_draws_of_the_2LC_fits[1L]),
                                             if (top_up_number > 0) c(paste0("BAYESMVP_CONTINUE_FROM_THE_STATE_OF_THE_SAMPLER_IN=", states_of_the_2LC_fits[j]),
                                                                      paste0("APMS_2LC_JOIN_THE_MAIN_DRAWS_IN=", main_draws_of_the_2LC_fits[j]),
                                                                      paste0("APMS_2LC_SEED=", seed_of_the_top_up)) else character(0))
                 }
+                env_of_the_fit <- env_of_the_fit[grepl("=", env_of_the_fit, fixed = TRUE)]
                 env_keys <- sub("=.*$", "", env_of_the_fit)
-                env_of_the_fit <- env_of_the_fit[!duplicated(env_keys, fromLast = TRUE)]
-                ## (line-buffered, as the real fits are run, so that the sampler's "Sampling is around X %" lines reach the fit's log as
-                ##  they are printed, not only when the fit ends)
-                system2("/usr/bin/stdbuf", c("-oL", "-eL", rscript_path, copy_of_the_runner), stdout = log_of_the_fit, stderr = log_of_the_fit, env = env_of_the_fit)
-                unlink(copy_of_the_runner)
+                keep_last <- !duplicated(env_keys, fromLast = TRUE)
+                env_of_the_fit <- env_of_the_fit[keep_last]
+                env_keys <- env_keys[keep_last]
+                env_vals <- sub("^[^=]*=", "", env_of_the_fit)
+                inputs_list <- as.list(env_vals)
+                names(inputs_list) <- env_keys
+                inputs_rds <- sub("[.]R$", "_inputs.rds", copy_of_the_runner)
+                saveRDS(inputs_list, inputs_rds)
+                runner_lines <- readLines(file.path(script_dir_use, name_of_the_runner), warn = FALSE)
+                writeLines(c(sprintf("inputs_of_this_fit <- readRDS(%s)", deparse(inputs_rds)), runner_lines), copy_of_the_runner)
+                stdbuf_bin <- Sys.which("stdbuf")
+                if (nzchar(stdbuf_bin)) {
+                        system2(stdbuf_bin, c("-oL", "-eL", rscript_path, copy_of_the_runner), stdout = log_of_the_fit, stderr = log_of_the_fit, env = env_of_the_fit)
+                } else {
+                        system2(rscript_path, copy_of_the_runner, stdout = log_of_the_fit, stderr = log_of_the_fit, env = env_of_the_fit)
+                }
+                unlink(c(copy_of_the_runner, inputs_rds))
         }
         files_of_the_fit[!file.exists(files_of_the_fit)] <- NA_character_
         return(files_of_the_fit)
@@ -660,6 +588,63 @@ fn_DGM_names_of_the_estimands_of_a_fit <- function(parameter, cell) {
         return(parameter)
 
 }
+#### ---- Disk-space floor guard and verified 3-ESS read-back before deleting temporary draw/state files ----
+fn_assert_free_disk_space_for_sim <- function(dir_path, min_free_gb, max_used_pct) {
+        check_dir <- if (dir.exists(dir_path)) dir_path else dirname(dir_path)
+        if (!dir.exists(check_dir)) check_dir <- "."
+        out <- tryCatch(system2("df", c("-Pk", check_dir), stdout = TRUE, stderr = FALSE), error = function(e) character(0))
+        if (length(out) < 2L) return(invisible(TRUE))
+        parts <- strsplit(trimws(out[length(out)]), "\\s+")[[1]]
+        if (length(parts) < 5L) return(invisible(TRUE))
+        avail_kb <- suppressWarnings(as.numeric(parts[4]))
+        used_pct <- suppressWarnings(as.numeric(sub("%$", "", parts[5])))
+        if (is.finite(avail_kb) && is.finite(used_pct)) {
+                avail_gb <- avail_kb / (1024 * 1024)
+                if (avail_gb < min_free_gb || used_pct >= max_used_pct) {
+                        stop(sprintf(
+                                "Disk-space safety stop in %s: %.1f GB free (%.1f%% used); floor is >= %.0f GB free and < %.0f%% used. Refusing to start new fits.",
+                                check_dir, avail_gb, used_pct, min_free_gb, max_used_pct
+                        ))
+                }
+        }
+        invisible(TRUE)
+}
+
+fn_verify_3ess_results_before_deleting_draws <- function(results_path, expected_estimands, require_finite_3ess) {
+        if (!file.exists(results_path)) {
+                stop("Refusing to delete temporary draw/state files: results_list.RDS missing at ", results_path)
+        }
+        saved <- readRDS(results_path)
+        if (!identical(saved$diagnostic_source, "BayesMVP_generated_quantities_NicoStan")) {
+                stop("Refusing to delete draws: diagnostic_source mismatch in ", results_path)
+        }
+        if (!is.data.frame(saved$diagnostics) || !is.data.frame(saved$estimates) || !is.data.frame(saved$gate)) {
+                stop("Refusing to delete draws: missing diagnostics/estimates/gate in ", results_path)
+        }
+        req_cols <- c("parameter", "n_eff", "n_eff_tail", "n_eff_sd", "Rhat")
+        if (!all(req_cols %in% names(saved$diagnostics))) {
+                stop("Refusing to delete draws: missing required 3-ESS columns in ", results_path)
+        }
+        if (!identical(as.character(saved$diagnostics$parameter), as.character(expected_estimands)) ||
+            !identical(as.character(saved$estimates$estimand), as.character(expected_estimands))) {
+                stop("Refusing to delete draws: estimand mismatch in ", results_path)
+        }
+        if (isTRUE(require_finite_3ess)) {
+                ess_mat <- as.matrix(saved$diagnostics[, c("n_eff", "n_eff_tail", "n_eff_sd"), drop = FALSE])
+                rhat_vec <- as.numeric(saved$diagnostics$Rhat)
+                if (!all(is.finite(ess_mat)) || any(ess_mat <= 0) || !all(is.finite(rhat_vec)) || any(rhat_vec <= 0)) {
+                        stop("Refusing to delete draws: non-finite or non-positive 3-ESS/Rhat in ", results_path)
+                }
+                if (!identical(as.numeric(saved$gate$min_ESS_bulk), min(as.numeric(saved$diagnostics$n_eff))) ||
+                    !identical(as.numeric(saved$gate$min_ESS_tail), min(as.numeric(saved$diagnostics$n_eff_tail))) ||
+                    !identical(as.numeric(saved$gate$min_ESS_sd), min(as.numeric(saved$diagnostics$n_eff_sd))) ||
+                    !identical(as.numeric(saved$gate$min_ESS), min(ess_mat))) {
+                        stop("Refusing to delete draws: gate min_ESS mismatch against diagnostics table in ", results_path)
+                }
+        }
+        invisible(TRUE)
+}
+
 run_one_CLC_MVOP_sim <- function( cell,
                                   seed,
                                   n_iter,
@@ -677,15 +662,14 @@ run_one_CLC_MVOP_sim <- function( cell,
                                   script_dir_use,
                                   output_dir) {
 
+        fn_assert_free_disk_space_for_sim(dir_path = output_dir, min_free_gb = 100, max_used_pct = 94)
         dataset_path <- fn_make_the_dataset_of_a_seed( DGMs = DGMs,
                                                        name_of_the_DGM = cell$DGM,
                                                        n_people = cell$N,
                                                        verification_fraction = cell$verification,
                                                        seed = seed,
                                                        output_dir = output_dir)
-        ## (the estimands whose draws a CLC-runner fit keeps for a top-up: the DGM's, named as the fit names them: the Se / Sp of test t
-        ##  at its slot in tests_of_the_ordinal_slots, and with binary references (BRdep) the Se / Sp of reference s, Se_overall_bin[g, s],
-        ##  as fn_DGM_names_of_the_estimands_of_a_fit maps them back; the runner keeps those its fit has)
+        ## Map DGM estimand names to the fit's slot-based / binary-reference names for top-up draw saving.
         names_of_the_DGM <- names(DGMs$by_DGM[[cell$DGM]]$truth)
         is_Se_Sp_ord <- grepl("^S[ep]_overall_ord\\[[0-9]+,[0-9]+,[0-9]+\\]$", names_of_the_DGM)
         x_ord <- names_of_the_DGM[is_Se_Sp_ord]
@@ -693,6 +677,26 @@ run_one_CLC_MVOP_sim <- function( cell,
         group_ord <- sub("^S[ep]_overall_ord\\[([0-9]+),.*$", "\\1", x_ord)
         test_ord <- as.integer(sub("^S[ep]_overall_ord\\[[0-9]+,([0-9]+),[0-9]+\\]$", "\\1", x_ord))
         cutoff_ord <- as.integer(sub("^S[ep]_overall_ord\\[[0-9]+,[0-9]+,([0-9]+)\\]$", "\\1", x_ord))
+        ##
+        ## ---- Clinical cut-offs and prevalence estimates ----------------------------------------------------------------------------
+        ##
+        source(file.path(script_dir_use, "R_locked_APMS_middle_bands.R"), local = TRUE)
+        bands <- fn_get_locked_APMS_middle_bands()$by_index
+        prev <- c("prev_A_overall", "prev_B_overall", "pi_11_overall",
+                  "Pr_A_given_B_overall", "Pr_B_given_A_overall")
+        stopifnot(length(unique(group_ord)) == 1L, !anyDuplicated(names_of_the_DGM))
+        clinical <- prev
+        for (test in seq_along(bands)) {
+
+                cutoffs <- bands[[test]]
+                clinical <- c(clinical,
+                              sprintf("Se_overall_ord[%s,%d,%d]", group_ord[1L], test, cutoffs),
+                              sprintf("Sp_overall_ord[%s,%d,%d]", group_ord[1L], test, cutoffs))
+
+        }
+        if (!setequal(clinical, names_of_the_DGM)) {
+                stop("The generating values must cover the clinical cut-offs and prevalences: ", cell$DGM)
+        }
         slot_ord <- match(test_ord, as.integer(strsplit(cell$tests_of_the_ordinal_slots, ",")[[1]]))
         names_in_the_fit <- c(names_of_the_DGM[!is_Se_Sp_ord], sprintf("%s_overall_ord[%s,%d,%d]", acc_ord, group_ord, slot_ord, cutoff_ord)[!is.na(slot_ord)])
         if (grepl("APMS_BINARY_REFERENCES=", cell$settings_of_the_model)) {
@@ -730,10 +734,7 @@ run_one_CLC_MVOP_sim <- function( cell,
         gate <- data.frame(seed = seed, min_ESS = NA, min_ESS_threshold = min_ESS_threshold, n_divergent = NA, n_transitions = NA, percent_divergent = NA,
                            max_Rhat = NA, kept = FALSE, n_iter = n_iter, adapt_delta = adapt_delta, learning_rate = learning_rate, status = "the fit ended without a file")
         if (!anyNA(files_of_the_fit)) {
-                ## ---- (the summary and the gate of the seed's fit files; a 2LC seed not kept, its divergences within theirs, is topped up:
-                ##       both its fits continued from their saved states for the iterations its min ESS asks for, as a CLC fit below, and
-                ##       joined to their earlier pieces by the 2LC runner, then summarised and gated again, until it is kept or reaches
-                ##       max_n_iter)
+                ## Summarise fit outputs and top up 2LC fits from saved states until kept or max_n_iter is reached.
                 n_iter_of_the_files <- n_iter
                 top_up_number_of_the_2LC_fit <- 0
                 files_of_the_first_2LC_pieces <- files_of_the_fit
@@ -742,13 +743,25 @@ run_one_CLC_MVOP_sim <- function( cell,
                 n_divergent <- 0
                 n_transitions <- 0
                 largest_percent_divergent <- 0
-                fits_loaded_2lc <- list()
                 for (f in files_of_the_fit) {
                         fit <- readRDS(f)
-                        if (cell$runner == "2LC") fits_loaded_2lc[[length(fits_loaded_2lc) + 1L]] <- list(path = f, fit = fit)
-                        summary_of_this_fit <- as.data.frame(if (cell$runner == "CLC") fit$summary_generated_quantities else fit$summary_of_the_sim_estimands, check.names = FALSE)
-                        summary_of_this_fit$parameter <- fn_DGM_names_of_the_estimands_of_a_fit(summary_of_this_fit$parameter, cell)
-                        summary_of_the_estimands <- rbind(summary_of_the_estimands, summary_of_this_fit[summary_of_this_fit$parameter %in% names(truth), c("parameter", "50%", "2.5%", "97.5%", "n_eff", "Rhat")])
+                        summary_of_this_fit <- as.data.frame(fit$summary_generated_quantities, check.names = FALSE)
+                        if (cell$runner == "CLC") {
+                                summary_of_this_fit$parameter <- fn_DGM_names_of_the_estimands_of_a_fit(
+                                        summary_of_this_fit$parameter, cell)
+                        } else {
+                                stopifnot(identical(fit$diagnostic_source, "BayesMVP_generated_quantities_NicoStan"),
+                                          isTRUE(fit$simulated_dataset$seed == seed),
+                                          isTRUE(fit$hmc_info$n_iter == n_iter_of_the_files))
+                        }
+                        columns <- c("parameter", "50%", "2.5%", "97.5%", "n_eff",
+                                     "n_eff_tail", "n_eff_sd", "Rhat")
+                        if (!all(columns %in% names(summary_of_this_fit))) {
+                                stop("Three ESS measures are required for each estimand: ", f)
+                        }
+                        selected <- summary_of_this_fit$parameter %in% names(truth)
+                        summary_of_the_estimands <- rbind(summary_of_the_estimands,
+                                                          summary_of_this_fit[selected, columns])
                         ## (the transitions of one fit: a 2LC seed's two fits have the same, and the ESS per transition of the pilot rule is
                         ##  that of one fit)
                         transitions_of_this_fit <- as.numeric(fit$hmc_info$n_iter) * as.numeric(fit$hmc_info$n_chains_sampling)
@@ -756,51 +769,20 @@ run_one_CLC_MVOP_sim <- function( cell,
                         n_transitions <- transitions_of_this_fit
                         largest_percent_divergent <- max(largest_percent_divergent, 100 * as.numeric(fit$divergences$n_divs) / transitions_of_this_fit)
                 }
-                ## (2LC draw-level joint & conditional prevalences under conditional independence given covariates X:
-                ##  pi_11^(s) = sum_i w_i p_{A,i}^(s) p_{B,i}^(s) / sum_i w_i, Pr(A|B)^(s) = pi_11^(s) / p_B^(s), Pr(B|A)^(s) = pi_11^(s) / p_A^(s);
-                ##  strip prev_of_each_person from saved LC_MVOP_2LC_*.rds right after so disk files stay ~24 KB)
-                if ((cell$runner == "2LC") && (length(fits_loaded_2lc) == 2L)) {
-                        sA <- fits_loaded_2lc[[1L]]$fit$summary_of_the_sim_estimands
-                        sB <- fits_loaded_2lc[[2L]]$fit$summary_of_the_sim_estimands
-                        pA_mat <- attr(sA, "prev_of_each_person")
-                        pB_mat <- attr(sB, "prev_of_each_person")
-                        w_2lc <- attr(sA, "weight_of_each_person")
-                        n_it_2lc <- attr(sA, "n_iter")
-                        n_ch_2lc <- attr(sA, "n_chains")
-                        if (!is.null(pA_mat) && !is.null(pB_mat) && !is.null(w_2lc) && identical(dim(pA_mat), dim(pB_mat))) {
-                                sum_w <- sum(w_2lc)
-                                prev_A_draws <- colSums(w_2lc * pA_mat) / sum_w
-                                prev_B_draws <- colSums(w_2lc * pB_mat) / sum_w
-                                pi_11_draws <- colSums(w_2lc * pA_mat * pB_mat) / sum_w
-                                derived_2lc <- list(pi_11_overall = pi_11_draws,
-                                                    Pr_A_given_B_overall = pi_11_draws / prev_B_draws,
-                                                    Pr_B_given_A_overall = pi_11_draws / prev_A_draws)
-                                for (nm_d in names(derived_2lc)) {
-                                        v_d <- derived_2lc[[nm_d]]
-                                        mat_d <- matrix(v_d, nrow = n_it_2lc, ncol = n_ch_2lc)
-                                        row_d <- data.frame(parameter = nm_d,
-                                                            `50%` = stats::median(v_d),
-                                                            `2.5%` = stats::quantile(v_d, 0.025, names = FALSE),
-                                                            `97.5%` = stats::quantile(v_d, 0.975, names = FALSE),
-                                                            n_eff = posterior::ess_bulk(mat_d),
-                                                            Rhat = posterior::rhat(mat_d),
-                                                            check.names = FALSE)
-                                        summary_of_the_estimands <- rbind(summary_of_the_estimands, row_d)
-                                }
-                                for (item_2lc in fits_loaded_2lc) {
-                                        attr(item_2lc$fit$summary_of_the_sim_estimands, "prev_of_each_person") <- NULL
-                                        attr(item_2lc$fit$summary_of_the_sim_estimands, "weight_of_each_person") <- NULL
-                                        tmp_strip <- paste0(item_2lc$path, ".strip_", Sys.getpid())
-                                        saveRDS(item_2lc$fit, tmp_strip)
-                                        file.rename(tmp_strip, item_2lc$path)
-                                }
-                        }
+                estimands_of_the_model <- if (cell$runner == "CLC") {
+                        fn_DGM_names_of_the_estimands_of_a_fit(names_of_the_estimands_for_a_top_up, cell)
+                } else {
+                        names(truth)
                 }
-                ## (the estimands this model has: every one of the DGM's for the CLC; the prevalences and the Se and Sp for the 2LC, which
-                ##  has no joint class)
-                estimands_of_the_model <- intersect(names(truth), summary_of_the_estimands$parameter)
+                if (!setequal(estimands_of_the_model, summary_of_the_estimands$parameter) ||
+                    anyDuplicated(summary_of_the_estimands$parameter) ||
+                    !all(estimands_of_the_model %in% names(truth))) {
+                        stop("The fit does not have the expected clinical estimands: ", file_name_string)
+                }
+                estimands_of_the_model <- names(truth)[names(truth) %in% estimands_of_the_model]
                 rows <- match(estimands_of_the_model, summary_of_the_estimands$parameter)
-                min_ESS <- min(summary_of_the_estimands$n_eff[rows])
+                ESS_columns <- c("n_eff", "n_eff_tail", "n_eff_sd")
+                min_ESS <- min(as.matrix(summary_of_the_estimands[rows, ESS_columns]))
                 largest_Rhat <- max(summary_of_the_estimands$Rhat[rows])
                 gate <- data.frame(seed = seed, min_ESS = min_ESS, min_ESS_threshold = min_ESS_threshold, n_divergent = n_divergent, n_transitions = n_transitions,
                                    percent_divergent = largest_percent_divergent, max_Rhat = largest_Rhat,
@@ -841,12 +823,7 @@ run_one_CLC_MVOP_sim <- function( cell,
                 break
                 }
                 ##
-                ## ---- the top-up of a main-run CLC fit not kept (its min ESS under the gate or its R-hat over the bound, its divergences
-                ##      within theirs): continued from its saved sampler state (eps, tau, the metric and the last position of each chain)
-                ##      for the iterations its min ESS asks for (its iterations x (1.2 x the gate / its min ESS - 1), rounded up to 50; as
-                ##      many again as it has when only its R-hat is over), the draws of its estimands joined to the top-up's, then the gate
-                ##      again on the joined draws; again until it is kept or reaches max_n_iter. Its state and estimand draws (about 50 MB)
-                ##      are deleted once it is kept or can be topped up no more
+                ## Top up main-run CLC fits from saved sampler state until kept or max_n_iter is reached.
                 file_of_the_state <- sub("[.]rds$", "_state_of_the_sampler.rds", files_of_the_fit[1])
                 file_of_the_first_estimand_draws <- sub("[.]rds$", "_estimand_draws_0.rds", files_of_the_fit[1])
                 n_iter_so_far <- n_iter
@@ -864,7 +841,17 @@ run_one_CLC_MVOP_sim <- function( cell,
                                 }
                                 draws_of_the_estimands <- draws_of_the_estimands[, , estimands_of_the_model, drop = FALSE]
                                 ## (the draws kept are the fit's own: their medians are the fit's summary's)
-                                medians_from_the_draws <- apply(draws_of_the_estimands, 3, stats::median)
+                                n_chain_ess <- dim(draws_of_the_estimands)[2]
+                                invisible(utils::capture.output(
+                                        first <- NicoStan::generate_summary_tibble(
+                                                n_threads = n_chain_ess,
+                                                trace = aperm(draws_of_the_estimands, c(3L, 1L, 2L)),
+                                                param_names = estimands_of_the_model,
+                                                n_to_compute = length(estimands_of_the_model),
+                                                compute_nested_rhat = FALSE,
+                                                n_chains = n_chain_ess,
+                                                n_superchains = n_chain_ess)))
+                                medians_from_the_draws <- first[["50%"]]
                                 if (max(abs(medians_from_the_draws - summary_of_the_estimands[rows, "50%"])) > 0.005) stop("the estimand draws saved are not those of the fit's summary: ", files_of_the_fit[1])
                         }
                         n_iter_more <- if (is.finite(gate$min_ESS) && (gate$min_ESS > 0) && (gate$min_ESS <= min_ESS_threshold)) n_iter_so_far * (1.2 * min_ESS_threshold / gate$min_ESS - 1) else n_iter_so_far
@@ -899,28 +886,38 @@ run_one_CLC_MVOP_sim <- function( cell,
                         joined[dim(draws_of_the_estimands)[1] + seq_len(dim(draws_of_the_top_up)[1]), , ] <- draws_of_the_top_up
                         draws_of_the_estimands <- joined
                         n_iter_so_far <- n_iter_so_far + n_iter_more
-                        for (k in seq_along(estimands_of_the_model)) {
-                                draws_of_one <- draws_of_the_estimands[, , k]
-                                summary_of_the_estimands[rows[k], "50%"] <- stats::median(draws_of_one)
-                                summary_of_the_estimands[rows[k], "2.5%"] <- stats::quantile(draws_of_one, 0.025, names = FALSE)
-                                summary_of_the_estimands[rows[k], "97.5%"] <- stats::quantile(draws_of_one, 0.975, names = FALSE)
-                                summary_of_the_estimands[rows[k], "n_eff"] <- posterior::ess_bulk(draws_of_one)
-                                summary_of_the_estimands[rows[k], "Rhat"] <- posterior::rhat(draws_of_one)
-                        }
+                        n_chain_ess <- dim(draws_of_the_estimands)[2]
+                        invisible(utils::capture.output(
+                                ess <- NicoStan::generate_summary_tibble(
+                                        n_threads = n_chain_ess,
+                                        trace = aperm(draws_of_the_estimands, c(3L, 1L, 2L)),
+                                        param_names = estimands_of_the_model,
+                                        n_to_compute = length(estimands_of_the_model),
+                                        compute_nested_rhat = FALSE,
+                                        n_chains = n_chain_ess,
+                                        n_superchains = n_chain_ess)))
+                        stopifnot(identical(as.character(ess$parameter), estimands_of_the_model))
+                        summary_of_the_estimands[rows, columns] <- ess[, columns]
                         n_divergent <- n_divergent + as.numeric(top_up$n_divergent)
                         n_transitions <- n_iter_so_far * dim(draws_of_the_estimands)[2]
                         largest_percent_divergent <- 100 * n_divergent / n_transitions
-                        min_ESS <- min(summary_of_the_estimands$n_eff[rows])
+                        min_ESS <- min(as.matrix(summary_of_the_estimands[rows, ESS_columns]))
                         largest_Rhat <- max(summary_of_the_estimands$Rhat[rows])
                         gate <- data.frame(seed = seed, min_ESS = min_ESS, min_ESS_threshold = min_ESS_threshold, n_divergent = n_divergent, n_transitions = n_transitions,
                                            percent_divergent = largest_percent_divergent, max_Rhat = largest_Rhat,
                                            kept = is.finite(min_ESS) && (min_ESS > min_ESS_threshold) && is.finite(largest_Rhat) && (largest_Rhat <= max_Rhat) && (largest_percent_divergent <= max_percent_divergent),
                                            n_iter = n_iter_so_far, adapt_delta = adapt_delta, learning_rate = learning_rate, status = paste0("fitted, topped up ", top_up_number, " time(s)"))
                 }
-                ## (the top-ups' own fit files go too: the joined summary of the estimands is in the seed's results)
-                unlink(c(file_of_the_state, Sys.glob(sub("[.]rds$", "_estimand_draws_*.rds", files_of_the_fit[1])), Sys.glob(sub("[.]rds$", "_top_up_*.rds", files_of_the_fit[1]))))
-                ## (a 2LC seed's saved states and main draws go once it is kept or can be topped up no more)
-                if (cell$runner == "2LC") unlink(c(sub("[.]rds$", "_state_of_the_sampler.rds", files_of_the_first_2LC_pieces), sub("[.]rds$", "_main_draws.rds", files_of_the_first_2LC_pieces)))
+                diag_cols <- intersect(c("parameter", "mean", "sd", "2.5%", "50%", "97.5%", ESS_columns, "Rhat", "n_Rhat"),
+                                       names(summary_of_the_estimands))
+                diagnostics <- summary_of_the_estimands[rows, diag_cols, drop = FALSE]
+                if (!all(is.finite(as.matrix(diagnostics[ESS_columns]))) ||
+                    any(as.matrix(diagnostics[ESS_columns]) <= 0)) {
+                        gate$kept <- FALSE
+                }
+                gate$min_ESS_bulk <- min(diagnostics$n_eff)
+                gate$min_ESS_tail <- min(diagnostics$n_eff_tail)
+                gate$min_ESS_sd <- min(diagnostics$n_eff_sd)
                 ds_saved_for_truth <- tryCatch(readRDS(dataset_path), error = function(e) NULL)
                 truth_realised_vec <- as.numeric(truth[estimands_of_the_model])
                 names(truth_realised_vec) <- estimands_of_the_model
@@ -944,10 +941,42 @@ run_one_CLC_MVOP_sim <- function( cell,
                 gate$elapsed_sec <- NA_real_
                 results_path <- file.path(output_dir, paste0("seed_", seed, "_", file_name_string, "_results_list.RDS"))
                 results_part <- paste0(results_path, ".part_", Sys.getpid())
-                saveRDS(list(gate = gate, estimates = estimates), results_part)
-                file.rename(results_part, results_path)
+                saveRDS(list(gate = gate, estimates = estimates, diagnostics = diagnostics,
+                             diagnostic_source = "BayesMVP_generated_quantities_NicoStan"), results_part)
+                saved <- readRDS(results_part)
+                stopifnot(identical(saved$diagnostic_source, "BayesMVP_generated_quantities_NicoStan"),
+                          identical(saved$diagnostics, diagnostics),
+                          identical(saved$diagnostics$parameter, saved$estimates$estimand),
+                          identical(saved$gate, gate),
+                          identical(saved$estimates, estimates))
+                if (!file.rename(results_part, results_path)) stop("Could not save ", results_path)
+                ## Verify saved 3-ESS and R-hat diagnostics on disk before removing temporary draw/state files.
+                if (isTRUE(gate$kept) || gate$n_iter >= sim_settings$max_n_iter) {
+                        fn_verify_3ess_results_before_deleting_draws(
+                                results_path = results_path,
+                                expected_estimands = estimands_of_the_model,
+                                require_finite_3ess = isTRUE(gate$kept)
+                        )
+                        if (cell$runner == "2LC") {
+                                pieces <- files_of_the_first_2LC_pieces
+                                unlink(sub("[.]rds$", "_state_of_the_sampler.rds", pieces))
+                        } else {
+                                unlink(file_of_the_state)
+                        }
+                        unlink(c(
+                                 Sys.glob(sub("[.]rds$", "_estimand_draws_*.rds", files_of_the_fit[1])),
+                                 Sys.glob(sub("[.]rds$", "_top_up_*.rds", files_of_the_fit[1]))))
+                        if (cell$runner == "2LC") {
+                                unlink(sub("[.]rds$", "_main_draws.rds", pieces))
+                        }
+                }
+        } else {
+                gate$min_ESS_bulk <- NA_real_
+                gate$min_ESS_tail <- NA_real_
+                gate$min_ESS_sd <- NA_real_
         }
         if (is.null(gate$elapsed_sec)) gate$elapsed_sec <- NA_real_
+        gate <- gate[, c(setdiff(names(gate), "elapsed_sec"), "elapsed_sec")]
         ## (each seed writes its own gate file atomically so 40 concurrent workers never race on one CSV)
         gate_seed_path <- file.path(output_dir, paste0("gate_seed_", seed, "_", file_name_string, ".csv"))
         gate_seed_part <- paste0(gate_seed_path, ".part_", Sys.getpid())
@@ -960,8 +989,7 @@ run_one_CLC_MVOP_sim <- function( cell,
                                                      min_ESS_threshold = min_ESS_threshold,
                                                      max_Rhat = max_Rhat,
                                                      max_percent_divergent = max_percent_divergent)
-        ## (once a main cell reaches its MCSE target, its fits still running are stopped at once, so the workers move to the next cell;
-        ##  _[c]opy_of_ avoids pkill -f matching its own /bin/sh -c wrapper, escapes dots, and matches both CLC and 2LC copies)
+        ## Stop remaining fits of this cell once the main-run MCSE target is reached.
         if (isTRUE(status_of_the_cell$mcse_met) && !grepl("^pilot_", file_name_string)) {
                 file.create(file_of_the_MCSE_target_met)
                 system2("pkill", c("-f", shQuote(paste0("_[c]opy_of_", gsub("[.]", "[.]", file_name_string), "(autism|BPD)?_seed_"))), stdout = FALSE, stderr = FALSE)
@@ -1022,6 +1050,18 @@ check_MCSE_status_CLC <- function( file_name_string,
         if (missing(max_Rhat)) max_Rhat <- 1.05
         if (missing(max_percent_divergent)) max_percent_divergent <- 1
 
+        fn_validate_3ess_diagnostics <- function(r) {
+                d <- r$diagnostics
+                stopifnot(is.data.frame(d), nrow(d) > 0L, !anyDuplicated(d$parameter),
+                          identical(as.character(d$parameter), as.character(r$estimates$estimand)),
+                          all(c("n_eff", "n_eff_tail", "n_eff_sd", "Rhat") %in% names(d)),
+                          identical(min(d$n_eff), r$gate$min_ESS_bulk),
+                          identical(min(d$n_eff_tail), r$gate$min_ESS_tail),
+                          identical(min(d$n_eff_sd), r$gate$min_ESS_sd),
+                          identical(min(d$n_eff, d$n_eff_tail, d$n_eff_sd), r$gate$min_ESS),
+                          identical(max(d$Rhat), r$gate$max_Rhat))
+                invisible(d)
+        }
         files_of_the_cell <- list.files(output_dir, pattern = paste0("^seed_[0-9]+_", gsub("[.]", "[.]", file_name_string), "_results_list[.]RDS$"), full.names = TRUE)
         n_kept_main <- 0
         n_dropped_by_Rhat_or_divergence <- 0
@@ -1032,8 +1072,18 @@ check_MCSE_status_CLC <- function( file_name_string,
         for (f in files_of_the_cell) {
                 r <- try(readRDS(f), silent = TRUE)
                 if (inherits(r, "try-error") || is.null(r)) next
+                if (grepl("_2LC", file_name_string) &&
+                    !identical(r$diagnostic_source, "BayesMVP_generated_quantities_NicoStan")) next
+                d <- fn_validate_3ess_diagnostics(r)
                 n_fitted <- n_fitted + 1
-                if (isTRUE(r$gate$kept)) {
+                ess_thr <- r$gate$min_ESS_threshold[1]
+                if (length(min_ESS_threshold) == 1L && is.finite(min_ESS_threshold)) {
+                        ess_thr <- min_ESS_threshold
+                }
+                if (all(is.finite(as.matrix(d[c("n_eff", "n_eff_tail", "n_eff_sd", "Rhat")]))) &&
+                    is.finite(r$gate$min_ESS) && r$gate$min_ESS > ess_thr &&
+                    is.finite(r$gate$max_Rhat) && r$gate$max_Rhat <= max_Rhat &&
+                    is.finite(r$gate$percent_divergent) && r$gate$percent_divergent <= max_percent_divergent) {
                         n_kept_main <- n_kept_main + 1
                         estimates_of_the_kept <- rbind(estimates_of_the_kept, r$estimates)
                         seeds_included <- c(seeds_included, as.integer(r$gate$seed[1]))
@@ -1054,38 +1104,31 @@ check_MCSE_status_CLC <- function( file_name_string,
                 pat_any  <- paste0("^seed_[0-9]+_pilot_", gsub("[.]", "[.]", cell_prefix), "_it[0-9]+_AD[0-9.]+_LR[0-9.]+_results_list[.]RDS$")
                 pilot_files <- unique(c(list.files(output_dir, pattern = pat_same, full.names = TRUE),
                                         list.files(output_dir, pattern = pat_any,  full.names = TRUE)))
-                for (pf in pilot_files) {
-                        r <- try(readRDS(pf), silent = TRUE)
-                        if (inherits(r, "try-error") || is.null(r) || is.null(r$gate) || is.null(r$estimates)) next
-                        s_id <- as.integer(r$gate$seed[1])
-                        if (is.na(s_id) || (s_id %in% seeds_included)) next
-                        ess_thr <- if (!is.null(min_ESS_threshold) && is.finite(min_ESS_threshold)) min_ESS_threshold else r$gate$min_ESS_threshold[1]
-                        passes <- is.finite(r$gate$min_ESS[1]) && (r$gate$min_ESS[1] > ess_thr) &&
-                                  is.finite(r$gate$max_Rhat[1]) && (r$gate$max_Rhat[1] <= max_Rhat) &&
-                                  is.finite(r$gate$percent_divergent[1]) && (r$gate$percent_divergent[1] <= max_percent_divergent)
-                        if (isTRUE(passes)) {
-                                n_kept_pilots <- n_kept_pilots + 1
-                                estimates_of_the_kept <- rbind(estimates_of_the_kept, r$estimates)
-                                seeds_included <- c(seeds_included, s_id)
-                        }
-                }
-                ## (passing main fits of the same cell at another n_iter also count toward the main-run MCSE count: R-hat,
-                ##  divergences, and locked middle-band min_ESS from R_locked_APMS_middle_bands.R + prevalences; failed
-                ##  prior-iteration main fits do not count toward cell_must_be_fixed or cell_needs_a_higher_adapt_delta)
-                ## (main fits of the same cell at any n_iter, adapt_delta or learning rate count, as the pilots above do)
                 pat_prior_main <- paste0("^seed_[0-9]+_", gsub("[.]", "[.]", cell_prefix), "_it[0-9]+_AD[0-9.]+_LR[0-9.]+_results_list[.]RDS$")
                 prior_main_files <- setdiff(list.files(output_dir, pattern = pat_prior_main, full.names = TRUE), files_of_the_cell)
-                for (pmf in prior_main_files) {
-                        r <- try(readRDS(pmf), silent = TRUE)
+                for (f in c(pilot_files, prior_main_files)) {
+                        r <- try(readRDS(f), silent = TRUE)
                         if (inherits(r, "try-error") || is.null(r) || is.null(r$gate) || is.null(r$estimates)) next
                         s_id <- as.integer(r$gate$seed[1])
                         if (is.na(s_id) || (s_id %in% seeds_included)) next
-                        ess_thr <- if (!is.null(min_ESS_threshold) && is.finite(min_ESS_threshold)) min_ESS_threshold else r$gate$min_ESS_threshold[1]
-                        passes <- is.finite(r$gate$min_ESS[1]) && (r$gate$min_ESS[1] > ess_thr) &&
-                                  is.finite(r$gate$max_Rhat[1]) && (r$gate$max_Rhat[1] <= max_Rhat) &&
-                                  is.finite(r$gate$percent_divergent[1]) && (r$gate$percent_divergent[1] <= max_percent_divergent)
+                        if (grepl("_2LC", file_name_string) &&
+                            !identical(r$diagnostic_source, "BayesMVP_generated_quantities_NicoStan")) next
+                        d <- fn_validate_3ess_diagnostics(r)
+                        ess_thr <- r$gate$min_ESS_threshold[1]
+                        if (length(min_ESS_threshold) == 1L && is.finite(min_ESS_threshold)) {
+                                ess_thr <- min_ESS_threshold
+                        }
+                        diag_ok <- all(is.finite(as.matrix(d[c("n_eff", "n_eff_tail", "n_eff_sd", "Rhat")])))
+                        passes <- diag_ok && is.finite(r$gate$min_ESS) && (r$gate$min_ESS > ess_thr) &&
+                                is.finite(r$gate$max_Rhat) && (r$gate$max_Rhat <= max_Rhat) &&
+                                is.finite(r$gate$percent_divergent) &&
+                                (r$gate$percent_divergent <= max_percent_divergent)
                         if (isTRUE(passes)) {
-                                n_kept_prior_main <- n_kept_prior_main + 1
+                                if (f %in% pilot_files) {
+                                        n_kept_pilots <- n_kept_pilots + 1
+                                } else {
+                                        n_kept_prior_main <- n_kept_prior_main + 1
+                                }
                                 estimates_of_the_kept <- rbind(estimates_of_the_kept, r$estimates)
                                 seeds_included <- c(seeds_included, s_id)
                         }
@@ -1098,7 +1141,7 @@ check_MCSE_status_CLC <- function( file_name_string,
         n_crashed <- 0
         if (length(per_seed_gate_files) > 0L) {
                 gate_rows <- lapply(per_seed_gate_files, function(gf) try(read.csv(gf, stringsAsFactors = FALSE), silent = TRUE))
-                gate_rows <- gate_rows[!sapply(gate_rows, inherits, "try-error")]
+                gate_rows <- gate_rows[!vapply(gate_rows, inherits, logical(1), "try-error")]
                 if (length(gate_rows) > 0L) {
                         gate_log <- do.call(rbind, gate_rows)
                         gate_log <- gate_log[order(gate_log$seed), , drop = FALSE]
@@ -1112,26 +1155,19 @@ check_MCSE_status_CLC <- function( file_name_string,
                 if (!inherits(gate_log, "try-error")) n_crashed <- sum(gate_log$status == "the fit ended without a file", na.rm = TRUE)
         }
         n_fits <- n_fitted + n_crashed
-        ## (only the fits dropped by R-hat, divergences or a crash count toward must-be-fixed: n_iter is set from the pilot's 15th
-        ##  percentile of ESS per transition (fn_settings_of_a_cell_from_its_pilot), so about 15% of a cell's fits fall under the ESS
-        ##  target by design and are dropped from the MCSE without the sampler being at fault)
-        ## (a fit that ended without a file is not counted: on ALICE these are fits cut off at the end of a 2-hour job or stopped by
-        ##  the met-cell stopper, not sampler failures; they stay in n_fits)
+        ## Only fits dropped by R-hat or divergences count toward cell_must_be_fixed.
         n_dropped_by_the_sampler <- n_dropped_by_Rhat_or_divergence
         cell_must_be_fixed <- (n_fits >= 30) && (n_dropped_by_the_sampler / n_fits > 0.20)
-        ## (a cell that keeps under 60% of 30 or more fitted main fits, whatever drops them (min ESS too), is troublesome too: it is
-        ##  skipped, its n_iter or adapt_delta set by hand later, never run on)
         if ((n_fitted >= 30) && (n_kept_main / n_fitted < 0.60)) {
                 cell_must_be_fixed <- TRUE
                 cat(sprintf("CELL %s: %d of its %d fitted main fits kept (under 60%%): skipped\n", file_name_string, n_kept_main, n_fitted))
         }
-        ## (adapt_delta goes up only for divergences: the runner pilots the cell again at the higher adapt_delta only when more
-        ##  than 10% of its main fits were dropped for divergences > 1%)
         cell_needs_a_higher_adapt_delta <- (n_fits >= 30) && (n_dropped_by_divergence / n_fits > 0.10)
-        if (cell_must_be_fixed) cat(sprintf("CELL %s: %d of its %d main fits dropped by R-hat, divergences or a crash (more than 20%%)\n", file_name_string, n_dropped_by_the_sampler, n_fits))
+        if (cell_must_be_fixed) cat(sprintf("CELL %s: %d of its %d main fits dropped by R-hat or divergences (more than 20%%)\n", file_name_string, n_dropped_by_the_sampler, n_fits))
         if (n_kept_fits < min_runs_needed) return(list(mcse_met = FALSE, n_sims = n_kept_fits, n_fits = n_fits, MCSE_val = NA_real_, cell_must_be_fixed = cell_must_be_fixed,
                                                        cell_needs_a_higher_adapt_delta = cell_needs_a_higher_adapt_delta))
         metrics <- fn_metrics(estimates_of_the_kept)
+        metrics$ESS_rule <- "min_bulk_tail_sd"
         metrics_path <- file.path(output_dir, paste0("metrics_of_", file_name_string, ".csv"))
         metrics_part <- paste0(metrics_path, ".part_", Sys.getpid())
         write.csv(metrics, metrics_part, row.names = FALSE)
@@ -1141,7 +1177,7 @@ check_MCSE_status_CLC <- function( file_name_string,
         ##  over the kept seeds, since one seed's errors move together across estimands; the cell's MCSE is the largest of the 3)
         bands_file <- file.path(dirname(output_dir), "R_locked_APMS_middle_bands.R")
         if (!file.exists(bands_file)) {
-                fallback_script_dir <- if (exists("script_dir_use", inherits = TRUE)) get("script_dir_use", inherits = TRUE) else (if (exists("inputs") && !is.null(inputs[["CLC_SIM_SCRIPT_DIR"]])) inputs[["CLC_SIM_SCRIPT_DIR"]] else (getwd()))
+                fallback_script_dir <- if (exists("script_dir_use", inherits = TRUE)) get("script_dir_use", inherits = TRUE) else Sys.getenv("CLC_SIM_SCRIPT_DIR", unset = getwd())
                 bands_file <- file.path(fallback_script_dir, "R_locked_APMS_middle_bands.R")
         }
         source(bands_file, local = TRUE)
@@ -1193,12 +1229,8 @@ check_MCSE_status_CLC <- function( file_name_string,
 
 
 #### -------------------------------------------------------------------------------------
-#### The settings of a cell from its pilot (MetaOrdDTA's set_the_sampling_iterations_of_every_cell_from_the_pilot.R): the pilot's
-#### fits dropped by R-hat (max_Rhat or more) or divergence (over max_percent_divergent) are counted; more than 10% of them dropped
-#### means the cell's sampler must change (adapt_delta 0.95, learning rate 0.025) and its pilot is run again. Otherwise the min ESS
-#### per transition of the other fits whose min ESS is at least a tenth of the cell's median (no stuck chain), r = min ESS /
-#### transitions, and its 5th percentile q05 give the iterations that put about 95% of the fits over the cell's ESS threshold:
-#### n_iter = threshold / q05 / 4 chains, rounded up to 50, at most max_n_iter.
+#### Count divergences over all pilot fits. Only the retained fits determine the median minimum ESS
+#### and the 15th percentile of the minimum ESS per transition used to set the sampling iterations.
 #### -------------------------------------------------------------------------------------
 fn_settings_of_a_cell_from_its_pilot <- function( file_name_string_of_the_pilot,
                                                   min_ESS_threshold,
@@ -1219,13 +1251,18 @@ fn_settings_of_a_cell_from_its_pilot <- function( file_name_string_of_the_pilot,
                 g_leg <- try(read.csv(legacy_file, stringsAsFactors = FALSE), silent = TRUE)
                 if (!inherits(g_leg, "try-error") && (nrow(g_leg) > 0L)) gate_parts[[length(gate_parts) + 1L]] <- g_leg
         }
-        gate <- if (length(gate_parts) > 0L) do.call(rbind, gate_parts) else read.csv(legacy_file, stringsAsFactors = FALSE)
+        gate <- if (length(gate_parts) > 0L) {
+                do.call(rbind, gate_parts)
+        } else {
+                read.csv(legacy_file, stringsAsFactors = FALSE)
+        }
+        ESS_fields <- c("min_ESS_bulk", "min_ESS_tail", "min_ESS_sd")
+        if (!all(ESS_fields %in% names(gate))) stop("Pilot fits need the three ESS measures")
+        gate$min_ESS <- pmin(gate$min_ESS_bulk, gate$min_ESS_tail, gate$min_ESS_sd)
         ## (one row per seed, its last: a seed fitted again after a stop has two)
         gate <- gate[!duplicated(gate$seed, fromLast = TRUE), ]
         n_pilot_fits <- nrow(gate)
-        ## (in a short 500-iter pilot, finite-sample R-hat around 1.05-1.15 simply reflects short n_iter rather than sampler failure;
-        ##  only crash, >max_percent_divergent divergences, or severe stuck chains max_Rhat >= 1.25 trigger AD=0.95 / MUST_FIX;
-        ##  min_ESS is strictly over locked clinical middle bands from R_locked_APMS_middle_bands.R + overall prevalences)
+        ## Short pilots use a 1.25 R-hat ceiling so only severely stuck chains or divergences trigger AD=0.95 / MUST_FIX.
         pilot_Rhat_cut <- max(max_Rhat, 1.25)
         ## (a pilot fit topped up has the status "fitted, topped up k time(s)", its min ESS and n_transitions those of the joined draws)
         dropped_by_Rhat_or_divergence <- !grepl("^fitted", gate$status) | (gate$max_Rhat >= pilot_Rhat_cut) | (gate$percent_divergent > max_percent_divergent)
@@ -1235,7 +1272,16 @@ fn_settings_of_a_cell_from_its_pilot <- function( file_name_string_of_the_pilot,
         ##  alone decides it)
         dropped_by_divergence <- grepl("^fitted", gate$status) & is.finite(gate$percent_divergent) & (gate$percent_divergent > max_percent_divergent)
         share_dropped_by_divergence <- mean(dropped_by_divergence)
-        fitted <- gate[!dropped_by_Rhat_or_divergence, ]
+        ##
+        ## ---- Sampling iterations from the retained pilot fits only -----------------------------------------------------------------
+        ##
+        stopifnot("kept" %in% names(gate))
+        retained <- gate$kept %in% TRUE & !dropped_by_Rhat_or_divergence &
+                    is.finite(gate$min_ESS) & gate$min_ESS > min_ESS_threshold &
+                    is.finite(gate$max_Rhat) & gate$max_Rhat <= max_Rhat &
+                    is.finite(gate$percent_divergent) & gate$percent_divergent <= max_percent_divergent &
+                    is.finite(gate$n_transitions) & gate$n_transitions > 0
+        fitted <- gate[retained, , drop = FALSE]
         n_iter <- NA
         if (nrow(fitted) > 0) {
                 stuck <- fitted$min_ESS < 0.1 * stats::median(fitted$min_ESS, na.rm = TRUE)

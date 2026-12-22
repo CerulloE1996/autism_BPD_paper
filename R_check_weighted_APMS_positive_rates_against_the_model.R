@@ -4,17 +4,14 @@
 ## tables of the published APMS 2007 prevalences, reproduced from the survey data and step by step to CLC-MVOP (at the end)
 ## (run from the repository folder: it reads apms07arch.dta, the APMS 2007 survey data, which is never made public, and the
 ##  saved fits in real_APMS_CLC_MVOP_fits)
-setwd(getwd())
-raw <-foreign::read.dta("apms07arch.dta", convert.factors = FALSE)
+raw <- foreign::read.dta("apms07arch.dta", convert.factors = FALSE)
 v <- function(nm) raw[[which(tolower(names(raw)) == tolower(nm))]]
 cat("weight-like variables:", grep("wt|weight", names(raw), value = TRUE, ignore.case = TRUE), "\n")
 w1 <- v("wt_ints1")   ## the APMS 2007 phase-1 interview weight
 bpd_crit_items <- list("PD73", "PD74", c("PD75", "PD76", "PD77", "PD78"), "PD79", c("PD80", "PD81"), "PD82", "PD83", c("PD84", "PD85", "PD86"), "PD87")
 pd_mat <- as.matrix(raw[, paste0("PD", 73:87)])
 ## the BPD screen score exactly as the model's data (R_bridge_APMS_2007.R): identity needs all four items, self-harm both,
-## anger two or more; the any-item rule overstated the score
-## pd_allmis <- apply(is.na(pd_mat) | pd_mat < 0, 1L, all)
-## bpd_scr <- rowSums(sapply(bpd_crit_items, function(items) as.integer(rowSums(pd_mat[, items, drop = FALSE] == 1, na.rm = TRUE) > 0)))
+## anger two or more
 pd_allmis <- rowSums(pd_mat == 1L | pd_mat == 2L, na.rm = TRUE) == 0L
 bpd_required <- c(1L, 1L, 4L, 1L, 2L, 1L, 1L, 2L, 1L)
 bpd_scr <- Reduce(`+`, Map(function(items, required) {
@@ -61,13 +58,13 @@ print(format(obs, digits = 3), row.names = FALSE)
 ##
 ## ---- the paper's two tables of the published APMS 2007 prevalences, as LaTeX rows: autism = ADOS-4 >= 10 with the ADOS-4
 ##      phase-two weight (ASDwt), BPD = SCID-II >= 5 with the SCID-II phase-two weight (bdpd_wt). The first table: the published
-##      figures, the weighted phase-two cases over the whole phase one (his design-weighted prevalence of scadfeaw.R:332-340, sum(w *
+##      figures, the weighted phase-two cases over the whole phase one (the design-weighted prevalence of scadfeaw.R, sum(w *
 ##      case) / N), the weighted rate amongst those assessed (rate() above, sum(w * case) / sum(w)) and the share of the phase-one
 ##      population their phase-two weights represent (the first over the second). The second: the published figures, then the same
 ##      reference tests missing at random given the screen score with no model, then the saved fits (perfect references, CLC-MVOP,
 ##      prior-only)
 ##
-## his design-weighted prevalence, scadfeaw.R:332-340 line for line, with its inputs as scadfeaw.R:86-134 makes them
+## The design-weighted prevalence of scadfeaw.R, with the same inputs
 DESIGN_WEIGHTED <- local({
     ados      <- as.numeric(raw$comrsitot2)
     bpd_crit  <- as.numeric(raw$St2BDSc)
@@ -85,8 +82,8 @@ DESIGN_WEIGHTED <- local({
     DESIGN_WEIGHTED
 })
 ##
-## his mar_rate, taken from his script in this folder without running it (only its definition is evaluated):
-## R_check_MAR_population_rates_of_ADOS_and_SCID_from_the_model_data.R:13-20, each person gets the rate amongst the assessed of their
+## mar_rate, taken from a script in this folder without running it (only its definition is evaluated):
+## R_check_MAR_population_rates_of_ADOS_and_SCID_from_the_model_data.R, each person gets the rate amongst the assessed of their
 ## cell, averaged with the phase-1 weight w; here the cell is the screen score itself, AQ-20 for autism and the BPD screen for BPD, so
 ## its two fallbacks cell2 and pop are the same cell and a score with nobody assessed drops out
 for (e in parse(file = "R_check_MAR_population_rates_of_ADOS_and_SCID_from_the_model_data.R")) {
@@ -119,7 +116,7 @@ for (cell_name in names(labels_of_the_survey_cells)) {
 }
 ##
 ## ---- the saved fits of the second table: median (2.5%, 97.5%) in percent of the prevalences of autism and of BPD over the whole
-##      survey, as his posteriors script does it (R_table_the_posteriors_of_the_best_CLC_fits_side_by_side.R: the quantile matrix of
+##      survey, as in the script of the posteriors (R_table_the_posteriors_of_the_best_CLC_fits_side_by_side.R: the quantile matrix of
 ##      a set of fits and its lowest and highest median, :530-536; two significant figures as fn_cell, :203-204, for the CLC-MVOP
 ##      fits; two decimals as :536 for the perfect-reference fits; one decimal as fn_cell, :207, for the prior-only fits); each
 ##      cell then loses its $ signs and gets its \% signs

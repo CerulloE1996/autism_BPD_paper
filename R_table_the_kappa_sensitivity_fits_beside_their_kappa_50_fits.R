@@ -10,12 +10,14 @@
 ##
 ## ---- Settings: ----------------------------------------------------------------------------------------------------
 ##
-{
-      fits_folder <-  "real_APMS_CLC_MVOP_fits"
-      test_names <-  c("ADOS-4", "SCID-II", "AQ-20", "BPD screen")
-      prevalence_labels <-  c("Autism", "BPD", "BPD | no autism", "Both", "Autism | BPD", "BPD | autism")
-      prevalence_parameters <-  c("prev_A_overall", "prev_B_overall", "Pr_B_given_not_A_overall", "pi_11_overall", "Pr_A_given_B_overall", "Pr_B_given_A_overall")
-}
+repo_dir <- getwd()
+source(file.path(repo_dir, "R_locked_APMS_middle_bands.R"))
+source(file.path(repo_dir, "R_min_ESS_over_the_clinical_bands_and_the_prevalences.R"))
+fits_folder <- file.path(repo_dir, "real_APMS_CLC_MVOP_fits")
+test_names <- c("ADOS-4", "SCID-II", "AQ-20", "BPD screen")
+prevalence_labels <- c("Autism", "BPD", "BPD | no autism", "Both", "Autism | BPD", "BPD | autism")
+prevalence_parameters <- c("prev_A_overall", "prev_B_overall", "Pr_B_given_not_A_overall",
+                           "pi_11_overall", "Pr_A_given_B_overall", "Pr_B_given_A_overall")
 ##
 ## ---- the name of a fit without its chains and kappa prior (long and short forms):
 ##
@@ -56,10 +58,23 @@ for (file_of_the_kappa_100_fit in kappa_100_fits) {
       fit_100 <-  readRDS(file.path(fits_folder, file_of_the_kappa_100_fit))
       fit_50 <-  readRDS(file.path(fits_folder, matching))
       for (fit_and_name in list(list(fit_50, "kappa 50 "), list(fit_100, "kappa 100"))) {
-            d <-  fit_and_name[[1]]$interest_diagnostics
-            k <-  fit_and_name[[1]]$summary_transformed
-            kappas <-  k[["50%"]][match(paste0("kappa_of_the_pooled_cutpoints[", 1:4, "]"), k$parameter)]
-            cat(fit_and_name[[2]], ": min ESS", round(d$min_ess_interest), "(", d$worst_param_interest, "), nested R-hat", round(d$max_nrhat_interest, 3),
+            gq_k <- as.data.frame(fit_and_name[[1]]$summary_generated_quantities, check.names = FALSE)
+            clin_k <- fn_min_ESS_over_the_clinical_bands_and_the_prevalences(summary_of_the_fit = gq_k,
+                                                                             return_clinical_rows = TRUE)
+            clin_df_k <- gq_k[clin_k, , drop = FALSE]
+            clin_ess_k <- as.matrix(clin_df_k[, c("n_eff", "n_eff_tail", "n_eff_sd"), drop = FALSE])
+            min_ess_k <- fn_min_ESS_over_the_clinical_bands_and_the_prevalences(gq_k)
+            worst_idx_k <- if (is.finite(min_ess_k)) {
+                  which(clin_ess_k == min_ess_k, arr.ind = TRUE)[1L, "row"]
+            } else {
+                  NA_integer_
+            }
+            worst_k <- if (!is.na(worst_idx_k)) as.character(clin_df_k$parameter[worst_idx_k]) else NA_character_
+            nrhat_k <- if ("n_Rhat" %in% names(clin_df_k)) max(clin_df_k$n_Rhat) else NA_real_
+            k <- fit_and_name[[1]]$summary_transformed
+            kappas <- k[["50%"]][match(paste0("kappa_of_the_pooled_cutpoints[", 1:4, "]"), k$parameter)]
+            cat(fit_and_name[[2]], ": min ESS", round(min_ess_k), "(", worst_k,
+                "), nested R-hat", round(nrhat_k, 3),
                 ", divergences", fit_and_name[[1]]$divergences$n_divs, "(", round(fit_and_name[[1]]$divergences$pct_divs, 3), "%), kappa of each test",
                 paste0(test_names, " ", round(kappas)), "\n")
       }

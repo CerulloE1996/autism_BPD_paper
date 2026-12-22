@@ -2,29 +2,26 @@
 ## its order): the odds ratio of each covariate on Pr(autism) and on Pr(BPD | no autism), posterior median (2.5%, 97.5%);
 ## printed as the rows of the paper's appendix table (pasted into the live Overleaf project)
 ## ---- Script inputs (named R list) ---------------------------------------------------------------------------
-if (!exists("inputs")) {
-        inputs <- list( APMS_FILES_OF_THE_FITS = NULL,
-                        APMS_LOCKED_BASELINE = NULL)
-}
+inputs <- get0("inputs",
+               inherits = TRUE,
+               ifnotfound = list(APMS_FILES_OF_THE_FITS = "", APMS_LOCKED_BASELINE = TRUE))
 
 repo_dir <- getwd()
 setwd(file.path(repo_dir, "real_APMS_CLC_MVOP_fits"))
-files_from_env <- (if (exists("inputs") && !is.null(inputs[["APMS_FILES_OF_THE_FITS"]])) inputs[["APMS_FILES_OF_THE_FITS"]] else (""))
-locked_baseline_mode <- ((if (exists("inputs") && !is.null(inputs[["APMS_LOCKED_BASELINE"]])) inputs[["APMS_LOCKED_BASELINE"]] else ("0")) == "1")
-ranking_file <- if (locked_baseline_mode) "ranking_of_every_locked_baseline_CLC_MVOP_fit_by_marginal_LOO.rds" else "ranking_of_every_lbl1LB_CLC_MVOP_fit_by_marginal_LOO.rds"
-if (nzchar(files_from_env)) {
-  files_of_the_fits <- strsplit(files_from_env, ":", fixed = TRUE)[[1]]
+files_given <- if (is.null(inputs$APMS_FILES_OF_THE_FITS)) "" else inputs$APMS_FILES_OF_THE_FITS
+locked_baseline_mode <- isTRUE(inputs$APMS_LOCKED_BASELINE) || identical(inputs$APMS_LOCKED_BASELINE, "1")
+ranking_file <- if (locked_baseline_mode) {
+        "ranking_of_every_locked_baseline_CLC_MVOP_fit_by_marginal_LOO.rds"
+} else {
+        "ranking_of_every_lbl1LB_CLC_MVOP_fit_by_marginal_LOO.rds"
+}
+if (nzchar(files_given)) {
+  files_of_the_fits <- strsplit(files_given, ":", fixed = TRUE)[[1]]
 } else if (file.exists(ranking_file)) {
   ranking <- readRDS(file = ranking_file)
   files_of_the_fits <- ranking$files_of_every_fit[ranking$models_of_the_best_fits]
 } else {
-  files_of_the_fits <- c("CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains32_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_SDx2_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4_ASPD_cells_consent_marginal_priors_modern.rds",
-                         "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains45_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_SDx2_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4_ASPD_cells_consent_marginal_priors_modern_PopSe.rds",
-                         "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains32_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4_ASPD_cells_consent_marginal_priors_modern_PopSe.rds",
-                         "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains32_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_PrA_2_10_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4_ASPD_cells_consent_marginal_priors_modern.rds",
-                         "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains32_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_SDx2_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4_ASPD_cells_consent_marginal_priors_modern.rds",
-                         "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains32_no_pooling_LKJ_8_4_4_4_popmed4_C_kappa50_SD0.5_mainlib_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4_ASPD_cells_consent_marginal_priors_modern.rds",
-                         "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N7403_iter1000_chains90_no_pooling_LKJ_8_4_4_4_popmed4K50SD0.5_mainlib_SDx2_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4_ASPD_cells_consent_marginal_priors_modern_PopSe.rds")
+  stop("Missing ", ranking_file, " and inputs$APMS_FILES_OF_THE_FITS is empty.")
 }
 fits <- list()
 for (i in 1:length(files_of_the_fits)) fits[[i]] <- readRDS(file = files_of_the_fits[i])
@@ -73,11 +70,12 @@ fn_cell <- function(fit, parameter) {
   return(sprintf("$%.2f$ $(%.2f, %.2f)$", q[1], q[2], q[3]))
 }
 n_columns <- length(fits)
-n_model_columns_in_the_paper <- n_columns
-empty_cells <- ""
 row_lines <- c()
 for (condition in c("A", "B")) {
-  row_lines <- c(row_lines, "%%%%", paste0("\\multicolumn{", n_model_columns_in_the_paper + 1, "}{l}{\\textbf{", if (condition == "A") "Pr(autism)" else "Pr(BPD $|$ no autism)", "}} \\\\"), "%%%%")
+  cond_lbl <- if (condition == "A") "Pr(autism)" else "Pr(BPD $|$ no autism)"
+  row_lines <- c(row_lines, "%%%%",
+                 paste0("\\multicolumn{", n_columns + 1, "}{l}{\\textbf{", cond_lbl, "}} \\\\"),
+                 "%%%%")
   for (k in 1:length(labels_of_the_covariates)) {
     cells <- c()
     for (i in 1:n_columns) {
@@ -88,7 +86,9 @@ for (condition in c("A", "B")) {
         cells <- c(cells, fn_cell(fit = fits[[i]], parameter = paste0("beta_prevalence_", condition, "[", local_k, "]")))
       }
     }
-    row_lines <- c(row_lines, paste0(fn_label_in_words(label = labels_of_the_covariates[k]), " & ", paste(cells, collapse = " & "), empty_cells, " \\\\"))
+    row_lines <- c(row_lines,
+                   paste0(fn_label_in_words(label = labels_of_the_covariates[k]), " & ",
+                          paste(cells, collapse = " & "), " \\\\"))
   }
   if (condition == "A") row_lines <- c(row_lines, "%%%%", "\\hline")
 }

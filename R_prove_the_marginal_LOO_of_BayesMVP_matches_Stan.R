@@ -1,31 +1,13 @@
-## The LOO of a BayesMVP multivariate probit the usual way (MCMC with the test reordering OFF, loo on its own log-likelihood
-## trace), against the LOO from each person's likelihood averaged over fresh Uniform(0, 1) nuisance values (BayesMVP's own C++,
-## Rcpp_wrapper_fn_lp_grad), the latter from a second, separate MCMC run with the reordering ON (as the CLC fits are run).
-## Simulated data: two binary tests, test 1 missing for 80% of people, test 2 always observed; beta ~ N(0, 5), LKJ(2).
-## 180 chains in each run, one run at a time, nothing else on the HPC.
-##
-## REORDER_CHECK_MODEL_TYPE = MVP, MVOP, LC_MVP or LC_MVOP (unset = the proof above): the test reordering of that built-in model
-## checked end to end instead (CLC_MVOP is checked through its own runner): the same simulated data fitted twice through sample(),
-## once in the original test order (reorder_cols_MVP = TRUE, test_perm_override = 1:n_tests) and once with every test moved one
-## slot (test_perm_override = c(2:n_tests, 1)), then
-##   (1) every summarised quantity (main, transformed, generated) compared by name between the two runs: a family that reports in
-##       the ORIGINAL test order must agree within Monte Carlo error (|median difference| / sqrt(MCSE_1^2 + MCSE_2^2) <= 4); a
-##       family that reports in the FITTED order will not;
-##   (2) the LOO from the likelihood averaged over fresh nuisance values, as above, with the draws put back on the C++'s
-##       unconstrained scale by the model's own param_unconstrain: the likelihood does not depend on the test order, so the two
-##       elpds must agree.
-## Its data and model arguments are those of time_AVX_benchmark_with_Paper_1_checks_of_each_BayesMVP_model_N_and_math_backend.R
-## (lines 68-130): the COVID-19 binary data (6 tests) for MVP and LC_MVP at N = 500, the mixed binary / ordinal data (1 binary and
-## 2 ordinal tests, 28 and 31 categories) for MVOP and LC_MVOP at N = 1000, data seed 123 (its line 39); 16 sampling chains (run as
-## its own user unit with APMS_N_CHAINS_SAMPLING=16 in its environment, so the CLC drivers count its 16 threads).
-## ---- Script inputs (named R list) ---------------------------------------------------------------------------
-if (!exists("inputs")) {
-        inputs <- list( REORDER_CHECK_MODEL_TYPE = NULL)
-}
-
-.libPaths(c(.libPaths()[1], .libPaths()))
+## Compares BayesMVP standard LOO (reordering OFF, log-likelihood trace) against marginal LOO
+## (person likelihood averaged over 200 fresh Uniform(0, 1) nuisance draws via Rcpp_wrapper_fn_lp_grad)
+## on simulated 2-test binary data (N = 2000, test 1 80% missing).
+## When inputs$reorder_check_model_type is MVP, MVOP, LC_MVP or LC_MVOP, compares original vs shifted
+## test order end-to-end on summaries and marginal LOO on simulated data (seed 123).
 suppressMessages({ library(BayesMVP); library(loo) })
-reorder_check_model_type <- (if (exists("inputs") && !is.null(inputs[["REORDER_CHECK_MODEL_TYPE"]])) inputs[["REORDER_CHECK_MODEL_TYPE"]] else (""))
+inputs <- get0("inputs",
+               inherits = TRUE,
+               ifnotfound = list(reorder_check_model_type = "", shared_functions_dir = getwd()))
+reorder_check_model_type <- if (is.null(inputs$reorder_check_model_type)) "" else inputs$reorder_check_model_type
 if (reorder_check_model_type == "") {
 folder <-"proof_that_the_marginal_LOO_of_BayesMVP_matches_Stan"
 if (!dir.exists(folder)) dir.create(folder)
@@ -102,13 +84,13 @@ Model_type <- reorder_check_model_type
 n_chains_sampling <- 16   ## (16 threads, beside the real-fit queue and the simulation study on the HPC: 180 threads in all)
 n_burnin <- 500
 n_iter <- 500
-data_seed <- 123   ## (time_AVX_benchmark_..._math_backend.R:39)
+data_seed <- 123
 folder <- "check_of_the_test_reordering_of_every_BayesMVP_probit_model"
 if (!dir.exists(folder)) dir.create(folder)
-shared_functions_dir <- getwd()
+shared_functions_dir <- if (is.null(inputs$shared_functions_dir)) getwd() else inputs$shared_functions_dir
 sink(file = file.path(folder, paste0(Model_type, "_progress.log")), split = TRUE)
 ##
-## ---- the data and model arguments (time_AVX_benchmark_..._math_backend.R:68-130)
+## ---- the data and model arguments
 is_ordinal <- Model_type %in% c("MVOP", "LC_MVOP")
 n_class <- if (Model_type %in% c("LC_MVP", "LC_MVOP")) 2 else 1
 if (!is_ordinal) {
@@ -144,8 +126,7 @@ if (!is_ordinal) {
         model_args_list <- list(y = y, n_tests = n_tests, n_class = n_class, N = N,
                                 X = lapply(X = seq_len(n_class), FUN = function(class_index) lapply(X = seq_len(n_tests), FUN = function(test_index) cbind(1, population_dummies))),
                                 n_cat_per_ord_test = c(28, 31), vect_type = "Stan")
-        ## (the priors and cutpoint bounds of the PS7 ordinal runs, ordinal_LC_MVOP_grid_run_one_configuration.R:202-225; one class
-        ##  for the MVOP)
+        ## (priors and cutpoint bounds for the ordinal runs; one class for the MVOP)
         model_args_list$prior_coeffs_mean_mat <- rep(list(matrix(0.0, nrow = 3, ncol = n_tests)), n_class)
         model_args_list$prior_coeffs_sd_mat <- rep(list(matrix(0.5, nrow = 3, ncol = n_tests)), n_class)
         for (class_index in seq_len(n_class)) model_args_list$prior_coeffs_sd_mat[[class_index]][1, ] <- 1.0
@@ -169,10 +150,10 @@ if (!is_ordinal) {
 }
 cat(Model_type, ": N =", N, ",", n_tests, "tests,", n_class, "class(es)\n")
 ##
-## ---- the initial values of each burn-in chain, in each model's skeleton parameters (BayesMVP's stan_models/*_cpp_skeleton.stan):
-##      u_raw 0.01 as the 2-test proof above; correlations 0.001, intercepts -1 / +1 by class (0 with one class), other
-##      coefficients 0, prevalences 0.20, 0.10, 0.025, every cutpoint parameter at the unconstrained value of -2.0, as
-##      ordinal_LC_MVOP_grid_run_one_configuration.R:229-246
+## ---- the initial values of each burn-in chain (BayesMVP's stan_models/*_cpp_skeleton.stan):
+##      u_raw 0.01 (matching the 2-test proof above); unconstrained correlation parameters 0.001,
+##      intercepts -1 / +1 by class (0 with one class), other coefficients 0, prevalences 0.20, 0.10,
+##      0.025, and each raw cutpoint parameter starts at -2.0 before transformation
 n_coefficients <- if (is_ordinal) 3 else 1
 init <- list(u_raw = array(0.01, dim = c(N, n_tests)),
              Omega_unconstrained_vec = rep(list(rep(0.001, n_tests * (n_tests - 1) / 2)), n_class),

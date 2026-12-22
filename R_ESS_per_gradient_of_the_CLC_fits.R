@@ -1,28 +1,45 @@
-## The ESS per gradient of each CLC fit named in APMS_ESS_PER_GRADIENT_FITS (the paths of its .rds files, comma-separated): the min ESS
-## of interest (the prevalences and the Se / Sp at the clinical bands, the runner's min_ess_interest), the gradients of sampling
+## The ESS per gradient of each CLC fit named in inputs$fits (the paths of its .rds files, comma-separated): the 3-ESS clinical
+## minimum (the five prevalences and the marginal Se / Sp across the locked clinical middle bands), the gradients of sampling
 ## (chains x iterations x L, L = tau_main / eps_main, the leapfrog steps of one iteration) and the seconds of sampling
-## ---- Script inputs (named R list) ---------------------------------------------------------------------------
-if (!exists("inputs")) {
-        inputs <- list( APMS_ESS_PER_GRADIENT_FITS = NULL,
-                        APMS_ESS_PER_GRADIENT_TSV = NULL,
-                        APMS_ESS_PER_GRADIENT_REPLICATE = NULL)
+inputs <- get0("inputs",
+               inherits = TRUE,
+               ifnotfound = list(fits = character(0), tsv_file = "", replicate = ""))
+repo_dir <- getwd()
+source(file.path(repo_dir, "R_locked_APMS_middle_bands.R"))
+source(file.path(repo_dir, "R_min_ESS_over_the_clinical_bands_and_the_prevalences.R"))
+files_of_the_fits <- inputs$fits
+if (length(files_of_the_fits) == 1L && grepl(",", files_of_the_fits, fixed = TRUE)) {
+        files_of_the_fits <- strsplit(x = files_of_the_fits, split = ",", fixed = TRUE)[[1]]
 }
-
-files_of_the_fits <- strsplit(x = (if (exists("inputs") && !is.null(inputs[["APMS_ESS_PER_GRADIENT_FITS"]])) inputs[["APMS_ESS_PER_GRADIENT_FITS"]] else ("")), split = ",", fixed = TRUE)[[1]]
+files_of_the_fits <- files_of_the_fits[nzchar(files_of_the_fits)]
 rows <- list()
 for (file_of_the_fit in files_of_the_fits) {
         fit <- readRDS(file = file_of_the_fit)
         hmc_info <- fit$hmc_info
         L <- hmc_info$tau_main / hmc_info$eps_main
         n_gradients <- hmc_info$n_chains_sampling * hmc_info$n_iter * L
-        min_ess <- fit$interest_diagnostics$min_ess_interest
+        if (is.null(fit$summary_generated_quantities)) {
+                stop("Missing summary_generated_quantities in ", file_of_the_fit)
+        }
+        gq_fit <- as.data.frame(fit$summary_generated_quantities, check.names = FALSE)
+        clin_rows <- fn_min_ESS_over_the_clinical_bands_and_the_prevalences(summary_of_the_fit = gq_fit,
+                                                                            return_clinical_rows = TRUE)
+        clin_df <- gq_fit[clin_rows, , drop = FALSE]
+        clin_ess <- as.matrix(clin_df[, c("n_eff", "n_eff_tail", "n_eff_sd"), drop = FALSE])
+        min_ess <- fn_min_ESS_over_the_clinical_bands_and_the_prevalences(gq_fit)
+        worst_idx <- if (is.finite(min_ess)) {
+                which(clin_ess == min_ess, arr.ind = TRUE)[1L, "row"]
+        } else {
+                NA_integer_
+        }
+        worst_param <- if (!is.na(worst_idx)) as.character(clin_df$parameter[worst_idx]) else NA_character_
         rows[[length(rows) + 1]] <- data.frame(fit = basename(file_of_the_fit),
                                               chains_x_iter = paste0(hmc_info$n_chains_sampling, " x ", hmc_info$n_iter),
                                               eps = signif(hmc_info$eps_main, 3),
                                               tau = signif(hmc_info$tau_main, 3),
                                               L = round(L, 1),
                                               min_ESS = round(min_ess),
-                                              worst = fit$interest_diagnostics$worst_param_interest,
+                                              worst = worst_param,
                                               gradients_millions = round(n_gradients / 1e6, 3),
                                               ESS_per_gradient = signif(min_ess / n_gradients, 3),
                                               ESS_per_second = signif(min_ess / fit$timing$sample_sec, 3),
@@ -30,10 +47,9 @@ for (file_of_the_fit in files_of_the_fits) {
 }
 table_of_the_fits <- do.call(rbind, rows)
 print(table_of_the_fits, row.names = FALSE)
-## (APMS_ESS_PER_GRADIENT_TSV given: the rows are also added to that file, with the replicate named in APMS_ESS_PER_GRADIENT_REPLICATE)
-tsv_file <- (if (exists("inputs") && !is.null(inputs[["APMS_ESS_PER_GRADIENT_TSV"]])) inputs[["APMS_ESS_PER_GRADIENT_TSV"]] else (""))
-if (tsv_file != "") {
-        table_of_the_fits$replicate <- (if (exists("inputs") && !is.null(inputs[["APMS_ESS_PER_GRADIENT_REPLICATE"]])) inputs[["APMS_ESS_PER_GRADIENT_REPLICATE"]] else (""))
+tsv_file <- if (is.null(inputs$tsv_file)) "" else inputs$tsv_file
+if (nzchar(tsv_file)) {
+        table_of_the_fits$replicate <- if (is.null(inputs$replicate)) "" else inputs$replicate
         write.table(x = table_of_the_fits, file = tsv_file, sep = "\t", row.names = FALSE, quote = FALSE,
                     append = file.exists(tsv_file), col.names = !file.exists(tsv_file))
 }

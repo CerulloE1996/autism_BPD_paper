@@ -1,11 +1,11 @@
-                                                                         model
-                                                  (1) clinical, pooled LKJ 3/3
-                                                 (2) clinical, separate LKJ(6)
-     (6) clinical, pooled LKJ 3/3, rate-informed Se, all prevalence covariates
-                                                      (3) weak, pooled LKJ 3/3
- (5) clinical, separate LKJ(6), all prevalence covariates (just outside noise)
-                                                     (4) weak, separate LKJ(6)
-                                                 (21) conditional independence
+                                                                     model
+                                              (1) clinical, pooled LKJ 3/3
+                                             (2) clinical, separate LKJ(6)
+ (6) clinical, pooled LKJ 3/3, rate-informed Se, all prevalence covariates
+                                                  (3) weak, pooled LKJ 3/3
+                  (5) clinical, separate LKJ(6), all prevalence covariates
+                                                 (4) weak, separate LKJ(6)
+                                             (21) conditional independence
  pairs_holding_0 mean_abs_residual largest_abs_residual smallest_two_sided_p
                6            0.0215               0.0375                 0.44
                6            0.0231               0.0394                 0.34
@@ -13,4 +13,4 @@
                6            0.0252               0.0463                 0.50
                6            0.0263               0.0461                 0.40
                6            0.0267               0.0408                 0.38
-               5            0.0499               0.0701                 0.00
+               5            0.0503               0.0815                 0.02

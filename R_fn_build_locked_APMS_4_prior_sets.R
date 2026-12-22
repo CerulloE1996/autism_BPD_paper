@@ -26,18 +26,15 @@
 ####   sigma_logit_A half-normal(0, 1.0) -> half-normal(0, 0.75); sigma_logit_B stays half-normal(0, 1.0); LKJ(4) in every class
 #### -------------------------------------------------------------------------------------
 
-## ---- Script inputs (named R list) ---------------------------------------------------------------------------
-if (!exists("inputs")) {
-        inputs <- list( APMS_FULL_ASPD_STRATA = NULL,
-                        APMS_CONSENT_ON_PREVALENCE = NULL)
-}
-
 fn_build_locked_APMS_4_prior_set <- function( prior_set_name,
                                               free_corr,
                                               prior_only,
                                               n_rows_kept,
                                               n_standardisation_rows_kept,
-                                              use_label_constraint) {
+                                              use_label_constraint,
+                                              script_dir_use,
+                                              full_ASPD_strata,
+                                              consent_on_prevalence) {
 
         if (!(prior_set_name %in% c("set1_weak_modern", "set2_weak_old2007", "set3_clin_modern", "set4_clin_old2007",
                                     "set1_weak_tightened_modern", "set2_weak_tightened_old2007"))) {
@@ -47,12 +44,12 @@ fn_build_locked_APMS_4_prior_set <- function( prior_set_name,
         is_modern <- prior_set_name %in% c("set1_weak_modern", "set3_clin_modern", "set1_weak_tightened_modern")
         is_weak_tightened <- prior_set_name %in% c("set1_weak_tightened_modern", "set2_weak_tightened_old2007")
 
-        apms_rds_path <- "real_apms_wider_PrBA/all4_P2_PrBA_1_to_35.rds"
-        if (!file.exists(apms_rds_path)) apms_rds_path <- file.path(getwd(), "all4_P2_PrBA_1_to_35.rds")   ## on ALICE the data file sits beside the runner, in the folder the job starts in
+        apms_rds_path <- file.path(script_dir_use, "real_apms_wider_PrBA", "all4_P2_PrBA_1_to_35.rds")
+        if (!file.exists(apms_rds_path)) apms_rds_path <- file.path(script_dir_use, "all4_P2_PrBA_1_to_35.rds")
+        if (!file.exists(apms_rds_path)) apms_rds_path <- file.path(getwd(), "all4_P2_PrBA_1_to_35.rds")
         apms_rds <- readRDS( file = apms_rds_path)
         sd_ref <- apms_rds$stan_data_by_model[[1L]]$stan_data
 
-        full_ASPD_strata <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_FULL_ASPD_STRATA"]])) inputs[["APMS_FULL_ASPD_STRATA"]] else ("0")))
         ## ---- APMS_FULL_ASPD_STRATA = 1: the phase-one groups follow the APMS 2007 phase-two selection cells exactly. Selection was the
         ##      highest of four probabilities (autism report section 3.2.6, Figure 3A): psychosis (0 or 1), AQ-20 and the BPD screen
         ##      (both in the likelihood) and the antisocial stratum 1 to 9 (0, 0.13, 0.18, 0.29, 0.38, 0.54, 0.76, 1, 1). The six
@@ -68,12 +65,11 @@ fn_build_locked_APMS_4_prior_set <- function( prior_set_name,
         ##      unrelated to the classes given the screens and covariates. With consent in the model the missing references depend
         ##      only on what the model sees. The indicator is centred at its wt_ints1-weighted share, as every other column, and is
         ##      the last column of X_prevalence, prior N(0, 0.375) logit on both conditions.
-        consent_on_prevalence <- as.numeric((if (exists("inputs") && !is.null(inputs[["APMS_CONSENT_ON_PREVALENCE"]])) inputs[["APMS_CONSENT_ON_PREVALENCE"]] else ("0")))
         if (full_ASPD_strata == 1 || consent_on_prevalence == 1) {
-                sim_file_path <- "R_fn_sim_4class_joint_LC_MVOP_data.R"
+                sim_file_path <- file.path(script_dir_use, "R_fn_sim_4class_joint_LC_MVOP_data.R")
                 if (!file.exists(sim_file_path)) sim_file_path <- file.path(getwd(), "R_fn_sim_4class_joint_LC_MVOP_data.R")   ## on ALICE beside the runner
                 source(file = sim_file_path, local = TRUE)
-                apms_dta_path <- "apms07arch.dta"
+                apms_dta_path <- file.path(script_dir_use, "apms07arch.dta")
                 if (!file.exists(apms_dta_path)) apms_dta_path <- file.path(getwd(), "apms07arch.dta")   ## on ALICE beside the runner
                 if (!file.exists(apms_dta_path)) stop("APMS_FULL_ASPD_STRATA = 1 and APMS_CONSENT_ON_PREVALENCE = 1 need the APMS 2007 archive file apms07arch.dta")
                 raw <- foreign::read.dta(file = apms_dta_path, convert.factors = FALSE)
@@ -600,6 +596,8 @@ fn_build_CLC_MVOP_model_args_from_stan_data <- function( stan_data,
                                  prior_kappa_mean = stan_data$prior_kappa_mean,
                                  prior_kappa_SD = stan_data$prior_kappa_SD,
                                  prior_kappa_dof = stan_data$prior_kappa_dof,
+                                 random_covariates = if (is.null(stan_data$random_covariates)) 0L else as.integer(stan_data$random_covariates),
+                                 prior_tau_cov_sd = if (!is.null(stan_data$prior_tau_cov_sd)) as.numeric(stan_data$prior_tau_cov_sd) else NA_real_,
                                  prior_LKJ_global = stan_data$prior_LKJ_global,
                                  prior_LKJ_departure = stan_data$prior_LKJ_departure,
                                  prior_lambda_shape_a = stan_data$prior_lambda_shape_a,
@@ -657,14 +655,20 @@ fn_build_CLC_MVOP_model_args_from_stan_data <- function( stan_data,
 #### -------------------------------------------------------------------------------------
 fn_build_APMS_4LC_real_data_spec <- function( config_name,
                                               free_corr,
-                                              use_label_constraint) {
+                                              use_label_constraint,
+                                              script_dir_use,
+                                              full_ASPD_strata,
+                                              consent_on_prevalence) {
   
         return( fn_build_locked_APMS_4_prior_set( prior_set_name = config_name,
                                                   free_corr = free_corr,
                                                   prior_only = 0L,
                                                   n_rows_kept = NULL,
                                                   n_standardisation_rows_kept = NULL,
-                                                  use_label_constraint = use_label_constraint))
+                                                  use_label_constraint = use_label_constraint,
+                                                  script_dir_use = script_dir_use,
+                                                  full_ASPD_strata = full_ASPD_strata,
+                                                  consent_on_prevalence = consent_on_prevalence))
 
 }
 

@@ -1,8 +1,7 @@
 ## Conditional independence (CI) against partial conditional independence (dep) of the perfect-reference fits with every covariate,
 ## at each definition of autism: the marginal LOO of each, and the elpd difference with its SE from the pointwise values of the same
 ## people. Written to table_CI_against_partial_CI_of_the_perfect_reference_fits.csv; a definition is left out until both LOOs are saved.
-repo_dir <- getwd()
-folder_of_the_fits <- file.path(repo_dir, "real_APMS_CLC_MVOP_fits")
+folder_of_the_fits <- "real_APMS_CLC_MVOP_fits"
 all_files <- list.files(folder_of_the_fits)
 rows <- NULL
 for (definition in c("GS7", "GS10")) {

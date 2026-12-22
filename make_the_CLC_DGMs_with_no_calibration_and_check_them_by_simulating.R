@@ -1,8 +1,11 @@
-## A DGM is never calibrated. The two CLC DGMs (DGM_1 = model (3), cut-points pooled; DGM_2 = model (13), not pooled) are the fits'
-## posterior medians of the parameters as they are, nothing moved, made into ONE new folder, and each is checked by simulating from
-## it (datasets of 7403, the real size): what the simulated people give (prevalences, and Se / Sp of each test at the locked middle
-## cut-offs, from their true classes, weighted by their survey weights) against the fit's own posterior medians and 95% intervals.
-settings_file <- "settings_of_the_CLC_MVOP_sim_study_every_cell_on_the_local_HPC.R"
+## Build uncalibrated CLC-MVOP DGMs from posterior medians of the real APMS fits and check
+## survey-weighted simulated prevalences and clinical-band Se/Sp against posterior medians and 95% CrIs.
+inputs <- list(
+        settings_file = "settings_of_the_CLC_MVOP_sim_study_every_cell_on_the_local_HPC.R",
+        dgm_names = c("DGM_1", "DGM_2"),
+        n_datasets = 200L
+)
+settings_file <- inputs$settings_file
 sim_settings <- list2env(list())
 source(settings_file, local = sim_settings)
 sim_settings <- as.list(sim_settings)
@@ -11,7 +14,7 @@ output_dir <- file.path(script_dir_use, "sim_study_CLC_MVOP_with_no_calibration"
 if (!dir.exists(output_dir)) dir.create(output_dir)
 source(file.path(script_dir_use, "R_fn_simulate_CLC_MVOP_data.R"))
 source(file.path(script_dir_use, "CLC_MVOP_sim_helpers.R"))
-table_of_the_DGMs <- sim_settings$table_of_the_DGMs[1:2, ]
+table_of_the_DGMs <- sim_settings$table_of_the_DGMs[sim_settings$table_of_the_DGMs$name %in% inputs$dgm_names, , drop = FALSE]
 table_of_the_DGMs$DGM_file <- NA_character_
 DGMs <- fn_build_the_DGMs_of_the_sim_study( table_of_the_DGMs = table_of_the_DGMs,
                                             verification_fractions = sim_settings$verification_fractions,
@@ -22,7 +25,7 @@ DGMs <- fn_build_the_DGMs_of_the_sim_study( table_of_the_DGMs = table_of_the_DGM
                                             file_of_the_DGMs = file.path(output_dir, "DGMs_of_the_CLC_MVOP_sim_study_with_no_calibration.rds"))
 fit_dir <- file.path(script_dir_use, "real_APMS_CLC_MVOP_fits")
 common <- DGMs$common
-n_datasets <- 200
+n_datasets <- inputs$n_datasets
 options(width = 200)
 for (name in names(DGMs$by_DGM)) {
         d <- DGMs$by_DGM[[name]]
@@ -66,5 +69,5 @@ for (name in names(DGMs$by_DGM)) {
         write.csv(out, file.path(output_dir, paste0("check_of_", name, "_with_no_calibration_simulated_against_the_posterior.csv")), row.names = FALSE)
         cat("\n", name, "with no calibration:", sum(out$inside_the_95_interval, na.rm = TRUE), "of", sum(!is.na(out$inside_the_95_interval)), "inside the posterior 95% interval | largest |difference|",
             max(abs(out$difference), na.rm = TRUE), "points | mean |difference|", round(mean(abs(out$difference), na.rm = TRUE), 2), "\n")
-        print(out[order(-abs(out$difference)), ][1:8, c("estimand", "simulated_from_the_DGM", "posterior_median", "difference", "inside_the_95_interval")], row.names = FALSE)
+        print(utils::head(out[order(-abs(out$difference)), c("estimand", "simulated_from_the_DGM", "posterior_median", "difference", "inside_the_95_interval")], 8L), row.names = FALSE)
 }

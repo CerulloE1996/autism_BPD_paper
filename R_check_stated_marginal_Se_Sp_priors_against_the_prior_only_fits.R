@@ -2,16 +2,15 @@
 ## marginal Se / Sp the prior-only fit gives in its generated quantities (Se_overall_ord / Sp_overall_ord), its quantiles on
 ## the probit scale, for a Se_Sp_prior_type 4 fit (the prior set on each class) and a Se_Sp_prior_type 5 fit (on the marginal)
 ## ---- Script inputs (named R list) ---------------------------------------------------------------------------
-if (!exists("inputs")) {
-        inputs <- list( APMS_CLC_PRIOR_ONLY_RUN = NULL)
-}
+inputs <- get0("inputs", inherits = TRUE, ifnotfound = list(APMS_CLC_PRIOR_ONLY_RUN = ""))
 
 repo_dir <- getwd()
 setwd(file.path(repo_dir, "real_APMS_CLC_MVOP_fits"))
 runs <- c(type_4_weak_modern = "CLC_MVOP_set1_weak_tightened_modern_SW06_corr_lbl0_real_APMS_N7403_iter700_chains32_prior_only_no_pooling_LKJ_4_4_4_4_prior_on_B_given_not_A_PrAgivenB_Se_Sp_on_marginal_marginal_priors_modern_weak_same_prior_both_classes",
           type_5_clin_old2007 = "CLC_MVOP_set4_clin_old2007_SW06_corr_lbl0_real_APMS_N7403_prior_only_no_pooling_LKJ_4_3.5_3.5_3.5_prior_on_B_given_not_A_Se_Sp_on_marginal_marginal_priors_modern_explicit_clinical_gaps")
-## (APMS_CLC_PRIOR_ONLY_RUN set: that one prior-only fit alone, the name without .rds, e.g. the locked baseline's)
-if ((if (exists("inputs") && !is.null(inputs[["APMS_CLC_PRIOR_ONLY_RUN"]])) inputs[["APMS_CLC_PRIOR_ONLY_RUN"]] else ("")) != "") runs <- c(given = (if (exists("inputs") && !is.null(inputs[["APMS_CLC_PRIOR_ONLY_RUN"]])) inputs[["APMS_CLC_PRIOR_ONLY_RUN"]] else ("")))
+if (!is.null(inputs$APMS_CLC_PRIOR_ONLY_RUN) && nzchar(inputs$APMS_CLC_PRIOR_ONLY_RUN)) {
+        runs <- c(given = inputs$APMS_CLC_PRIOR_ONLY_RUN)
+}
 for (run_name in names(runs)) {
         if (!file.exists(paste0(runs[[run_name]], ".rds"))) {
                 cat("\n==", run_name, "| its prior-only fit is not in real_APMS_CLC_MVOP_fits on this machine, so it is not checked here\n")
@@ -51,6 +50,7 @@ for (run_name in names(runs)) {
 runs_of_the_paper_tables <- c(modern_autism_priors_model_1 = "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N100_iter500_chains48_prior_only_no_pooling_LKJ_4_4_4_4_popmed4K50SD1_L1_sepL4_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg_acc4_ASPDcells_consent_MargPrMod_ClinGaps_prev_IQ_qual_socio",
                               old_autism_priors_model_22 = "CLC_MVOP_set4_clin_old2007_free_corr_lbl1LB_real_APMS_N100_iter500_chains48_prior_only_popmed4K50SD1_nuisance__po_m22_K50SD1_PrBnotA_PrAgivenB_SeSpMarg_acc_step_4_ASPD_cells_consent_marginal_priors_modern_explicit_clinical_gaps")
 source(file.path(repo_dir, "R_locked_APMS_middle_bands.R"))
+source(file.path(repo_dir, "R_min_ESS_over_the_clinical_bands_and_the_prevalences.R"))
 clinical_bands <- fn_get_locked_APMS_middle_bands()$by_index
 names_of_the_tests <- c("ADOS-4", "SCID-II", "AQ-20", "BPD screen")
 lines_of_the_tables <- c()
@@ -82,7 +82,9 @@ for (run_name in names(runs_of_the_paper_tables)) {
         }
         lines_of_the_tables <- c(lines_of_the_tables, "%%%%", paste0("%%%% ", run_name, ": ", runs_of_the_paper_tables[[run_name]]),
                                  paste0("%%%% N = ", sd0$N, ", ", fit$hmc_info$n_chains_sampling, " x ", fit$hmc_info$n_iter,
-                                        " iterations, min ESS ", fit$interest_diagnostics$min_ess_interest), "%%%%", rows_of_the_table)
+                                        " iterations, min ESS ",
+                                        round(fn_min_ESS_over_the_clinical_bands_and_the_prevalences(gq))),
+                                 "%%%%", rows_of_the_table)
 }
 writeLines(lines_of_the_tables, con = file.path(repo_dir, "paper_tables_of_the_locked_baseline", "output_of_the_prior_only_check_tables.txt"))
 cat(lines_of_the_tables, sep = "\n")

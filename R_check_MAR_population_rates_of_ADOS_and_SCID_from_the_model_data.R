@@ -1,8 +1,7 @@
 ## the population rates of ADOS-4 >= 7, SCID-II >= 5 and both, estimated from the model's OWN data under the same missing-at-random
 ## assumption the model makes: within each cell of (stratum x AQ-20 band x BPD-screen band) the assessed stand for the non-assessed,
 ## averaged with the phase-1 weight. A cell with nobody assessed borrows the rate of its stratum x AQ-20 band, then of its stratum.
-setwd(getwd())
-sd0 <- readRDS("real_apms_wider_PrBA/all4_P2_PrBA_1_to_35.rds")$stan_data_by_model[[1]]$stan_data
+sd0 <- readRDS(file.path(getwd(), "real_apms_wider_PrBA", "all4_P2_PrBA_1_to_35.rds"))$stan_data_by_model[[1]]$stan_data
 y <- sd0$y; w <- sd0$subject_weight; pop <- sd0$pop
 ados7 <- ifelse(y[, 1] > 0, as.numeric(y[, 1] - 1 >= 7), NA)
 scid5 <- ifelse(y[, 2] > 0, as.numeric(y[, 2] - 1 >= 5), NA)

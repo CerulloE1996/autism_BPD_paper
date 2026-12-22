@@ -3,10 +3,10 @@ Model & Pairs holding 0 & Mean $|$residual$|$ & Largest $|$residual$|$ & Smalles
 \hline
 (1) clinical priors, pooled correlations & 6/6 & 0.0215 & 0.0375 & 0.44 \\
 (2) clinical priors, separate correlations & 6/6 & 0.0231 & 0.0394 & 0.34 \\
-(6) clinical priors, pooled correlations, rate-informed Se priors, every prevalence covariate & 6/6 & 0.0238 & 0.0323 & 0.44 \\
+(6) clinical priors, pooled correlations, empirical Bayes-informed priors on sensitivity, every prevalence covariate & 6/6 & 0.0238 & 0.0323 & 0.44 \\
 (3) weak priors, pooled correlations & 6/6 & 0.0252 & 0.0463 & 0.50 \\
 (5) clinical priors, separate correlations, every prevalence covariate & 6/6 & 0.0263 & 0.0461 & 0.40 \\
 (4) weak priors, separate correlations & 6/6 & 0.0267 & 0.0408 & 0.38 \\
-(21) conditional independence & 5/6 & 0.0499 & 0.0701 & $<$ 0.02 \\
+(21) conditional independence & 5/6 & 0.0503 & 0.0815 & 0.02 \\
 %% note:
 Number of pairs whose 95\% posterior predictive interval includes 0, mean/max absolute median residual, and smallest two-sided p-value (2 min(p, 1 $-$ p)).

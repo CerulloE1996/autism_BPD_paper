@@ -12,70 +12,17 @@
 ####     thresholds (R_locked_APMS_middle_bands.R),
 ####   - Compares Monte Carlo means and Monte Carlo SEs against the fitted posterior
 ####     medians and 95% intervals from the saved .rds and writes CSV + text tables.
-####
-#### Usage:
-####   Rscript R_verify_CLC_MVOP_simulator_MC1000.R <fit_rds_path> <output_dir> <n_datasets> <base_seed>
 #### -------------------------------------------------------------------------------------
-
-## ---- Script inputs (named R list) ---------------------------------------------------------------------------
-if (!exists("inputs")) {
-        inputs <- list( APMS_DGM_NAME = NULL,
-                        APMS_DGM_STAT = NULL,
-                        APMS_DGM_NOT_CALIBRATED = NULL,
-                        APMS_DGM_FILE = NULL,
-                        APMS_DGM_FIT_FILE = NULL)
-}
-
-fn_build_X_list_from_stan_data <- function( stan_data) {
-
-        n_class   <- 4L
-        n_tests   <- as.integer(x = stan_data$n_tests)
-        n_cov_max <- as.integer(x = stan_data$n_covariates_max)
-        n_obs     <- as.integer(x = stan_data$N)
-        X_arr     <- stan_data$X
-        X_list    <- vector(mode = "list", length = n_class)
-
-        for (class_index in seq_len(length.out = n_class)) {
-                X_c <- vector(mode = "list", length = n_tests)
-                for (test_index in seq_len(length.out = n_tests)) {
-                        mat_ct <- matrix( data = as.numeric(x = X_arr[class_index, test_index, , ]),
-                                          nrow = n_obs,
-                                          ncol = n_cov_max)
-                        X_c[[test_index]] <- mat_ct
-                }
-                X_list[[class_index]] <- X_c
-        }
-
-        return(X_list)
-
-}
-
-
-fn_subset_X_list_rows <- function( X_list_full,
-                                   row_indices) {
-
-        n_class <- length(x = X_list_full)
-        n_tests <- length(x = X_list_full[[1L]])
-        X_out   <- vector(mode = "list", length = n_class)
-
-        for (class_index in seq_len(length.out = n_class)) {
-                X_c <- vector(mode = "list", length = n_tests)
-                for (test_index in seq_len(length.out = n_tests)) {
-                        X_c[[test_index]] <- X_list_full[[class_index]][[test_index]][row_indices, , drop = FALSE]
-                }
-                X_out[[class_index]] <- X_c
-        }
-
-        return(X_out)
-
-}
-
 
 fn_run_MC_verification <- function( fit_rds_path,
                                     output_dir,
                                     n_datasets,
                                     base_seed,
-                                    script_dir) {
+                                    script_dir,
+                                    dgm_name,
+                                    stat_col,
+                                    dgm_not_calibrated,
+                                    dgm_file) {
 
         if (!is.character(x = fit_rds_path)) stop("is.character(x = fit_rds_path) is not TRUE")
         if (!(length(x = fit_rds_path) == 1L)) stop("length(x = fit_rds_path) == 1L is not TRUE")
@@ -87,13 +34,14 @@ fn_run_MC_verification <- function( fit_rds_path,
         if (!is.numeric(x = base_seed)) stop("is.numeric(x = base_seed) is not TRUE")
 
         source(file = file.path(script_dir, "R_fn_simulate_CLC_MVOP_data.R"))
+        source(file = file.path(script_dir, "CLC_MVOP_sim_helpers.R"))
         source(file = file.path(script_dir, "R_locked_APMS_middle_bands.R"))
 
         if (!dir.exists(output_dir)) dir.create(path = output_dir)
 
         fit_obj    <- readRDS(file = fit_rds_path)
-        ## (APMS_DGM_NAME: the short name of this DGM in its output files, as a fit's run tag can make a file name over 255 characters)
-        name_of_the_DGM <- if ((if (exists("inputs") && !is.null(inputs[["APMS_DGM_NAME"]])) inputs[["APMS_DGM_NAME"]] else ("")) != "") (if (exists("inputs") && !is.null(inputs[["APMS_DGM_NAME"]])) inputs[["APMS_DGM_NAME"]] else ("")) else fit_obj$run_tag
+        if (is.null(dgm_name)) dgm_name <- Sys.getenv("APMS_DGM_NAME", unset = "")
+        name_of_the_DGM <- if (nzchar(dgm_name)) dgm_name else fit_obj$run_tag
         stan_data  <- fit_obj$stan_data
         n_obs      <- as.integer(x = stan_data$N)
         n_tests    <- as.integer(x = stan_data$n_tests)
@@ -104,19 +52,19 @@ fn_run_MC_verification <- function( fit_rds_path,
         test_cond  <- as.integer(x = stan_data$test_condition)
         std_index  <- as.integer(x = stan_data$standardisation_index)
         std_weight <- as.numeric(x = stan_data$standardisation_weight)
-        std_prob   <- std_weight / sum(std_weight)
         n_rep      <- as.integer(x = n_datasets)
         seed_0     <- as.integer(x = base_seed)
 
         if (!(length(x = std_index) >= 1L)) stop("length(x = std_index) >= 1L is not TRUE")
         if (!(length(x = std_index) == length(x = std_weight))) stop("length(x = std_index) == length(x = std_weight) is not TRUE")
-        if (!all(is.finite(x = std_prob))) stop("all(is.finite(x = std_prob)) is not TRUE")
-        if (!all(std_prob >= 0.0)) stop("all(std_prob >= 0.0) is not TRUE")
-        if (!(sum(std_prob) > 0.0)) stop("sum(std_prob) > 0.0 is not TRUE")
+        if (!all(is.finite(x = std_weight))) stop("all(is.finite(x = std_weight)) is not TRUE")
+        if (!all(std_weight >= 0.0)) stop("all(std_weight >= 0.0) is not TRUE")
+        if (!(sum(std_weight) > 0.0)) stop("sum(std_weight) > 0.0 is not TRUE")
+        std_prob   <- std_weight / sum(std_weight)
 
-        ## (APMS_DGM_STAT = mean: the DGM is the posterior means of the raw parameters; unset: their posterior medians)
+        if (is.null(stat_col)) stat_col <- if (Sys.getenv("APMS_DGM_STAT") == "mean") "mean" else "50%"
         dgm_list <- fn_extract_CLC_DGM_from_saved_fit( fit_rds_path = fit_rds_path,
-                                                       stat_col = if ((if (exists("inputs") && !is.null(inputs[["APMS_DGM_STAT"]])) inputs[["APMS_DGM_STAT"]] else ("")) == "mean") "mean" else "50%",
+                                                       stat_col = stat_col,
                                                        n_tests = n_tests,
                                                        n_cat_per_test = n_cat_vec,
                                                        n_covariates_max = n_cov_max,
@@ -164,44 +112,39 @@ fn_run_MC_verification <- function( fit_rds_path,
         fit_hi <- as.numeric(x = sum_all[["97.5%"]])
         names(fit_hi) <- as.character(x = sum_all[["parameter"]])
 
-        ## ---- the DGM calibrated so that its prevalences and its class-specific Se and Sp equal their posterior medians
-        calibration_of_the_DGM <- fn_calibrate_CLC_DGM_to_the_posterior_medians( dgm_list = dgm_list,
-                                                                                 X_prevalence = stan_data$X_prevalence,
-                                                                                 pop = stan_data$pop,
-                                                                                 X_list_full = X_list_full,
-                                                                                 standardisation_index = std_index,
-                                                                                 standardisation_weight = std_weight,
-                                                                                 n_cat_per_test = n_cat_vec,
-                                                                                 test_condition = test_cond,
-                                                                                 posterior_medians = fit_med)
-        ## (APMS_DGM_NOT_CALIBRATED = 1: the DGM is the raw posterior medians of the parameters (beta, cut-points, correlations,
-        ##  prevalence coefficients), not shifted to the posterior medians of the prevalences and Se / Sp, so the Monte Carlo below
-        ##  checks that the data the DGM makes have the prevalences and Se / Sp of the fit's own summary)
-        dgm_not_calibrated <- ((if (exists("inputs") && !is.null(inputs[["APMS_DGM_NOT_CALIBRATED"]])) inputs[["APMS_DGM_NOT_CALIBRATED"]] else ("")) == "1")
-        ## (APMS_DGM_FILE: the DGM made beforehand, e.g. the posterior medians adjusted for the posterior spread; its parameters
-        ##  replace the medians', the correlations stay the fit's)
-        dgm_file <- (if (exists("inputs") && !is.null(inputs[["APMS_DGM_FILE"]])) inputs[["APMS_DGM_FILE"]] else (""))
-        if (dgm_file != "") {
+        if (is.null(dgm_not_calibrated)) dgm_not_calibrated <- (Sys.getenv("APMS_DGM_NOT_CALIBRATED") == "1")
+        if (is.null(dgm_file)) dgm_file <- Sys.getenv("APMS_DGM_FILE", unset = "")
+        calibration_of_the_DGM <- NULL
+        if (nzchar(dgm_file)) {
                 dgm_made_beforehand <- readRDS(dgm_file)
                 for (name_of_the_part in names(dgm_made_beforehand$dgm_list)) dgm_list[[name_of_the_part]] <- dgm_made_beforehand$dgm_list[[name_of_the_part]]
                 class_probs_full <- dgm_made_beforehand$class_probs_full
                 cat("The DGM is", dgm_file, "\n")
-        } else if (!dgm_not_calibrated) {
+        } else if (!isTRUE(dgm_not_calibrated)) {
+                calibration_of_the_DGM <- fn_calibrate_CLC_DGM_to_the_posterior_medians( dgm_list = dgm_list,
+                                                                                         X_prevalence = stan_data$X_prevalence,
+                                                                                         pop = stan_data$pop,
+                                                                                         X_list_full = X_list_full,
+                                                                                         standardisation_index = std_index,
+                                                                                         standardisation_weight = std_weight,
+                                                                                         n_cat_per_test = n_cat_vec,
+                                                                                         test_condition = test_cond,
+                                                                                         posterior_medians = fit_med)
                 dgm_list         <- calibration_of_the_DGM$dgm_list
                 class_probs_full <- calibration_of_the_DGM$class_probs_full
+                utils::write.csv( x = calibration_of_the_DGM$prevalence_table,
+                                  file = file.path(output_dir, sprintf(fmt = "calibration_of_the_DGM_prevalences_%s.csv", name_of_the_DGM)),
+                                  row.names = FALSE)
+                utils::write.csv( x = calibration_of_the_DGM$accuracy_table,
+                                  file = file.path(output_dir, sprintf(fmt = "calibration_of_the_DGM_Se_and_Sp_%s.csv", name_of_the_DGM)),
+                                  row.names = FALSE)
+                saveRDS(object = calibration_of_the_DGM, file = file.path(output_dir, sprintf(fmt = "calibrated_DGM_%s.rds", name_of_the_DGM)))
+                cat(sprintf(fmt = "The calibrated DGM against the posterior medians, every prevalence and every Se and Sp at every threshold (%d): max |gap| %.2e\n", nrow(calibration_of_the_DGM$accuracy_table) + 3L, calibration_of_the_DGM$max_abs_gap_after))
+                print(calibration_of_the_DGM$shifts)
         } else {
                 saveRDS(object = list(dgm_list = dgm_list, class_probs_full = class_probs_full), file = file.path(output_dir, sprintf(fmt = "DGM_at_the_raw_posterior_medians_%s.rds", name_of_the_DGM)))
                 cat("The DGM is the raw posterior medians of the parameters (not calibrated)\n")
         }
-        utils::write.csv( x = calibration_of_the_DGM$prevalence_table,
-                          file = file.path(output_dir, sprintf(fmt = "calibration_of_the_DGM_prevalences_%s.csv", name_of_the_DGM)),
-                          row.names = FALSE)
-        utils::write.csv( x = calibration_of_the_DGM$accuracy_table,
-                          file = file.path(output_dir, sprintf(fmt = "calibration_of_the_DGM_Se_and_Sp_%s.csv", name_of_the_DGM)),
-                          row.names = FALSE)
-        saveRDS(object = calibration_of_the_DGM, file = file.path(output_dir, sprintf(fmt = "calibrated_DGM_%s.rds", name_of_the_DGM)))
-        cat(sprintf(fmt = "The calibrated DGM against the posterior medians, every prevalence and every Se and Sp at every threshold (%d): max |gap| %.2e\n", nrow(calibration_of_the_DGM$accuracy_table) + 3L, calibration_of_the_DGM$max_abs_gap_after))
-        print(calibration_of_the_DGM$shifts)
 
         band_rows <- list()
         row_idx   <- 0L
@@ -388,8 +331,13 @@ fn_run_MC_verification <- function( fit_rds_path,
         n_total_rows <- nrow(x = summary_df)
         max_abs_z    <- max(abs(x = summary_df$z_mc_minus_exact), na.rm = TRUE)
         n_within_3   <- sum(abs(x = summary_df$z_mc_minus_exact) <= 3, na.rm = TRUE)
+        cal_line <- if (!is.null(calibration_of_the_DGM)) {
+                sprintf(fmt = "The calibrated DGM against the posterior medians (every prevalence and every Se and Sp at every threshold): max |gap| %.2e", calibration_of_the_DGM$max_abs_gap_after)
+        } else {
+                "DGM calibration: skipped (pre-built or raw posterior-median DGM)"
+        }
         txt_lines    <- c( sprintf(fmt = "FIT: %s | N_DATASETS: %d | N_OBS: %d", fit_obj$run_tag, n_rep, n_obs),
-                           sprintf(fmt = "The calibrated DGM against the posterior medians (every prevalence and every Se and Sp at every threshold): max |gap| %.2e", calibration_of_the_DGM$max_abs_gap_after),
+                           cal_line,
                            sprintf(fmt = "The APMS 2007 phase two, people per simulated dataset with an ADOS-4: mean %.1f (2.5%%, 97.5%%: %.0f, %.0f), the real data 617; with a SCID-II: mean %.1f (%.0f, %.0f), the real data 606",
                                    mean(n_with_an_ADOS_4), stats::quantile(n_with_an_ADOS_4, 0.025), stats::quantile(n_with_an_ADOS_4, 0.975),
                                    mean(n_with_a_SCID_II), stats::quantile(n_with_a_SCID_II, 0.025), stats::quantile(n_with_a_SCID_II, 0.975)),
@@ -408,19 +356,30 @@ fn_run_MC_verification <- function( fit_rds_path,
 }
 
 
-## ---- the settings, set by hand: the DGM is model 1 of the paper's side-by-side table (the best fit by LOO: clinical priors,
-##      modern autism definition, free correlations, Se/Sp prior SDs x2, Pr(autism) prior 2-10%)
-script_dir_use <- getwd()
-## (APMS_DGM_FIT_FILE: the file name, in real_APMS_CLC_MVOP_fits, of the fit whose posterior medians are the DGM: DGM 1 is model (3)
-##  of the paper's 15-fit table, cut-points pooled; DGM 2 is model (13), not pooled. Unset = the earlier DGM below)
-if ((if (exists("inputs") && !is.null(inputs[["APMS_DGM_FIT_FILE"]])) inputs[["APMS_DGM_FIT_FILE"]] else ("")) != "") fit_rds_path_of_the_DGM <- file.path(script_dir_use, "real_APMS_CLC_MVOP_fits", (if (exists("inputs") && !is.null(inputs[["APMS_DGM_FIT_FILE"]])) inputs[["APMS_DGM_FIT_FILE"]] else (""))) else fit_rds_path_of_the_DGM <- file.path(script_dir_use, "real_APMS_CLC_MVOP_fits",
-                                     "CLC_MVOP_set3_clin_modern_free_corr_lbl0_real_APMS_N7403_iter2000_chains64_no_pooling_LKJ_8_4_4_4_SDx2_PrA_2_10_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4_ASPD_cells_consent_marginal_priors_modern_with_loo.rds")
-output_dir_of_the_check <- file.path(script_dir_use, "sim_study_CLC_MVOP")
-n_datasets_of_the_check <- 1000
-base_seed_of_the_check <- 1
-res_mc <- fn_run_MC_verification( fit_rds_path = fit_rds_path_of_the_DGM,
-                                  output_dir = output_dir_of_the_check,
-                                  n_datasets = n_datasets_of_the_check,
-                                  base_seed = base_seed_of_the_check,
-                                  script_dir = script_dir_use)
+script_dir_default <- getwd()
+fit_file_default <- if (nzchar(Sys.getenv("APMS_DGM_FIT_FILE"))) {
+        Sys.getenv("APMS_DGM_FIT_FILE")
+} else {
+        "CLC_MVOP_set3_clin_modern_free_corr_lbl0_real_APMS_N7403_iter2000_chains64_no_pooling_LKJ_8_4_4_4_SDx2_PrA_2_10_PrBnotA_PrAgivenB_Se_Sp_on_marginal_acc_step_4_ASPD_cells_consent_marginal_priors_modern_with_loo.rds"
+}
+inputs <- list(
+        script_dir = script_dir_default,
+        fit_rds_path = file.path(script_dir_default, "real_APMS_CLC_MVOP_fits", fit_file_default),
+        output_dir = file.path(script_dir_default, "sim_study_CLC_MVOP"),
+        n_datasets = 1000L,
+        base_seed = 1L,
+        dgm_name = NULL,
+        stat_col = NULL,
+        dgm_not_calibrated = NULL,
+        dgm_file = NULL
+)
+res_mc <- fn_run_MC_verification( fit_rds_path = inputs$fit_rds_path,
+                                  output_dir = inputs$output_dir,
+                                  n_datasets = inputs$n_datasets,
+                                  base_seed = inputs$base_seed,
+                                  script_dir = inputs$script_dir,
+                                  dgm_name = inputs$dgm_name,
+                                  stat_col = inputs$stat_col,
+                                  dgm_not_calibrated = inputs$dgm_not_calibrated,
+                                  dgm_file = inputs$dgm_file)
 cat(sprintf(fmt = "Saved CSV: %s\nSaved TXT: %s\nMax abs diff: %.5f | Inside 95%% CrI: %d / %d\n", res_mc$csv_path, res_mc$txt_path, res_mc$max_abs_diff, res_mc$n_inside_ci, res_mc$n_total_rows))

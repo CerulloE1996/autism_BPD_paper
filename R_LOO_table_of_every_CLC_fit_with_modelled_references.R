@@ -2,7 +2,10 @@
 ## treats ADOS-4 and SCID-II as the truth, so it is not the same likelihood), best to worst, with each fit's elpd difference
 ## from the best fit and the SE of that difference (loo::loo_compare); written to a .md table beside the fits
 library(loo)
-folder_of_the_fits <- "real_APMS_CLC_MVOP_fits"
+repo_dir <- getwd()
+source(file.path(repo_dir, "R_locked_APMS_middle_bands.R"))
+source(file.path(repo_dir, "R_min_ESS_over_the_clinical_bands_and_the_prevalences.R"))
+folder_of_the_fits <- file.path(repo_dir, "real_APMS_CLC_MVOP_fits")
 file_of_the_table <- file.path(folder_of_the_fits, "LOO_table_of_every_CLC_fit_with_modelled_references.md")
 files_of_the_loo <- list.files(path = folder_of_the_fits, pattern = "_with_loo.*_loo[.]rds$", full.names = TRUE)
 files_of_the_loo <- files_of_the_loo[!grepl(pattern = "_GS|without_nested|_marginal_loo[.]rds$", x = files_of_the_loo)]
@@ -33,8 +36,28 @@ for (i in 1:length(files_of_the_loo)) {
   file_of_the_fit <- sub(pattern = "_loo[.]rds$", replacement = ".rds", x = files_of_the_loo[i])
   fit_of_the_loo <- if (file.exists(file_of_the_fit)) readRDS(file = file_of_the_fit) else list()
   diagnostics <- if (is.null(fit_of_the_loo$interest_diagnostics)) list() else fit_of_the_loo$interest_diagnostics
-  min_ess_of_the_fit[i] <- if (is.null(diagnostics$min_ess_interest)) NA else diagnostics$min_ess_interest
-  max_rhat_of_the_fit[i] <- if (is.null(diagnostics$max_nrhat_interest)) NA else diagnostics$max_nrhat_interest
+  gq_i <- if (!is.null(fit_of_the_loo$summary_generated_quantities)) {
+    as.data.frame(fit_of_the_loo$summary_generated_quantities, check.names = FALSE)
+  } else {
+    NULL
+  }
+  has_3ess <- !is.null(gq_i) && all(c("n_eff", "n_eff_tail", "n_eff_sd") %in% names(gq_i))
+  clin_i <- if (has_3ess) {
+    fn_min_ESS_over_the_clinical_bands_and_the_prevalences(summary_of_the_fit = gq_i,
+                                                           return_clinical_rows = TRUE)
+  } else {
+    integer(0)
+  }
+  min_ess_of_the_fit[i] <- if (has_3ess) {
+    fn_min_ESS_over_the_clinical_bands_and_the_prevalences(gq_i)
+  } else {
+    NA_real_
+  }
+  max_rhat_of_the_fit[i] <- if (has_3ess && ("n_Rhat" %in% names(gq_i))) {
+    max(gq_i$n_Rhat[clin_i])
+  } else {
+    NA_real_
+  }
   pct_divs_of_the_fit[i] <- if (is.null(fit_of_the_loo$divergences$pct_divs)) 0 else fit_of_the_loo$divergences$pct_divs
 }
 ## (a fit is compared only if it mixed: min ESS 500 or more AND 1% or fewer divergent transitions, the simulation study's gate)
@@ -126,15 +149,17 @@ for (rank in 1:nrow(comparison)) {
 ##  best is not given, as a LOO from a fit under min ESS 500 is not a valid comparison)
 if (length(files_not_compared) > 0) {
   lines_of_the_table <- c(lines_of_the_table, "| | **Not converged (min ESS under 500, or over 1% divergent transitions): LOO shown, not compared** | | | | | | | | |")
-  for (i in order(min_ess_not_compared, decreasing = TRUE)) {
+  for (i in order(min_ess_not_compared, decreasing = TRUE, na.last = TRUE)) {
     tag <- basename(files_not_compared[i])
     loo_of_the_fit <- readRDS(file = files_not_compared[i])
     if (!inherits(x = loo_of_the_fit, what = "loo")) loo_of_the_fit <- loo_of_the_fit$loo
     estimates <- loo_of_the_fit$estimates
+    ess_txt <- if (is.na(min_ess_not_compared[i])) "unavailable" else sprintf("%.0f", min_ess_not_compared[i])
+    rhat_txt <- if (is.na(max_rhat_not_compared[i])) "--" else sprintf("%.3f", max_rhat_not_compared[i])
     lines_of_the_table <- c(lines_of_the_table,
-                            sprintf("| - | %s | %s | %.0f / %.3f | %.1f (%.1f) | not compared | | %.1f | %.1f | %d |", paste0(fn_plain_name_of_the_fit(tag = tag), if (pct_divs_not_compared[i] > 1) sprintf(" (%.1f%% divergent)", pct_divs_not_compared[i]) else ""),
+                            sprintf("| - | %s | %s | %s / %s | %.1f (%.1f) | not compared | | %.1f | %.1f | %d |", paste0(fn_plain_name_of_the_fit(tag = tag), if (pct_divs_not_compared[i] > 1) sprintf(" (%.1f%% divergent)", pct_divs_not_compared[i]) else ""),
                                     sub(pattern = ".*iter([0-9]+)_chains([0-9]+).*", replacement = "\\2 x \\1", x = tag),
-                                    min_ess_not_compared[i], max_rhat_not_compared[i], estimates["elpd_loo", "Estimate"], estimates["elpd_loo", "SE"],
+                                    ess_txt, rhat_txt, estimates["elpd_loo", "Estimate"], estimates["elpd_loo", "SE"],
                                     estimates["p_loo", "Estimate"], estimates["looic", "Estimate"], sum(pareto_k_values(loo_of_the_fit) > 0.7)))
   }
 }
@@ -155,14 +180,15 @@ for (rank in 1:nrow(comparison)) {
 }
 if (length(files_not_compared) > 0) {
   latex_rows <- c(latex_rows, "%%%%", "\\hline", "%%%%", "\\multicolumn{8}{l}{\\textit{Not converged (minimum ESS under $500$, or over $1\\%$ divergent transitions): LOO shown, not compared}} \\\\", "%%%%")
-  for (i in order(min_ess_not_compared, decreasing = TRUE)) {
+  for (i in order(min_ess_not_compared, decreasing = TRUE, na.last = TRUE)) {
     tag <- basename(files_not_compared[i])
     loo_of_the_fit <- readRDS(file = files_not_compared[i])
     if (!inherits(x = loo_of_the_fit, what = "loo")) loo_of_the_fit <- loo_of_the_fit$loo
     estimates <- loo_of_the_fit$estimates
+    ess_ltx <- if (is.na(min_ess_not_compared[i])) "\\text{unavailable}" else sprintf("%.0f", min_ess_not_compared[i])
     latex_rows <- c(latex_rows,
-                    sprintf("$-$ & %s & $%.0f$ / $%s$ & $%.1f$ $(%.1f)$ & not compared & & $%.1f$ & $%.1f$ \\\\", paste0(fn_plain_name_in_latex(tag = tag), if (pct_divs_not_compared[i] > 1) sprintf(" ($%.1f\\%%$ divergent transitions)", pct_divs_not_compared[i]) else ""),
-                            min_ess_not_compared[i], if (is.na(max_rhat_not_compared[i])) "\\text{--}" else sprintf("%.3f", max_rhat_not_compared[i]),
+                    sprintf("$-$ & %s & $%s$ / $%s$ & $%.1f$ $(%.1f)$ & not compared & & $%.1f$ & $%.1f$ \\\\", paste0(fn_plain_name_in_latex(tag = tag), if (pct_divs_not_compared[i] > 1) sprintf(" ($%.1f\\%%$ divergent transitions)", pct_divs_not_compared[i]) else ""),
+                            ess_ltx, if (is.na(max_rhat_not_compared[i])) "\\text{--}" else sprintf("%.3f", max_rhat_not_compared[i]),
                             estimates["elpd_loo", "Estimate"], estimates["elpd_loo", "SE"], estimates["p_loo", "Estimate"], estimates["looic", "Estimate"]))
   }
 }
@@ -196,8 +222,28 @@ if (length(files_of_the_marginal_loo) > 0) {
     if (!is.null(own) && !inherits(x = own, what = "loo")) own <- own$loo
     fit_of_the_loo <- if (file.exists(file_of_the_fit)) readRDS(file = file_of_the_fit) else list()
     diagnostics <- if (is.null(fit_of_the_loo$interest_diagnostics)) list() else fit_of_the_loo$interest_diagnostics
-    marginal_rows$min_ess[i] <- if (is.null(diagnostics$min_ess_interest)) NA else diagnostics$min_ess_interest
-    marginal_rows$max_nrhat[i] <- if (is.null(diagnostics$max_nrhat_interest)) NA else diagnostics$max_nrhat_interest
+    gq_m <- if (!is.null(fit_of_the_loo$summary_generated_quantities)) {
+      as.data.frame(fit_of_the_loo$summary_generated_quantities, check.names = FALSE)
+    } else {
+      NULL
+    }
+    has_3ess_m <- !is.null(gq_m) && all(c("n_eff", "n_eff_tail", "n_eff_sd") %in% names(gq_m))
+    clin_m <- if (has_3ess_m) {
+      fn_min_ESS_over_the_clinical_bands_and_the_prevalences(summary_of_the_fit = gq_m,
+                                                             return_clinical_rows = TRUE)
+    } else {
+      integer(0)
+    }
+    marginal_rows$min_ess[i] <- if (has_3ess_m) {
+      fn_min_ESS_over_the_clinical_bands_and_the_prevalences(gq_m)
+    } else {
+      NA_real_
+    }
+    marginal_rows$max_nrhat[i] <- if (has_3ess_m && ("n_Rhat" %in% names(gq_m))) {
+      max(gq_m$n_Rhat[clin_m])
+    } else {
+      NA_real_
+    }
     marginal_rows$pct_divs[i] <- if (is.null(fit_of_the_loo$divergences$pct_divs)) 0 else fit_of_the_loo$divergences$pct_divs
     marginal_rows$own_elpd[i] <- if (is.null(own)) NA else own$estimates["elpd_loo", "Estimate"]
     marginal_rows$own_se[i] <- if (is.null(own)) NA else own$estimates["elpd_loo", "SE"]
@@ -210,10 +256,10 @@ if (length(files_of_the_marginal_loo) > 0) {
     marginal_rows$draws[i] <- marginal$draws
     marginal_rows$test_perm[i] <- paste(marginal$test_perm, collapse = " ")
   }
-  ## (the three lbl0 covariate-search fits with no accuracy covariates that collapsed to the 47% sex-proxy mode, prev_A near 47%:
-  ##  degenerate, never compared; their refits with the label constraint replace them)
-  marginal_rows$degenerate <- grepl(pattern = "_lbl0_.*with_loo_prev_(core|IQ_qual|IQ_qual_socio)_acc_none_marginal_loo[.]rds$", x = marginal_rows$file)
-  marginal_rows$compared <- (!grepl(pattern = "_GS", x = marginal_rows$file)) & (!is.na(marginal_rows$min_ess)) & (marginal_rows$min_ess >= 500) & (marginal_rows$pct_divs <= 1) & (!marginal_rows$degenerate)
+  marginal_rows$compared <- (!grepl(pattern = "_GS", x = marginal_rows$file)) &
+                            (!is.na(marginal_rows$min_ess)) &
+                            (marginal_rows$min_ess >= 500) &
+                            (marginal_rows$pct_divs <= 1)
   ## (one marginal LOO per fit when the same settings were fitted again at other chains or iterations: the one that mixed, then the
   ##  higher min ESS)
   key_of_the_marginal <- fn_key_of_the_settings(files = marginal_rows$file)
@@ -253,14 +299,27 @@ if (length(files_of_the_marginal_loo) > 0) {
     tag_of_the_name <- sub(pattern = "_marginal_loo[.]rds$", replacement = "_loo.rds", x = tag)
     if (marginal_rows$compared[i]) rank <- rank + 1
     plain <- fn_plain_name_of_the_fit(tag = tag_of_the_name)
-    if (grepl(pattern = "_GS", x = tag)) plain <- paste0(plain, ", perfect references (", sub(pattern = ".*_(GS[0-9]+_[A-Za-z]+).*", replacement = "\\1", x = tag), "; another likelihood, not compared)")
-    else if (marginal_rows$degenerate[i]) plain <- paste0(plain, " (degenerate: collapsed to the 47% sex-proxy mode without the label constraint; not compared)")
-    else if (!marginal_rows$compared[i]) plain <- paste0(plain, if (marginal_rows$pct_divs[i] > 1) sprintf(" (%.1f%% divergent transitions, not compared)", marginal_rows$pct_divs[i]) else " (min ESS under 500, not compared)")
+    if (grepl(pattern = "_GS", x = tag)) {
+      plain <- paste0(plain, ", perfect references (",
+                      sub(pattern = ".*_(GS[0-9]+_[A-Za-z]+).*", replacement = "\\1", x = tag),
+                      "; another likelihood, not compared)")
+    } else if (!marginal_rows$compared[i]) {
+      plain <- paste0(plain,
+                      if (marginal_rows$pct_divs[i] > 1) {
+                        sprintf(" (%.1f%% divergent transitions, not compared)", marginal_rows$pct_divs[i])
+                      } else if (is.na(marginal_rows$min_ess[i])) {
+                        " (3-ESS unavailable, not compared)"
+                      } else {
+                        " (min ESS under 500, not compared)"
+                      })
+    }
+    ess_m_txt <- if (is.na(marginal_rows$min_ess[i])) "unavailable" else sprintf("%.0f", marginal_rows$min_ess[i])
+    rhat_m_txt <- if (is.na(marginal_rows$max_nrhat[i])) "--" else sprintf("%.3f", marginal_rows$max_nrhat[i])
     lines_of_the_table <- c(lines_of_the_table,
-                            sprintf("| %s | %s | %s | %.0f / %.3f | %.1f (%.1f) | %.1f | %.1f (%.1f) | %.1f | %s | %s | %.1f | %d | %d | %s |",
+                            sprintf("| %s | %s | %s | %s / %s | %.1f (%.1f) | %.1f | %.1f (%.1f) | %.1f | %s | %s | %.1f | %d | %d | %s |",
                                     if (marginal_rows$compared[i]) as.character(rank) else "-", plain,
                                     sub(pattern = ".*iter([0-9]+)_chains([0-9]+).*", replacement = "\\2 x \\1", x = tag),
-                                    marginal_rows$min_ess[i], marginal_rows$max_nrhat[i], marginal_rows$own_elpd[i], marginal_rows$own_se[i], marginal_rows$own_p_loo[i],
+                                    ess_m_txt, rhat_m_txt, marginal_rows$own_elpd[i], marginal_rows$own_se[i], marginal_rows$own_p_loo[i],
                                     marginal_rows$elpd[i], marginal_rows$se[i], marginal_rows$p_loo[i],
                                     if (is.na(marginal_rows$elpd_diff[i])) "" else sprintf("%.1f%s", marginal_rows$elpd_diff[i], if (marginal_rows$elpd_diff[i] < -1.96 * marginal_rows$se_diff[i]) "*" else ""),
                                     if (is.na(marginal_rows$se_diff[i])) "" else sprintf("%.1f", marginal_rows$se_diff[i]),
@@ -281,14 +340,15 @@ if (length(files_of_the_marginal_loo) > 0) {
                                      if (marginal_rows$elpd_diff[i] < -1.96 * marginal_rows$se_diff[i]) "$^{*}$" else "",
                                      marginal_rows$se_diff[i], marginal_rows$p_loo[i], marginal_rows$looic[i]))
   }
-  rows_not_mixed <- which((!marginal_rows$compared) & (!grepl(pattern = "_GS", x = marginal_rows$file)) & (!marginal_rows$degenerate))
+  rows_not_mixed <- which((!marginal_rows$compared) & (!grepl(pattern = "_GS", x = marginal_rows$file)))
   if (length(rows_not_mixed) > 0) {
     latex_rows_marginal <- c(latex_rows_marginal, "%%%%", "\\hline", "%%%%", "\\multicolumn{8}{l}{\\textit{Not converged (minimum ESS under $500$, or over $1\\%$ divergent transitions): LOO shown, not compared}} \\\\", "%%%%")
-    for (i in rows_not_mixed[order(-marginal_rows$min_ess[rows_not_mixed])]) {
+    for (i in rows_not_mixed[order(-marginal_rows$min_ess[rows_not_mixed], na.last = TRUE)]) {
       tag_of_the_name <- sub(pattern = "_marginal_loo[.]rds$", replacement = "_loo.rds", x = basename(marginal_rows$file[i]))
+      ess_nm <- if (is.na(marginal_rows$min_ess[i])) "\\text{unavailable}" else sprintf("%.0f", marginal_rows$min_ess[i])
       latex_rows_marginal <- c(latex_rows_marginal,
-                               sprintf("$-$ & %s & $%.0f$ / $%s$ & $%.1f$ $(%.1f)$ & not compared & & $%.1f$ & $%.1f$ \\\\", paste0(fn_plain_name_in_latex(tag = tag_of_the_name), if (marginal_rows$pct_divs[i] > 1) sprintf(" ($%.1f\\%%$ divergent transitions)", marginal_rows$pct_divs[i]) else ""),
-                                       marginal_rows$min_ess[i], if (is.na(marginal_rows$max_nrhat[i])) "\\text{--}" else sprintf("%.3f", marginal_rows$max_nrhat[i]),
+                               sprintf("$-$ & %s & $%s$ / $%s$ & $%.1f$ $(%.1f)$ & not compared & & $%.1f$ & $%.1f$ \\\\", paste0(fn_plain_name_in_latex(tag = tag_of_the_name), if (marginal_rows$pct_divs[i] > 1) sprintf(" ($%.1f\\%%$ divergent transitions)", marginal_rows$pct_divs[i]) else ""),
+                                       ess_nm, if (is.na(marginal_rows$max_nrhat[i])) "\\text{--}" else sprintf("%.3f", marginal_rows$max_nrhat[i]),
                                        marginal_rows$elpd[i], marginal_rows$se[i], marginal_rows$p_loo[i], marginal_rows$looic[i]))
     }
   }
