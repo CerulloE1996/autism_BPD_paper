@@ -1,0 +1,5 @@
+"LOO","elpd_loo","SE","p_loo"
+"run 1, reordering OFF, its own log-likelihood (the usual way)",-1583.3930787291,14.9609750051222,401.456249065347
+"run 2, reordering ON, its own log-likelihood",-1586.47517940068,14.9375617761926,39.31707007564
+"run 2, reordering ON, averaged over fresh nuisance values",-1588.65673724774,14.9581136570156,5.09279339921864
+"run 1, reordering OFF, averaged over fresh nuisance values",-1588.91340492397,14.9281934883058,5.22964647113809

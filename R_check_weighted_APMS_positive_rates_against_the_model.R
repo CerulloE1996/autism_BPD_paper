@@ -10,13 +10,14 @@ cat("weight-like variables:", grep("wt|weight", names(raw), value = TRUE, ignore
 w1 <- v("wt_ints1")   ## the APMS 2007 phase-1 interview weight
 bpd_crit_items <- list("PD73", "PD74", c("PD75", "PD76", "PD77", "PD78"), "PD79", c("PD80", "PD81"), "PD82", "PD83", c("PD84", "PD85", "PD86"), "PD87")
 pd_mat <- as.matrix(raw[, paste0("PD", 73:87)])
-## the BPD screen score exactly as the model's data (R_bridge_APMS_2007.R): identity needs all four items, self-harm both,
+## the BPD screen score as in the APMS 2007 data preparation: identity needs all four items, self-harm both,
 ## anger two or more
 pd_allmis <- rowSums(pd_mat == 1L | pd_mat == 2L, na.rm = TRUE) == 0L
 bpd_required <- c(1L, 1L, 4L, 1L, 2L, 1L, 1L, 2L, 1L)
-bpd_scr <- Reduce(`+`, Map(function(items, required) {
-                 as.integer(rowSums(pd_mat[, items, drop = FALSE] == 1, na.rm = TRUE) >= required)
-             }, bpd_crit_items, bpd_required))
+bpd_scr <- integer(nrow(pd_mat))
+for (k_crit in seq_along(bpd_crit_items)) {
+        bpd_scr <- bpd_scr + as.integer(rowSums(pd_mat[, bpd_crit_items[[k_crit]], drop = FALSE] == 1, na.rm = TRUE) >= bpd_required[k_crit])
+}
 bpd_scr[pd_allmis] <- NA_real_
 aq20 <- as.numeric(v("DVTotal"))
 aq20[aq20 < 0] <- NA
@@ -58,29 +59,26 @@ print(format(obs, digits = 3), row.names = FALSE)
 ##
 ## ---- the paper's two tables of the published APMS 2007 prevalences, as LaTeX rows: autism = ADOS-4 >= 10 with the ADOS-4
 ##      phase-two weight (ASDwt), BPD = SCID-II >= 5 with the SCID-II phase-two weight (bdpd_wt). The first table: the published
-##      figures, the weighted phase-two cases over the whole phase one (the design-weighted prevalence of scadfeaw.R, sum(w *
+##      figures, the weighted phase-two cases over the whole phase one (the design-weighted prevalence, sum(w *
 ##      case) / N), the weighted rate amongst those assessed (rate() above, sum(w * case) / sum(w)) and the share of the phase-one
 ##      population their phase-two weights represent (the first over the second). The second: the published figures, then the same
 ##      reference tests missing at random given the screen score with no model, then the saved fits (perfect references, CLC-MVOP,
 ##      prior-only)
 ##
-## The design-weighted prevalence of scadfeaw.R, with the same inputs
-DESIGN_WEIGHTED <- local({
-    ados      <- as.numeric(raw$comrsitot2)
-    bpd_crit  <- as.numeric(raw$St2BDSc)
-    obs_R_A <- as.integer(raw$ADOSDone == 1 & ados >= 0)
-    obs_R_B <- as.integer(raw$SCIDDone == 1 & bpd_crit >= 0)
-    N_all <- nrow(raw)
-    w_B <- as.numeric(v("bdpd_wt"))
-    w_A <- as.numeric(v("ASDwt"))
-    ##
-    ok_B <- obs_R_B == 1L & !is.na(w_B) & w_B > 0
-    ok_A <- obs_R_A == 1L & !is.na(w_A) & w_A > 0
-    ##
-    DESIGN_WEIGHTED <- c(prev_A = sum(w_A[ok_A] * (ados[ok_A]     >= 10)) / N_all,
-                         prev_B = sum(w_B[ok_B] * (bpd_crit[ok_B] >=  5)) / N_all)
-    DESIGN_WEIGHTED
-})
+## The design-weighted prevalence of autism and BPD
+ados_dw      <- as.numeric(raw$comrsitot2)
+bpd_crit_dw  <- as.numeric(raw$St2BDSc)
+obs_R_A <- as.integer(raw$ADOSDone == 1 & ados_dw >= 0)
+obs_R_B <- as.integer(raw$SCIDDone == 1 & bpd_crit_dw >= 0)
+N_all <- nrow(raw)
+w_B <- as.numeric(v("bdpd_wt"))
+w_A <- as.numeric(v("ASDwt"))
+##
+ok_B <- obs_R_B == 1L & !is.na(w_B) & w_B > 0
+ok_A <- obs_R_A == 1L & !is.na(w_A) & w_A > 0
+##
+DESIGN_WEIGHTED <- c(prev_A = sum(w_A[ok_A] * (ados_dw[ok_A]     >= 10)) / N_all,
+                     prev_B = sum(w_B[ok_B] * (bpd_crit_dw[ok_B] >=  5)) / N_all)
 ##
 ## mar_rate, taken from a script in this folder without running it (only its definition is evaluated):
 ## R_check_MAR_population_rates_of_ADOS_and_SCID_from_the_model_data.R, each person gets the rate amongst the assessed of their

@@ -11,7 +11,7 @@
 ## ---- Inputs of this fit ------------------------------------------------------------------------------------------------------------
 ##
 if (!exists("inputs_of_this_fit") || !is.list(inputs_of_this_fit) ||
-    is.null(names(inputs_of_this_fit)) || any(!nzchar(names(inputs_of_this_fit))) ||
+    is.null(names(inputs_of_this_fit)) || any(names(inputs_of_this_fit) == "", na.rm = TRUE) ||
     anyDuplicated(names(inputs_of_this_fit))) {
         stop("Supply inputs_of_this_fit as a named list with one entry per setting.")
 }
@@ -54,7 +54,9 @@ if (!any(grepl(pattern = "%in% c(0, 1)", x = deparse(BayesMVP:::validate_y_tests
                                          system.file("BayesMVP/R/R_fns_misc_BayesMVP.R", package = "BayesMVP"))
         file_of_the_fixed_validator <- file_of_the_fixed_validator[file.exists(file_of_the_fixed_validator)][1]
         if (is.na(file_of_the_fixed_validator)) stop("the loaded BayesMVP has the old validate_y_tests_ordinal and R_fns_misc_BayesMVP.R is not found")
-        utils::assignInNamespace(x = "validate_y_tests_ordinal", value = local({ source(file_of_the_fixed_validator, local = TRUE); validate_y_tests_ordinal }), ns = "BayesMVP")
+        validator_env <- list2env(list())
+        source(file_of_the_fixed_validator, local = validator_env)
+        utils::assignInNamespace(x = "validate_y_tests_ordinal", value = validator_env$validate_y_tests_ordinal, ns = "BayesMVP")
         cat("validate_y_tests_ordinal taken from", file_of_the_fixed_validator, "\n")
 }
 ## (a continued piece of a fit: the T5 library's sampling call is older than its R list (options files_of_a_fit_in_pieces_of_BayesMVP), so
@@ -191,8 +193,9 @@ n_chains_sampling <- as.numeric(get0("APMS_N_CHAINS_SAMPLING", fit_inputs, inher
 iter_tag_chains <- if (n_chains_sampling == 16) "" else paste0("_chains", n_chains_sampling)
 n_burnin <- as.numeric(get0("APMS_N_BURNIN", fit_inputs, inherits = FALSE, ifnotfound = "500"))   ## (500 unless set, e.g. a sim cell's pilot rerun with 1000)
 n_iter <- fits$n_iter[fit_number]
-iter_tag <- if (nzchar(get0("APMS_N_ITER", fit_inputs, inherits = FALSE, ifnotfound = ""))) paste0("_iter", get0("APMS_N_ITER", fit_inputs, inherits = FALSE, ifnotfound = "")) else ""   ## APMS_N_ITER overrides n_iter (high-ESS QC runs)
-if (nzchar(get0("APMS_N_ITER", fit_inputs, inherits = FALSE, ifnotfound = ""))) n_iter <- as.numeric(get0("APMS_N_ITER", fit_inputs, inherits = FALSE, ifnotfound = ""))
+apms_n_iter <- get0("APMS_N_ITER", fit_inputs, inherits = FALSE, ifnotfound = "")
+iter_tag <- if (apms_n_iter != "") paste0("_iter", apms_n_iter) else ""   ## APMS_N_ITER overrides n_iter (high-ESS QC runs)
+if (apms_n_iter != "") n_iter <- as.numeric(apms_n_iter)
 prior_only <- as.numeric(get0("APMS_PRIOR_ONLY", fit_inputs, inherits = FALSE, ifnotfound = "0"))   ## 1 = prior-only fit (the transformed parameters, so each class's Omega, are saved too)
 iter_tag <- paste0(iter_tag, iter_tag_chains)
 adapt_delta_of_this_fit <- as.numeric(get0("APMS_ADAPT_DELTA", fit_inputs, inherits = FALSE, ifnotfound = "0.80"))   ## 0.80 unless a simulation cell's pilot had fits over 1% divergent
@@ -405,7 +408,8 @@ priors_marginal <- if (grepl(pattern = "old2007", x = config_name)) priors_old20
 ##
 if (weak_prev_cov_sd_clinical == 1) iter_tag <- paste0(iter_tag, "_weakSP")
 weak_gap_sd <- as.numeric(get0("APMS_WEAK_GAP_SD", fit_inputs, inherits = FALSE, ifnotfound = as.character(sqrt(2))))   ## the SD of every weak-set gap prior (unset = sqrt(2))
-if (nzchar(get0("APMS_WEAK_GAP_SD", fit_inputs, inherits = FALSE, ifnotfound = ""))) iter_tag <- paste0(iter_tag, "_weak_gap_sd_", get0("APMS_WEAK_GAP_SD", fit_inputs, inherits = FALSE, ifnotfound = ""))
+apms_weak_gap_sd <- get0("APMS_WEAK_GAP_SD", fit_inputs, inherits = FALSE, ifnotfound = "")
+if (apms_weak_gap_sd != "") iter_tag <- paste0(iter_tag, "_weak_gap_sd_", apms_weak_gap_sd)
 priors_gap <- data.frame(test = priors_modern$test[1:16], cut = priors_modern$cut[1:16], score = priors_modern$score[1:16], acc = priors_modern$acc[1:16],
                          gap_mean_weak = c(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
                          gap_sd_weak = c(weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd, weak_gap_sd),
@@ -468,10 +472,10 @@ if (test_order_given != "") {
 if (!dir.exists(output_dir) && !dir.create(output_dir)) stop("Could not create ", output_dir)
 loo_path <- get0("APMS_MARGINAL_LOO_OF_THE_FIT", fit_inputs, inherits = FALSE, ifnotfound = "")
 sim_tag <- get0("APMS_SIM_RUN_TAG", fit_inputs, inherits = FALSE, ifnotfound = "")
-if (nzchar(loo_path)) {
+if (loo_path != "") {
         progress_file <- fn_name_beside_the_fit(loo_path, "_marginal_loo_progress.log")
 } else {
-        if (!nzchar(sim_tag)) {
+        if (sim_tag == "") {
                 sim_tag <- paste0("BayesMVP_fit_", fit_number, "_N", if (is.null(N_use)) 7403 else N_use, iter_tag)
         }
         progress_file <- fn_name_beside_the_fit(file.path(output_dir, paste0(sim_tag, "_progress.log")), NULL)
@@ -1237,8 +1241,8 @@ if (starts_from_the_best_fit) for (chain_index in seq_along(init_lists_per_chain
 ##      reference test's condition (c1) holds u0, its intercept being (m_c0 - rem_c1 + exp(u0)) / x0 (CLC_MVOP_cpp_skeleton.stan,
 ##      the label constraint), so u0 = log((lp_c1 - C_c1[cut]) - (lp_c0 - C_c0[cut])) at the baseline case, with the best fit's
 ##      posterior mean cut-points at the reference test's cut-off
-unrounded_posterior_means_of_the_best_fit <- summary_of_the_best_fit$mean
-names(unrounded_posterior_means_of_the_best_fit) <- summary_of_the_best_fit$parameter
+posterior_means_of_the_best_fit <- summary_of_the_best_fit$mean
+names(posterior_means_of_the_best_fit) <- summary_of_the_best_fit$parameter
 n_accuracy_covariates_of_the_best_fit <- best_fit_for_the_starts$stan_data$n_covariates_max
 accuracy_covariates_kept <- if (accuracy_covariates >= 1) keep_accuracy else seq_len(length.out = stan_data$n_covariates_max)
 ## (the people of this fit among the best fit's: the dataset's rows when a dataset is given, APMS_SIMULATED_DATASET, else all of them)
@@ -1251,7 +1255,7 @@ class_D_of_the_starts <- matrix(data = c(0L, 1L, 0L, 1L, 0L, 0L, 1L, 1L), nrow =
 beta_of_the_starts <- array(data = 0.0, dim = c(4L, stan_data$n_tests, length(accuracy_covariates_kept)))
 for (class_index in 1:4) {
         for (test_index in seq_len(length.out = stan_data$n_tests)) {
-                beta_of_the_best_fit <- unname(unrounded_posterior_means_of_the_best_fit[paste0("beta[", class_index, ",", test_index, ",", seq_len(length.out = n_accuracy_covariates_of_the_best_fit), "]")])
+                beta_of_the_best_fit <- unname(posterior_means_of_the_best_fit[paste0("beta[", class_index, ",", test_index, ",", seq_len(length.out = n_accuracy_covariates_of_the_best_fit), "]")])
                 mean_of_each_accuracy_covariate <- colMeans(x = best_fit_for_the_starts$stan_data$X[class_index, test_index, , ])
                 beta_of_the_starts[class_index, test_index, ] <- beta_of_the_best_fit[accuracy_covariates_kept]
                 beta_of_the_starts[class_index, test_index, 1] <- beta_of_the_best_fit[1] + sum(beta_of_the_best_fit[accuracy_covariates_left_out] * mean_of_each_accuracy_covariate[accuracy_covariates_left_out])
@@ -1265,7 +1269,7 @@ if (starts_from_the_best_fit && (binary_references > 0)) {
                 ref_t <- stan_data$reference_test[d]
                 thr_k <- best_fit_first_thr[ref_t] + reference_cutoff_categories[d] - 2L
                 for (cc in 1:4) {
-                        C_cc_k <- unname(unrounded_posterior_means_of_the_best_fit[paste0("C_vec[", cc, ",", thr_k, "]")])
+                        C_cc_k <- unname(posterior_means_of_the_best_fit[paste0("C_vec[", cc, ",", thr_k, "]")])
                         beta_of_the_starts[cc, ref_t, 1L] <- beta_of_the_starts[cc, ref_t, 1L] - C_cc_k
                 }
         }
@@ -1292,8 +1296,8 @@ if (starts_from_the_best_fit && (stan_data$use_label_constraint == 1)) {
                                 C_of_c0_at_the_cut_off <- 0.0
                         } else {
                                 threshold_at_the_cut_off <- first_threshold_of_each_ordinal_test[reference_test_of_d] + stan_data$cutoff_category[reference_test_of_d] - 2L
-                                C_of_c1_at_the_cut_off <- unname(unrounded_posterior_means_of_the_best_fit[paste0("C_vec[", c1, ",", threshold_at_the_cut_off, "]")])
-                                C_of_c0_at_the_cut_off <- unname(unrounded_posterior_means_of_the_best_fit[paste0("C_vec[", c0, ",", threshold_at_the_cut_off, "]")])
+                                C_of_c1_at_the_cut_off <- unname(posterior_means_of_the_best_fit[paste0("C_vec[", c1, ",", threshold_at_the_cut_off, "]")])
+                                C_of_c0_at_the_cut_off <- unname(posterior_means_of_the_best_fit[paste0("C_vec[", c0, ",", threshold_at_the_cut_off, "]")])
                         }
                         linear_predictor_of_c1 <- sum(stan_data$baseline_case[c1, reference_test_of_d, ] * beta_of_the_starts[c1, reference_test_of_d, ]) - C_of_c1_at_the_cut_off
                         linear_predictor_of_c0 <- sum(stan_data$baseline_case[c0, reference_test_of_d, ] * beta_of_the_starts[c0, reference_test_of_d, ]) - C_of_c0_at_the_cut_off
@@ -1301,7 +1305,7 @@ if (starts_from_the_best_fit && (stan_data$use_label_constraint == 1)) {
                         slot_of_u0 <- first_slot_of_each[(c1 - 1L) * stan_data$n_tests + reference_test_of_d]
                         beta_vec_of_the_starts[slot_of_u0] <- log(x = linear_predictor_of_c1 - linear_predictor_of_c0)
                         cat("label constraint on test", reference_test_of_d, ": u0 starts at", round(beta_vec_of_the_starts[slot_of_u0], 3), "(the best fit's posterior mean of its u0:",
-                            round(unname(unrounded_posterior_means_of_the_best_fit[paste0("beta_vec[", (c1 - 1L) * stan_data$n_tests * n_accuracy_covariates_of_the_best_fit + (reference_test_of_d - 1L) * n_accuracy_covariates_of_the_best_fit + 1L, "]")]), 3), ")\n")
+                            round(unname(posterior_means_of_the_best_fit[paste0("beta_vec[", (c1 - 1L) * stan_data$n_tests * n_accuracy_covariates_of_the_best_fit + (reference_test_of_d - 1L) * n_accuracy_covariates_of_the_best_fit + 1L, "]")]), 3), ")\n")
                 }
         }
 }
@@ -1333,7 +1337,7 @@ if (starts_from_the_best_fit && (binary_references == 0) && (perfect_references 
         }
         Omega_of_each_class_of_the_best_fit <- lapply(1:4, function(class_index) {
                 Omega <- matrix(data = NA_real_, nrow = stan_data$n_tests, ncol = stan_data$n_tests)
-                for (i in seq_len(length.out = stan_data$n_tests)) for (j in seq_len(length.out = stan_data$n_tests)) Omega[i, j] <- unname(unrounded_posterior_means_of_the_best_fit[paste0("Omega_orig[", class_index, ",", i, ",", j, "]")])
+                for (i in seq_len(length.out = stan_data$n_tests)) for (j in seq_len(length.out = stan_data$n_tests)) Omega[i, j] <- unname(posterior_means_of_the_best_fit[paste0("Omega_orig[", class_index, ",", i, ",", j, "]")])
                 return(Omega)
         })
         if (any(is.na(unlist(Omega_of_each_class_of_the_best_fit)))) stop("the best fit has no posterior mean correlation matrix for some class")
@@ -1347,7 +1351,9 @@ if (starts_from_the_best_fit && (binary_references == 0) && (perfect_references 
         if (any(!is.finite(Omega_raw_of_the_starts))) stop("the best fit's posterior mean correlations fall outside this fit's correlation bounds")
         for (chain_index in seq_along(init_lists_per_chain)) init_lists_per_chain[[chain_index]]$Omega_unconstrained_vec <- Omega_raw_of_the_starts
         if (pool_correlations == 1) {
-                Omega_shared_of_the_starts <- Reduce(f = `+`, x = Omega_of_each_class_of_the_best_fit) / 4.0
+                Omega_shared_of_the_starts <- matrix(0.0, nrow = stan_data$n_tests, ncol = stan_data$n_tests)
+                for (class_index in 1:4) Omega_shared_of_the_starts <- Omega_shared_of_the_starts + Omega_of_each_class_of_the_best_fit[[class_index]]
+                Omega_shared_of_the_starts <- Omega_shared_of_the_starts / 4.0
                 ## (the shared matrix's bounds are those of the model, CLC_MVOP_cpp_skeleton.stan transformed data: the intersection of
                 ##  every class's bounds, the highest lower bound and the lowest upper bound over the classes; (-1, 1) when all are free)
                 Omega_global_raw_of_the_starts <- fn_free_raw_vector_of_a_correlation_matrix(Omega = Omega_shared_of_the_starts, class_index = 1L,
@@ -1592,7 +1598,7 @@ if (!is.null(stan_data$pool_cutpoints_across_classes) && (stan_data$pool_cutpoin
                         C_unc_of_the_class <- numeric(0)
                         for (test_index in seq_along(n_thr_of_each_ordinal_test)) {
                                 thresholds_of_the_test <- first_thr_of_each_ordinal_test[test_index] + seq_len(length.out = n_thr_of_each_ordinal_test[test_index]) - 1L
-                                C_of_the_test <- unname(unrounded_posterior_means_of_the_best_fit[paste0("C_vec[", class_index, ",", thresholds_of_the_test, "]")])
+                                C_of_the_test <- unname(posterior_means_of_the_best_fit[paste0("C_vec[", class_index, ",", thresholds_of_the_test, "]")])
                                 if (any(is.na(C_of_the_test)) || any(diff(C_of_the_test) <= 0)) stop("the best fit has no increasing posterior mean cut-points for class ", class_index, ", test ", test_index)
                                 C_raw_of_the_test <- c(C_of_the_test[1], log(diff(C_of_the_test)))
                                 C_unc_of_the_class <- c(C_unc_of_the_class, fn_cutpoint_raw_to_unc(c_raw_val = C_raw_of_the_test, c_raw_lower = stan_data$C_raw_lower, c_raw_upper = stan_data$C_raw_upper))
@@ -2090,7 +2096,7 @@ if (marginal_loo_fit_path != "") {
         if (largest_difference_from_bridgestan > 1e-8) stop("the layout by hand is not the skeleton's unconstrained layout")
         }
         ## ---- within each class, the cutpoints of the trace are in the ORIGINAL test order (NicoStan puts C_unc_vec back in it,
-        ##      R_fn_sample.R:283-284), while beta_vec and Omega_unconstrained_vec stay in the fitted order: the per-test blocks of
+        ##      R_fn_sample.R:283-284), whilst beta_vec and Omega_unconstrained_vec stay in the fitted order: the per-test blocks of
         ##      each class (n_thr_per_ord_test long, in the original order) go into the fitted order test_perm, as the C++ reads them
         if ("C_unc_vec" %in% families_re_indexed_in_the_trace) {
         ## (the blocks are those of the ORDINAL tests only (more than 2 categories, as the skeleton's test_is_binary), concatenated in

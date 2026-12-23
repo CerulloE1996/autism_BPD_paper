@@ -1,6 +1,6 @@
-# ============================================================================================================
-# The CLC-MVOP simulation study
-# ============================================================================================================
+#### -------------------------------------------------------------------------------------
+#### The CLC-MVOP simulation study
+#### -------------------------------------------------------------------------------------
 ## The pilots (which set the sampling iterations of each cell) and the main runs of every cell (DGM x N x verification fraction x
 ## model x prior set), until the jackknife MCSE of the cell is at its target. The state of every cell is kept in
 ## settings_of_every_cell_of_the_CLC_MVOP_sim.csv, so that a run which was stopped carries on from there.

@@ -1,21 +1,14 @@
-## The RMSE and bias groups, for all estimands and by outcome.
-##
-## Reads:
-##   RMSE_and_bias_of_every_cell_and_model_for_the_paper_tables.rds
-##   (or inputs$CLC_SIM_RDS_PATH)
-##   simulation_results_by_test.csv (refreshed when the retained replicates are available)
-##   value_MCSE_star_and_crosses_of_every_cell_for_the_paper_tables.csv
-##   (or inputs$CLC_SIM_STAR_CSV_PATH)
-## Writes:
-##   table_of_the_difference_from_the_best_model_for_the_paper_in_LaTeX.txt
-##   table_of_the_sim_rankings_for_the_paper_in_LaTeX.txt
-##   table_of_the_sim_rankings_by_test_and_prevalence_for_the_appendix_in_LaTeX.txt
-##   (in inputs$CLC_SIM_RANKING_OUT_DIR, if given)
-##
-## Run:
-##   Rscript R_table_the_CLC_MVOP_sim_ranking_tables.R
+#### -------------------------------------------------------------------------------------
+#### R_table_the_CLC_MVOP_sim_ranking_tables.R
+####
+#### RMSE and bias by DGM, model and test, and the comparisons with binary reference tests.
+#### Each scenario is defined by the DGM, N, the proportion verified and the priors.
+#### The tables use the saved results in sim_study_CLC_MVOP_LKJ3_3_final.
+#### -------------------------------------------------------------------------------------
 
-## ---- Inputs (named R list):
+##
+## ---- The simulation results and the cut-offs of each test ---------------------------------------------------------------
+##
 if (!exists("inputs")) inputs <- list()
 script_dir_use <- if (is.null(inputs$CLC_SIM_SCRIPT_DIR)) getwd() else inputs$CLC_SIM_SCRIPT_DIR
 out_dir <- if (is.null(inputs$CLC_SIM_RANKING_OUT_DIR)) script_dir_use else inputs$CLC_SIM_RANKING_OUT_DIR
@@ -44,6 +37,7 @@ main_models <- c(
 
 
 source(file.path(script_dir_use, "R_locked_APMS_middle_bands.R"))
+source(file.path(sim_data_dir, "R_jackknife_MCSE_of_a_set.R"))
 tests <- fn_get_locked_APMS_middle_bands()
 bands <- tests$by_index
 prev_names <- c("prev_A_overall", "prev_B_overall", "pi_11_overall",
@@ -61,7 +55,8 @@ absolute_limits <- c(0.5, 1)
 relative_limits <- c(0.10, 0.20)
 scenario <- interaction(sc[c("measure", "DGM", "N", "V", "prior")], drop = TRUE)
 lowest <- ave(sc$value, scenario, FUN = min)
-stopifnot(all(is.finite(lowest)), all(lowest > 0), all(table(scenario) == length(main_models)))
+if (any(!is.finite(lowest)) || any(lowest <= 0)) stop("The lowest RMSE and bias must both be positive.")
+if (any(table(scenario) != length(main_models))) stop("Each scenario must have results for all six models.")
 sc$crosses <- (sc$value <= lowest + pmin(absolute_limits[1], relative_limits[1] * lowest)) +
               (sc$value <= lowest + pmin(absolute_limits[2], relative_limits[2] * lowest))
 if (!is.null(inputs$CLC_SIM_RANKING_OUT_DIR)) {
@@ -130,10 +125,12 @@ for (panel in names(title_of_each_panel_of_the_difference_table)) {
   RMSE <- paper_table_values[paper_table_values$measure == measure, ]
   bias <- paper_table_values[paper_table_values$measure == paste0(measure, "_abs_bias"), ]
   by_setting <- c("DGM", "N", "V", "prior", "model")
-  stopifnot(!anyDuplicated(RMSE[by_setting]), !anyDuplicated(bias[by_setting]))
+  if (anyDuplicated(RMSE[by_setting]) || anyDuplicated(bias[by_setting])) {
+          stop(paste("More than one result for the same model and scenario:", measure))
+  }
   paired <- merge(RMSE[c(by_setting, "difference", "percentage_difference")], bias[c(by_setting, "difference")],
                   by = by_setting, all = TRUE, suffixes = c("_RMSE", "_bias"))
-  stopifnot(!anyNA(paired), setequal(paired$model, main_models))
+  if (anyNA(paired) || !setequal(paired$model, main_models)) stop(paste("Missing RMSE or bias:", measure))
   difference_rows <- c(difference_rows,
                        paste0("\\multicolumn{7}{l}{\\textit{", title_of_each_panel_of_the_difference_table[[panel]], "}} \\\\"),
                        "%%%%", "\\hline", "%%%%")
@@ -141,7 +138,7 @@ for (panel in names(title_of_each_panel_of_the_difference_table)) {
     cells <- c()
     for (model in models_in_the_column_order_of_the_difference_table) {
       g <- paired[paired$DGM == dgm & paired$model == model, ]
-      stopifnot(nrow(g) == 8L)
+      if (nrow(g) != 8L) stop(paste("Expected eight scenarios for", dgm, "and", model))
       cells <- c(cells, if (panel == "percentage") sprintf("$%.1f\\%%$", mean(g$percentage_difference)) else
                      sprintf("$%.2f/%.2f$", mean(g$difference_RMSE), mean(g$difference_bias)))
     }
@@ -215,13 +212,10 @@ RMSE_and_bias_tex_path <- file.path(out_dir, "table_of_the_RMSE_and_bias_of_the_
 writeLines(RMSE_and_bias_tex, con = RMSE_and_bias_tex_path, useBytes = TRUE)
 message(sprintf("Wrote the rows of the 8 RMSE and bias tables to %s", RMSE_and_bias_tex_path))
 ##
-## ---- the rows of the paper's 2 tables of DGM 1 against the models that take the reference tests as binary:
-##      CLC-MVOP-BinRef (BRdep, imperfect references) and the 2 perfect-reference models (GSdep, GSCI). Each table is
-##      on the estimands its first binary-reference model shares with the other models (its middle-band Se and Sp and
-##      the 5 prevalences). For both RMSE and bias we leave out one kept replicate at a time, across all three sets.
-##      The kept fits are not on GitHub, so the values go to a
-##      CSV first (only where the kept fits are) and the rows are made from that CSV
-## (the kept fits are read only in the folder which holds every metrics file behind the RDS; anywhere else the CSV is used as it is)
+## ---- DGM 1: binary versus ordinal reference tests ---------------------------------------------------------------------
+##
+## For each comparison we use only the estimands shared by all models. The ADOS-4 and SCID-II cut-offs
+## of the binary reference tests are 7 and 5, respectively. The five prevalences are common to both comparisons.
 sim_folder_of_the_kept_fits <- sim_data_dir
 the_kept_fits_are_here <- all(file.exists(file.path(sim_folder_of_the_kept_fits, basename(d$file)))) &&
                           length(list.files(sim_folder_of_the_kept_fits,
@@ -274,29 +268,10 @@ if (the_kept_fits_are_here && is.null(inputs$CLC_SIM_RANKING_OUT_DIR)) {
             Se_est <- grepl("^Se_overall_ord", est$estimand) & (est$estimand %in% shared)
             Sp_est <- grepl("^Sp_overall_ord", est$estimand) & (est$estimand %in% shared)
             prev_est <- est$estimand %in% prev_names
-            err_jk <- 100 * (est$median - est$truth)
-            seeds_jk <- unique(est$seed)
-            n_jk <- length(seeds_jk)
-            se_vec <- numeric(n_jk)
-            sp_vec <- numeric(n_jk)
-            pr_vec <- numeric(n_jk)
-            bias_without <- numeric(n_jk)
-            for (s_idx in seq_len(n_jk)) {
-              not_s <- est$seed != seeds_jk[s_idx]
-              kp_se <- Se_est & not_s
-              kp_sp <- Sp_est & not_s
-              kp_pr <- prev_est & not_s
-              se_vec[s_idx] <- if (any(kp_se)) mean(sqrt(tapply(err_jk[kp_se]^2, est$estimand[kp_se], mean))) else NA_real_
-              sp_vec[s_idx] <- if (any(kp_sp)) mean(sqrt(tapply(err_jk[kp_sp]^2, est$estimand[kp_sp], mean))) else NA_real_
-              pr_vec[s_idx] <- if (any(kp_pr)) mean(sqrt(tapply(err_jk[kp_pr]^2, est$estimand[kp_pr], mean))) else NA_real_
-              bias_without[s_idx] <- mean(c(mean(abs(tapply(err_jk[kp_se], est$estimand[kp_se], mean))),
-                                            mean(abs(tapply(err_jk[kp_sp], est$estimand[kp_sp], mean))),
-                                            mean(abs(tapply(err_jk[kp_pr], est$estimand[kp_pr], mean)))))
-            }
-            ov_vec <- rowMeans(cbind(se_vec, sp_vec, pr_vec), na.rm = TRUE)
-            mcse_jk_ov <- sqrt((n_jk - 1) / n_jk * sum((ov_vec - mean(ov_vec))^2))
-            mcse_jk_se <- if (any(Se_est)) sqrt((n_jk - 1) / n_jk * sum((se_vec - mean(se_vec))^2)) else NA_real_
-            mcse_jk_pr <- if (any(prev_est)) sqrt((n_jk - 1) / n_jk * sum((pr_vec - mean(pr_vec))^2)) else NA_real_
+            sets <- list(Se_est, Sp_est, prev_est)
+            mcse_jk_ov <- fn_jackknife_MCSE_of_a_set(est, sets, "RMSE")
+            mcse_jk_se <- fn_jackknife_MCSE_of_a_set(est, list(Se_est), "RMSE")
+            mcse_jk_pr <- fn_jackknife_MCSE_of_a_set(est, list(prev_est), "RMSE")
             ADOS_4_at_7 <- m$estimand == "Se_overall_ord[13,1,7]"
             SCID_II_at_5 <- m$estimand == "Se_overall_ord[13,2,5]"
             comparison_rows[[length(comparison_rows) + 1]] <- data.frame(
@@ -308,7 +283,7 @@ if (the_kept_fits_are_here && is.null(inputs$CLC_SIM_RANKING_OUT_DIR)) {
               RMSE_prev = mean(m$RMSE[prev_m]),
               MCSE_RMSE_prev = mcse_jk_pr,
               abs_bias_overall = mean(c(mean(abs(m$bias[Se_m])), mean(abs(m$bias[Sp_m])), mean(abs(m$bias[prev_m])))),
-              MCSE_abs_bias_overall = sqrt((n_jk - 1) / n_jk * sum((bias_without - mean(bias_without))^2)),
+              MCSE_abs_bias_overall = fn_jackknife_MCSE_of_a_set(est, sets, "bias"),
               coverage_overall = mean(c(mean(m$coverage[Se_m]), mean(m$coverage[Sp_m]), mean(m$coverage[prev_m]))),
               width_overall = mean(m$width),
               RMSE_Se_of_the_SCID_II_at_5 = if (any(SCID_II_at_5)) m$RMSE[SCID_II_at_5] else NA,
@@ -328,14 +303,19 @@ comparison_values <- read.csv(comparison_csv_path, stringsAsFactors = FALSE)
 if (!"RMSE_Se_of_the_ADOS_4_at_7" %in% names(comparison_values)) {
   estimands <- read.csv(file.path(sim_data_dir, "RMSE_bias_coverage_and_width_of_every_estimand_and_cell_for_the_paper_tables.csv"))
   binary <- comparison_values$comparison == "BRdep"
-  settings <- with(comparison_values[binary, ], paste(N, V, prior, model, n))
+  ref_models <- comparison_values[binary, ]
+  settings <- paste(ref_models$N, ref_models$V, ref_models$prior, ref_models$model, ref_models$n)
   cut_off <- c(ADOS_4_at_7 = "Se_overall_ord[13,1,7]", SCID_II_at_5 = "Se_overall_ord[13,2,5]")
   for (test in names(cut_off)) {
     ref <- estimands[estimands$DGM == "DGM_1" & estimands$estimand == cut_off[test], ]
-    ref_settings <- with(ref, paste(N, V, prior, model, n))
+    ref_settings <- paste(ref$N, ref$V, ref$prior, ref$model, ref$n)
     i <- match(settings, ref_settings)
-    stopifnot(!anyDuplicated(ref_settings), !anyDuplicated(settings), !anyNA(i))
-    if (test == "SCID_II_at_5") stopifnot(all(comparison_values$RMSE_Se_of_the_SCID_II_at_5[binary] == ref$RMSE[i]))
+    if (anyDuplicated(ref_settings) || anyDuplicated(settings) || anyNA(i)) {
+            stop(paste("Could not match each binary reference result to one set of simulations:", test))
+    }
+    if (test == "SCID_II_at_5" && !isTRUE(all(comparison_values$RMSE_Se_of_the_SCID_II_at_5[binary] == ref$RMSE[i]))) {
+            stop("The SCID-II RMSEs at a cut-off of 5 differ between the two tables.")
+    }
     comparison_values[[paste0("RMSE_Se_of_the_", test)]][binary] <- ref$RMSE[i]
     comparison_values[[paste0("width_Se_of_the_", test)]][binary] <- ref$width[i]
   }
@@ -374,17 +354,18 @@ for (special in names(panels_of_each_comparison)) {
             metric <- sub("_reference$", "", panel)
             ados <- r[[paste0(metric, "_Se_of_the_ADOS_4_at_7")]]
             scid <- r[[paste0(metric, "_Se_of_the_SCID_II_at_5")]]
-            stopifnot(length(ados) == nrow(r), length(scid) == nrow(r), all(is.finite(ados)), all(is.finite(scid)))
+            if (length(ados) != nrow(r) || length(scid) != nrow(r) || any(!is.finite(ados)) || any(!is.finite(scid))) {
+                    stop(paste("Missing ADOS-4 or SCID-II result for", panel, nn, vv, pr))
+            }
             cells <- sprintf("$%.2f/%.2f$", ados, scid)
           } else if (paste0("MCSE_", panel) %in% names(r)) {
-            ## (the star: the best model, and every model within noise of it by the summed squared MCSEs; the crosses:
-            ##  the difference from the best)
+            ## A star denotes the lowest value or a difference which was not statistically significant.
             mcses <- r[[paste0("MCSE_", panel)]]
             i_best <- which.min(values)
             difference <- values - values[i_best]
             within <- (difference < 1.96 * sqrt(mcses^2 + mcses[i_best]^2)) | (seq_along(values) == i_best)
             lowest <- values[i_best]
-            stopifnot(is.finite(lowest), lowest > 0)
+            if (length(lowest) != 1L || !is.finite(lowest) || lowest <= 0) stop(paste("No positive minimum for", panel))
             crosses <- (values <= lowest + pmin(absolute_limits[1], relative_limits[1] * lowest)) +
                        (values <= lowest + pmin(absolute_limits[2], relative_limits[2] * lowest))
             marks <- paste0(ifelse(within, "*", ""), strrep("\\dagger", crosses))
@@ -467,20 +448,9 @@ if (file.exists(metrics) && the_kept_fits_are_here && is.null(inputs$CLC_SIM_RAN
                         for (j in test_order) {
                                 rows <- a$measure == g & a$test == j
                                 b <- a[rows, ]
-                                rows_jk <- est$estimand %in% b$estimand
-                                err_jk <- 100 * (est$median - est$truth)
-                                seeds_jk <- unique(est$seed)
-                                n_jk <- length(seeds_jk)
-                                without_jk <- numeric(n_jk)
-                                bias_without <- numeric(n_jk)
-                                for (s_idx in seq_len(n_jk)) {
-                                        kp_jk <- rows_jk & (est$seed != seeds_jk[s_idx])
-                                        without_jk[s_idx] <- mean(sqrt(tapply(err_jk[kp_jk]^2, est$estimand[kp_jk], mean)))
-                                        bias_without[s_idx] <- mean(abs(tapply(err_jk[kp_jk], est$estimand[kp_jk], mean)))
-                                }
-                                se <- sqrt((n_jk - 1) / n_jk * sum((without_jk - mean(without_jk))^2))
-                                se_bias <- if (nrow(b) == 1L) b$MCSE_bias else
-                                        sqrt((n_jk - 1) / n_jk * sum((bias_without - mean(bias_without))^2))
+                                rows_of_the_test <- list(est$estimand %in% b$estimand)
+                                se <- fn_jackknife_MCSE_of_a_set(est, rows_of_the_test, "RMSE")
+                                se_bias <- fn_jackknife_MCSE_of_a_set(est, rows_of_the_test, "bias")
                                 block[[length(block) + 1L]] <- data.frame(
                                         cells[i, ], measure = g, test = test_names[j], cutoffs = nrow(b),
                                         RMSE = mean(b$RMSE), MCSE_RMSE = se, abs_bias = mean(abs(b$bias)),
@@ -513,11 +483,11 @@ if (file.exists(metrics) && the_kept_fits_are_here && is.null(inputs$CLC_SIM_RAN
         z <- read.csv(by_test)
 }
 scenario <- interaction(z[c("DGM", "N", "V", "prior", "measure", "test")], drop = TRUE)
-stopifnot(all(table(scenario) == length(main_models)))
+if (any(table(scenario) != length(main_models))) stop("Each test must have results for all six models in each scenario.")
 for (stat in c("RMSE", "abs_bias")) {
         v <- z[[stat]]
         lowest <- ave(v, scenario, FUN = min)
-        stopifnot(all(is.finite(lowest)), all(lowest > 0))
+        if (any(!is.finite(lowest)) || any(lowest <= 0)) stop(paste("No positive minimum for", stat))
         z[[paste0(stat, "_crosses")]] <- (v <= lowest + pmin(absolute_limits[1], relative_limits[1] * lowest)) +
                                          (v <= lowest + pmin(absolute_limits[2], relative_limits[2] * lowest))
 }
@@ -632,17 +602,22 @@ bias_mark <- paste0(ifelse(ranks$star_bias, "*", ""), strrep("\\dagger", ranks$c
 app_file <- file.path(script_dir_use, "simulation_app", "results.tsv")
 if (file.exists(app_file)) {
         app <- read.delim(app_file, colClasses = "character", quote = "", na.strings = NULL, encoding = "UTF-8")
-        model_names <- setNames(c("CLC-MVOP-sCor-pCut", "CLC-MVOP-pCor-pCut", "CLC-MVOP-pCor-sCut",
-                                  "CLC-MVOP-sCor-sCut", "2LC-MVOP-CD", "2LC-MVOP-CI"), main_models)
-        outcome_names <- setNames(c("Overall", paste("Se:", names_in_the_paper),
-                                    paste("Sp:", names_in_the_paper), "Prevalences"), outcomes)
-        app_key <- with(app, paste(N, Nv, prior, DGM, outcome, model))
-        table_key <- with(ranks, paste(N, sub("^V", "", V), prior, sub("^DGM_", "", DGM),
-                                       outcome_names[result], model_names[model]))
+        model_names <- c("CLC-MVOP-sCor-pCut", "CLC-MVOP-pCor-pCut", "CLC-MVOP-pCor-sCut",
+                         "CLC-MVOP-sCor-sCut", "2LC-MVOP-CD", "2LC-MVOP-CI")
+        names(model_names) <- main_models
+        outcome_names <- c("Overall", paste("Se:", names_in_the_paper), paste("Sp:", names_in_the_paper), "Prevalences")
+        names(outcome_names) <- outcomes
+        app_key <- paste(app$N, app$Nv, app$prior, app$DGM, app$outcome, app$model)
+        table_key <- paste(ranks$N, sub("^V", "", ranks$V), ranks$prior, sub("^DGM_", "", ranks$DGM),
+                           outcome_names[ranks$result], model_names[ranks$model])
         i <- match(app_key, table_key)
-        stopifnot(!anyDuplicated(app_key), !anyDuplicated(table_key), !anyNA(i), length(i) == nrow(ranks))
-        stopifnot(all(app$RMSE == sprintf("%.2f", ranks$value[i])),
-                  all(app$bias == sprintf("%.2f", ranks$value_bias[i])))
+        if (anyDuplicated(app_key) || anyDuplicated(table_key) || anyNA(i) || length(i) != nrow(ranks)) {
+                stop("The app and the tables do not contain the same model comparisons.")
+        }
+        if (!isTRUE(all(app$RMSE == sprintf("%.2f", ranks$value[i]))) ||
+            !isTRUE(all(app$bias == sprintf("%.2f", ranks$value_bias[i])))) {
+                stop("The RMSE or bias in the app differs from that in the tables.")
+        }
         group_names <- c("Best", "Borderline", "Worse")
         app$RMSE_group <- group_names[ranks$group[i]]
         app$bias_group <- group_names[ranks$group_bias[i]]

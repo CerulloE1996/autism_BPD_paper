@@ -1,0 +1,77 @@
+%% Rows of table_LKJ_pilots_of_the_sim, written by R_table_the_LKJ_pilot_simulations_of_the_correlation_priors.R
+\multicolumn{13}{l}{\textbf{Panel A: \texttt{CLC-MVOP-pCor-pCut} (partially pooled correlations)}} \\
+\hline
+%%%%
+Free, one draw & (2) & 34 & 4.93 & 0.32 & 2.10 & \textbf{0.84} & 2.45 &
+  91.4 & 97.0 & 97.1 & 91 & \textbf{95.1} \\
+%%%%
+Free, one draw & (3) & 45 & \textbf{4.43} & \textbf{0.30} & \textbf{1.94} & 0.87 & \textbf{2.22} &
+  \textbf{94.9} & \textbf{96.2} & \textbf{96.0} & \textbf{93} & 95.7 \\
+%%%%
+Free, one draw & (4) & 32 & 4.89 & 0.33 & 2.67 & 1.26 & 2.63 &
+  93.0 & \textbf{96.2} & 93.8 & 88 & 94.3 \\
+%%%%
+\hline
+%%%%
+Bounded, one draw & (2) & 38 & 5.44 & \textbf{0.31} & 2.37 & 1.64 & 2.71 &
+  88.0 & 93.8 & 91.1 & 71 & 90.9 \\
+%%%%
+Bounded, one draw & (3) & 25 & \textbf{4.14} & 0.32 & 2.29 & \textbf{1.21} & \textbf{2.25} &
+  96.5 & 95.7 & \textbf{96.0} & \textbf{92} & 96.1 \\
+%%%%
+Bounded, one draw & (4) & 35 & 5.10 & 0.32 & \textbf{2.20} & 1.23 & 2.54 &
+  \textbf{94.1} & \textbf{95.3} & 93.7 & 86 & \textbf{94.4} \\
+%%%%
+\hline
+%%%%
+Free, medians & (2) & 34 & 5.47 & 0.36 & \textbf{2.35} & \textbf{1.83} & 2.72 &
+  91.3 & 92.9 & 87.6 & \textbf{50} & 90.6 \\
+%%%%
+Free, medians & (3) & 28 & \textbf{5.08} & \textbf{0.33} & 2.50 & 1.90 & \textbf{2.64} &
+  \textbf{96.1} & \textbf{96.1} & \textbf{88.6} & 46 & \textbf{93.6} \\
+%%%%
+\hline
+%%%%
+\multicolumn{13}{l}{\textbf{Panel B: \texttt{CLC-MVOP-sCor-pCut} (separate correlations)}} \\
+\hline
+%%%%
+Chain $7$, draw $502$ & (2) & 59 & 4.43 & 0.28 & 2.45 & 0.81 & 2.39 &
+  94.9 & 96.1 & 94.6 & 93 & 95.2 \\
+%%%%
+Chain $16$, draw $1548$ & (3) & 56 & 5.48 & 0.35 & 2.62 & 1.41 & 2.81 &
+  90.1 & 93.4 & 91.1 & 68 & 91.5 \\
+%%%%
+Chain $3$, draw $1086$ & (4) & 62 & 4.47 & 0.31 & 3.01 & 0.80 & 2.60 &
+  95.7 & 96.5 & 95.5 & 92 & 95.9 \\
+%%%%
+Chain $5$, draw $1540$ & (6) & 47 & 4.03 & 0.32 & 2.38 & 0.97 & 2.24 &
+  95.8 & 95.0 & 94.5 & 79 & 95.1 \\
+%%%%
+%% Note
+    $N = 7500$, $N_{v} \approx 10\%$, clinical priors.
+    %%
+    $N_{sim}$: number of retained fits.
+    %%
+    In panel A, we placed $\text{LKJ}(\eta)$ priors on the global and departure matrices
+    and $\text{Beta}(2, 3)$ priors on the pooling weights $\lambda^{[d]}$.
+    %%
+    Free: unrestricted correlations; Bounded: correlations restricted to the clinical
+    bounds (appendix table \ref{table_gap_priors}).
+    %%
+    In panel B, we placed an $\text{LKJ}(\eta)$ prior on each class-specific
+    correlation matrix.
+    %%
+    For each $\eta$, we generated data from the indicated
+    posterior draw from the corresponding fit to the APMS data and used the same
+    prior to analyse the simulated data.
+    %%
+    The LKJ$(6)$ row uses DGM $\#2$.
+    %%
+    Within both panels, the true parameter values differ between rows.
+    %%
+    $\Pr(\text{ASD})$: prevalence of ASD.
+    %%
+    Within each group of rows of panel A, the lowest RMSE (percentage points) and the coverage closest to $95\%$ are in bold.
+    %%
+    With four tests, LKJ$(\eta)$ gives each correlation the marginal prior $2\,\text{Beta}(\eta + 1, \eta + 1) - 1$:
+    $95\%$ interval $(-0.58, 0.58)$ for LKJ$(4)$ and $(-0.50, 0.50)$ for LKJ$(6)$.
