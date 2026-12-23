@@ -12,10 +12,8 @@ default_fits_dir <- if (dir.exists(file.path(d, "real_APMS_CLC_MVOP_fits"))) {
 } else {
         file.path(dirname(d), "Autism_BPD_paper")
 }
-inputs <- get0("inputs",
-               inherits = TRUE,
-               ifnotfound = list(folder_of_the_fits = default_fits_dir,
-                                 models_to_simulate_again = character(0)))
+if (!exists("inputs")) inputs <- list(folder_of_the_fits = default_fits_dir,
+                                      models_to_simulate_again = character(0))
 out_dir <- file.path(d, "correlation_residuals_of_the_locked_baseline_fits")
 folder_of_the_fits <- inputs$folder_of_the_fits
 models_to_simulate_again <- inputs$models_to_simulate_again

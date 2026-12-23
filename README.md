@@ -19,9 +19,6 @@ of them for its starting values.
 
 Data and model fits:
 
-- `R_bridge_APMS_2007.R`: reads the APMS 2007 archive and builds the data, covariates and priors of the latent class
-  models. It sources `R_bridge_covariates_v2.R` (the accuracy and prevalence covariates and their missing indicators),
-  which sources `R_covariates_expanded.R` (the expanded 11-covariate set).
 - `R_run_APMS_CLC_real_data_BayesMVP.R`: fits each CLC-MVOP model to the APMS 2007 data and computes its marginal LOO.
   Configured via the named R list `inputs_of_this_fit` (with upper-case keys) before sourcing in the project directory.
 - `R_run_APMS_CLC_prior_only_check.R`: prior-only fits, to check the marginal Se / Sp priors. Run by sourcing the script
@@ -31,8 +28,8 @@ Data and model fits:
   directory after setting `inputs_of_this_fit` to a named R list with 10 required keys (`prior_set_name`, `corr_mode`,
   `use_label_constraint`, `prior_only`, `output_dir`, `n_chains_burnin`, `n_chains_sampling`, `n_burnin`, `n_iter`,
   and `seed`).
-- `R_fn_build_locked_APMS_4_prior_sets.R`: the prior sets.
-- `R_fn_sim_4class_joint_LC_MVOP_data.R`, `R_fn_put_a_CLC_fit_in_the_original_test_order.R`,
+- `R_fn_build_locked_APMS_4_prior_sets.R`: the data, covariates and priors of each model.
+- `R_fn_APMS_phase_one_groups_and_standardisation_set.R`, `R_fn_put_a_CLC_fit_in_the_original_test_order.R`,
   `R_locked_APMS_middle_bands.R`, `R_min_ESS_over_the_clinical_bands_and_the_prevalences.R`: functions used by the
   fits.
 
@@ -57,11 +54,10 @@ Tables and figures (outputs in `paper_tables_of_the_locked_baseline/` and `sensi
 Simulation study (summary CSVs and figures in `sim_study_CLC_MVOP_LKJ3_3_final/`):
 
 - `settings_of_the_CLC_MVOP_sim_study_every_cell_on_the_local_HPC.R` and
-  `sim_study_CLC_MVOP_LKJ3_3_final/override_settings_for_LKJ3_3_final.R`: the settings of every cell (the tracked files
-  retain the initial-stage `MCSE_target = 0.50` and `min_runs_needed = 30`; the published 312-cell final results used a
-  separate `CLC_SIM_SETTINGS_FILE` override targeting at most `0.25` percentage points for the largest of the three
-  parameter-group jackknife MCSEs, covering clinical-band Se, clinical-band Sp, and prevalences, with no fixed minimum
-  replicate count).
+  `sim_study_CLC_MVOP_LKJ3_3_final/override_settings_for_LKJ3_3_final.R`: the settings of the 312 cells. The fits of a
+  cell stop once the largest of its three jackknife MCSEs (clinical-band Se, clinical-band Sp, and prevalences) is at most
+  0.25 percentage points. The settings also ask for at least 30 fits (`min_runs_needed`); the published results did not use
+  a fixed minimum.
 - `make_the_CLC_DGMs_with_no_calibration_and_check_them_by_simulating.R`: the data-generating models, from the real
   fits.
 - `CLC_MVOP_run_sims.R`, `CLC_MVOP_sim_helpers.R`, `R_fn_simulate_CLC_MVOP_data.R`,

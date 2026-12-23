@@ -1,10 +1,8 @@
 ## the prevalence covariates of the best CLC-MVOP fits side by side, one column per fit (the fits of the side-by-side table, in
 ## its order): the odds ratio of each covariate on Pr(autism) and on Pr(BPD | no autism), posterior median (2.5%, 97.5%);
-## printed as the rows of the paper's appendix table (pasted into the live Overleaf project)
-## ---- Script inputs (named R list) ---------------------------------------------------------------------------
-inputs <- get0("inputs",
-               inherits = TRUE,
-               ifnotfound = list(APMS_FILES_OF_THE_FITS = "", APMS_LOCKED_BASELINE = TRUE))
+## printed as the rows of the paper's appendix table
+## ---- Inputs (named R list):
+if (!exists("inputs")) inputs <- list(APMS_FILES_OF_THE_FITS = "", APMS_LOCKED_BASELINE = TRUE)
 
 repo_dir <- getwd()
 setwd(file.path(repo_dir, "real_APMS_CLC_MVOP_fits"))
@@ -15,7 +13,7 @@ ranking_file <- if (locked_baseline_mode) {
 } else {
         "ranking_of_every_lbl1LB_CLC_MVOP_fit_by_marginal_LOO.rds"
 }
-if (nzchar(files_given)) {
+if (files_given != "") {
   files_of_the_fits <- strsplit(files_given, ":", fixed = TRUE)[[1]]
 } else if (file.exists(ranking_file)) {
   ranking <- readRDS(file = ranking_file)
@@ -30,7 +28,7 @@ for (i in 1:length(files_of_the_fits)) fits[[i]] <- readRDS(file = files_of_the_
 ##      recontact (the last column, APMS_CONSENT_ON_PREVALENCE = 1); reduced prevalence-ladder fits drop middle columns
 labels_of_the_sheet <- readRDS(file = file.path(repo_dir, "real_apms_wider_PrBA/all4_P2_PrBA_1_to_35.rds"))$stan_data_by_model[[1]]$stan_data$prevalence_covariate_labels
 labels_of_the_covariates <- c(as.character(labels_of_the_sheet), "consent_to_recontact")
-has_pop1own <- any(vapply(fits, function(ft) as.integer(ft$stan_data$n_prevalence_covariates) == 28L, logical(1L)))
+has_pop1own <- any(sapply(fits, function(ft) as.integer(ft$stan_data$n_prevalence_covariates) == 28))
 if (has_pop1own) labels_of_the_covariates <- c(labels_of_the_covariates, "in_a_high_ASPD_group")
 keep_prev_of_each_fit <- vector("list", length(fits))
 for (i in 1:length(fits)) {

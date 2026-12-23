@@ -66,11 +66,8 @@ fn_build_locked_APMS_4_prior_set <- function( prior_set_name,
         ##      only on what the model sees. The indicator is centred at its wt_ints1-weighted share, as every other column, and is
         ##      the last column of X_prevalence, prior N(0, 0.375) logit on both conditions.
         if (full_ASPD_strata == 1 || consent_on_prevalence == 1) {
-                sim_file_path <- file.path(script_dir_use, "R_fn_sim_4class_joint_LC_MVOP_data.R")
-                if (!file.exists(sim_file_path)) sim_file_path <- file.path(getwd(), "R_fn_sim_4class_joint_LC_MVOP_data.R")   ## on ALICE beside the runner
-                source(file = sim_file_path, local = TRUE)
+                source(file = file.path(script_dir_use, "R_fn_APMS_phase_one_groups_and_standardisation_set.R"), local = TRUE)
                 apms_dta_path <- file.path(script_dir_use, "apms07arch.dta")
-                if (!file.exists(apms_dta_path)) apms_dta_path <- file.path(getwd(), "apms07arch.dta")   ## on ALICE beside the runner
                 if (!file.exists(apms_dta_path)) stop("APMS_FULL_ASPD_STRATA = 1 and APMS_CONSENT_ON_PREVALENCE = 1 need the APMS 2007 archive file apms07arch.dta")
                 raw <- foreign::read.dta(file = apms_dta_path, convert.factors = FALSE)
                 grouping <- fn_apms_phase_one_groups(raw = raw)

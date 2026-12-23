@@ -1,7 +1,7 @@
 ## the accuracy covariates of the best CLC-MVOP fits side by side, one column per fit (the fits of the side-by-side table, in its
 ## order): every coefficient whose 95% posterior interval excludes 0 in at least one of the fits, on the probit scale of the test's
-## latent score, posterior median (2.5%, 97.5%); printed as the rows of the paper's appendix table (pasted into the live Overleaf
-## project). beta_vec is laid out class by class, then test by test, then covariate by covariate (CLC_MVOP_lp_grad_common_T.hpp,
+## latent score, posterior median (2.5%, 97.5%); printed as the rows of the paper's appendix table.
+## The order of beta_vec: class by class, then test by test, then covariate by covariate (CLC_MVOP_lp_grad_common_T.hpp,
 ## the per-class regression coefficients): classes 1 = neither condition, 2 = autism only, 3 = BPD only, 4 = both (the class
 ## constants of CLC_MVOP_cpp_skeleton.stan); tests 1 = ADOS-4, 2 = SCID-II, 3 = AQ-20, 4 = BPD screen; covariates 1 = the
 ## intercept, 2 to 37 the 36 of the priors sheet (tab Meas_Covariates_41x8), 38 consent to recontact, 39 to 49 the selection
@@ -259,7 +259,7 @@ for (name_of_the_table in names(labels_of_each_table)) {
         x <- effects_of_the_top_set[(effects_of_the_top_set$outcome == outcome) & (effects_of_the_top_set$class == class) & (effects_of_the_top_set$label == label), ]
         if (nrow(x) == 0) next
         expected_n_models <- if (outcome <= 2) {
-          sum(vapply(X = as.character(models_of_the_top_set), FUN = function(m_id) label %in% prev_labels_of_each_model[[m_id]], FUN.VALUE = logical(1L)))
+          sum(sapply(X = as.character(models_of_the_top_set), FUN = function(m_id) label %in% prev_labels_of_each_model[[m_id]]))
         } else {
           length(models_of_the_top_set)
         }

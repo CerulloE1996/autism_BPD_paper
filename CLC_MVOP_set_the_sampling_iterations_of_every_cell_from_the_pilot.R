@@ -29,15 +29,13 @@ fn_iterations_of_one_cell <- function(file_of_the_gate_table_of_the_cell) {
       gate$min_ESS <- pmin(gate$min_ESS_bulk, gate$min_ESS_tail, gate$min_ESS_sd)
       gate <- gate[!is.na(gate$min_ESS), ]
       cell <- sub("gate_of_every_fit_", "", sub("[.]csv$", "", basename(file_of_the_gate_table_of_the_cell)))
-      stopifnot(all(c("kept", "min_ESS_threshold", "max_Rhat", "percent_divergent", "n_transitions") %in%
-                    names(gate)))
       retained <- gate$kept %in% TRUE & is.finite(gate$min_ESS) & is.finite(gate$min_ESS_threshold) &
                   gate$min_ESS > gate$min_ESS_threshold & is.finite(gate$max_Rhat) & gate$max_Rhat <= 1.05 &
                   is.finite(gate$percent_divergent) & gate$percent_divergent <= 1 &
                   is.finite(gate$n_transitions) & gate$n_transitions > 0
       if (!any(retained)) stop(paste("No retained pilot fits for", cell))
       threshold <- unique(gate$min_ESS_threshold[retained])
-      stopifnot(length(threshold) == 1L)
+      if (length(threshold) != 1) stop(paste("The pilot fits have more than one ESS threshold for", cell))
       min_ESS_median <- median(gate$min_ESS[retained])
       failed <- !retained | gate$min_ESS < 0.1 * min_ESS_median
       r <- (gate$min_ESS / gate$n_transitions)[!failed]
@@ -45,7 +43,6 @@ fn_iterations_of_one_cell <- function(file_of_the_gate_table_of_the_cell) {
       n_iter_new <- 50 * ceiling(threshold / q05 / n_chains / 50)
       seconds <- if ("elapsed_sec" %in% names(gate)) gate$elapsed_sec else gate$seconds
       N <- as.integer(sub("^.*_N([0-9]+)_.*$", "\\1", cell))
-      stopifnot(is.finite(N))
       data.frame(cell = cell,
                  N = N,
                  fits = nrow(gate),

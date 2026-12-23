@@ -1,14 +1,14 @@
 ## the stated prior on the probit of the MARGINAL Se / Sp at each chosen cut-off (the model's own data input) against the
 ## marginal Se / Sp the prior-only fit gives in its generated quantities (Se_overall_ord / Sp_overall_ord), its quantiles on
 ## the probit scale, for a Se_Sp_prior_type 4 fit (the prior set on each class) and a Se_Sp_prior_type 5 fit (on the marginal)
-## ---- Script inputs (named R list) ---------------------------------------------------------------------------
-inputs <- get0("inputs", inherits = TRUE, ifnotfound = list(APMS_CLC_PRIOR_ONLY_RUN = ""))
+## ---- Inputs (named R list):
+if (!exists("inputs")) inputs <- list(APMS_CLC_PRIOR_ONLY_RUN = "")
 
 repo_dir <- getwd()
 setwd(file.path(repo_dir, "real_APMS_CLC_MVOP_fits"))
 runs <- c(type_4_weak_modern = "CLC_MVOP_set1_weak_tightened_modern_SW06_corr_lbl0_real_APMS_N7403_iter700_chains32_prior_only_no_pooling_LKJ_4_4_4_4_prior_on_B_given_not_A_PrAgivenB_Se_Sp_on_marginal_marginal_priors_modern_weak_same_prior_both_classes",
           type_5_clin_old2007 = "CLC_MVOP_set4_clin_old2007_SW06_corr_lbl0_real_APMS_N7403_prior_only_no_pooling_LKJ_4_3.5_3.5_3.5_prior_on_B_given_not_A_Se_Sp_on_marginal_marginal_priors_modern_explicit_clinical_gaps")
-if (!is.null(inputs$APMS_CLC_PRIOR_ONLY_RUN) && nzchar(inputs$APMS_CLC_PRIOR_ONLY_RUN)) {
+if (!is.null(inputs$APMS_CLC_PRIOR_ONLY_RUN) && inputs$APMS_CLC_PRIOR_ONLY_RUN != "") {
         runs <- c(given = inputs$APMS_CLC_PRIOR_ONLY_RUN)
 }
 for (run_name in names(runs)) {

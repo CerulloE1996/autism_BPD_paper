@@ -960,7 +960,7 @@ if (simulated_dataset_path != "") {
         stan_data$pop <- as.integer(stan_data$pop[drawn_rows])
         stan_data$X <- stan_data$X[, , drawn_rows, , drop = FALSE]
         stan_data$X_prevalence <- stan_data$X_prevalence[drawn_rows, , drop = FALSE]
-        source(file = file.path(script_dir_use, "R_fn_sim_4class_joint_LC_MVOP_data.R"))
+        source(file = file.path(script_dir_use, "R_fn_APMS_phase_one_groups_and_standardisation_set.R"))
         data_for_the_key <- list(N = stan_data$N, pop = stan_data$pop, n_tests = stan_data$n_tests, n_covs_per_outcome = as.integer(stan_data$n_covs_per_outcome[1, ]),
                                  X = array(stan_data$X[1, , , , drop = FALSE], dim = dim(stan_data$X)[-1]), X_prevalence = stan_data$X_prevalence)
         standardisation_of_the_dataset <- fn_build_standardisation_set(stan_data = data_for_the_key, survey_weight = weight_of_the_drawn, verbose = FALSE)

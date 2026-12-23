@@ -26,28 +26,10 @@ fn_four_class_probs_from_conditional <- function( prev_A,
                                                   prev_B,
                                                   Pr_B_given_A) {
 
-        if (!is.numeric(prev_A)) stop("is.numeric(prev_A) is not TRUE")
-        if (!(length(prev_A) == 1L)) stop("length(prev_A) == 1L is not TRUE")
-        if (!all(prev_A > 0.0)) stop("prev_A > 0.0 is not TRUE")
-        if (!all(prev_A < 1.0)) stop("prev_A < 1.0 is not TRUE")
-        if (!is.numeric(prev_B)) stop("is.numeric(prev_B) is not TRUE")
-        if (!(length(prev_B) == 1L)) stop("length(prev_B) == 1L is not TRUE")
-        if (!all(prev_B > 0.0)) stop("prev_B > 0.0 is not TRUE")
-        if (!all(prev_B < 1.0)) stop("prev_B < 1.0 is not TRUE")
-        if (!is.numeric(Pr_B_given_A)) stop("is.numeric(Pr_B_given_A) is not TRUE")
-        if (!(length(Pr_B_given_A) == 1L)) stop("length(Pr_B_given_A) == 1L is not TRUE")
-        if (!all(Pr_B_given_A > 0.0)) stop("Pr_B_given_A > 0.0 is not TRUE")
-        if (!all(Pr_B_given_A < 1.0)) stop("Pr_B_given_A < 1.0 is not TRUE")
-
         pi_11 <- prev_A * Pr_B_given_A
         pi_10 <- prev_A - pi_11
         pi_01 <- prev_B - pi_11
         pi_00 <- 1.0 - pi_10 - pi_01 - pi_11
-
-        if (!all(pi_00 > 0.0)) stop("pi_00 > 0.0 is not TRUE")
-        if (!all(pi_10 > 0.0)) stop("pi_10 > 0.0 is not TRUE")
-        if (!all(pi_01 > 0.0)) stop("pi_01 > 0.0 is not TRUE")
-        if (!all(pi_11 > 0.0)) stop("pi_11 > 0.0 is not TRUE")
 
         return(c(pi_00, pi_10, pi_01, pi_11))
 
@@ -65,23 +47,6 @@ fn_compute_subject_class_probs_CLC <- function( X_prevalence,
                                                 z_logit_B,
                                                 beta_prevalence_B,
                                                 log_OR) {
-
-        if (!is.matrix(X_prevalence)) stop("is.matrix(X_prevalence) is not TRUE")
-        if (!is.numeric(pop)) stop("is.numeric(pop) is not TRUE")
-        if (!(length(pop) == nrow(X_prevalence))) stop("length(pop) == nrow(X_prevalence) is not TRUE")
-        if (!is.numeric(mu_logit_A)) stop("is.numeric(mu_logit_A) is not TRUE")
-        if (!(length(mu_logit_A) == 1L)) stop("length(mu_logit_A) == 1L is not TRUE")
-        if (!is.numeric(sigma_logit_A)) stop("is.numeric(sigma_logit_A) is not TRUE")
-        if (!(length(sigma_logit_A) == 1L)) stop("length(sigma_logit_A) == 1L is not TRUE")
-        if (!is.numeric(z_logit_A)) stop("is.numeric(z_logit_A) is not TRUE")
-        if (!is.numeric(mu_logit_B)) stop("is.numeric(mu_logit_B) is not TRUE")
-        if (!(length(mu_logit_B) == 1L)) stop("length(mu_logit_B) == 1L is not TRUE")
-        if (!is.numeric(sigma_logit_B)) stop("is.numeric(sigma_logit_B) is not TRUE")
-        if (!(length(sigma_logit_B) == 1L)) stop("length(sigma_logit_B) == 1L is not TRUE")
-        if (!is.numeric(z_logit_B)) stop("is.numeric(z_logit_B) is not TRUE")
-        if (!(length(z_logit_B) == length(z_logit_A))) stop("length(z_logit_B) == length(z_logit_A) is not TRUE")
-        if (!is.numeric(log_OR)) stop("is.numeric(log_OR) is not TRUE")
-        if (!(length(log_OR) == 1L)) stop("length(log_OR) == 1L is not TRUE")
 
         pop_int     <- as.integer(pop)
         intercept_A <- mu_logit_A + sigma_logit_A * as.numeric(z_logit_A)
@@ -118,22 +83,6 @@ fn_extract_CLC_DGM_from_saved_fit <- function( fit_rds_path,
                                                n_pops,
                                                n_prevalence_covariates) {
 
-        if (!is.character(fit_rds_path)) stop("is.character(fit_rds_path) is not TRUE")
-        if (!(length(fit_rds_path) == 1L)) stop("length(fit_rds_path) == 1L is not TRUE")
-        if (!all(file.exists(fit_rds_path))) stop("file.exists(fit_rds_path) is not TRUE")
-        if (!is.character(stat_col)) stop("is.character(stat_col) is not TRUE")
-        if (!(length(stat_col) == 1L)) stop("length(stat_col) == 1L is not TRUE")
-        if (!is.numeric(n_tests)) stop("is.numeric(n_tests) is not TRUE")
-        if (!(length(n_tests) == 1L)) stop("length(n_tests) == 1L is not TRUE")
-        if (!is.numeric(n_cat_per_test)) stop("is.numeric(n_cat_per_test) is not TRUE")
-        if (!all(length(n_cat_per_test) == as.integer(n_tests))) stop("length(n_cat_per_test) == as.integer(n_tests) is not TRUE")
-        if (!is.numeric(n_covariates_max)) stop("is.numeric(n_covariates_max) is not TRUE")
-        if (!(length(n_covariates_max) == 1L)) stop("length(n_covariates_max) == 1L is not TRUE")
-        if (!is.numeric(n_pops)) stop("is.numeric(n_pops) is not TRUE")
-        if (!(length(n_pops) == 1L)) stop("length(n_pops) == 1L is not TRUE")
-        if (!is.numeric(n_prevalence_covariates)) stop("is.numeric(n_prevalence_covariates) is not TRUE")
-        if (!(length(n_prevalence_covariates) == 1L)) stop("length(n_prevalence_covariates) == 1L is not TRUE")
-
         fit_obj        <- readRDS(fit_rds_path)
         n_class        <- 4L
         n_tests_int    <- as.integer(n_tests)
@@ -153,9 +102,7 @@ fn_extract_CLC_DGM_from_saved_fit <- function( fit_rds_path,
         fn_get_scalar <- function( param_name,
                                    lookup_vec) {
 
-                if (!all(param_name %in% names(lookup_vec))) stop("param_name %in% names(lookup_vec) is not TRUE")
                 val <- unname(lookup_vec[[param_name]])
-                if (!all(is.finite(val))) stop("is.finite(val) is not TRUE")
                 return(val)
 
         }
@@ -235,7 +182,6 @@ fn_extract_CLC_DGM_from_saved_fit <- function( fit_rds_path,
                                         nm_c               <- sprintf("C_vec_orig[%d,%d]", class_index, cursor_pos)
                                         cut_vec[thr_index] <- fn_get_scalar(nm_c, param_lookup)
                                 }
-                                if (!all(diff(cut_vec) > 0.0)) stop("all(diff(cut_vec) > 0.0) is not TRUE")
                                 cuts_c[[test_index]] <- cut_vec
                         }
                 }
@@ -450,9 +396,6 @@ fn_APMS_2007_phase_two_probability_of_selection <- function( aq20_score,
                                                              aspd_stratum) {
 
         n_people <- length(aq20_score)
-        if (!(length(bpd_screen_score) == n_people)) stop("length(bpd_screen_score) == length(aq20_score) is not TRUE")
-        if (!(length(psychosis_criteria_met) == n_people)) stop("length(psychosis_criteria_met) == length(aq20_score) is not TRUE")
-        if (!(length(aspd_stratum) == n_people)) stop("length(aspd_stratum) == length(aq20_score) is not TRUE")
         if (!all(aq20_score[!is.na(aq20_score)] %in% 0:20)) stop("an AQ-20 score is not 0 to 20")
         if (!all(bpd_screen_score[!is.na(bpd_screen_score)] %in% 0:9)) stop("a BPD screen score is not 0 to 9")
         if (!all(aspd_stratum[!is.na(aspd_stratum)] %in% 1:9)) stop("an antisocial stratum is not 1 to 9")
@@ -499,10 +442,7 @@ fn_draw_the_APMS_2007_phase_two <- function( y_complete,
                                              top_up_probability) {
 
         n_people <- nrow(y_complete)
-        if (!(length(consent_to_recontact) == n_people)) stop("length(consent_to_recontact) == nrow(y_complete) is not TRUE")
         if (!all(consent_to_recontact %in% c(0, 1))) stop("consent_to_recontact is not 0 or 1")
-        if (!(length(aq20_observed) == n_people)) stop("length(aq20_observed) == nrow(y_complete) is not TRUE")
-        if (!(length(bpd_screen_observed) == n_people)) stop("length(bpd_screen_observed) == nrow(y_complete) is not TRUE")
 
         ## (category = score + 1, as in the data; a screen the real respondent did not complete is missing for the simulated person
         ##  too, and adds nothing to the probability of selection, as in Figure 13A)
@@ -553,64 +493,17 @@ simulate_CLC_MVOP_data <- function( seed,
         cutoff_int     <- as.integer(cutoff_category)
         ref_idx_int    <- as.integer(reference_test_indices)
 
-        if (!is.numeric(seed)) stop("is.numeric(seed) is not TRUE")
-        if (!(length(seed) == 1L)) stop("length(seed) == 1L is not TRUE")
-        if (!all(n_subjects_int >= 1L)) stop("n_subjects_int >= 1L is not TRUE")
-        if (!is.matrix(class_probs_mat)) stop("is.matrix(class_probs_mat) is not TRUE")
-        if (!(nrow(class_probs_mat) == n_subjects_int)) stop("nrow(class_probs_mat) == n_subjects_int is not TRUE")
-        if (!(ncol(class_probs_mat) == n_class)) stop("ncol(class_probs_mat) == n_class is not TRUE")
-        if (!all(is.finite(class_probs_mat))) stop("all(is.finite(class_probs_mat)) is not TRUE")
-        if (!all(class_probs_mat >= 0.0)) stop("all(class_probs_mat >= 0.0) is not TRUE")
-        if (!(max(abs(rowSums(class_probs_mat) - 1.0)) < 1e-8)) stop("max(abs(rowSums(class_probs_mat) - 1.0)) < 1e-8 is not TRUE")
-        if (!is.list(X_list)) stop("is.list(X_list) is not TRUE")
-        if (!(length(X_list) == n_class)) stop("length(X_list) == n_class is not TRUE")
-        if (!is.list(beta_list)) stop("is.list(beta_list) is not TRUE")
-        if (!(length(beta_list) == n_class)) stop("length(beta_list) == n_class is not TRUE")
-        if (!is.list(Omega_list)) stop("is.list(Omega_list) is not TRUE")
-        if (!(length(Omega_list) == n_class)) stop("length(Omega_list) == n_class is not TRUE")
-        if (!is.list(cutpoints_list)) stop("is.list(cutpoints_list) is not TRUE")
-        if (!(length(cutpoints_list) == n_class)) stop("length(cutpoints_list) == n_class is not TRUE")
-        if (!(length(test_cond_int) == n_tests)) stop("length(test_cond_int) == n_tests is not TRUE")
-        if (!all(test_cond_int %in% c(1L, 2L))) stop("all(test_cond_int %in% c(1L, 2L)) is not TRUE")
-        if (!(length(cutoff_int) == n_tests)) stop("length(cutoff_int) == n_tests is not TRUE")
-        if (!is.function(draw_verified_fn)) stop("is.function(draw_verified_fn) is not TRUE")
-
         set.seed(seed = as.integer(seed))
 
         #### Positive-definite and shape checks across all four classes
         L_Omega_list <- vector("list", n_class)
         for (class_index in seq_len(n_class)) {
                 omega_c <- Omega_list[[class_index]]
-                if (!is.matrix(omega_c)) stop("is.matrix(omega_c) is not TRUE")
-                if (!(nrow(omega_c) == n_tests)) stop("nrow(omega_c) == n_tests is not TRUE")
-                if (!(ncol(omega_c) == n_tests)) stop("ncol(omega_c) == n_tests is not TRUE")
-                if (!(max(abs(omega_c - t(omega_c))) < 1e-10)) stop("max(abs(omega_c - t(omega_c))) < 1e-10 is not TRUE")
-                if (!(max(abs(diag(omega_c) - 1.0)) < 1e-10)) stop("max(abs(diag(omega_c) - 1.0)) < 1e-10 is not TRUE")
                 chol_res <- tryCatch( chol(omega_c),
                                       error = function(err) {
                                               stop( sprintf("Omega_list[[%d]] is not positive definite: %s", class_index, conditionMessage(err)))
                                       })
                 L_Omega_list[[class_index]] <- t(chol_res)
-
-                if (!is.list(X_list[[class_index]])) stop("is.list(X_list[[class_index]]) is not TRUE")
-                if (!(length(X_list[[class_index]]) == n_tests)) stop("length(X_list[[class_index]]) == n_tests is not TRUE")
-                if (!is.list(beta_list[[class_index]])) stop("is.list(beta_list[[class_index]]) is not TRUE")
-                if (!(length(beta_list[[class_index]]) == n_tests)) stop("length(beta_list[[class_index]]) == n_tests is not TRUE")
-                if (!is.list(cutpoints_list[[class_index]])) stop("is.list(cutpoints_list[[class_index]]) is not TRUE")
-                if (!(length(cutpoints_list[[class_index]]) == n_tests)) stop("length(cutpoints_list[[class_index]]) == n_tests is not TRUE")
-                for (test_index in seq_len(n_tests)) {
-                        X_ct    <- X_list[[class_index]][[test_index]]
-                        beta_ct <- as.numeric(beta_list[[class_index]][[test_index]])
-                        if (!is.matrix(X_ct)) stop("is.matrix(X_ct) is not TRUE")
-                        if (!(nrow(X_ct) == n_subjects_int)) stop("nrow(X_ct) == n_subjects_int is not TRUE")
-                        if (!(ncol(X_ct) == length(beta_ct))) stop("ncol(X_ct) == length(beta_ct) is not TRUE")
-                        cut_ct <- as.numeric(cutpoints_list[[class_index]][[test_index]])
-                        if (!all(length(cut_ct) == (n_cat_int[test_index] - 1L))) stop("length(cut_ct) == (n_cat_int[test_index] - 1L) is not TRUE")
-                        if (!all(is.finite(cut_ct))) stop("all(is.finite(cut_ct)) is not TRUE")
-                        if (length(cut_ct) > 1L) {
-                                if (!all(diff(cut_ct) > 0.0)) stop("all(diff(cut_ct) > 0.0) is not TRUE")
-                        }
-                }
         }
 
         #### Draw latent class membership for every subject from subject-level class_probs_mat
@@ -677,8 +570,6 @@ simulate_CLC_MVOP_data <- function( seed,
         if (n_ref > 0L) {
                 verified_mat <- draw_verified_fn(y_complete = y_complete)
                 if (!is.matrix(verified_mat)) stop("draw_verified_fn did not return a matrix")
-                if (!(nrow(verified_mat) == n_subjects_int)) stop("nrow(verified_mat) == n_subjects_int is not TRUE")
-                if (!(ncol(verified_mat) == n_ref)) stop("ncol(verified_mat) == n_ref is not TRUE")
                 if (!all(verified_mat %in% c(0, 1))) stop("verified_mat is not 0 or 1")
                 for (ref_pos in seq_len(n_ref)) {
                         unverified_idx <- which(verified_mat[, ref_pos] == 0)

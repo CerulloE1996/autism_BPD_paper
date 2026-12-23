@@ -164,8 +164,8 @@ if (length(files_not_compared) > 0) {
   }
 }
 ##
-## ---- the ranked fits again as the rows of the paper's LOO table (pasted into the live Overleaf project; the paper's table has
-##      no chains x iterations column), then the fits that did not mix, below a rule
+## ---- the ranked fits again as the rows of the paper's LOO table (which has no chains x iterations column), then the fits that did
+##      not mix, below a rule
 latex_rows <- c()
 for (rank in 1:nrow(comparison)) {
   i <- as.integer(sub(pattern = "fit_", replacement = "", x = rownames(comparison)[rank]))

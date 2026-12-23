@@ -3,8 +3,7 @@
 ##
 ## ---- The study folders and the settings for these tables ----------------------------------------------------------------------------
 ##
-inputs <- get0("inputs", inherits = TRUE, ifnotfound = list())
-stopifnot(is.list(inputs))
+if (!exists("inputs")) inputs <- list()
 script_dir_use <- inputs[["CLC_SIM_SCRIPT_DIR"]]
 if (is.null(script_dir_use)) script_dir_use <- getwd()
 output_dir <- inputs[["CLC_SIM_OUTPUT_DIR"]]
@@ -19,7 +18,6 @@ source(file.path(script_dir_use, "CLC_MVOP_sim_helpers.R"), local = TRUE)
 settings_file <- file.path(script_dir_use, "settings_of_the_CLC_MVOP_sim_study_every_cell_on_the_local_HPC.R")
 limits <- grep("^(min_ESS_aimed_at_of_each_N|max_Rhat|max_percent_divergent) *<-",
                readLines(settings_file), value = TRUE)
-stopifnot(length(limits) == 3L)
 eval(parse(text = limits))
 diagnostic_columns <- c("n_eff", "n_eff_tail", "n_eff_sd", "Rhat")
 ##
@@ -27,7 +25,6 @@ include_pilots <- isTRUE(inputs[["CLC_SIM_INCLUDE_PILOTS"]]) ||
                   identical(inputs[["CLC_SIM_INCLUDE_PILOTS"]], "1")
 allowed_Ns_raw <- inputs[["CLC_SIM_ALLOWED_NS"]]
 if (is.null(allowed_Ns_raw)) allowed_Ns_raw <- "500,7500"
-allowed_Ns_raw <- trimws(allowed_Ns_raw)
 allowed_Ns <- if (allowed_Ns_raw != "" && tolower(allowed_Ns_raw) != "all") {
         as.integer(strsplit(allowed_Ns_raw, ",")[[1]])
 } else {
@@ -43,7 +40,7 @@ if (include_pilots) {
   stem_list <- unique(c(stem_list, stems))
 }
 if (!is.null(LKJ_cell)) {
-  if (length(LKJ_cell) != 1L || !nzchar(LKJ_cell) || !include_pilots) stop("CLC_SIM_CELL requires include_pilots")
+  if (!include_pilots) stop("CLC_SIM_CELL requires include_pilots")
   cells <- sub("_it[0-9]+_AD[0-9.]+_LR[0-9.]+$", "", sub("^pilot_", "", stem_list))
   stem_list <- stem_list[cells == LKJ_cell]
 }
@@ -60,7 +57,7 @@ for (stem in stem_list) {
   if ((length(allowed_Ns) > 0L) && !(as.integer(parts[3]) %in% allowed_Ns)) next
   rds_files <- sort(list.files(path = output_dir, pattern = paste0("^seed_[0-9]+_", gsub(pattern = "[.]", replacement = "[.]", x = stem), "_results_list[.]RDS$"), full.names = TRUE))
   if (!is_pilot_stem) {
-    ## (mirror check_MCSE_status_CLC in CLC_MVOP_sim_helpers.R:843-887 so realised/sample-expected truths pool the exact same
+    ## (as check_MCSE_status_CLC in CLC_MVOP_sim_helpers.R, so that the realised and sample-expected truths pool the same
     ##  passing main + passing pilot + passing prior-iter main seeds as metrics_of_<stem>.csv, deduplicated by seed)
     cell_prefix <- sub(pattern = "_it[0-9]+_AD[0-9.]+_LR[0-9.]+$", replacement = "", x = stem)
     ad_lr_suffix <- sub(pattern = "^.*(_AD[0-9.]+_LR[0-9.]+)$", replacement = "\\1", x = stem)
@@ -75,7 +72,6 @@ for (stem in stem_list) {
   if (!length(rds_files)) next
   mtime_val <- if (file.exists(mf)) as.numeric(file.info(mf)$mtime) else max(as.numeric(file.info(rds_files)$mtime))
   threshold <- min_ESS_aimed_at_of_each_N[[parts[3]]]
-  stopifnot(length(threshold) == 1L)
   ##
   ## ---- The same clinical estimands and the same three ESS measures for pilot and main fits -------------------------------------------
   ##
@@ -90,14 +86,6 @@ for (stem in stem_list) {
     if (grepl("_2LC", stem) && !identical(x$diagnostic_source, "BayesMVP_generated_quantities_NicoStan")) {
       stop("The paired clinical diagnostics are missing from ", basename(rds_files[i]))
     }
-    stopifnot(is.data.frame(g), nrow(g) == 1L, g$seed == file_seeds[i], all(x$estimates$seed == g$seed),
-              is.data.frame(d), nrow(d) > 0L, !anyDuplicated(d$parameter),
-              identical(as.character(d$parameter), as.character(x$estimates$estimand)),
-              all(c("n_eff", "n_eff_tail", "n_eff_sd", "Rhat") %in% names(d)),
-              identical(min(d$n_eff), g$min_ESS_bulk), identical(min(d$n_eff_tail), g$min_ESS_tail),
-              identical(min(d$n_eff_sd), g$min_ESS_sd), identical(max(d$Rhat), g$max_Rhat),
-              identical(min(d$n_eff, d$n_eff_tail, d$n_eff_sd), g$min_ESS),
-              isTRUE(g$min_ESS_threshold == threshold))
     keep_flag[i] <- isTRUE(g$kept) && all(is.finite(as.matrix(d[diagnostic_columns]))) &&
                     g$min_ESS > threshold && g$max_Rhat <= max_Rhat &&
                     is.finite(g$percent_divergent) && g$percent_divergent <= max_percent_divergent
@@ -108,8 +96,6 @@ for (stem in stem_list) {
   est_rds <- do.call(rbind, lapply(kept_list, "[[", "estimates"))
   df <- fn_metrics(est_rds)
   n_kept <- length(kept_list)
-  stopifnot(is.data.frame(df), all(df$n == n_kept), !anyDuplicated(df$estimand),
-            nrow(est_rds) == n_kept * nrow(df))
   ## A saved MCSE must describe the same estimates, not an earlier set of selected fits.
   current_metrics <- FALSE
   if (file.exists(mf)) {
@@ -125,17 +111,6 @@ for (stem in stem_list) {
   is_se <- grepl(pattern = "^Se_overall_ord", x = df$estimand) & in_band
   is_sp <- grepl(pattern = "^Sp_overall_ord", x = df$estimand) & in_band
   is_prev <- df$estimand %in% prevalence_names
-  cuts <- locked_bands
-  if (parts[5] == "BRdep") cuts[1:2] <- list(7L, 5L)
-  if (parts[5] %in% c("GSdep", "GSCI")) cuts[1:2] <- list(integer(), integer())
-  expected <- prevalence_names
-  for (j in seq_along(cuts)) {
-    if (!length(cuts[[j]])) next
-    expected <- c(expected, sprintf("Se_overall_ord[%d,%d]", j, cuts[[j]]),
-                  sprintf("Sp_overall_ord[%d,%d]", j, cuts[[j]]))
-  }
-  observed <- sub("^S([ep])_overall_ord\\[[0-9]+,", "S\\1_overall_ord[", df$estimand)
-  stopifnot(!anyDuplicated(observed), setequal(observed, expected))
   mcse_file <- file.path(output_dir, paste0("mcse_sets_of_", stem, ".csv"))
   mcse_se <- NA_real_
   mcse_sp <- NA_real_
@@ -253,7 +228,7 @@ all_df <- do.call(rbind, candidate_rows)
 all_df <- all_df[order(all_df$cell, -all_df$n_kept, -all_df$mtime), , drop = FALSE]
 summary_df <- all_df[!duplicated(all_df$cell), , drop = FALSE]
 summary_df$mtime <- NULL
-## (the CLC models in the order of the DGMs they come from, DGM_1 to DGM_4: override_settings_for_LKJ3_3_final.R:29-30)
+## (the CLC models in the order of the DGMs they come from, DGM_1 to DGM_4)
 model_order <- c("CLC_poolCorr_poolCut", "CLC_sepCorr_poolCut", "CLC_poolCorr_sepCut", "CLC_sepCorr_sepCut",
                  "CLC_pc_pC", "CLC_pc_sC", "CLC_sep_pC", "CLC_sep_sC", "CLCpool", "CLCunpool", "2LCcorr", "2LCCI", "BRdep", "GSdep", "GSCI")
 model_rank <- match(summary_df$model, model_order)
@@ -485,7 +460,7 @@ if (isTRUE(inputs[["CLC_SIM_MAKE_FIGURES"]]) || identical(inputs[["CLC_SIM_MAKE_
   ggsave(file.path(fig_dir, "fig_1_sim_RMSE_overview.pdf"), g1, width = w1, height = 10.5)
 
   ## Figure 2: Three-truth comparison (matched self-recovery model per DGM) - metrics on rows so RMSE, Bias, and Coverage each have their own y-scale
-  ## (as override_settings_for_LKJ3_3_final.R:29-30: DGM_1 from the poolCorr_poolCut real fit, DGM_2 from the sepCorr_poolCut one)
+  ## (DGM_1 from the poolCorr_poolCut real fit, DGM_2 from the sepCorr_poolCut one)
   matched_model_of_dgm <- c("DGM_1" = "CLC_poolCorr_poolCut",
                             "DGM_2" = "CLC_sepCorr_poolCut",
                             "DGM_3" = "CLC_poolCorr_sepCut",

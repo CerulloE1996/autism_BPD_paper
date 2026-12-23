@@ -6,11 +6,9 @@ default_clc_run <- paste0(
         "CLC_MVOP_set3_clin_modern_free_corr_lbl1LB_real_APMS_N100_iter500_chains48_prior_only",
         "_no_pooling_LKJ_4_4_4_4_popmed4K50SD1_L1_sepL4_PrA_2_10_PrBnotA_PrAgivenB_SeSpMarg",
         "_acc4_ASPDcells_consent_MargPrMod_ClinGaps_prev_IQ_qual_socio")
-inputs <- get0("inputs",
-               inherits = TRUE,
-               ifnotfound = list(clc_run = default_clc_run,
-                                 tag_of_the_check = "locked_baseline_separate_SDx1",
-                                 max_allowed_diff = 0.05))
+if (!exists("inputs")) inputs <- list(clc_run = default_clc_run,
+                                      tag_of_the_check = "locked_baseline_separate_SDx1",
+                                      max_allowed_diff = 0.05)
 
 repo_dir <- getwd()
 source(file.path(repo_dir, "R_locked_APMS_middle_bands.R"))

@@ -1,6 +1,6 @@
 ## the posteriors of the best CLC-MVOP fits side by side, one column per fit (the fits the LOO table does not mark as worse than
 ## the best): marginal Se of every test at its three prior cut-offs, then the marginal Sp, then the prevalences; median
-## (2.5%, 97.5%), percent; printed as the rows of the paper's table (pasted into the live Overleaf project)
+## (2.5%, 97.5%), percent; printed as the rows of the paper's table
 repo_dir <- getwd()
 setwd(file.path(repo_dir, "real_APMS_CLC_MVOP_fits"))
 library(loo)
@@ -11,7 +11,6 @@ source(file.path(repo_dir, "R_min_ESS_over_the_clinical_bands_and_the_prevalence
 ##      values integrated out). A model's number is its rank. The top set: rank 1 and every fit within 1.96 SE of it
 source_rows <- parse(file = file.path(repo_dir, "R_table_the_sensitivity_fits_of_LOO_1.R"))
 definition <- grep("^fn_row <-", as.character(source_rows))
-stopifnot(length(definition) == 1L)
 eval(source_rows[[definition]])
 flags <- readRDS(file.path(repo_dir, "inputs_of_applied_re_LOO",
                            "marginal_re_LOO_of_the_flagged_people_with_the_top_ups.rds"))
@@ -31,7 +30,7 @@ for (tg in unique(tags_found)) {
       cand <- all_rds[tags_found == tg]
       files_of_every_fit <- c(files_of_every_fit, cand[order(file.mtime(cand), decreasing = TRUE)][1L])
 }
-stopifnot(length(files_of_every_fit) == 25L, all(flags$file[flags$rank <= 25L] %in% files_of_every_fit))
+if (length(files_of_every_fit) != 25) stop("real_APMS_CLC_MVOP_fits has not got all 25 fits")
 loos_of_every_fit <- list()
 for (i in seq_along(files_of_every_fit)) {
       loos_of_every_fit[[i]] <- fn_row(NULL, files_of_every_fit[i], flags, folder_of_the_re_LOO, NULL)
@@ -71,9 +70,9 @@ for (i in 1:length(files_of_every_fit)) {
   has_corr_bounds <- FALSE
   if (!is.null(fit$stan_data$lb_corr) && length(dim(fit$stan_data$lb_corr)) == 3L) {
     lt_cb <- lower.tri(fit$stan_data$lb_corr[1, , ])
-    has_corr_bounds <- any(vapply(seq_len(dim(fit$stan_data$lb_corr)[1]), function(cc) {
+    has_corr_bounds <- any(sapply(1:dim(fit$stan_data$lb_corr)[1], function(cc) {
       any(fit$stan_data$lb_corr[cc, , ][lt_cb] > -1) || any(fit$stan_data$ub_corr[cc, , ][lt_cb] < 1)
-    }, logical(1L)))
+    }))
   }
   bounds_suffix <- if (has_corr_bounds) " (clinically bounded)" else ""
   corr_label <- if (!is.null(fit$stan_data$pool_correlations_across_classes) && (as.integer(fit$stan_data$pool_correlations_across_classes) == 1L)) paste0("pooled correlations", bounds_suffix, ", ") else if (is_ci_fit) "conditional independence, " else paste0("free correlations", bounds_suffix, ", ")

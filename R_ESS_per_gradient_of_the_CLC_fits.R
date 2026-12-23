@@ -1,9 +1,7 @@
 ## The ESS per gradient of each CLC fit named in inputs$fits (the paths of its .rds files, comma-separated): the 3-ESS clinical
 ## minimum (the five prevalences and the marginal Se / Sp across the locked clinical middle bands), the gradients of sampling
 ## (chains x iterations x L, L = tau_main / eps_main, the leapfrog steps of one iteration) and the seconds of sampling
-inputs <- get0("inputs",
-               inherits = TRUE,
-               ifnotfound = list(fits = character(0), tsv_file = "", replicate = ""))
+if (!exists("inputs")) inputs <- list(fits = character(0), tsv_file = "", replicate = "")
 repo_dir <- getwd()
 source(file.path(repo_dir, "R_locked_APMS_middle_bands.R"))
 source(file.path(repo_dir, "R_min_ESS_over_the_clinical_bands_and_the_prevalences.R"))
@@ -11,7 +9,7 @@ files_of_the_fits <- inputs$fits
 if (length(files_of_the_fits) == 1L && grepl(",", files_of_the_fits, fixed = TRUE)) {
         files_of_the_fits <- strsplit(x = files_of_the_fits, split = ",", fixed = TRUE)[[1]]
 }
-files_of_the_fits <- files_of_the_fits[nzchar(files_of_the_fits)]
+files_of_the_fits <- files_of_the_fits[files_of_the_fits != ""]
 rows <- list()
 for (file_of_the_fit in files_of_the_fits) {
         fit <- readRDS(file = file_of_the_fit)
@@ -48,7 +46,7 @@ for (file_of_the_fit in files_of_the_fits) {
 table_of_the_fits <- do.call(rbind, rows)
 print(table_of_the_fits, row.names = FALSE)
 tsv_file <- if (is.null(inputs$tsv_file)) "" else inputs$tsv_file
-if (nzchar(tsv_file)) {
+if (tsv_file != "") {
         table_of_the_fits$replicate <- if (is.null(inputs$replicate)) "" else inputs$replicate
         write.table(x = table_of_the_fits, file = tsv_file, sep = "\t", row.names = FALSE, quote = FALSE,
                     append = file.exists(tsv_file), col.names = !file.exists(tsv_file))
