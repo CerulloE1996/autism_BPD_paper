@@ -75,7 +75,7 @@ for (test_index in 1:4) {
                                             data.frame(test = test_titles[test_index], cutoff = cutoff_label,
                                                        x_start = Sp_without[1], x_end = Sp_with[1],
                                                        x_of_the_label = min(Sp_with[2], Sp_with[1]) - 2,
-                                                       label = sprintf("%+.1f pp", Sp_with[1] - Sp_without[1])))
+                                                       label = sprintf("%+.1f%%", Sp_with[1] - Sp_without[1])))
                 ##
         }
 }
