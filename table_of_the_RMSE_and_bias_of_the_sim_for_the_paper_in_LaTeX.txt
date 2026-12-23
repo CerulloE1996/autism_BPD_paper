@@ -1,0 +1,598 @@
+%%%% Simulation study: overall mean RMSE
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#1$: CLC-MVOP, correlations pooled, cutpoints pooled} \\
+500 & 10\% & weak & 3.98$^{*\dagger\dagger}$ (0.12) & 3.98$^{*\dagger\dagger}$ (0.12) & 3.94$^{*\dagger\dagger}$ (0.11) & 3.98$^{*\dagger\dagger}$ (0.12) & 4.99 (0.07) & 5.14 (0.07) \\
+500 & 10\% & clinical & 4.26$^{*\dagger\dagger}$ (0.09) & 4.32$^{*\dagger\dagger}$ (0.07) & 4.27$^{*\dagger\dagger}$ (0.09) & 4.25$^{*\dagger\dagger}$ (0.09) & 5.27 (0.05) & 5.31 (0.05) \\
+500 & 50\% & weak & 3.80$^{*\dagger\dagger}$ (0.09) & 3.73$^{*\dagger\dagger}$ (0.09) & 3.73$^{*\dagger\dagger}$ (0.09) & 3.75$^{*\dagger\dagger}$ (0.09) & 5.02 (0.08) & 4.76 (0.08) \\
+500 & 50\% & clinical & 4.04$^{*\dagger\dagger}$ (0.08) & 3.91$^{*\dagger\dagger}$ (0.06) & 4.21$^{\dagger\dagger}$ (0.08) & 4.03$^{*\dagger\dagger}$ (0.07) & 5.28 (0.05) & 5.07 (0.06) \\
+7500 & 10\% & weak & 2.47$^{*\dagger\dagger}$ (0.10) & 2.48$^{*\dagger\dagger}$ (0.10) & 2.65$^{*\dagger\dagger}$ (0.09) & 2.72$^{*\dagger}$ (0.11) & 4.03 (0.07) & 4.07 (0.08) \\
+7500 & 10\% & clinical & 2.35$^{\dagger}$ (0.08) & 2.04$^{*\dagger\dagger}$ (0.10) & 2.60 (0.06) & 2.66 (0.07) & 4.19 (0.06) & 4.13 (0.08) \\
+7500 & 50\% & weak & 1.78$^{*\dagger\dagger}$ (0.06) & 1.74$^{*\dagger\dagger}$ (0.08) & 1.97$^{\dagger}$ (0.08) & 1.98$^{\dagger}$ (0.08) & 3.36 (0.06) & 4.34 (0.08) \\
+7500 & 50\% & clinical & 1.72$^{*\dagger\dagger}$ (0.06) & 1.72$^{*\dagger\dagger}$ (0.06) & 1.78$^{*\dagger\dagger}$ (0.07) & 1.85$^{*\dagger\dagger}$ (0.07) & 3.51 (0.06) & 3.57 (0.06) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#2$: CLC-MVOP, correlations separate, cutpoints pooled} \\
+500 & 10\% & weak & 3.73$^{*\dagger\dagger}$ (0.09) & 3.83$^{*\dagger\dagger}$ (0.10) & 3.84$^{*\dagger\dagger}$ (0.09) & 3.95$^{*\dagger\dagger}$ (0.08) & 5.06 (0.06) & 5.06 (0.06) \\
+500 & 10\% & clinical & 3.85$^{*\dagger\dagger}$ (0.11) & 3.83$^{*\dagger\dagger}$ (0.08) & 3.90$^{*\dagger\dagger}$ (0.06) & 3.92$^{*\dagger\dagger}$ (0.06) & 5.14 (0.04) & 5.09 (0.04) \\
+500 & 50\% & weak & 3.72$^{*\dagger\dagger}$ (0.09) & 3.80$^{*\dagger\dagger}$ (0.09) & 3.77$^{*\dagger\dagger}$ (0.10) & 3.82$^{*\dagger\dagger}$ (0.09) & 4.85 (0.06) & 4.79 (0.06) \\
+500 & 50\% & clinical & 3.63$^{*\dagger\dagger}$ (0.08) & 3.65$^{*\dagger\dagger}$ (0.08) & 3.86$^{\dagger\dagger}$ (0.07) & 3.88$^{\dagger\dagger}$ (0.09) & 5.01 (0.05) & 4.91 (0.05) \\
+7500 & 10\% & weak & 2.39$^{*\dagger\dagger}$ (0.10) & 2.45$^{*\dagger\dagger}$ (0.10) & 2.76$^{\dagger}$ (0.12) & 2.73$^{\dagger}$ (0.12) & 3.94 (0.07) & 3.83 (0.08) \\
+7500 & 10\% & clinical & 2.24$^{*\dagger\dagger}$ (0.09) & 2.19$^{*\dagger\dagger}$ (0.08) & 2.50$^{\dagger}$ (0.10) & 2.64 (0.10) & 3.96 (0.06) & 3.76 (0.07) \\
+7500 & 50\% & weak & 2.07$^{*\dagger\dagger}$ (0.11) & 2.12$^{*\dagger\dagger}$ (0.11) & 2.12$^{*\dagger\dagger}$ (0.10) & 2.20$^{*\dagger\dagger}$ (0.13) & 3.15 (0.06) & 3.60 (0.06) \\
+7500 & 50\% & clinical & 1.80$^{*\dagger\dagger}$ (0.07) & 1.84$^{*\dagger\dagger}$ (0.07) & 2.00$^{*\dagger}$ (0.10) & 2.02$^{\dagger}$ (0.08) & 3.25 (0.06) & 3.00 (0.05) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#3$: CLC-MVOP, correlations pooled, cutpoints separate} \\
+500 & 10\% & weak & 4.17$^{*\dagger\dagger}$ (0.08) & 4.18$^{*\dagger\dagger}$ (0.07) & 4.16$^{*\dagger\dagger}$ (0.09) & 4.21$^{*\dagger\dagger}$ (0.10) & 4.98$^{\dagger}$ (0.08) & 4.97$^{\dagger}$ (0.08) \\
+500 & 10\% & clinical & 4.48$^{*\dagger\dagger}$ (0.09) & 4.43$^{*\dagger\dagger}$ (0.06) & 4.53$^{*\dagger\dagger}$ (0.09) & 4.49$^{*\dagger\dagger}$ (0.07) & 5.16$^{\dagger}$ (0.05) & 5.20$^{\dagger}$ (0.06) \\
+500 & 50\% & weak & 4.13$^{*\dagger\dagger}$ (0.09) & 4.16$^{*\dagger\dagger}$ (0.09) & 4.05$^{*\dagger\dagger}$ (0.09) & 4.02$^{*\dagger\dagger}$ (0.08) & 4.82$^{\dagger}$ (0.08) & 4.69$^{\dagger}$ (0.07) \\
+500 & 50\% & clinical & 4.18$^{*\dagger\dagger}$ (0.06) & 4.31$^{*\dagger\dagger}$ (0.10) & 4.38$^{*\dagger\dagger}$ (0.08) & 4.42$^{\dagger\dagger}$ (0.08) & 5.13 (0.06) & 5.05 (0.06) \\
+7500 & 10\% & weak & 2.69$^{*\dagger\dagger}$ (0.09) & 2.69$^{*\dagger\dagger}$ (0.09) & 2.55$^{*\dagger\dagger}$ (0.08) & 2.64$^{*\dagger\dagger}$ (0.08) & 3.94 (0.07) & 3.61 (0.07) \\
+7500 & 10\% & clinical & 2.74$^{*\dagger\dagger}$ (0.07) & 2.60$^{*\dagger\dagger}$ (0.06) & 2.60$^{*\dagger\dagger}$ (0.06) & 2.65$^{*\dagger\dagger}$ (0.07) & 4.05 (0.06) & 3.65 (0.06) \\
+7500 & 50\% & weak & 2.24$^{*\dagger\dagger}$ (0.07) & 2.27$^{*\dagger\dagger}$ (0.05) & 2.21$^{*\dagger\dagger}$ (0.07) & 2.20$^{*\dagger\dagger}$ (0.07) & 3.05 (0.06) & 4.12 (0.08) \\
+7500 & 50\% & clinical & 2.34$^{*\dagger\dagger}$ (0.06) & 2.29$^{*\dagger\dagger}$ (0.07) & 2.20$^{*\dagger\dagger}$ (0.07) & 2.26$^{*\dagger\dagger}$ (0.07) & 3.39 (0.06) & 3.27 (0.05) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#4$: CLC-MVOP, correlations separate, cutpoints separate} \\
+500 & 10\% & weak & 4.09$^{\dagger\dagger}$ (0.11) & 4.07$^{\dagger\dagger}$ (0.11) & 3.95$^{*\dagger\dagger}$ (0.09) & 3.81$^{*\dagger\dagger}$ (0.07) & 4.71 (0.07) & 4.76 (0.07) \\
+500 & 10\% & clinical & 4.18$^{*\dagger\dagger}$ (0.10) & 4.21$^{\dagger\dagger}$ (0.10) & 3.98$^{*\dagger\dagger}$ (0.05) & 4.01$^{*\dagger\dagger}$ (0.06) & 4.79 (0.06) & 4.80 (0.06) \\
+500 & 50\% & weak & 3.96$^{\dagger\dagger}$ (0.09) & 3.93$^{*\dagger\dagger}$ (0.10) & 3.74$^{*\dagger\dagger}$ (0.07) & 3.80$^{*\dagger\dagger}$ (0.06) & 4.60 (0.08) & 4.51 (0.07) \\
+500 & 50\% & clinical & 3.79$^{*\dagger\dagger}$ (0.07) & 3.98$^{*\dagger\dagger}$ (0.11) & 3.87$^{*\dagger\dagger}$ (0.06) & 3.94$^{*\dagger\dagger}$ (0.05) & 4.68 (0.06) & 4.60 (0.05) \\
+7500 & 10\% & weak & 2.90$^{*\dagger\dagger}$ (0.09) & 2.74$^{*\dagger\dagger}$ (0.08) & 2.77$^{*\dagger\dagger}$ (0.09) & 2.76$^{*\dagger\dagger}$ (0.09) & 3.78 (0.07) & 3.71 (0.07) \\
+7500 & 10\% & clinical & 2.87$^{*\dagger\dagger}$ (0.09) & 2.88$^{*\dagger\dagger}$ (0.10) & 2.85$^{*\dagger\dagger}$ (0.10) & 2.75$^{*\dagger\dagger}$ (0.09) & 3.75 (0.06) & 3.65 (0.08) \\
+7500 & 50\% & weak & 2.20$^{*\dagger\dagger}$ (0.07) & 2.11$^{*\dagger\dagger}$ (0.08) & 2.10$^{*\dagger\dagger}$ (0.07) & 2.19$^{*\dagger\dagger}$ (0.09) & 3.14 (0.07) & 4.32 (0.07) \\
+7500 & 50\% & clinical & 2.18$^{*\dagger\dagger}$ (0.09) & 2.17$^{*\dagger\dagger}$ (0.07) & 2.05$^{*\dagger\dagger}$ (0.07) & 2.06$^{*\dagger\dagger}$ (0.07) & 3.18 (0.06) & 3.55 (0.05) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#5$: \texttt{2LC-MVOP-CD}, correlated tests} \\
+500 & 10\% & weak & 4.08 (0.08) & 3.93 (0.07) & 3.78 (0.08) & 3.82 (0.08) & 3.09$^{*\dagger\dagger}$ (0.07) & 3.13$^{*\dagger\dagger}$ (0.07) \\
+500 & 10\% & clinical & 3.76 (0.08) & 3.85 (0.06) & 3.76 (0.06) & 3.78 (0.06) & 3.06$^{*\dagger\dagger}$ (0.06) & 3.07$^{*\dagger\dagger}$ (0.06) \\
+500 & 50\% & weak & 3.95 (0.09) & 4.00 (0.07) & 3.96 (0.09) & 4.02 (0.08) & 2.97$^{*\dagger\dagger}$ (0.08) & 3.12$^{*\dagger\dagger}$ (0.08) \\
+500 & 50\% & clinical & 3.90 (0.08) & 3.85 (0.09) & 3.85 (0.06) & 3.80 (0.09) & 3.00$^{*\dagger\dagger}$ (0.06) & 2.96$^{*\dagger\dagger}$ (0.06) \\
+7500 & 10\% & weak & 3.27 (0.10) & 3.20 (0.11) & 3.19 (0.09) & 3.36 (0.09) & 2.47$^{*\dagger\dagger}$ (0.06) & 2.91$^{\dagger}$ (0.07) \\
+7500 & 10\% & clinical & 2.90$^{\dagger}$ (0.07) & 2.86$^{\dagger}$ (0.07) & 2.90$^{\dagger}$ (0.07) & 2.99 (0.07) & 2.47$^{*\dagger\dagger}$ (0.06) & 2.58$^{*\dagger\dagger}$ (0.05) \\
+7500 & 50\% & weak & 2.55 (0.09) & 2.45 (0.09) & 2.49 (0.08) & 2.47 (0.08) & 1.90$^{*\dagger\dagger}$ (0.06) & 3.96 (0.10) \\
+7500 & 50\% & clinical & 2.35 (0.07) & 2.40 (0.09) & 2.42 (0.07) & 2.51 (0.07) & 1.90$^{*\dagger\dagger}$ (0.06) & 2.70 (0.07) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#6$: \texttt{2LC-MVOP-CI}, conditionally independent tests} \\
+500 & 10\% & weak & 3.61$^{\dagger}$ (0.09) & 3.63$^{\dagger}$ (0.10) & 3.62$^{\dagger}$ (0.10) & 3.64$^{\dagger}$ (0.10) & 3.22$^{*\dagger\dagger}$ (0.07) & 3.25$^{*\dagger\dagger}$ (0.08) \\
+500 & 10\% & clinical & 3.33$^{\dagger\dagger}$ (0.09) & 3.19$^{*\dagger\dagger}$ (0.08) & 3.36$^{\dagger\dagger}$ (0.10) & 3.36$^{\dagger\dagger}$ (0.09) & 3.06$^{*\dagger\dagger}$ (0.05) & 3.08$^{*\dagger\dagger}$ (0.04) \\
+500 & 50\% & weak & 3.51$^{*\dagger\dagger}$ (0.11) & 3.41$^{*\dagger\dagger}$ (0.10) & 3.51$^{*\dagger\dagger}$ (0.10) & 3.64$^{*\dagger\dagger}$ (0.11) & 3.47$^{*\dagger\dagger}$ (0.08) & 3.47$^{*\dagger\dagger}$ (0.08) \\
+500 & 50\% & clinical & 3.44$^{*\dagger\dagger}$ (0.12) & 3.49$^{*\dagger\dagger}$ (0.13) & 3.48$^{\dagger\dagger}$ (0.11) & 3.54$^{\dagger\dagger}$ (0.11) & 3.23$^{*\dagger\dagger}$ (0.06) & 3.22$^{*\dagger\dagger}$ (0.07) \\
+7500 & 10\% & weak & 3.21 (0.10) & 3.11 (0.09) & 3.28 (0.11) & 3.16 (0.12) & 2.45$^{*\dagger\dagger}$ (0.07) & 2.28$^{*\dagger\dagger}$ (0.06) \\
+7500 & 10\% & clinical & 2.78 (0.10) & 2.71 (0.10) & 3.05 (0.10) & 3.01 (0.10) & 2.33$^{*\dagger\dagger}$ (0.07) & 2.14$^{*\dagger\dagger}$ (0.06) \\
+7500 & 50\% & weak & 2.66 (0.09) & 2.40 (0.09) & 2.59 (0.08) & 2.72 (0.09) & 1.83$^{*\dagger\dagger}$ (0.07) & 1.72$^{*\dagger\dagger}$ (0.06) \\
+7500 & 50\% & clinical & 2.14 (0.10) & 2.04 (0.10) & 2.33 (0.09) & 2.36 (0.10) & 1.81$^{\dagger}$ (0.05) & 1.63$^{*\dagger\dagger}$ (0.06) \\
+
+
+%%%% Simulation study: overall mean absolute bias
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#1$: CLC-MVOP, correlations pooled, cutpoints pooled} \\
+500 & 10\% & weak & 2.82$^{*\dagger\dagger}$ (0.09) & 2.80$^{*\dagger\dagger}$ (0.08) & 2.76$^{*\dagger\dagger}$ (0.09) & 2.73$^{*\dagger\dagger}$ (0.09) & 4.15 (0.08) & 4.20 (0.07) \\
+500 & 10\% & clinical & 3.23$^{*\dagger\dagger}$ (0.07) & 3.37$^{*\dagger\dagger}$ (0.04) & 3.34$^{*\dagger\dagger}$ (0.10) & 3.36$^{*\dagger\dagger}$ (0.08) & 4.75 (0.06) & 4.72 (0.06) \\
+500 & 50\% & weak & 2.55$^{*\dagger\dagger}$ (0.08) & 2.56$^{*\dagger\dagger}$ (0.09) & 2.53$^{*\dagger\dagger}$ (0.09) & 2.64$^{*\dagger\dagger}$ (0.08) & 4.05 (0.08) & 3.58 (0.09) \\
+500 & 50\% & clinical & 3.05$^{*\dagger\dagger}$ (0.08) & 3.09$^{*\dagger\dagger}$ (0.08) & 3.52$^{\dagger}$ (0.10) & 3.26$^{*\dagger\dagger}$ (0.08) & 4.64 (0.06) & 4.33 (0.08) \\
+7500 & 10\% & weak & 0.97$^{*\dagger}$ (0.12) & 0.88$^{*\dagger\dagger}$ (0.13) & 0.83$^{*\dagger\dagger}$ (0.10) & 1.01$^{*}$ (0.10) & 2.80 (0.08) & 3.03 (0.09) \\
+7500 & 10\% & clinical & 1.27$^{*\dagger\dagger}$ (0.11) & 1.24$^{*\dagger\dagger}$ (0.18) & 1.44$^{*\dagger}$ (0.10) & 1.46$^{*\dagger}$ (0.09) & 3.38 (0.07) & 3.33 (0.09) \\
+7500 & 50\% & weak & 0.37$^{*\dagger\dagger}$ (0.07) & 0.48$^{*}$ (0.11) & 0.62$^{*}$ (0.13) & 0.54$^{*}$ (0.14) & 2.37 (0.06) & 3.83 (0.08) \\
+7500 & 50\% & clinical & 0.68$^{*\dagger}$ (0.07) & 0.61$^{*\dagger\dagger}$ (0.07) & 0.66$^{*\dagger\dagger}$ (0.07) & 0.71$^{*\dagger}$ (0.08) & 2.79 (0.06) & 3.05 (0.06) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#2$: CLC-MVOP, correlations separate, cutpoints pooled} \\
+500 & 10\% & weak & 2.62$^{*\dagger\dagger}$ (0.07) & 2.72$^{*\dagger\dagger}$ (0.09) & 2.75$^{*\dagger\dagger}$ (0.08) & 2.75$^{*\dagger\dagger}$ (0.05) & 4.10 (0.06) & 4.03 (0.06) \\
+500 & 10\% & clinical & 2.82$^{*\dagger\dagger}$ (0.06) & 2.92$^{*\dagger\dagger}$ (0.06) & 3.23$^{\dagger}$ (0.07) & 3.15$^{\dagger}$ (0.10) & 4.49 (0.05) & 4.39 (0.06) \\
+500 & 50\% & weak & 2.40$^{*\dagger\dagger}$ (0.10) & 2.51$^{*\dagger\dagger}$ (0.11) & 2.67$^{*\dagger}$ (0.10) & 2.62$^{*\dagger\dagger}$ (0.09) & 3.75 (0.07) & 3.55 (0.07) \\
+500 & 50\% & clinical & 2.71$^{*\dagger\dagger}$ (0.12) & 2.82$^{*\dagger\dagger}$ (0.10) & 3.02$^{\dagger}$ (0.08) & 3.00$^{*\dagger}$ (0.10) & 4.27 (0.06) & 4.08 (0.07) \\
+7500 & 10\% & weak & 0.83$^{*\dagger\dagger}$ (0.14) & 0.91$^{*\dagger}$ (0.16) & 1.42 (0.15) & 1.47 (0.14) & 2.86 (0.08) & 2.81 (0.09) \\
+7500 & 10\% & clinical & 0.92$^{*\dagger\dagger}$ (0.11) & 0.88$^{*\dagger\dagger}$ (0.06) & 1.28 (0.12) & 1.45 (0.13) & 3.10 (0.06) & 2.99 (0.07) \\
+7500 & 50\% & weak & 0.49$^{*\dagger\dagger}$ (0.12) & 0.47$^{*\dagger\dagger}$ (0.14) & 0.61$^{*}$ (0.14) & 0.60$^{*}$ (0.16) & 2.15 (0.05) & 3.05 (0.07) \\
+7500 & 50\% & clinical & 0.58$^{*\dagger}$ (0.10) & 0.56$^{*\dagger}$ (0.12) & 0.50$^{*\dagger\dagger}$ (0.10) & 0.67$^{*}$ (0.11) & 2.49 (0.06) & 2.31 (0.05) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#3$: CLC-MVOP, correlations pooled, cutpoints separate} \\
+500 & 10\% & weak & 3.25$^{*\dagger\dagger}$ (0.08) & 3.36$^{*\dagger\dagger}$ (0.06) & 3.22$^{*\dagger\dagger}$ (0.03) & 3.21$^{*\dagger\dagger}$ (0.07) & 4.10 (0.07) & 4.07 (0.07) \\
+500 & 10\% & clinical & 3.79$^{*\dagger\dagger}$ (0.07) & 3.78$^{*\dagger\dagger}$ (0.07) & 3.85$^{*\dagger\dagger}$ (0.07) & 3.81$^{*\dagger\dagger}$ (0.06) & 4.59 (0.06) & 4.66 (0.06) \\
+500 & 50\% & weak & 2.90$^{*\dagger\dagger}$ (0.09) & 2.96$^{*\dagger\dagger}$ (0.09) & 2.95$^{*\dagger\dagger}$ (0.10) & 3.03$^{*\dagger\dagger}$ (0.11) & 3.81 (0.08) & 3.63 (0.10) \\
+500 & 50\% & clinical & 3.48$^{*\dagger\dagger}$ (0.07) & 3.59$^{*\dagger\dagger}$ (0.11) & 3.64$^{*\dagger\dagger}$ (0.08) & 3.69$^{\dagger\dagger}$ (0.07) & 4.45 (0.07) & 4.34 (0.08) \\
+7500 & 10\% & weak & 1.54$^{*\dagger\dagger}$ (0.10) & 1.56$^{*\dagger\dagger}$ (0.10) & 1.45$^{*\dagger\dagger}$ (0.09) & 1.60$^{*\dagger}$ (0.09) & 2.87 (0.08) & 2.29 (0.06) \\
+7500 & 10\% & clinical & 1.87$^{*\dagger\dagger}$ (0.09) & 1.78$^{*\dagger\dagger}$ (0.08) & 1.70$^{*\dagger\dagger}$ (0.08) & 1.73$^{*\dagger\dagger}$ (0.09) & 3.21 (0.07) & 2.73 (0.06) \\
+7500 & 50\% & weak & 1.37$^{*\dagger\dagger}$ (0.11) & 1.45$^{*\dagger}$ (0.08) & 1.28$^{*\dagger\dagger}$ (0.11) & 1.29$^{*\dagger\dagger}$ (0.10) & 2.06 (0.07) & 3.45 (0.08) \\
+7500 & 50\% & clinical & 1.58$^{*\dagger\dagger}$ (0.08) & 1.52$^{*\dagger\dagger}$ (0.09) & 1.44$^{*\dagger\dagger}$ (0.10) & 1.44$^{*\dagger\dagger}$ (0.10) & 2.61 (0.07) & 2.61 (0.06) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#4$: CLC-MVOP, correlations separate, cutpoints separate} \\
+500 & 10\% & weak & 2.90$^{*\dagger\dagger}$ (0.07) & 2.97$^{*\dagger\dagger}$ (0.07) & 2.93$^{*\dagger\dagger}$ (0.06) & 2.87$^{*\dagger\dagger}$ (0.06) & 3.83 (0.08) & 3.81 (0.09) \\
+500 & 10\% & clinical & 3.26$^{*\dagger\dagger}$ (0.05) & 3.26$^{*\dagger\dagger}$ (0.06) & 3.30$^{*\dagger\dagger}$ (0.06) & 3.31$^{*\dagger\dagger}$ (0.05) & 4.22 (0.07) & 4.19 (0.08) \\
+500 & 50\% & weak & 2.63$^{*\dagger\dagger}$ (0.06) & 2.67$^{*\dagger\dagger}$ (0.07) & 2.60$^{*\dagger\dagger}$ (0.09) & 2.65$^{*\dagger\dagger}$ (0.06) & 3.41 (0.09) & 3.32 (0.09) \\
+500 & 50\% & clinical & 2.96$^{*\dagger\dagger}$ (0.08) & 3.04$^{*\dagger\dagger}$ (0.07) & 3.08$^{*\dagger\dagger}$ (0.08) & 3.08$^{*\dagger\dagger}$ (0.07) & 3.90 (0.07) & 3.77 (0.06) \\
+7500 & 10\% & weak & 1.32$^{*\dagger}$ (0.11) & 1.15$^{*\dagger\dagger}$ (0.10) & 1.22$^{*\dagger\dagger}$ (0.10) & 1.39$^{*}$ (0.10) & 2.65 (0.08) & 2.68 (0.09) \\
+7500 & 10\% & clinical & 1.64$^{*\dagger\dagger}$ (0.09) & 1.56$^{*\dagger\dagger}$ (0.12) & 1.49$^{*\dagger\dagger}$ (0.09) & 1.50$^{*\dagger\dagger}$ (0.09) & 2.87 (0.06) & 2.82 (0.10) \\
+7500 & 50\% & weak & 1.07$^{*}$ (0.09) & 1.03$^{*}$ (0.11) & 0.84$^{*\dagger\dagger}$ (0.11) & 0.97$^{*\dagger}$ (0.10) & 2.14 (0.06) & 3.81 (0.07) \\
+7500 & 50\% & clinical & 1.01$^{*\dagger\dagger}$ (0.08) & 1.09$^{*\dagger}$ (0.09) & 0.92$^{*\dagger\dagger}$ (0.11) & 0.96$^{*\dagger\dagger}$ (0.07) & 2.38 (0.05) & 3.02 (0.06) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#5$: \texttt{2LC-MVOP-CD}, correlated tests} \\
+500 & 10\% & weak & 3.00 (0.08) & 2.91 (0.05) & 2.76 (0.07) & 2.79 (0.06) & 1.87$^{*\dagger\dagger}$ (0.08) & 1.90$^{*\dagger\dagger}$ (0.08) \\
+500 & 10\% & clinical & 3.11 (0.08) & 3.17 (0.06) & 3.14 (0.06) & 3.15 (0.06) & 2.32$^{*\dagger\dagger}$ (0.06) & 2.33$^{*\dagger\dagger}$ (0.06) \\
+500 & 50\% & weak & 2.70 (0.08) & 2.73 (0.07) & 2.65 (0.11) & 2.70 (0.08) & 1.51$^{*\dagger\dagger}$ (0.07) & 1.54$^{*\dagger\dagger}$ (0.08) \\
+500 & 50\% & clinical & 3.11 (0.08) & 3.08 (0.09) & 2.97 (0.06) & 2.98 (0.09) & 2.06$^{*\dagger\dagger}$ (0.06) & 1.95$^{*\dagger\dagger}$ (0.07) \\
+7500 & 10\% & weak & 2.09 (0.08) & 1.92 (0.09) & 2.02 (0.12) & 2.04 (0.09) & 1.24$^{*\dagger\dagger}$ (0.08) & 1.92 (0.09) \\
+7500 & 10\% & clinical & 2.07 (0.07) & 1.98 (0.06) & 2.00 (0.07) & 2.14 (0.07) & 1.47$^{*\dagger\dagger}$ (0.08) & 1.69$^{\dagger}$ (0.08) \\
+7500 & 50\% & weak & 1.48 (0.09) & 1.42 (0.09) & 1.42 (0.08) & 1.42 (0.09) & 0.89$^{*\dagger\dagger}$ (0.07) & 3.24 (0.11) \\
+7500 & 50\% & clinical & 1.57 (0.07) & 1.62 (0.08) & 1.67 (0.07) & 1.82 (0.07) & 1.00$^{*\dagger\dagger}$ (0.06) & 1.96 (0.06) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#6$: \texttt{2LC-MVOP-CI}, conditionally independent tests} \\
+500 & 10\% & weak & 2.33$^{\dagger}$ (0.07) & 2.34$^{\dagger}$ (0.08) & 2.42$^{\dagger}$ (0.08) & 2.40$^{\dagger}$ (0.07) & 2.02$^{*\dagger\dagger}$ (0.10) & 2.02$^{*\dagger\dagger}$ (0.11) \\
+500 & 10\% & clinical & 2.48$^{\dagger}$ (0.07) & 2.45$^{\dagger}$ (0.07) & 2.53$^{\dagger}$ (0.08) & 2.57$^{\dagger}$ (0.07) & 2.28$^{*\dagger\dagger}$ (0.07) & 2.20$^{*\dagger\dagger}$ (0.08) \\
+500 & 50\% & weak & 2.02$^{*\dagger}$ (0.09) & 1.91$^{*\dagger\dagger}$ (0.07) & 2.11$^{\dagger}$ (0.09) & 2.15$^{\dagger}$ (0.10) & 1.84$^{*\dagger\dagger}$ (0.10) & 1.80$^{*\dagger\dagger}$ (0.10) \\
+500 & 50\% & clinical & 2.45$^{\dagger}$ (0.12) & 2.55 (0.12) & 2.55 (0.09) & 2.61 (0.09) & 2.15$^{*\dagger\dagger}$ (0.07) & 2.12$^{*\dagger\dagger}$ (0.08) \\
+7500 & 10\% & weak & 1.82 (0.09) & 1.65 (0.08) & 1.81 (0.13) & 1.74 (0.11) & 1.14 (0.09) & 0.80$^{*\dagger\dagger}$ (0.06) \\
+7500 & 10\% & clinical & 1.82 (0.10) & 1.85 (0.10) & 2.06 (0.10) & 2.05 (0.08) & 1.35 (0.09) & 1.10$^{*\dagger\dagger}$ (0.08) \\
+7500 & 50\% & weak & 1.37 (0.06) & 1.13 (0.06) & 1.35 (0.08) & 1.42 (0.08) & 0.67$^{*}$ (0.08) & 0.56$^{*\dagger\dagger}$ (0.06) \\
+7500 & 50\% & clinical & 1.24 (0.09) & 1.17 (0.09) & 1.41 (0.10) & 1.46 (0.11) & 0.85 (0.06) & 0.66$^{*\dagger\dagger}$ (0.06) \\
+
+
+%%%% Simulation study: mean RMSE of sensitivities
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#1$: CLC-MVOP, correlations pooled, cutpoints pooled} \\
+500 & 10\% & weak & 8.71$^{*\dagger\dagger}$ (0.23) & 8.58$^{*\dagger\dagger}$ (0.23) & 8.52$^{*\dagger\dagger}$ (0.24) & 8.54$^{*\dagger\dagger}$ (0.25) & 9.18$^{\dagger}$ (0.21) & 9.65 (0.23) \\
+500 & 10\% & clinical & 9.54$^{*\dagger\dagger}$ (0.13) & 9.82$^{*\dagger\dagger}$ (0.09) & 9.75$^{*\dagger\dagger}$ (0.18) & 9.71$^{*\dagger\dagger}$ (0.15) & 10.16$^{\dagger}$ (0.14) & 10.32$^{\dagger}$ (0.16) \\
+500 & 50\% & weak & 8.29$^{*\dagger\dagger}$ (0.24) & 8.19$^{*\dagger\dagger}$ (0.24) & 8.09$^{*\dagger\dagger}$ (0.24) & 8.10$^{*\dagger\dagger}$ (0.25) & 9.09 (0.22) & 8.50$^{*\dagger\dagger}$ (0.23) \\
+500 & 50\% & clinical & 8.98$^{*\dagger\dagger}$ (0.16) & 8.90$^{*\dagger\dagger}$ (0.17) & 9.45$^{\dagger}$ (0.21) & 9.17$^{*\dagger\dagger}$ (0.17) & 9.97 (0.14) & 9.54$^{\dagger}$ (0.17) \\
+7500 & 10\% & weak & 4.24$^{*\dagger\dagger}$ (0.15) & 4.33$^{*\dagger\dagger}$ (0.16) & 4.74$^{\dagger}$ (0.17) & 5.14 (0.21) & 6.38 (0.21) & 6.88 (0.22) \\
+7500 & 10\% & clinical & 4.58$^{\dagger}$ (0.18) & 3.95$^{*\dagger\dagger}$ (0.23) & 5.27 (0.17) & 5.39 (0.17) & 7.01 (0.17) & 7.21 (0.24) \\
+7500 & 50\% & weak & 3.23$^{*\dagger\dagger}$ (0.13) & 2.99$^{*\dagger\dagger}$ (0.13) & 3.18$^{*\dagger\dagger}$ (0.12) & 3.26$^{*\dagger\dagger}$ (0.13) & 4.24 (0.15) & 7.53 (0.22) \\
+7500 & 50\% & clinical & 3.10$^{*\dagger\dagger}$ (0.13) & 3.00$^{*\dagger\dagger}$ (0.13) & 3.20$^{*\dagger\dagger}$ (0.13) & 3.34$^{*\dagger}$ (0.14) & 4.54 (0.14) & 5.27 (0.16) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#2$: CLC-MVOP, correlations separate, cutpoints pooled} \\
+500 & 10\% & weak & 7.80$^{*\dagger\dagger}$ (0.23) & 8.04$^{*\dagger\dagger}$ (0.25) & 7.91$^{*\dagger\dagger}$ (0.25) & 7.92$^{*\dagger\dagger}$ (0.15) & 8.45$^{\dagger}$ (0.17) & 8.51$^{\dagger}$ (0.17) \\
+500 & 10\% & clinical & 7.91$^{*\dagger\dagger}$ (0.15) & 8.04$^{*\dagger\dagger}$ (0.13) & 8.34$^{\dagger\dagger}$ (0.14) & 8.27$^{*\dagger\dagger}$ (0.14) & 8.79$^{\dagger}$ (0.11) & 8.79$^{\dagger}$ (0.11) \\
+500 & 50\% & weak & 7.43$^{*\dagger\dagger}$ (0.25) & 7.59$^{*\dagger\dagger}$ (0.24) & 7.49$^{*\dagger\dagger}$ (0.25) & 7.59$^{*\dagger\dagger}$ (0.24) & 7.74$^{*\dagger\dagger}$ (0.18) & 7.76$^{*\dagger\dagger}$ (0.19) \\
+500 & 50\% & clinical & 7.50$^{*\dagger\dagger}$ (0.19) & 7.59$^{*\dagger\dagger}$ (0.17) & 7.98$^{\dagger\dagger}$ (0.16) & 7.91$^{*\dagger\dagger}$ (0.19) & 8.36$^{\dagger}$ (0.13) & 8.21$^{\dagger}$ (0.15) \\
+7500 & 10\% & weak & 4.16$^{*\dagger\dagger}$ (0.17) & 4.17$^{*\dagger\dagger}$ (0.16) & 4.66$^{*\dagger}$ (0.22) & 4.48$^{*\dagger\dagger}$ (0.18) & 5.87 (0.15) & 5.90 (0.20) \\
+7500 & 10\% & clinical & 4.03$^{*\dagger\dagger}$ (0.13) & 4.05$^{*\dagger\dagger}$ (0.10) & 4.61$^{\dagger}$ (0.15) & 4.79$^{\dagger}$ (0.15) & 6.01 (0.11) & 5.75 (0.14) \\
+7500 & 50\% & weak & 3.20$^{*\dagger\dagger}$ (0.16) & 3.40$^{*\dagger\dagger}$ (0.17) & 3.37$^{*\dagger\dagger}$ (0.16) & 3.50$^{*\dagger\dagger}$ (0.21) & 3.88 (0.13) & 5.62 (0.15) \\
+7500 & 50\% & clinical & 3.02$^{*\dagger\dagger}$ (0.11) & 3.08$^{*\dagger\dagger}$ (0.12) & 3.14$^{*\dagger\dagger}$ (0.18) & 3.32$^{*\dagger\dagger}$ (0.14) & 4.09 (0.12) & 3.92 (0.11) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#3$: CLC-MVOP, correlations pooled, cutpoints separate} \\
+500 & 10\% & weak & 9.51$^{*\dagger\dagger}$ (0.21) & 9.68$^{*\dagger\dagger}$ (0.23) & 9.38$^{*\dagger\dagger}$ (0.10) & 9.53$^{*\dagger\dagger}$ (0.24) & 9.99$^{\dagger}$ (0.24) & 10.00$^{\dagger}$ (0.24) \\
+500 & 10\% & clinical & 10.60$^{*\dagger\dagger}$ (0.16) & 10.71$^{*\dagger\dagger}$ (0.16) & 10.58$^{*\dagger\dagger}$ (0.21) & 10.70$^{*\dagger\dagger}$ (0.17) & 10.72$^{*\dagger\dagger}$ (0.15) & 10.81$^{*\dagger\dagger}$ (0.17) \\
+500 & 50\% & weak & 9.42$^{*\dagger\dagger}$ (0.24) & 9.54$^{*\dagger}$ (0.24) & 9.22$^{*\dagger\dagger}$ (0.24) & 9.12$^{*\dagger\dagger}$ (0.25) & 9.22$^{*\dagger\dagger}$ (0.22) & 8.93$^{*\dagger\dagger}$ (0.20) \\
+500 & 50\% & clinical & 10.00$^{*\dagger\dagger}$ (0.18) & 10.14$^{*\dagger\dagger}$ (0.25) & 10.26$^{*\dagger\dagger}$ (0.20) & 10.38$^{*\dagger\dagger}$ (0.18) & 10.23$^{*\dagger\dagger}$ (0.17) & 10.08$^{*\dagger\dagger}$ (0.17) \\
+7500 & 10\% & weak & 5.87$^{*\dagger}$ (0.25) & 5.78$^{*\dagger\dagger}$ (0.25) & 5.33$^{*\dagger\dagger}$ (0.19) & 5.59$^{*\dagger\dagger}$ (0.22) & 7.30 (0.21) & 6.31$^{\dagger}$ (0.20) \\
+7500 & 10\% & clinical & 6.20$^{\dagger}$ (0.18) & 5.78$^{*\dagger\dagger}$ (0.18) & 5.69$^{*\dagger\dagger}$ (0.17) & 5.93$^{*\dagger\dagger}$ (0.17) & 7.72 (0.17) & 6.62$^{\dagger}$ (0.17) \\
+7500 & 50\% & weak & 4.28$^{*\dagger\dagger}$ (0.19) & 4.25$^{*\dagger\dagger}$ (0.16) & 4.26$^{*\dagger\dagger}$ (0.17) & 4.22$^{*\dagger\dagger}$ (0.17) & 4.65$^{*\dagger}$ (0.17) & 7.60 (0.20) \\
+7500 & 50\% & clinical & 4.90$^{*\dagger\dagger}$ (0.16) & 4.97$^{*\dagger\dagger}$ (0.16) & 4.78$^{*\dagger\dagger}$ (0.19) & 4.91$^{*\dagger\dagger}$ (0.17) & 5.62$^{\dagger}$ (0.17) & 5.24$^{\dagger\dagger}$ (0.14) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#4$: CLC-MVOP, correlations separate, cutpoints separate} \\
+500 & 10\% & weak & 8.75$^{*\dagger\dagger}$ (0.23) & 8.71$^{*\dagger\dagger}$ (0.21) & 8.41$^{*\dagger\dagger}$ (0.19) & 8.34$^{*\dagger\dagger}$ (0.19) & 8.96$^{\dagger}$ (0.19) & 9.11$^{\dagger}$ (0.19) \\
+500 & 10\% & clinical & 9.01$^{*\dagger\dagger}$ (0.15) & 9.22$^{*\dagger\dagger}$ (0.14) & 9.05$^{*\dagger\dagger}$ (0.12) & 8.98$^{*\dagger\dagger}$ (0.11) & 9.35$^{\dagger\dagger}$ (0.13) & 9.41$^{\dagger\dagger}$ (0.14) \\
+500 & 50\% & weak & 8.32$^{*\dagger\dagger}$ (0.16) & 8.40$^{*\dagger\dagger}$ (0.20) & 8.16$^{*\dagger\dagger}$ (0.21) & 8.22$^{*\dagger\dagger}$ (0.17) & 8.66$^{*\dagger\dagger}$ (0.23) & 8.37$^{*\dagger\dagger}$ (0.22) \\
+500 & 50\% & clinical & 8.48$^{*\dagger\dagger}$ (0.20) & 8.71$^{*\dagger\dagger}$ (0.20) & 8.72$^{*\dagger\dagger}$ (0.16) & 8.73$^{*\dagger\dagger}$ (0.14) & 9.00$^{\dagger}$ (0.17) & 8.81$^{*\dagger\dagger}$ (0.15) \\
+7500 & 10\% & weak & 6.26$^{*\dagger}$ (0.23) & 5.74$^{*\dagger\dagger}$ (0.25) & 5.78$^{*\dagger\dagger}$ (0.22) & 5.71$^{*\dagger\dagger}$ (0.25) & 6.94 (0.18) & 7.07 (0.19) \\
+7500 & 10\% & clinical & 6.20$^{*\dagger\dagger}$ (0.21) & 6.06$^{*\dagger\dagger}$ (0.23) & 6.04$^{*\dagger\dagger}$ (0.23) & 5.89$^{*\dagger\dagger}$ (0.24) & 6.99 (0.15) & 7.11 (0.20) \\
+7500 & 50\% & weak & 4.32$^{*\dagger\dagger}$ (0.18) & 4.05$^{*\dagger\dagger}$ (0.19) & 4.05$^{*\dagger\dagger}$ (0.17) & 4.25$^{*\dagger\dagger}$ (0.20) & 5.27 (0.20) & 7.93 (0.16) \\
+7500 & 50\% & clinical & 4.35$^{*\dagger\dagger}$ (0.21) & 4.24$^{*\dagger\dagger}$ (0.16) & 4.06$^{*\dagger\dagger}$ (0.14) & 4.19$^{*\dagger\dagger}$ (0.16) & 5.38 (0.17) & 5.98 (0.13) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#5$: \texttt{2LC-MVOP-CD}, correlated tests} \\
+500 & 10\% & weak & 7.38$^{*\dagger\dagger}$ (0.20) & 7.30$^{*\dagger\dagger}$ (0.18) & 7.08$^{*\dagger\dagger}$ (0.21) & 7.05$^{*\dagger\dagger}$ (0.22) & 7.46$^{*\dagger\dagger}$ (0.18) & 7.49$^{*\dagger\dagger}$ (0.18) \\
+500 & 10\% & clinical & 6.75$^{*\dagger\dagger}$ (0.14) & 7.09$^{*\dagger\dagger}$ (0.14) & 7.04$^{*\dagger\dagger}$ (0.14) & 7.07$^{*\dagger\dagger}$ (0.14) & 7.31$^{\dagger}$ (0.12) & 7.30$^{\dagger}$ (0.12) \\
+500 & 50\% & weak & 7.46$^{*\dagger\dagger}$ (0.21) & 7.61$^{*\dagger\dagger}$ (0.19) & 7.49$^{*\dagger\dagger}$ (0.22) & 7.51$^{*\dagger\dagger}$ (0.20) & 7.32$^{*\dagger\dagger}$ (0.25) & 7.41$^{*\dagger\dagger}$ (0.22) \\
+500 & 50\% & clinical & 7.35$^{*\dagger\dagger}$ (0.19) & 7.31$^{*\dagger\dagger}$ (0.20) & 7.20$^{*\dagger\dagger}$ (0.16) & 7.26$^{*\dagger\dagger}$ (0.20) & 7.29$^{*\dagger\dagger}$ (0.16) & 7.03$^{*\dagger\dagger}$ (0.17) \\
+7500 & 10\% & weak & 7.05$^{\dagger}$ (0.21) & 7.02$^{*\dagger}$ (0.25) & 7.40$^{\dagger}$ (0.24) & 7.75 (0.24) & 6.47$^{*\dagger\dagger}$ (0.19) & 7.42$^{\dagger}$ (0.19) \\
+7500 & 10\% & clinical & 6.34$^{*\dagger\dagger}$ (0.16) & 6.13$^{*\dagger\dagger}$ (0.16) & 6.51$^{*\dagger\dagger}$ (0.19) & 6.67$^{\dagger}$ (0.18) & 6.49$^{*\dagger\dagger}$ (0.17) & 6.56$^{*\dagger\dagger}$ (0.17) \\
+7500 & 50\% & weak & 5.64$^{\dagger}$ (0.24) & 5.35$^{*\dagger\dagger}$ (0.25) & 5.73$^{\dagger}$ (0.24) & 5.69$^{\dagger}$ (0.23) & 4.97$^{*\dagger\dagger}$ (0.18) & 8.86 (0.24) \\
+7500 & 50\% & clinical & 5.27$^{*\dagger\dagger}$ (0.22) & 5.27$^{*\dagger\dagger}$ (0.23) & 5.57$^{\dagger}$ (0.21) & 5.72$^{\dagger}$ (0.20) & 4.95$^{*\dagger\dagger}$ (0.18) & 5.97 (0.17) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#6$: \texttt{2LC-MVOP-CI}, conditionally independent tests} \\
+500 & 10\% & weak & 7.23$^{*\dagger\dagger}$ (0.15) & 7.37$^{*\dagger\dagger}$ (0.18) & 7.31$^{*\dagger\dagger}$ (0.18) & 7.37$^{*\dagger\dagger}$ (0.21) & 7.25$^{*\dagger\dagger}$ (0.22) & 7.37$^{*\dagger\dagger}$ (0.24) \\
+500 & 10\% & clinical & 6.60$^{*\dagger\dagger}$ (0.15) & 6.60$^{*\dagger\dagger}$ (0.18) & 6.76$^{*\dagger\dagger}$ (0.15) & 6.78$^{*\dagger\dagger}$ (0.13) & 6.93$^{*\dagger\dagger}$ (0.16) & 6.94$^{*\dagger\dagger}$ (0.14) \\
+500 & 50\% & weak & 7.05$^{*\dagger\dagger}$ (0.23) & 6.82$^{*\dagger\dagger}$ (0.23) & 7.06$^{*\dagger\dagger}$ (0.23) & 7.07$^{*\dagger\dagger}$ (0.23) & 7.82$^{\dagger}$ (0.25) & 7.85 (0.24) \\
+500 & 50\% & clinical & 6.61$^{*\dagger\dagger}$ (0.20) & 6.80$^{*\dagger\dagger}$ (0.22) & 6.97$^{*\dagger\dagger}$ (0.20) & 7.09$^{*\dagger\dagger}$ (0.20) & 7.34$^{\dagger}$ (0.19) & 7.35$^{\dagger}$ (0.20) \\
+7500 & 10\% & weak & 6.31 (0.25) & 5.88$^{\dagger}$ (0.23) & 6.85 (0.25) & 6.62 (0.24) & 5.65$^{*\dagger\dagger}$ (0.21) & 5.24$^{*\dagger\dagger}$ (0.17) \\
+7500 & 10\% & clinical & 5.33$^{*\dagger\dagger}$ (0.19) & 5.40$^{*\dagger\dagger}$ (0.20) & 6.04 (0.17) & 6.12 (0.22) & 5.43$^{*\dagger\dagger}$ (0.21) & 5.00$^{*\dagger\dagger}$ (0.18) \\
+7500 & 50\% & weak & 4.81$^{\dagger}$ (0.13) & 4.48$^{\dagger\dagger}$ (0.11) & 4.96 (0.12) & 5.19 (0.13) & 4.28$^{*\dagger\dagger}$ (0.18) & 4.09$^{*\dagger\dagger}$ (0.15) \\
+7500 & 50\% & clinical & 4.08$^{*\dagger\dagger}$ (0.14) & 4.06$^{*\dagger\dagger}$ (0.14) & 4.56$^{\dagger}$ (0.13) & 4.60 (0.16) & 4.18$^{*\dagger\dagger}$ (0.13) & 3.83$^{*\dagger\dagger}$ (0.15) \\
+
+
+%%%% Simulation study: mean RMSE of specificities
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#1$: CLC-MVOP, correlations pooled, cutpoints pooled} \\
+500 & 10\% & weak & 0.84$^{*\dagger\dagger}$ (0.03) & 0.87$^{*\dagger\dagger}$ (0.04) & 0.88$^{*\dagger\dagger}$ (0.04) & 0.90$^{*\dagger\dagger}$ (0.06) & 0.90$^{*\dagger\dagger}$ (0.04) & 0.94$^{\dagger}$ (0.03) \\
+500 & 10\% & clinical & 0.86$^{*\dagger\dagger}$ (0.04) & 0.80$^{*\dagger\dagger}$ (0.02) & 0.84$^{*\dagger\dagger}$ (0.04) & 0.82$^{*\dagger\dagger}$ (0.04) & 0.82$^{*\dagger\dagger}$ (0.04) & 0.86$^{\dagger\dagger}$ (0.02) \\
+500 & 50\% & weak & 0.88$^{*\dagger\dagger}$ (0.03) & 0.90$^{\dagger}$ (0.03) & 0.91$^{\dagger}$ (0.03) & 0.89$^{\dagger}$ (0.03) & 0.80$^{*\dagger\dagger}$ (0.03) & 0.90$^{\dagger}$ (0.03) \\
+500 & 50\% & clinical & 0.84$^{*\dagger\dagger}$ (0.03) & 0.85$^{*\dagger\dagger}$ (0.03) & 0.87$^{*\dagger}$ (0.04) & 0.87$^{*\dagger}$ (0.03) & 0.79$^{*\dagger\dagger}$ (0.03) & 0.85$^{*\dagger\dagger}$ (0.03) \\
+7500 & 10\% & weak & 0.33$^{*\dagger\dagger}$ (0.01) & 0.34$^{*\dagger\dagger}$ (0.02) & 0.34$^{*\dagger\dagger}$ (0.02) & 0.36$^{*\dagger\dagger}$ (0.02) & 0.39 (0.02) & 0.48 (0.02) \\
+7500 & 10\% & clinical & 0.31$^{*\dagger\dagger}$ (0.01) & 0.28$^{*\dagger\dagger}$ (0.02) & 0.33$^{\dagger}$ (0.01) & 0.33$^{\dagger}$ (0.01) & 0.36 (0.01) & 0.43 (0.02) \\
+7500 & 50\% & weak & 0.26$^{*\dagger\dagger}$ (0.01) & 0.27$^{*\dagger\dagger}$ (0.02) & 0.28$^{*\dagger\dagger}$ (0.01) & 0.27$^{*\dagger\dagger}$ (0.01) & 0.29$^{*\dagger\dagger}$ (0.02) & 0.91 (0.03) \\
+7500 & 50\% & clinical & 0.27$^{*\dagger\dagger}$ (0.01) & 0.27$^{*\dagger\dagger}$ (0.01) & 0.28$^{*\dagger\dagger}$ (0.02) & 0.28$^{*\dagger\dagger}$ (0.02) & 0.29$^{*\dagger}$ (0.02) & 0.78 (0.02) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#2$: CLC-MVOP, correlations separate, cutpoints pooled} \\
+500 & 10\% & weak & 0.92$^{*\dagger\dagger}$ (0.03) & 0.93$^{*\dagger\dagger}$ (0.04) & 0.95$^{*\dagger\dagger}$ (0.04) & 0.93$^{*\dagger\dagger}$ (0.03) & 0.98$^{*\dagger\dagger}$ (0.04) & 0.98$^{*\dagger\dagger}$ (0.04) \\
+500 & 10\% & clinical & 0.87$^{*\dagger\dagger}$ (0.03) & 0.85$^{*\dagger\dagger}$ (0.03) & 0.88$^{*\dagger\dagger}$ (0.04) & 0.87$^{*\dagger\dagger}$ (0.04) & 0.91$^{*\dagger\dagger}$ (0.03) & 0.91$^{*\dagger\dagger}$ (0.04) \\
+500 & 50\% & weak & 0.88$^{*\dagger\dagger}$ (0.04) & 0.90$^{*\dagger\dagger}$ (0.05) & 0.95$^{*\dagger\dagger}$ (0.04) & 0.93$^{*\dagger\dagger}$ (0.04) & 0.89$^{*\dagger\dagger}$ (0.03) & 0.87$^{*\dagger\dagger}$ (0.03) \\
+500 & 50\% & clinical & 0.80$^{*\dagger\dagger}$ (0.04) & 0.84$^{*\dagger\dagger}$ (0.04) & 0.87$^{*\dagger\dagger}$ (0.03) & 0.85$^{*\dagger\dagger}$ (0.03) & 0.85$^{*\dagger\dagger}$ (0.03) & 0.84$^{*\dagger\dagger}$ (0.03) \\
+7500 & 10\% & weak & 0.39$^{*\dagger\dagger}$ (0.02) & 0.36$^{*\dagger\dagger}$ (0.02) & 0.40$^{*\dagger}$ (0.02) & 0.41$^{*\dagger}$ (0.02) & 0.47 (0.02) & 0.51 (0.02) \\
+7500 & 10\% & clinical & 0.32$^{*\dagger\dagger}$ (0.01) & 0.33$^{*\dagger\dagger}$ (0.01) & 0.38$^{\dagger}$ (0.02) & 0.39$^{\dagger}$ (0.02) & 0.43 (0.01) & 0.43 (0.01) \\
+7500 & 50\% & weak & 0.29$^{*\dagger\dagger}$ (0.01) & 0.31$^{*\dagger\dagger}$ (0.01) & 0.31$^{*\dagger\dagger}$ (0.01) & 0.32$^{*\dagger\dagger}$ (0.02) & 0.35 (0.02) & 0.47 (0.02) \\
+7500 & 50\% & clinical & 0.26$^{*\dagger\dagger}$ (0.01) & 0.26$^{*\dagger\dagger}$ (0.01) & 0.33 (0.02) & 0.30$^{*\dagger}$ (0.02) & 0.33 (0.02) & 0.39 (0.02) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#3$: CLC-MVOP, correlations pooled, cutpoints separate} \\
+500 & 10\% & weak & 0.92$^{*\dagger\dagger}$ (0.04) & 0.90$^{*\dagger\dagger}$ (0.04) & 0.94$^{*\dagger\dagger}$ (0.02) & 0.93$^{*\dagger\dagger}$ (0.04) & 0.96$^{*\dagger\dagger}$ (0.04) & 0.98$^{*\dagger\dagger}$ (0.04) \\
+500 & 10\% & clinical & 0.85$^{*\dagger\dagger}$ (0.05) & 0.82$^{*\dagger\dagger}$ (0.03) & 0.87$^{*\dagger\dagger}$ (0.03) & 0.83$^{*\dagger\dagger}$ (0.03) & 0.87$^{*\dagger\dagger}$ (0.04) & 0.91$^{*\dagger}$ (0.04) \\
+500 & 50\% & weak & 0.93$^{*\dagger\dagger}$ (0.03) & 0.87$^{*\dagger\dagger}$ (0.03) & 0.91$^{*\dagger\dagger}$ (0.05) & 0.90$^{*\dagger\dagger}$ (0.04) & 0.98$^{\dagger}$ (0.04) & 1.00$^{\dagger}$ (0.04) \\
+500 & 50\% & clinical & 0.74$^{*\dagger\dagger}$ (0.03) & 0.80$^{*\dagger\dagger}$ (0.04) & 0.83$^{*\dagger}$ (0.04) & 0.82$^{*\dagger}$ (0.04) & 0.93 (0.04) & 0.94 (0.04) \\
+7500 & 10\% & weak & 0.33$^{*\dagger\dagger}$ (0.02) & 0.32$^{*\dagger\dagger}$ (0.02) & 0.35$^{*\dagger\dagger}$ (0.02) & 0.34$^{*\dagger\dagger}$ (0.02) & 0.40 (0.01) & 0.54 (0.01) \\
+7500 & 10\% & clinical & 0.30$^{*\dagger\dagger}$ (0.01) & 0.29$^{*\dagger\dagger}$ (0.01) & 0.30$^{*\dagger\dagger}$ (0.01) & 0.30$^{*\dagger\dagger}$ (0.01) & 0.35 (0.01) & 0.45 (0.01) \\
+7500 & 50\% & weak & 0.29$^{*\dagger\dagger}$ (0.01) & 0.31$^{*\dagger\dagger}$ (0.02) & 0.31$^{*\dagger\dagger}$ (0.02) & 0.30$^{*\dagger\dagger}$ (0.02) & 0.29$^{*\dagger\dagger}$ (0.01) & 0.67 (0.03) \\
+7500 & 50\% & clinical & 0.26$^{*\dagger\dagger}$ (0.01) & 0.27$^{*\dagger\dagger}$ (0.01) & 0.30$^{*\dagger}$ (0.02) & 0.27$^{*\dagger\dagger}$ (0.02) & 0.27$^{*\dagger\dagger}$ (0.01) & 0.53 (0.02) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#4$: CLC-MVOP, correlations separate, cutpoints separate} \\
+500 & 10\% & weak & 1.00$^{*\dagger\dagger}$ (0.03) & 0.99$^{*\dagger\dagger}$ (0.03) & 0.94$^{*\dagger\dagger}$ (0.03) & 0.96$^{*\dagger\dagger}$ (0.03) & 0.97$^{*\dagger\dagger}$ (0.04) & 0.97$^{*\dagger\dagger}$ (0.04) \\
+500 & 10\% & clinical & 0.96$^{*\dagger\dagger}$ (0.03) & 0.94$^{*\dagger\dagger}$ (0.02) & 0.97$^{*\dagger\dagger}$ (0.03) & 0.93$^{*\dagger\dagger}$ (0.03) & 0.96$^{*\dagger\dagger}$ (0.04) & 0.96$^{*\dagger\dagger}$ (0.04) \\
+500 & 50\% & weak & 0.95$^{*\dagger\dagger}$ (0.02) & 0.97$^{*\dagger\dagger}$ (0.02) & 0.98$^{*\dagger\dagger}$ (0.03) & 0.99$^{*\dagger\dagger}$ (0.03) & 0.91$^{*\dagger\dagger}$ (0.04) & 1.01$^{\dagger}$ (0.04) \\
+500 & 50\% & clinical & 0.96$^{*\dagger\dagger}$ (0.03) & 0.95$^{*\dagger\dagger}$ (0.03) & 0.93$^{*\dagger\dagger}$ (0.04) & 0.94$^{*\dagger\dagger}$ (0.03) & 0.90$^{*\dagger\dagger}$ (0.03) & 0.97$^{*\dagger\dagger}$ (0.03) \\
+7500 & 10\% & weak & 0.36$^{*\dagger\dagger}$ (0.01) & 0.36$^{*\dagger\dagger}$ (0.02) & 0.36$^{*\dagger\dagger}$ (0.02) & 0.37$^{*\dagger\dagger}$ (0.02) & 0.41$^{\dagger}$ (0.01) & 0.55 (0.02) \\
+7500 & 10\% & clinical & 0.36$^{*\dagger\dagger}$ (0.01) & 0.36$^{*\dagger\dagger}$ (0.01) & 0.35$^{*\dagger\dagger}$ (0.01) & 0.36$^{*\dagger\dagger}$ (0.01) & 0.39$^{\dagger}$ (0.01) & 0.44 (0.02) \\
+7500 & 50\% & weak & 0.31$^{*\dagger\dagger}$ (0.01) & 0.30$^{*\dagger\dagger}$ (0.01) & 0.30$^{*\dagger\dagger}$ (0.01) & 0.30$^{*\dagger\dagger}$ (0.01) & 0.35$^{\dagger}$ (0.01) & 1.08 (0.03) \\
+7500 & 50\% & clinical & 0.33$^{*\dagger\dagger}$ (0.01) & 0.32$^{*\dagger\dagger}$ (0.01) & 0.32$^{*\dagger\dagger}$ (0.01) & 0.31$^{*\dagger\dagger}$ (0.01) & 0.36$^{\dagger}$ (0.01) & 0.98 (0.03) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#5$: \texttt{2LC-MVOP-CD}, correlated tests} \\
+500 & 10\% & weak & 0.86$^{*\dagger\dagger}$ (0.04) & 0.82$^{*\dagger\dagger}$ (0.03) & 0.85$^{*\dagger\dagger}$ (0.04) & 0.87$^{*\dagger\dagger}$ (0.04) & 0.92$^{*\dagger}$ (0.04) & 0.94$^{\dagger}$ (0.04) \\
+500 & 10\% & clinical & 0.74$^{*\dagger\dagger}$ (0.04) & 0.79$^{*\dagger\dagger}$ (0.03) & 0.77$^{*\dagger\dagger}$ (0.03) & 0.77$^{*\dagger\dagger}$ (0.03) & 0.84$^{*\dagger}$ (0.04) & 0.85$^{\dagger}$ (0.04) \\
+500 & 50\% & weak & 0.88$^{*\dagger\dagger}$ (0.04) & 0.91$^{*\dagger\dagger}$ (0.04) & 0.92$^{*\dagger\dagger}$ (0.05) & 0.95$^{*\dagger\dagger}$ (0.05) & 0.87$^{*\dagger\dagger}$ (0.04) & 0.88$^{*\dagger\dagger}$ (0.04) \\
+500 & 50\% & clinical & 0.81$^{*\dagger\dagger}$ (0.03) & 0.80$^{*\dagger\dagger}$ (0.03) & 0.83$^{*\dagger\dagger}$ (0.03) & 0.83$^{*\dagger\dagger}$ (0.03) & 0.80$^{*\dagger\dagger}$ (0.03) & 0.81$^{*\dagger\dagger}$ (0.03) \\
+7500 & 10\% & weak & 0.44 (0.02) & 0.40$^{\dagger}$ (0.02) & 0.47 (0.02) & 0.47 (0.02) & 0.36$^{*\dagger\dagger}$ (0.01) & 0.48 (0.02) \\
+7500 & 10\% & clinical & 0.37$^{\dagger}$ (0.01) & 0.38$^{\dagger}$ (0.01) & 0.41 (0.02) & 0.40 (0.02) & 0.32$^{*\dagger\dagger}$ (0.01) & 0.41 (0.02) \\
+7500 & 50\% & weak & 0.34$^{\dagger}$ (0.01) & 0.34$^{\dagger}$ (0.02) & 0.35$^{\dagger}$ (0.01) & 0.37 (0.01) & 0.29$^{*\dagger\dagger}$ (0.01) & 0.64 (0.02) \\
+7500 & 50\% & clinical & 0.33$^{\dagger}$ (0.01) & 0.33$^{\dagger}$ (0.01) & 0.33$^{\dagger}$ (0.01) & 0.34$^{\dagger}$ (0.01) & 0.29$^{*\dagger\dagger}$ (0.01) & 0.51 (0.02) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#6$: \texttt{2LC-MVOP-CI}, conditionally independent tests} \\
+500 & 10\% & weak & 0.98$^{*\dagger\dagger}$ (0.03) & 0.96$^{*\dagger\dagger}$ (0.03) & 0.98$^{*\dagger\dagger}$ (0.03) & 0.98$^{*\dagger\dagger}$ (0.03) & 0.93$^{*\dagger\dagger}$ (0.04) & 0.94$^{*\dagger\dagger}$ (0.04) \\
+500 & 10\% & clinical & 0.85$^{*\dagger\dagger}$ (0.04) & 0.87$^{*\dagger\dagger}$ (0.05) & 0.91$^{*\dagger\dagger}$ (0.04) & 0.91$^{*\dagger\dagger}$ (0.04) & 0.86$^{*\dagger\dagger}$ (0.03) & 0.92$^{*\dagger\dagger}$ (0.04) \\
+500 & 50\% & weak & 0.97$^{*\dagger\dagger}$ (0.03) & 0.97$^{*\dagger\dagger}$ (0.03) & 1.02$^{*\dagger\dagger}$ (0.03) & 1.05$^{*\dagger\dagger}$ (0.03) & 1.04$^{*\dagger\dagger}$ (0.04) & 1.03$^{*\dagger\dagger}$ (0.04) \\
+500 & 50\% & clinical & 0.93$^{*\dagger\dagger}$ (0.04) & 0.93$^{*\dagger\dagger}$ (0.04) & 0.94$^{*\dagger\dagger}$ (0.03) & 0.92$^{*\dagger\dagger}$ (0.03) & 0.95$^{*\dagger\dagger}$ (0.04) & 0.94$^{*\dagger\dagger}$ (0.04) \\
+7500 & 10\% & weak & 0.65 (0.02) & 0.60 (0.02) & 0.77 (0.03) & 0.78 (0.03) & 0.47$^{*\dagger\dagger}$ (0.02) & 0.47$^{*\dagger\dagger}$ (0.02) \\
+7500 & 10\% & clinical & 0.45$^{*\dagger}$ (0.02) & 0.44$^{*\dagger}$ (0.03) & 0.57 (0.02) & 0.58 (0.03) & 0.43$^{*\dagger\dagger}$ (0.02) & 0.40$^{*\dagger\dagger}$ (0.01) \\
+7500 & 50\% & weak & 0.46 (0.01) & 0.41 (0.01) & 0.50 (0.01) & 0.52 (0.01) & 0.31$^{*\dagger\dagger}$ (0.01) & 0.30$^{*\dagger\dagger}$ (0.01) \\
+7500 & 50\% & clinical & 0.36 (0.02) & 0.36 (0.01) & 0.43 (0.02) & 0.45 (0.02) & 0.31$^{*\dagger\dagger}$ (0.01) & 0.29$^{*\dagger\dagger}$ (0.01) \\
+
+
+%%%% Simulation study: mean RMSE of prevalences
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#1$: CLC-MVOP, correlations pooled, cutpoints pooled} \\
+500 & 10\% & weak & 2.38$^{*\dagger\dagger}$ (0.25) & 2.48$^{*\dagger\dagger}$ (0.24) & 2.43$^{*\dagger\dagger}$ (0.23) & 2.51$^{*\dagger\dagger}$ (0.24) & 4.90 (0.05) & 4.84 (0.06) \\
+500 & 10\% & clinical & 2.38$^{*\dagger\dagger}$ (0.23) & 2.33$^{*\dagger\dagger}$ (0.20) & 2.22$^{*\dagger\dagger}$ (0.16) & 2.21$^{*\dagger\dagger}$ (0.16) & 4.82 (0.06) & 4.76 (0.06) \\
+500 & 50\% & weak & 2.22$^{*\dagger\dagger}$ (0.13) & 2.09$^{*\dagger\dagger}$ (0.08) & 2.18$^{*\dagger\dagger}$ (0.08) & 2.26$^{*\dagger\dagger}$ (0.07) & 5.16 (0.04) & 4.89 (0.06) \\
+500 & 50\% & clinical & 2.31$^{*\dagger}$ (0.17) & 1.98$^{*\dagger\dagger}$ (0.10) & 2.31$^{\dagger}$ (0.10) & 2.05$^{*\dagger\dagger}$ (0.09) & 5.07 (0.05) & 4.83 (0.07) \\
+7500 & 10\% & weak & 2.86$^{*\dagger\dagger}$ (0.21) & 2.79$^{*\dagger\dagger}$ (0.21) & 2.87$^{*\dagger\dagger}$ (0.20) & 2.67$^{*\dagger\dagger}$ (0.21) & 5.32 (0.07) & 4.84 (0.07) \\
+7500 & 10\% & clinical & 2.18$^{*\dagger}$ (0.18) & 1.89$^{*\dagger\dagger}$ (0.17) & 2.19$^{*\dagger}$ (0.13) & 2.24$^{*\dagger}$ (0.12) & 5.20 (0.07) & 4.75 (0.09) \\
+7500 & 50\% & weak & 1.84$^{*\dagger\dagger}$ (0.13) & 1.94$^{*\dagger\dagger}$ (0.18) & 2.46 (0.22) & 2.39 (0.21) & 5.55 (0.06) & 4.57 (0.06) \\
+7500 & 50\% & clinical & 1.81$^{*\dagger\dagger}$ (0.14) & 1.89$^{*\dagger\dagger}$ (0.15) & 1.87$^{*\dagger\dagger}$ (0.17) & 1.91$^{*\dagger\dagger}$ (0.17) & 5.69 (0.06) & 4.68 (0.06) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#2$: CLC-MVOP, correlations separate, cutpoints pooled} \\
+500 & 10\% & weak & 2.47$^{*\dagger\dagger}$ (0.09) & 2.51$^{*\dagger\dagger}$ (0.10) & 2.66$^{*\dagger\dagger}$ (0.11) & 2.99 (0.18) & 5.74 (0.06) & 5.68 (0.07) \\
+500 & 10\% & clinical & 2.78$^{*\dagger}$ (0.24) & 2.59$^{*\dagger\dagger}$ (0.18) & 2.47$^{*\dagger\dagger}$ (0.11) & 2.62$^{*\dagger\dagger}$ (0.12) & 5.71 (0.06) & 5.58 (0.08) \\
+500 & 50\% & weak & 2.85$^{*\dagger\dagger}$ (0.10) & 2.91$^{*\dagger\dagger}$ (0.10) & 2.88$^{*\dagger\dagger}$ (0.10) & 2.95$^{*\dagger\dagger}$ (0.10) & 5.93 (0.05) & 5.73 (0.07) \\
+500 & 50\% & clinical & 2.59$^{*\dagger\dagger}$ (0.14) & 2.52$^{*\dagger\dagger}$ (0.13) & 2.74$^{*\dagger\dagger}$ (0.11) & 2.88$^{*\dagger}$ (0.13) & 5.84 (0.07) & 5.69 (0.08) \\
+7500 & 10\% & weak & 2.61$^{*\dagger\dagger}$ (0.21) & 2.81$^{*\dagger\dagger}$ (0.25) & 3.21$^{*}$ (0.24) & 3.30 (0.25) & 5.49 (0.11) & 5.07 (0.11) \\
+7500 & 10\% & clinical & 2.38$^{*\dagger\dagger}$ (0.22) & 2.20$^{*\dagger\dagger}$ (0.23) & 2.53$^{*\dagger}$ (0.22) & 2.74$^{*}$ (0.20) & 5.43 (0.11) & 5.12 (0.10) \\
+7500 & 50\% & weak & 2.70$^{*\dagger\dagger}$ (0.23) & 2.66$^{*\dagger\dagger}$ (0.24) & 2.67$^{*\dagger\dagger}$ (0.22) & 2.79$^{*\dagger\dagger}$ (0.25) & 5.21 (0.10) & 4.71 (0.08) \\
+7500 & 50\% & clinical & 2.12$^{*\dagger\dagger}$ (0.17) & 2.18$^{*\dagger\dagger}$ (0.19) & 2.55$^{*}$ (0.25) & 2.43$^{*\dagger}$ (0.19) & 5.33 (0.10) & 4.69 (0.09) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#3$: CLC-MVOP, correlations pooled, cutpoints separate} \\
+500 & 10\% & weak & 2.10$^{*\dagger\dagger}$ (0.14) & 1.95$^{*\dagger\dagger}$ (0.11) & 2.18$^{*\dagger}$ (0.25) & 2.18$^{*\dagger}$ (0.18) & 3.98 (0.05) & 3.94 (0.05) \\
+500 & 10\% & clinical & 1.99$^{*\dagger}$ (0.22) & 1.75$^{*\dagger\dagger}$ (0.08) & 2.13$^{*}$ (0.21) & 1.93$^{*\dagger}$ (0.17) & 3.90 (0.06) & 3.89 (0.06) \\
+500 & 50\% & weak & 2.05$^{*\dagger\dagger}$ (0.09) & 2.08$^{*\dagger\dagger}$ (0.13) & 2.02$^{*\dagger\dagger}$ (0.08) & 2.03$^{*\dagger\dagger}$ (0.08) & 4.25 (0.05) & 4.14 (0.04) \\
+500 & 50\% & clinical & 1.81$^{*\dagger\dagger}$ (0.07) & 1.98$^{*\dagger\dagger}$ (0.15) & 2.05$^{*\dagger}$ (0.15) & 2.05$^{*\dagger}$ (0.17) & 4.21 (0.05) & 4.12 (0.05) \\
+7500 & 10\% & weak & 1.89$^{*\dagger\dagger}$ (0.11) & 1.97$^{*\dagger\dagger}$ (0.10) & 1.97$^{*\dagger\dagger}$ (0.11) & 1.99$^{*\dagger\dagger}$ (0.10) & 4.12 (0.05) & 3.98 (0.05) \\
+7500 & 10\% & clinical & 1.72$^{*\dagger\dagger}$ (0.13) & 1.73$^{*\dagger\dagger}$ (0.09) & 1.81$^{*\dagger\dagger}$ (0.12) & 1.73$^{*\dagger\dagger}$ (0.13) & 4.07 (0.07) & 3.89 (0.05) \\
+7500 & 50\% & weak & 2.14$^{*\dagger\dagger}$ (0.11) & 2.24$^{*\dagger\dagger}$ (0.10) & 2.06$^{*\dagger\dagger}$ (0.13) & 2.10$^{*\dagger\dagger}$ (0.12) & 4.21 (0.04) & 4.09 (0.05) \\
+7500 & 50\% & clinical & 1.85$^{*}$ (0.11) & 1.65$^{*\dagger\dagger}$ (0.13) & 1.53$^{*\dagger\dagger}$ (0.13) & 1.61$^{*\dagger\dagger}$ (0.12) & 4.28 (0.05) & 4.02 (0.04) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#4$: CLC-MVOP, correlations separate, cutpoints separate} \\
+500 & 10\% & weak & 2.52$^{*\dagger}$ (0.24) & 2.53$^{*\dagger}$ (0.25) & 2.49$^{*\dagger}$ (0.21) & 2.13$^{*\dagger\dagger}$ (0.11) & 4.21 (0.06) & 4.19 (0.06) \\
+500 & 10\% & clinical & 2.59 (0.25) & 2.46 (0.23) & 1.93$^{*\dagger\dagger}$ (0.12) & 2.11$^{*\dagger\dagger}$ (0.15) & 4.05 (0.08) & 4.04 (0.07) \\
+500 & 50\% & weak & 2.60 (0.20) & 2.41$^{*\dagger}$ (0.18) & 2.08$^{*\dagger\dagger}$ (0.08) & 2.21$^{*\dagger\dagger}$ (0.07) & 4.24 (0.07) & 4.14 (0.06) \\
+500 & 50\% & clinical & 1.94$^{*\dagger\dagger}$ (0.09) & 2.30$^{*\dagger}$ (0.19) & 1.96$^{*\dagger\dagger}$ (0.10) & 2.14$^{*\dagger}$ (0.09) & 4.13 (0.07) & 4.03 (0.07) \\
+7500 & 10\% & weak & 2.07$^{*\dagger\dagger}$ (0.14) & 2.13$^{*\dagger\dagger}$ (0.16) & 2.17$^{*\dagger\dagger}$ (0.14) & 2.21$^{*\dagger\dagger}$ (0.12) & 3.99 (0.06) & 3.52 (0.08) \\
+7500 & 10\% & clinical & 2.06$^{*\dagger\dagger}$ (0.17) & 2.21$^{*\dagger}$ (0.22) & 2.15$^{*\dagger\dagger}$ (0.18) & 2.01$^{*\dagger\dagger}$ (0.16) & 3.87 (0.07) & 3.40 (0.10) \\
+7500 & 50\% & weak & 1.97$^{*\dagger\dagger}$ (0.12) & 1.98$^{*\dagger\dagger}$ (0.14) & 1.95$^{*\dagger\dagger}$ (0.12) & 2.03$^{*\dagger\dagger}$ (0.14) & 3.81 (0.06) & 3.94 (0.06) \\
+7500 & 50\% & clinical & 1.87$^{*\dagger}$ (0.16) & 1.95$^{*\dagger}$ (0.14) & 1.78$^{*\dagger\dagger}$ (0.11) & 1.68$^{*\dagger\dagger}$ (0.12) & 3.81 (0.06) & 3.69 (0.05) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#5$: \texttt{2LC-MVOP-CD}, correlated tests} \\
+500 & 10\% & weak & 4.00 (0.16) & 3.67 (0.16) & 3.40 (0.13) & 3.53 (0.12) & 0.89$^{*\dagger\dagger}$ (0.08) & 0.95$^{*\dagger\dagger}$ (0.08) \\
+500 & 10\% & clinical & 3.78 (0.21) & 3.68 (0.12) & 3.46 (0.10) & 3.49 (0.10) & 1.03$^{*\dagger\dagger}$ (0.11) & 1.06$^{*\dagger\dagger}$ (0.09) \\
+500 & 50\% & weak & 3.50 (0.13) & 3.49 (0.11) & 3.47 (0.14) & 3.59 (0.13) & 0.72$^{*\dagger\dagger}$ (0.04) & 1.07 (0.10) \\
+500 & 50\% & clinical & 3.54 (0.13) & 3.43 (0.14) & 3.51 (0.12) & 3.29 (0.13) & 0.91$^{*\dagger\dagger}$ (0.12) & 1.05$^{*\dagger}$ (0.09) \\
+7500 & 10\% & weak & 2.32 (0.17) & 2.16 (0.16) & 1.70 (0.07) & 1.87 (0.08) & 0.58$^{*\dagger\dagger}$ (0.04) & 0.84 (0.06) \\
+7500 & 10\% & clinical & 1.99 (0.11) & 2.06 (0.10) & 1.79 (0.09) & 1.88 (0.08) & 0.60$^{*\dagger\dagger}$ (0.05) & 0.76 (0.06) \\
+7500 & 50\% & weak & 1.66 (0.09) & 1.68 (0.09) & 1.40 (0.07) & 1.35 (0.07) & 0.42$^{*\dagger\dagger}$ (0.02) & 2.37 (0.10) \\
+7500 & 50\% & clinical & 1.46 (0.09) & 1.60 (0.13) & 1.36 (0.07) & 1.46 (0.07) & 0.45$^{*\dagger\dagger}$ (0.04) & 1.63 (0.07) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#6$: \texttt{2LC-MVOP-CI}, conditionally independent tests} \\
+500 & 10\% & weak & 2.63 (0.20) & 2.57 (0.21) & 2.57 (0.24) & 2.57 (0.22) & 1.48$^{*\dagger\dagger}$ (0.05) & 1.44$^{*\dagger\dagger}$ (0.05) \\
+500 & 10\% & clinical & 2.55 (0.22) & 2.08 (0.16) & 2.43 (0.24) & 2.40 (0.24) & 1.39$^{*\dagger\dagger}$ (0.05) & 1.39$^{*\dagger\dagger}$ (0.06) \\
+500 & 50\% & weak & 2.52 (0.23) & 2.43 (0.21) & 2.44 (0.22) & 2.80 (0.25) & 1.56$^{*\dagger\dagger}$ (0.06) & 1.54$^{*\dagger\dagger}$ (0.06) \\
+500 & 50\% & clinical & 2.78 (0.25) & 2.74 (0.24) & 2.54 (0.23) & 2.61 (0.23) & 1.41$^{*\dagger\dagger}$ (0.06) & 1.36$^{*\dagger\dagger}$ (0.06) \\
+7500 & 10\% & weak & 2.68 (0.20) & 2.84 (0.19) & 2.22 (0.22) & 2.09 (0.25) & 1.22$^{*\dagger\dagger}$ (0.06) & 1.14$^{*\dagger\dagger}$ (0.05) \\
+7500 & 10\% & clinical & 2.57 (0.24) & 2.28 (0.21) & 2.55 (0.23) & 2.35 (0.25) & 1.12$^{*\dagger}$ (0.07) & 1.02$^{*\dagger\dagger}$ (0.06) \\
+7500 & 50\% & weak & 2.72 (0.23) & 2.29 (0.24) & 2.31 (0.22) & 2.45 (0.24) & 0.89$^{*\dagger}$ (0.08) & 0.78$^{*\dagger\dagger}$ (0.06) \\
+7500 & 50\% & clinical & 1.97 (0.23) & 1.71 (0.23) & 2.01 (0.19) & 2.03 (0.18) & 0.93$^{*\dagger}$ (0.07) & 0.78$^{*\dagger\dagger}$ (0.07) \\
+
+
+%%%% Simulation study: mean absolute bias of sensitivities
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#1$: CLC-MVOP, correlations pooled, cutpoints pooled} \\
+500 & 10\% & weak & 7.14$^{*\dagger\dagger}$ (0.23) & 6.99$^{*\dagger\dagger}$ (0.21) & 6.97$^{*\dagger\dagger}$ (0.22) & 6.87$^{*\dagger\dagger}$ (0.23) & 7.49$^{\dagger}$ (0.21) & 7.70$^{\dagger}$ (0.20) \\
+500 & 10\% & clinical & 8.69$^{*\dagger\dagger}$ (0.16) & 9.02$^{*\dagger\dagger}$ (0.10) & 8.94$^{*\dagger\dagger}$ (0.21) & 8.94$^{*\dagger\dagger}$ (0.18) & 9.37$^{\dagger}$ (0.16) & 9.35$^{\dagger}$ (0.17) \\
+500 & 50\% & weak & 6.10$^{*\dagger\dagger}$ (0.22) & 6.03$^{*\dagger\dagger}$ (0.24) & 5.84$^{*\dagger\dagger}$ (0.26) & 5.98$^{*\dagger\dagger}$ (0.22) & 6.97 (0.23) & 5.81$^{*\dagger\dagger}$ (0.26) \\
+500 & 50\% & clinical & 7.91$^{*\dagger\dagger}$ (0.17) & 7.84$^{*\dagger\dagger}$ (0.18) & 8.47$^{\dagger}$ (0.24) & 8.09$^{*\dagger\dagger}$ (0.18) & 8.80$^{\dagger}$ (0.15) & 8.14$^{*\dagger\dagger}$ (0.21) \\
+7500 & 10\% & weak & 1.70$^{*\dagger}$ (0.17) & 1.53$^{*\dagger\dagger}$ (0.19) & 1.77$^{*\dagger}$ (0.19) & 2.33 (0.24) & 3.08 (0.22) & 4.21 (0.25) \\
+7500 & 10\% & clinical & 2.73$^{*\dagger}$ (0.22) & 2.42$^{*\dagger\dagger}$ (0.34) & 3.41 (0.19) & 3.60 (0.19) & 4.90 (0.18) & 5.21 (0.22) \\
+7500 & 50\% & weak & 0.75$^{*\dagger\dagger}$ (0.11) & 0.80$^{*\dagger\dagger}$ (0.17) & 0.76$^{*\dagger\dagger}$ (0.12) & 0.81$^{*\dagger\dagger}$ (0.13) & 1.56 (0.16) & 6.34 (0.24) \\
+7500 & 50\% & clinical & 1.29$^{*}$ (0.13) & 1.03$^{*\dagger\dagger}$ (0.13) & 1.39$^{*}$ (0.14) & 1.55 (0.15) & 2.65 (0.15) & 3.95 (0.17) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#2$: CLC-MVOP, correlations separate, cutpoints pooled} \\
+500 & 10\% & weak & 5.78$^{*\dagger\dagger}$ (0.19) & 6.02$^{*\dagger\dagger}$ (0.20) & 5.96$^{*\dagger\dagger}$ (0.20) & 6.04$^{*\dagger\dagger}$ (0.13) & 6.35$^{\dagger}$ (0.16) & 6.26$^{*\dagger\dagger}$ (0.17) \\
+500 & 10\% & clinical & 6.62$^{*\dagger\dagger}$ (0.15) & 6.87$^{*\dagger\dagger}$ (0.15) & 7.43$^{\dagger}$ (0.15) & 7.28$^{\dagger}$ (0.15) & 7.63 (0.12) & 7.47$^{\dagger}$ (0.13) \\
+500 & 50\% & weak & 4.89$^{*\dagger\dagger}$ (0.21) & 5.08$^{*\dagger\dagger}$ (0.23) & 5.28$^{*\dagger\dagger}$ (0.21) & 5.24$^{*\dagger\dagger}$ (0.19) & 5.15$^{*\dagger\dagger}$ (0.20) & 4.81$^{*\dagger\dagger}$ (0.19) \\
+500 & 50\% & clinical & 6.08$^{*\dagger\dagger}$ (0.19) & 6.19$^{*\dagger\dagger}$ (0.18) & 6.72$^{\dagger}$ (0.16) & 6.63$^{\dagger}$ (0.19) & 6.82$^{\dagger}$ (0.15) & 6.43$^{*\dagger\dagger}$ (0.16) \\
+7500 & 10\% & weak & 1.53$^{*\dagger\dagger}$ (0.20) & 1.58$^{*\dagger\dagger}$ (0.19) & 2.19 (0.22) & 2.10 (0.17) & 3.02 (0.22) & 3.29 (0.21) \\
+7500 & 10\% & clinical & 2.20$^{*\dagger\dagger}$ (0.14) & 2.19$^{*\dagger\dagger}$ (0.13) & 2.98 (0.16) & 3.20 (0.17) & 3.78 (0.15) & 3.79 (0.16) \\
+7500 & 50\% & weak & 1.04$^{*\dagger\dagger}$ (0.16) & 1.02$^{*\dagger\dagger}$ (0.14) & 0.95$^{*\dagger\dagger}$ (0.15) & 1.01$^{*\dagger\dagger}$ (0.19) & 1.25$^{*}$ (0.13) & 4.30 (0.18) \\
+7500 & 50\% & clinical & 1.19$^{*\dagger\dagger}$ (0.10) & 1.17$^{*\dagger\dagger}$ (0.13) & 1.11$^{*\dagger\dagger}$ (0.19) & 1.62 (0.16) & 2.10 (0.14) & 2.21 (0.13) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#3$: CLC-MVOP, correlations pooled, cutpoints separate} \\
+500 & 10\% & weak & 8.03$^{*\dagger\dagger}$ (0.23) & 8.24$^{*\dagger\dagger}$ (0.21) & 7.91$^{*\dagger\dagger}$ (0.09) & 7.88$^{*\dagger\dagger}$ (0.21) & 8.23$^{*\dagger\dagger}$ (0.19) & 8.16$^{*\dagger\dagger}$ (0.19) \\
+500 & 10\% & clinical & 9.90$^{*\dagger\dagger}$ (0.17) & 9.89$^{*\dagger\dagger}$ (0.16) & 9.90$^{*\dagger\dagger}$ (0.20) & 9.92$^{*\dagger\dagger}$ (0.16) & 9.85$^{*\dagger\dagger}$ (0.14) & 10.00$^{*\dagger\dagger}$ (0.15) \\
+500 & 50\% & weak & 7.14$^{*\dagger\dagger}$ (0.23) & 7.25$^{*\dagger}$ (0.24) & 7.07$^{*\dagger\dagger}$ (0.28) & 7.22$^{*\dagger\dagger}$ (0.33) & 7.09$^{*\dagger\dagger}$ (0.23) & 6.73$^{*\dagger\dagger}$ (0.26) \\
+500 & 50\% & clinical & 8.99$^{*\dagger\dagger}$ (0.21) & 9.24$^{*\dagger\dagger}$ (0.30) & 9.19$^{*\dagger\dagger}$ (0.21) & 9.36$^{*\dagger\dagger}$ (0.21) & 9.04$^{*\dagger\dagger}$ (0.18) & 8.87$^{*\dagger\dagger}$ (0.19) \\
+7500 & 10\% & weak & 3.33$^{*}$ (0.24) & 3.12$^{*\dagger}$ (0.23) & 2.75$^{*\dagger\dagger}$ (0.19) & 3.16$^{*\dagger}$ (0.22) & 4.57 (0.22) & 2.88$^{*\dagger\dagger}$ (0.16) \\
+7500 & 10\% & clinical & 4.75$^{\dagger}$ (0.18) & 4.31$^{*\dagger\dagger}$ (0.16) & 4.08$^{*\dagger\dagger}$ (0.17) & 4.26$^{*\dagger\dagger}$ (0.18) & 5.68 (0.17) & 4.37$^{*\dagger\dagger}$ (0.17) \\
+7500 & 50\% & weak & 2.18$^{*\dagger\dagger}$ (0.28) & 2.23$^{*\dagger\dagger}$ (0.23) & 2.18$^{*\dagger\dagger}$ (0.23) & 2.11$^{*\dagger\dagger}$ (0.20) & 2.15$^{*\dagger\dagger}$ (0.19) & 6.06 (0.24) \\
+7500 & 50\% & clinical & 3.37$^{*\dagger\dagger}$ (0.18) & 3.41$^{*\dagger\dagger}$ (0.19) & 3.20$^{*\dagger\dagger}$ (0.22) & 3.32$^{*\dagger\dagger}$ (0.21) & 3.68$^{*\dagger}$ (0.18) & 3.59$^{*\dagger}$ (0.17) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#4$: CLC-MVOP, correlations separate, cutpoints separate} \\
+500 & 10\% & weak & 6.88$^{*\dagger\dagger}$ (0.20) & 7.03$^{*\dagger\dagger}$ (0.19) & 6.75$^{*\dagger\dagger}$ (0.18) & 6.58$^{*\dagger\dagger}$ (0.18) & 7.11$^{*\dagger}$ (0.21) & 7.12$^{*\dagger}$ (0.23) \\
+500 & 10\% & clinical & 8.10$^{*\dagger\dagger}$ (0.15) & 8.22$^{*\dagger\dagger}$ (0.15) & 8.23$^{*\dagger\dagger}$ (0.13) & 8.18$^{*\dagger\dagger}$ (0.12) & 8.46$^{*\dagger\dagger}$ (0.16) & 8.42$^{*\dagger\dagger}$ (0.16) \\
+500 & 50\% & weak & 5.90$^{*\dagger\dagger}$ (0.16) & 6.01$^{*\dagger\dagger}$ (0.21) & 5.81$^{*\dagger\dagger}$ (0.24) & 5.87$^{*\dagger\dagger}$ (0.17) & 5.77$^{*\dagger\dagger}$ (0.26) & 5.59$^{*\dagger\dagger}$ (0.25) \\
+500 & 50\% & clinical & 7.20$^{*\dagger\dagger}$ (0.21) & 7.46$^{*\dagger\dagger}$ (0.20) & 7.54$^{*\dagger\dagger}$ (0.20) & 7.47$^{*\dagger\dagger}$ (0.17) & 7.33$^{*\dagger\dagger}$ (0.19) & 7.09$^{*\dagger\dagger}$ (0.18) \\
+7500 & 10\% & weak & 3.04$^{*}$ (0.28) & 2.46$^{*\dagger\dagger}$ (0.28) & 2.56$^{*\dagger\dagger}$ (0.29) & 2.73$^{*\dagger}$ (0.26) & 3.96 (0.20) & 4.64 (0.25) \\
+7500 & 10\% & clinical & 4.13$^{*\dagger}$ (0.27) & 3.89$^{*\dagger\dagger}$ (0.28) & 3.71$^{*\dagger\dagger}$ (0.27) & 3.68$^{*\dagger\dagger}$ (0.25) & 4.71 (0.15) & 5.17 (0.26) \\
+7500 & 50\% & weak & 1.91$^{*}$ (0.20) & 1.84$^{*\dagger}$ (0.17) & 1.58$^{*\dagger\dagger}$ (0.16) & 1.60$^{*\dagger\dagger}$ (0.16) & 2.57 (0.16) & 6.88 (0.18) \\
+7500 & 50\% & clinical & 2.38$^{*\dagger}$ (0.16) & 2.42$^{*\dagger}$ (0.13) & 2.15$^{*\dagger\dagger}$ (0.13) & 2.15$^{*\dagger\dagger}$ (0.14) & 3.23 (0.15) & 4.75 (0.14) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#5$: \texttt{2LC-MVOP-CD}, correlated tests} \\
+500 & 10\% & weak & 4.98$^{*\dagger\dagger}$ (0.19) & 5.05$^{*\dagger\dagger}$ (0.13) & 4.73$^{*\dagger\dagger}$ (0.15) & 4.73$^{*\dagger\dagger}$ (0.15) & 4.88$^{*\dagger\dagger}$ (0.20) & 4.85$^{*\dagger\dagger}$ (0.22) \\
+500 & 10\% & clinical & 5.58$^{*\dagger\dagger}$ (0.18) & 5.83$^{*\dagger\dagger}$ (0.17) & 5.89$^{*\dagger\dagger}$ (0.17) & 5.91$^{*\dagger\dagger}$ (0.16) & 6.15$^{\dagger}$ (0.16) & 6.09$^{\dagger}$ (0.16) \\
+500 & 50\% & weak & 4.55 (0.20) & 4.61 (0.14) & 4.42$^{\dagger}$ (0.25) & 4.39$^{\dagger}$ (0.18) & 3.99$^{*\dagger\dagger}$ (0.20) & 3.73$^{*\dagger\dagger}$ (0.22) \\
+500 & 50\% & clinical & 5.80$^{\dagger}$ (0.24) & 5.79$^{\dagger}$ (0.21) & 5.41$^{*\dagger\dagger}$ (0.17) & 5.59$^{\dagger}$ (0.22) & 5.59$^{\dagger}$ (0.18) & 5.00$^{*\dagger\dagger}$ (0.19) \\
+7500 & 10\% & weak & 4.04 (0.21) & 3.68$^{*\dagger}$ (0.24) & 4.13 (0.34) & 4.06 (0.26) & 3.32$^{*\dagger\dagger}$ (0.23) & 5.03 (0.26) \\
+7500 & 10\% & clinical & 4.22$^{*\dagger\dagger}$ (0.19) & 3.87$^{*\dagger\dagger}$ (0.15) & 4.09$^{*\dagger\dagger}$ (0.21) & 4.41$^{\dagger}$ (0.20) & 4.03$^{*\dagger\dagger}$ (0.21) & 4.44$^{\dagger}$ (0.23) \\
+7500 & 50\% & weak & 2.82$^{*\dagger}$ (0.25) & 2.61$^{*\dagger\dagger}$ (0.24) & 2.81$^{*\dagger}$ (0.24) & 2.82$^{*\dagger}$ (0.27) & 2.40$^{*\dagger\dagger}$ (0.20) & 7.10 (0.27) \\
+7500 & 50\% & clinical & 3.25$^{*\dagger}$ (0.22) & 3.31 (0.25) & 3.62 (0.22) & 3.97 (0.22) & 2.71$^{*\dagger\dagger}$ (0.17) & 4.03 (0.14) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#6$: \texttt{2LC-MVOP-CI}, conditionally independent tests} \\
+500 & 10\% & weak & 4.49$^{*\dagger\dagger}$ (0.17) & 4.53$^{*\dagger\dagger}$ (0.18) & 4.84$^{*\dagger\dagger}$ (0.19) & 4.78$^{*\dagger\dagger}$ (0.20) & 4.58$^{*\dagger\dagger}$ (0.28) & 4.61$^{*\dagger\dagger}$ (0.30) \\
+500 & 10\% & clinical & 5.15$^{*\dagger\dagger}$ (0.15) & 5.29$^{*\dagger\dagger}$ (0.18) & 5.33$^{*\dagger\dagger}$ (0.18) & 5.40$^{*\dagger\dagger}$ (0.16) & 5.47$^{*\dagger\dagger}$ (0.19) & 5.30$^{*\dagger\dagger}$ (0.19) \\
+500 & 50\% & weak & 3.70$^{*\dagger\dagger}$ (0.23) & 3.38$^{*\dagger\dagger}$ (0.20) & 3.87$^{*\dagger}$ (0.24) & 3.69$^{*\dagger\dagger}$ (0.22) & 3.84$^{*\dagger}$ (0.31) & 3.76$^{*\dagger}$ (0.32) \\
+500 & 50\% & clinical & 4.69$^{*\dagger\dagger}$ (0.23) & 4.98$^{*\dagger\dagger}$ (0.25) & 5.16$^{*\dagger}$ (0.20) & 5.29$^{*\dagger}$ (0.22) & 5.02$^{*\dagger\dagger}$ (0.24) & 5.00$^{*\dagger\dagger}$ (0.24) \\
+7500 & 10\% & weak & 2.95 (0.23) & 2.31 (0.19) & 3.23 (0.34) & 3.14 (0.31) & 2.21 (0.25) & 1.35$^{*\dagger\dagger}$ (0.16) \\
+7500 & 10\% & clinical & 3.06 (0.24) & 3.48 (0.23) & 3.83 (0.20) & 3.87 (0.24) & 2.97$^{*}$ (0.24) & 2.42$^{*\dagger\dagger}$ (0.22) \\
+7500 & 50\% & weak & 1.89 (0.10) & 1.50 (0.11) & 2.03 (0.15) & 2.17 (0.17) & 1.30$^{*\dagger}$ (0.20) & 1.09$^{*\dagger\dagger}$ (0.14) \\
+7500 & 50\% & clinical & 1.91$^{*}$ (0.18) & 1.92$^{*}$ (0.17) & 2.38 (0.19) & 2.44 (0.21) & 1.82$^{*}$ (0.14) & 1.48$^{*\dagger\dagger}$ (0.15) \\
+
+
+%%%% Simulation study: mean absolute bias of specificities
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#1$: CLC-MVOP, correlations pooled, cutpoints pooled} \\
+500 & 10\% & weak & 0.20$^{*\dagger\dagger}$ (0.02) & 0.22$^{*\dagger\dagger}$ (0.03) & 0.23$^{*\dagger}$ (0.05) & 0.24$^{*}$ (0.05) & 0.20$^{*\dagger\dagger}$ (0.03) & 0.21$^{*\dagger\dagger}$ (0.04) \\
+500 & 10\% & clinical & 0.21$^{*\dagger\dagger}$ (0.02) & 0.21$^{*\dagger\dagger}$ (0.01) & 0.22$^{*\dagger}$ (0.02) & 0.22$^{*\dagger}$ (0.03) & 0.21$^{*\dagger\dagger}$ (0.03) & 0.20$^{*\dagger\dagger}$ (0.03) \\
+500 & 50\% & weak & 0.21$^{*}$ (0.05) & 0.22$^{*}$ (0.05) & 0.26$^{*}$ (0.05) & 0.26$^{*}$ (0.05) & 0.16$^{*\dagger\dagger}$ (0.03) & 0.28 (0.05) \\
+500 & 50\% & clinical & 0.19$^{*\dagger\dagger}$ (0.02) & 0.24$^{*}$ (0.04) & 0.33 (0.07) & 0.26$^{*}$ (0.05) & 0.20$^{*\dagger\dagger}$ (0.03) & 0.28$^{*}$ (0.05) \\
+7500 & 10\% & weak & 0.08$^{*\dagger}$ (0.02) & 0.08$^{*\dagger\dagger}$ (0.01) & 0.11$^{*}$ (0.02) & 0.11$^{*}$ (0.02) & 0.14 (0.02) & 0.24 (0.01) \\
+7500 & 10\% & clinical & 0.09$^{*\dagger\dagger}$ (0.02) & 0.11$^{*}$ (0.02) & 0.14 (0.02) & 0.14 (0.02) & 0.15 (0.02) & 0.20 (0.01) \\
+7500 & 50\% & weak & 0.06$^{*\dagger\dagger}$ (0.02) & 0.07$^{*}$ (0.02) & 0.09$^{*}$ (0.02) & 0.10$^{*}$ (0.02) & 0.09$^{*}$ (0.01) & 0.84 (0.03) \\
+7500 & 50\% & clinical & 0.08$^{*\dagger\dagger}$ (0.01) & 0.08$^{*\dagger\dagger}$ (0.01) & 0.10$^{*}$ (0.02) & 0.10$^{*}$ (0.02) & 0.11$^{*}$ (0.01) & 0.70 (0.02) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#2$: CLC-MVOP, correlations separate, cutpoints pooled} \\
+500 & 10\% & weak & 0.32$^{*\dagger}$ (0.05) & 0.31$^{*\dagger\dagger}$ (0.07) & 0.38$^{*}$ (0.04) & 0.31$^{*\dagger\dagger}$ (0.04) & 0.32$^{*\dagger}$ (0.06) & 0.29$^{*\dagger\dagger}$ (0.06) \\
+500 & 10\% & clinical & 0.33$^{*\dagger}$ (0.05) & 0.28$^{*\dagger\dagger}$ (0.04) & 0.35$^{*}$ (0.06) & 0.29$^{*\dagger\dagger}$ (0.05) & 0.30$^{*\dagger\dagger}$ (0.05) & 0.29$^{*\dagger\dagger}$ (0.05) \\
+500 & 50\% & weak & 0.26$^{*\dagger\dagger}$ (0.05) & 0.30$^{*\dagger}$ (0.05) & 0.35$^{*}$ (0.05) & 0.35$^{*}$ (0.05) & 0.30$^{*\dagger}$ (0.04) & 0.27$^{*\dagger\dagger}$ (0.03) \\
+500 & 50\% & clinical & 0.29$^{*\dagger}$ (0.05) & 0.27$^{*\dagger\dagger}$ (0.06) & 0.26$^{*\dagger\dagger}$ (0.04) & 0.31$^{*}$ (0.05) & 0.33$^{*}$ (0.04) & 0.29$^{*\dagger}$ (0.04) \\
+7500 & 10\% & weak & 0.16$^{*}$ (0.02) & 0.13$^{*\dagger\dagger}$ (0.02) & 0.23 (0.02) & 0.23 (0.02) & 0.24 (0.02) & 0.28 (0.03) \\
+7500 & 10\% & clinical & 0.13$^{*\dagger\dagger}$ (0.02) & 0.13$^{*\dagger\dagger}$ (0.02) & 0.20 (0.02) & 0.23 (0.02) & 0.26 (0.02) & 0.23 (0.02) \\
+7500 & 50\% & weak & 0.10$^{*\dagger\dagger}$ (0.02) & 0.14$^{*}$ (0.02) & 0.16 (0.02) & 0.17 (0.02) & 0.18 (0.02) & 0.33 (0.03) \\
+7500 & 50\% & clinical & 0.10$^{*\dagger\dagger}$ (0.01) & 0.12$^{*\dagger}$ (0.01) & 0.19 (0.02) & 0.15 (0.02) & 0.19 (0.02) & 0.24 (0.02) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#3$: CLC-MVOP, correlations pooled, cutpoints separate} \\
+500 & 10\% & weak & 0.24$^{*\dagger\dagger}$ (0.06) & 0.25$^{*\dagger\dagger}$ (0.07) & 0.25$^{*\dagger}$ (0.03) & 0.24$^{*\dagger\dagger}$ (0.05) & 0.23$^{*\dagger\dagger}$ (0.03) & 0.27$^{*\dagger}$ (0.03) \\
+500 & 10\% & clinical & 0.21$^{*}$ (0.04) & 0.17$^{*\dagger\dagger}$ (0.03) & 0.25$^{*}$ (0.06) & 0.21$^{*}$ (0.04) & 0.19$^{*\dagger\dagger}$ (0.03) & 0.22$^{*}$ (0.03) \\
+500 & 50\% & weak & 0.24$^{*\dagger}$ (0.03) & 0.24$^{*\dagger}$ (0.04) & 0.28$^{*}$ (0.06) & 0.31$^{*}$ (0.05) & 0.21$^{*\dagger\dagger}$ (0.04) & 0.25$^{*\dagger}$ (0.05) \\
+500 & 50\% & clinical & 0.25$^{*}$ (0.04) & 0.21$^{*\dagger\dagger}$ (0.05) & 0.24$^{*}$ (0.05) & 0.28$^{*}$ (0.06) & 0.19$^{*\dagger\dagger}$ (0.03) & 0.22$^{*\dagger}$ (0.05) \\
+7500 & 10\% & weak & 0.13$^{*\dagger\dagger}$ (0.02) & 0.12$^{*\dagger\dagger}$ (0.02) & 0.16$^{*}$ (0.02) & 0.14$^{*\dagger}$ (0.02) & 0.18 (0.02) & 0.32 (0.01) \\
+7500 & 10\% & clinical & 0.10$^{*\dagger}$ (0.01) & 0.10$^{*\dagger\dagger}$ (0.01) & 0.11$^{*}$ (0.01) & 0.09$^{*\dagger\dagger}$ (0.02) & 0.14 (0.02) & 0.24 (0.01) \\
+7500 & 50\% & weak & 0.08$^{*}$ (0.01) & 0.10$^{*}$ (0.02) & 0.10$^{*}$ (0.02) & 0.10 (0.02) & 0.06$^{*\dagger\dagger}$ (0.01) & 0.56 (0.03) \\
+7500 & 50\% & clinical & 0.06$^{*\dagger\dagger}$ (0.01) & 0.07$^{*}$ (0.02) & 0.10$^{*}$ (0.02) & 0.10$^{*}$ (0.02) & 0.06$^{*\dagger\dagger}$ (0.01) & 0.42 (0.02) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#4$: CLC-MVOP, correlations separate, cutpoints separate} \\
+500 & 10\% & weak & 0.35$^{*\dagger\dagger}$ (0.04) & 0.36$^{*\dagger\dagger}$ (0.04) & 0.41$^{*\dagger}$ (0.05) & 0.38$^{*\dagger}$ (0.03) & 0.34$^{*\dagger\dagger}$ (0.02) & 0.34$^{*\dagger\dagger}$ (0.03) \\
+500 & 10\% & clinical & 0.41$^{*\dagger\dagger}$ (0.03) & 0.37$^{*\dagger\dagger}$ (0.03) & 0.40$^{*\dagger\dagger}$ (0.03) & 0.38$^{*\dagger\dagger}$ (0.03) & 0.40$^{*\dagger\dagger}$ (0.02) & 0.39$^{*\dagger\dagger}$ (0.02) \\
+500 & 50\% & weak & 0.33$^{*\dagger\dagger}$ (0.03) & 0.35$^{*\dagger}$ (0.04) & 0.31$^{*\dagger\dagger}$ (0.05) & 0.32$^{*\dagger\dagger}$ (0.04) & 0.36$^{*\dagger}$ (0.04) & 0.45$^{*}$ (0.06) \\
+500 & 50\% & clinical & 0.36$^{*\dagger}$ (0.05) & 0.35$^{*\dagger\dagger}$ (0.04) & 0.33$^{*\dagger\dagger}$ (0.05) & 0.35$^{*\dagger\dagger}$ (0.05) & 0.40$^{*}$ (0.04) & 0.42$^{*}$ (0.05) \\
+7500 & 10\% & weak & 0.10$^{*\dagger\dagger}$ (0.02) & 0.12$^{*}$ (0.02) & 0.15$^{*}$ (0.02) & 0.14$^{*}$ (0.02) & 0.17 (0.02) & 0.25 (0.02) \\
+7500 & 10\% & clinical & 0.16$^{*\dagger\dagger}$ (0.01) & 0.16$^{*\dagger\dagger}$ (0.02) & 0.17$^{*\dagger}$ (0.02) & 0.15$^{*\dagger\dagger}$ (0.02) & 0.19$^{*}$ (0.01) & 0.20$^{*}$ (0.02) \\
+7500 & 50\% & weak & 0.13$^{*\dagger\dagger}$ (0.02) & 0.14$^{*\dagger\dagger}$ (0.02) & 0.13$^{*\dagger\dagger}$ (0.02) & 0.13$^{*\dagger\dagger}$ (0.01) & 0.18 (0.01) & 1.01 (0.03) \\
+7500 & 50\% & clinical & 0.18$^{*\dagger}$ (0.02) & 0.17$^{*\dagger}$ (0.01) & 0.15$^{*\dagger\dagger}$ (0.02) & 0.16$^{*\dagger\dagger}$ (0.01) & 0.20 (0.01) & 0.90 (0.03) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#5$: \texttt{2LC-MVOP-CD}, correlated tests} \\
+500 & 10\% & weak & 0.28$^{*\dagger}$ (0.04) & 0.25$^{*\dagger\dagger}$ (0.04) & 0.30$^{*}$ (0.05) & 0.28$^{*\dagger}$ (0.05) & 0.25$^{*\dagger\dagger}$ (0.04) & 0.27$^{*\dagger}$ (0.04) \\
+500 & 10\% & clinical & 0.27$^{*\dagger}$ (0.04) & 0.25$^{*\dagger\dagger}$ (0.03) & 0.25$^{*\dagger}$ (0.05) & 0.25$^{*\dagger\dagger}$ (0.05) & 0.23$^{*\dagger\dagger}$ (0.04) & 0.23$^{*\dagger\dagger}$ (0.03) \\
+500 & 50\% & weak & 0.30 (0.04) & 0.31 (0.03) & 0.31 (0.04) & 0.32 (0.03) & 0.18$^{*\dagger\dagger}$ (0.03) & 0.27$^{*}$ (0.05) \\
+500 & 50\% & clinical & 0.28 (0.03) & 0.29 (0.04) & 0.28 (0.03) & 0.30 (0.03) & 0.19$^{*\dagger\dagger}$ (0.03) & 0.24$^{*}$ (0.04) \\
+7500 & 10\% & weak & 0.24 (0.02) & 0.21 (0.02) & 0.32 (0.03) & 0.30 (0.02) & 0.14$^{*\dagger\dagger}$ (0.02) & 0.27 (0.02) \\
+7500 & 10\% & clinical & 0.19 (0.02) & 0.19 (0.02) & 0.25 (0.02) & 0.25 (0.02) & 0.11$^{*\dagger\dagger}$ (0.02) & 0.23 (0.02) \\
+7500 & 50\% & weak & 0.15 (0.02) & 0.18 (0.02) & 0.19 (0.02) & 0.22 (0.02) & 0.10$^{*\dagger\dagger}$ (0.02) & 0.54 (0.02) \\
+7500 & 50\% & clinical & 0.17 (0.02) & 0.16 (0.02) & 0.17 (0.02) & 0.18 (0.02) & 0.10$^{*\dagger\dagger}$ (0.02) & 0.41 (0.02) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#6$: \texttt{2LC-MVOP-CI}, conditionally independent tests} \\
+500 & 10\% & weak & 0.33$^{*}$ (0.04) & 0.37$^{*}$ (0.04) & 0.35$^{*}$ (0.04) & 0.34$^{*}$ (0.04) & 0.26$^{*\dagger\dagger}$ (0.04) & 0.25$^{*\dagger\dagger}$ (0.05) \\
+500 & 10\% & clinical & 0.29$^{*\dagger}$ (0.05) & 0.31$^{*\dagger}$ (0.04) & 0.33$^{*}$ (0.05) & 0.38$^{*}$ (0.05) & 0.27$^{*\dagger\dagger}$ (0.04) & 0.26$^{*\dagger\dagger}$ (0.05) \\
+500 & 50\% & weak & 0.31$^{*\dagger\dagger}$ (0.05) & 0.31$^{*\dagger\dagger}$ (0.03) & 0.42$^{*}$ (0.05) & 0.48 (0.05) & 0.36$^{*\dagger}$ (0.06) & 0.34$^{*\dagger}$ (0.06) \\
+500 & 50\% & clinical & 0.36$^{*\dagger}$ (0.06) & 0.37$^{*}$ (0.06) & 0.40$^{*}$ (0.05) & 0.40$^{*}$ (0.05) & 0.32$^{*\dagger\dagger}$ (0.06) & 0.31$^{*\dagger\dagger}$ (0.06) \\
+7500 & 10\% & weak & 0.50 (0.02) & 0.43 (0.02) & 0.63 (0.03) & 0.64 (0.03) & 0.28$^{*\dagger\dagger}$ (0.02) & 0.26$^{*\dagger\dagger}$ (0.03) \\
+7500 & 10\% & clinical & 0.29 (0.03) & 0.27$^{*}$ (0.03) & 0.44 (0.02) & 0.44 (0.03) & 0.24$^{*\dagger}$ (0.03) & 0.21$^{*\dagger\dagger}$ (0.02) \\
+7500 & 50\% & weak & 0.33 (0.01) & 0.29 (0.01) & 0.40 (0.01) & 0.43 (0.01) & 0.14$^{*}$ (0.02) & 0.11$^{*\dagger\dagger}$ (0.02) \\
+7500 & 50\% & clinical & 0.24 (0.02) & 0.24 (0.02) & 0.33 (0.02) & 0.35 (0.02) & 0.14$^{*}$ (0.02) & 0.11$^{*\dagger\dagger}$ (0.02) \\
+
+
+%%%% Simulation study: mean absolute bias of prevalences
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#1$: CLC-MVOP, correlations pooled, cutpoints pooled} \\
+500 & 10\% & weak & 1.12$^{*\dagger\dagger}$ (0.08) & 1.19$^{*\dagger}$ (0.10) & 1.08$^{*\dagger\dagger}$ (0.10) & 1.07$^{*\dagger\dagger}$ (0.10) & 4.76 (0.06) & 4.68 (0.07) \\
+500 & 10\% & clinical & 0.79$^{*\dagger\dagger}$ (0.08) & 0.89$^{*\dagger}$ (0.06) & 0.86$^{*\dagger\dagger}$ (0.19) & 0.91$^{*\dagger}$ (0.12) & 4.66 (0.07) & 4.61 (0.07) \\
+500 & 50\% & weak & 1.33$^{*\dagger\dagger}$ (0.08) & 1.44$^{*\dagger\dagger}$ (0.13) & 1.50$^{*\dagger}$ (0.12) & 1.69 (0.12) & 5.02 (0.06) & 4.64 (0.07) \\
+500 & 50\% & clinical & 1.06$^{*\dagger\dagger}$ (0.10) & 1.19$^{*\dagger}$ (0.16) & 1.75 (0.19) & 1.41$^{*}$ (0.14) & 4.92 (0.06) & 4.59 (0.07) \\
+7500 & 10\% & weak & 1.12$^{*}$ (0.37) & 1.04$^{*}$ (0.35) & 0.60$^{*\dagger\dagger}$ (0.18) & 0.58$^{*\dagger\dagger}$ (0.13) & 5.20 (0.08) & 4.64 (0.09) \\
+7500 & 10\% & clinical & 1.00$^{*}$ (0.26) & 1.19$^{*}$ (0.30) & 0.77$^{*}$ (0.23) & 0.62$^{*\dagger\dagger}$ (0.17) & 5.09 (0.08) & 4.57 (0.11) \\
+7500 & 50\% & weak & 0.29$^{*\dagger\dagger}$ (0.18) & 0.55$^{*}$ (0.28) & 1.02$^{*}$ (0.34) & 0.71$^{*}$ (0.35) & 5.46 (0.07) & 4.32 (0.07) \\
+7500 & 50\% & clinical & 0.66$^{*}$ (0.20) & 0.71$^{*}$ (0.21) & 0.49$^{*\dagger\dagger}$ (0.13) & 0.49$^{*\dagger\dagger}$ (0.13) & 5.62 (0.06) & 4.50 (0.07) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#2$: CLC-MVOP, correlations separate, cutpoints pooled} \\
+500 & 10\% & weak & 1.77$^{*\dagger\dagger}$ (0.10) & 1.83$^{*\dagger\dagger}$ (0.15) & 1.93$^{*\dagger\dagger}$ (0.12) & 1.88$^{*\dagger\dagger}$ (0.06) & 5.62 (0.07) & 5.54 (0.07) \\
+500 & 10\% & clinical & 1.50$^{*\dagger\dagger}$ (0.12) & 1.60$^{*\dagger\dagger}$ (0.09) & 1.92 (0.16) & 1.88$^{*}$ (0.20) & 5.56 (0.08) & 5.42 (0.08) \\
+500 & 50\% & weak & 2.06$^{*\dagger\dagger}$ (0.18) & 2.16$^{*\dagger\dagger}$ (0.19) & 2.37$^{*\dagger}$ (0.14) & 2.26$^{*\dagger\dagger}$ (0.17) & 5.80 (0.06) & 5.56 (0.08) \\
+500 & 50\% & clinical & 1.76$^{*\dagger\dagger}$ (0.21) & 2.02$^{*\dagger}$ (0.16) & 2.09$^{*\dagger}$ (0.16) & 2.08$^{*\dagger}$ (0.22) & 5.66 (0.09) & 5.52 (0.09) \\
+7500 & 10\% & weak & 0.78$^{*\dagger\dagger}$ (0.34) & 1.03$^{*}$ (0.41) & 1.83 (0.39) & 2.07 (0.41) & 5.30 (0.12) & 4.84 (0.13) \\
+7500 & 10\% & clinical & 0.42$^{*}$ (0.28) & 0.31$^{*\dagger\dagger}$ (0.12) & 0.66$^{*}$ (0.35) & 0.93$^{*}$ (0.37) & 5.25 (0.12) & 4.95 (0.11) \\
+7500 & 50\% & weak & 0.34$^{*}$ (0.34) & 0.27$^{*\dagger\dagger}$ (0.37) & 0.72$^{*}$ (0.40) & 0.61$^{*}$ (0.43) & 5.03 (0.12) & 4.51 (0.10) \\
+7500 & 50\% & clinical & 0.45$^{*}$ (0.27) & 0.39$^{*}$ (0.30) & 0.19$^{*\dagger\dagger}$ (0.20) & 0.23$^{*}$ (0.31) & 5.17 (0.11) & 4.49 (0.11) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#3$: CLC-MVOP, correlations pooled, cutpoints separate} \\
+500 & 10\% & weak & 1.48$^{*\dagger\dagger}$ (0.09) & 1.60$^{*\dagger\dagger}$ (0.07) & 1.51$^{*\dagger\dagger}$ (0.04) & 1.49$^{*\dagger\dagger}$ (0.07) & 3.84 (0.07) & 3.78 (0.07) \\
+500 & 10\% & clinical & 1.26$^{*\dagger\dagger}$ (0.11) & 1.27$^{*\dagger\dagger}$ (0.09) & 1.41$^{*\dagger}$ (0.09) & 1.29$^{*\dagger\dagger}$ (0.08) & 3.74 (0.08) & 3.77 (0.07) \\
+500 & 50\% & weak & 1.31$^{*\dagger\dagger}$ (0.09) & 1.38$^{*\dagger\dagger}$ (0.08) & 1.51$^{*\dagger}$ (0.10) & 1.56$^{\dagger}$ (0.07) & 4.14 (0.07) & 3.92 (0.08) \\
+500 & 50\% & clinical & 1.18$^{*\dagger\dagger}$ (0.09) & 1.32$^{*\dagger}$ (0.13) & 1.48 (0.11) & 1.42$^{*}$ (0.11) & 4.10 (0.06) & 3.94 (0.08) \\
+7500 & 10\% & weak & 1.16$^{*\dagger\dagger}$ (0.20) & 1.43$^{*}$ (0.18) & 1.45$^{*}$ (0.18) & 1.50$^{*}$ (0.17) & 3.85 (0.07) & 3.68 (0.04) \\
+7500 & 10\% & clinical & 0.76$^{*\dagger\dagger}$ (0.20) & 0.94$^{*}$ (0.19) & 0.92$^{*}$ (0.22) & 0.85$^{*\dagger}$ (0.21) & 3.82 (0.09) & 3.59 (0.04) \\
+7500 & 50\% & weak & 1.85$^{*\dagger}$ (0.15) & 2.02 (0.13) & 1.54$^{*\dagger\dagger}$ (0.20) & 1.65$^{*\dagger\dagger}$ (0.19) & 3.99 (0.04) & 3.73 (0.05) \\
+7500 & 50\% & clinical & 1.30$^{*}$ (0.17) & 1.06$^{*\dagger}$ (0.19) & 1.03$^{*\dagger}$ (0.18) & 0.89$^{*\dagger\dagger}$ (0.20) & 4.09 (0.07) & 3.82 (0.04) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#4$: CLC-MVOP, correlations separate, cutpoints separate} \\
+500 & 10\% & weak & 1.47$^{*\dagger\dagger}$ (0.06) & 1.50$^{*\dagger\dagger}$ (0.08) & 1.63$^{*\dagger}$ (0.07) & 1.64$^{*\dagger}$ (0.07) & 4.03 (0.09) & 3.97 (0.09) \\
+500 & 10\% & clinical & 1.26$^{*\dagger\dagger}$ (0.08) & 1.20$^{*\dagger\dagger}$ (0.06) & 1.27$^{*\dagger\dagger}$ (0.07) & 1.37$^{*\dagger}$ (0.07) & 3.81 (0.12) & 3.75 (0.11) \\
+500 & 50\% & weak & 1.66$^{*\dagger\dagger}$ (0.05) & 1.66$^{*\dagger\dagger}$ (0.07) & 1.69$^{*\dagger\dagger}$ (0.08) & 1.75$^{*\dagger\dagger}$ (0.05) & 4.10 (0.08) & 3.92 (0.05) \\
+500 & 50\% & clinical & 1.32$^{*\dagger\dagger}$ (0.10) & 1.33$^{*\dagger\dagger}$ (0.10) & 1.36$^{*\dagger\dagger}$ (0.10) & 1.42$^{*\dagger\dagger}$ (0.08) & 3.96 (0.09) & 3.80 (0.07) \\
+7500 & 10\% & weak & 0.83$^{*\dagger\dagger}$ (0.17) & 0.87$^{*\dagger\dagger}$ (0.11) & 0.95$^{*\dagger}$ (0.13) & 1.30$^{*}$ (0.22) & 3.82 (0.08) & 3.13 (0.08) \\
+7500 & 10\% & clinical & 0.63$^{*\dagger\dagger}$ (0.11) & 0.63$^{*\dagger\dagger}$ (0.22) & 0.60$^{*\dagger\dagger}$ (0.14) & 0.68$^{*\dagger}$ (0.12) & 3.72 (0.08) & 3.09 (0.11) \\
+7500 & 50\% & weak & 1.16$^{*}$ (0.23) & 1.12$^{*}$ (0.25) & 0.80$^{*\dagger\dagger}$ (0.25) & 1.18$^{*}$ (0.23) & 3.67 (0.07) & 3.54 (0.05) \\
+7500 & 50\% & clinical & 0.47$^{*\dagger\dagger}$ (0.13) & 0.66$^{*}$ (0.23) & 0.46$^{*\dagger\dagger}$ (0.26) & 0.57$^{*}$ (0.12) & 3.70 (0.07) & 3.40 (0.05) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#5$: \texttt{2LC-MVOP-CD}, correlated tests} \\
+500 & 10\% & weak & 3.76 (0.16) & 3.44 (0.13) & 3.23 (0.12) & 3.36 (0.12) & 0.49$^{*\dagger\dagger}$ (0.07) & 0.57$^{*\dagger}$ (0.08) \\
+500 & 10\% & clinical & 3.46 (0.16) & 3.42 (0.11) & 3.27 (0.11) & 3.30 (0.10) & 0.58$^{*\dagger\dagger}$ (0.09) & 0.67$^{*\dagger}$ (0.08) \\
+500 & 50\% & weak & 3.24 (0.13) & 3.26 (0.11) & 3.22 (0.15) & 3.38 (0.13) & 0.37$^{*\dagger\dagger}$ (0.05) & 0.63 (0.09) \\
+500 & 50\% & clinical & 3.27 (0.12) & 3.15 (0.14) & 3.22 (0.11) & 3.06 (0.12) & 0.40$^{*\dagger\dagger}$ (0.04) & 0.63 (0.08) \\
+7500 & 10\% & weak & 2.00 (0.12) & 1.86 (0.11) & 1.62 (0.06) & 1.75 (0.07) & 0.27$^{*\dagger\dagger}$ (0.05) & 0.45 (0.04) \\
+7500 & 10\% & clinical & 1.80 (0.10) & 1.88 (0.09) & 1.67 (0.08) & 1.76 (0.07) & 0.26$^{*\dagger\dagger}$ (0.05) & 0.41 (0.04) \\
+7500 & 50\% & weak & 1.47 (0.08) & 1.47 (0.08) & 1.25 (0.06) & 1.21 (0.06) & 0.19$^{*\dagger\dagger}$ (0.02) & 2.09 (0.09) \\
+7500 & 50\% & clinical & 1.30 (0.06) & 1.40 (0.09) & 1.22 (0.06) & 1.32 (0.06) & 0.19$^{*\dagger\dagger}$ (0.03) & 1.43 (0.07) \\
+%%%%
+\hline
+%%%%
+\multicolumn{9}{l}{DGM $\#6$: \texttt{2LC-MVOP-CI}, conditionally independent tests} \\
+500 & 10\% & weak & 2.16 (0.12) & 2.11 (0.14) & 2.07 (0.13) & 2.08 (0.12) & 1.24$^{*\dagger\dagger}$ (0.08) & 1.20$^{*\dagger\dagger}$ (0.08) \\
+500 & 10\% & clinical & 1.99 (0.15) & 1.75 (0.13) & 1.92 (0.15) & 1.91 (0.14) & 1.09$^{*\dagger\dagger}$ (0.09) & 1.05$^{*\dagger\dagger}$ (0.09) \\
+500 & 50\% & weak & 2.07 (0.14) & 2.02 (0.12) & 2.05 (0.13) & 2.26 (0.16) & 1.33$^{*\dagger\dagger}$ (0.08) & 1.31$^{*\dagger\dagger}$ (0.07) \\
+500 & 50\% & clinical & 2.30 (0.20) & 2.29 (0.19) & 2.08 (0.14) & 2.14 (0.15) & 1.09$^{*\dagger\dagger}$ (0.09) & 1.04$^{*\dagger\dagger}$ (0.08) \\
+7500 & 10\% & weak & 2.02 (0.15) & 2.21 (0.15) & 1.57 (0.17) & 1.43 (0.15) & 0.94$^{*\dagger}$ (0.07) & 0.81$^{*\dagger\dagger}$ (0.07) \\
+7500 & 10\% & clinical & 2.12 (0.18) & 1.80 (0.19) & 1.90 (0.18) & 1.83 (0.18) & 0.85$^{*}$ (0.08) & 0.67$^{*\dagger\dagger}$ (0.09) \\
+7500 & 50\% & weak & 1.91 (0.14) & 1.61 (0.14) & 1.62 (0.15) & 1.67 (0.16) & 0.57$^{*}$ (0.09) & 0.47$^{*\dagger\dagger}$ (0.07) \\
+7500 & 50\% & clinical & 1.58 (0.16) & 1.34 (0.14) & 1.52 (0.17) & 1.59 (0.16) & 0.60$^{*}$ (0.09) & 0.41$^{*\dagger\dagger}$ (0.08) \\

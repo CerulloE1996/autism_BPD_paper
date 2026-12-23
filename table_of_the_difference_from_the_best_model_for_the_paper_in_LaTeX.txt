@@ -82,3 +82,24 @@ Largest difference, any scenario & $3.11/3.27$ & $2.79/2.95$ & $2.75/2.85$ & $2.
 \hline
 \hline
 %%%%
+\multicolumn{7}{l}{\textit{Panel E: RMSE differences as a percentage of the lowest RMSE, all estimands}} \\
+%%%%
+\hline
+%%%%
+DGM $\#1$ (\texttt{CLC-MVOP-pCor-pCut}) & $3.0\%$ & $0.4\%$ & $7.4\%$ & $8.2\%$ & $60.7\%$ & $67.1\%$ \\
+DGM $\#2$ (\texttt{CLC-MVOP-sCor-pCut}) & $0.4\%$ & $1.6\%$ & $7.0\%$ & $8.9\%$ & $52.1\%$ & $50.7\%$ \\
+DGM $\#3$ (\texttt{CLC-MVOP-pCor-sCut}) & $2.9\%$ & $2.4\%$ & $1.0\%$ & $2.1\%$ & $35.1\%$ & $36.5\%$ \\
+DGM $\#4$ (\texttt{CLC-MVOP-sCor-sCut}) & $4.9\%$ & $4.2\%$ & $1.3\%$ & $1.5\%$ & $33.7\%$ & $41.8\%$ \\
+%%%%
+\hline
+%%%%
+DGM $\#5$ (\texttt{2LC-MVOP-CD}) & $28.5\%$ & $27.4\%$ & $26.8\%$ & $28.8\%$ & $0.2\%$ & $22.6\%$ \\
+DGM $\#6$ (\texttt{2LC-MVOP-CI}) & $23.4\%$ & $19.0\%$ & $26.6\%$ & $27.6\%$ & $4.4\%$ & $0.5\%$ \\
+%%%%
+\hline
+%%%%
+Largest difference, any scenario & $54.5\%$ & $39.0\%$ & $50.2\%$ & $57.7\%$ & $105.2\%$ & $149.8\%$ \\
+%%%%
+\hline
+\hline
+%%%%

@@ -154,6 +154,14 @@ plot_of_the_pooled_fits <- plot_of_figure_5 %+% LOO_of_the_pooled_fits +
                            scale_colour_manual(values = c("#0072B2", "#009E73", "#D55E00", "#CC79A7")) +
                            labs(x      = "Difference in elpd from model (1) (+/- 1.96 paired SE)",
                                 colour = "Covariate effects") +
+                           theme(axis.text.y  = element_text(size = 16),
+                                 axis.text.x  = element_text(size = 12),
+                                 strip.text   = element_text(size = 12),
+                                 panel.spacing.x = unit(1, "lines"),
+                                 legend.location = "plot",
+                                 legend.text  = element_text(size = 12),
+                                 legend.title = element_text(size = 1.5 * 10.5),
+                                 axis.title.x = element_text(size = 1.5 * 10.5)) +
                            guides(colour = guide_legend())
 ##
 prevalences$group   <- LOO_of_the_pooled_fits$group[match(prevalences$model_id, LOO_of_the_pooled_fits$model_id)]
