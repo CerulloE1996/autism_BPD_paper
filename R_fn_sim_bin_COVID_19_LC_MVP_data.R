@@ -13,7 +13,7 @@
 ## Key differences from NMA ordinal version:
 ##   - Single study, NOT meta-analysis (no between-study heterogeneity / random effects)
 ##   - Full correlation structure between ALL tests (MVP framework)
-##   - Uses GHK-style latent variable generation (multivariate normal → categorise)
+##   - Uses GHK-style latent variable generation (multivariate normal -> categorise)
 ##
 
 
@@ -162,11 +162,11 @@ R_fn_simulate_binary_LC_MVP_data_COVID_19 <-  function( study_type = "algorithm_
           ##   k = 1: intercept, k = 2: dummy_HCW
           ##
           ## In the probit model:
-          ##   P(Y=1 | D-) = Phi(beta_nd[1, t])  →  Sp = 1 - Phi(beta_nd[1, t]) = Phi(-beta_nd[1, t])
-          ##   P(Y=1 | D+) = Phi(beta_d[1, t])   →  Se = Phi(beta_d[1, t])
+          ##   P(Y=1 | D-) = Phi(beta_nd[1, t])  ->  Sp = 1 - Phi(beta_nd[1, t]) = Phi(-beta_nd[1, t])
+          ##   P(Y=1 | D+) = Phi(beta_d[1, t])   ->  Se = Phi(beta_d[1, t])
           ##
-          ## So for high Sp: beta_nd should be negative (large negative → high Sp)
-          ##    for high Se: beta_d should be positive (large positive → high Se)
+          ## So for high Sp: beta_nd should be negative (large negative -> high Sp)
+          ##    for high Se: beta_d should be positive (large positive -> high Se)
           ## ====================================================================================
           ##
           beta_array <-  list()
@@ -450,8 +450,8 @@ R_fn_simulate_binary_LC_MVP_data_COVID_19 <-  function( study_type = "algorithm_
 #         ##
 #         ## ---- Ordinal test configuration:
 #         ##
-#         ## Test 2 (ordinal): e.g. 7 categories → 6 thresholds  (like GAD-7 w/ fewer cats, or PHQ-2 etc.)
-#         ## Test 3 (ordinal): e.g. 21 categories → 20 thresholds (like HADS-A or similar)
+#         ## Test 2 (ordinal): e.g. 7 categories -> 6 thresholds  (like GAD-7 w/ fewer cats, or PHQ-2 etc.)
+#         ## Test 3 (ordinal): e.g. 21 categories -> 20 thresholds (like HADS-A or similar)
 #         ## Adjust these to match the real data:
 #         n_cat_per_ord_test <-  c(28L, 31L)   ## number of categories for each ordinal test
 #         n_thr_per_ord_test <-  n_cat_per_ord_test - 1L  ## number of thresholds = categories - 1

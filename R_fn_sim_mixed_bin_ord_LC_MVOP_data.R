@@ -13,7 +13,7 @@
 ## Key differences from NMA ordinal version:
 ##   - Single study, NOT meta-analysis (no between-study heterogeneity / random effects)
 ##   - Full correlation structure between ALL tests (MVP framework)
-##   - Uses GHK-style latent variable generation (multivariate normal → categorise)
+##   - Uses GHK-style latent variable generation (multivariate normal -> categorise)
 ##
 
 
@@ -64,7 +64,7 @@ convert_sim_to_model_args_list <-  function( sim_output,
 ## Key differences from NMA ordinal version:
 ##   - Single study, NOT meta-analysis (no between-study heterogeneity / random effects)
 ##   - Full correlation structure between ALL tests (MVP framework)
-##   - Uses GHK-style latent variable generation (multivariate normal → categorise)
+##   - Uses GHK-style latent variable generation (multivariate normal -> categorise)
 ##
 ## v2 CHANGES:
 ##   - DIRICHLET PRIOR ALPHA IS NOW DERIVED FROM THE DGM. The model's induced-Dirichlet prior is
@@ -129,7 +129,7 @@ fn_ord_probs_from_cutpoints <-  function(C) {
 }
 ## -| ------------------ R function to simulate a single dataset for (mixed binary+ordinal) LC_MVOP  ----------------------------
 ##
-## Extended to include covariates for population (3-level categorical → 2 dummy variables).
+## Extended to include covariates for population (3-level categorical -> 2 dummy variables).
 ## X matrix: [intercept, dummy_pop2, dummy_pop3] per observation.
 ## Observation-specific means: mu_i = X_i %*% beta[class, test]
 ##
@@ -216,7 +216,7 @@ R_fn_simulate_mixed_binary_ordinal_LC_MVOP_data <-  function( study_type = "algo
         if (!(length(pop_proportions) == n_pops)) stop("length(pop_proportions) == n_pops is not TRUE")
         if (!all(abs(sum(pop_proportions) - 1.0) < 1e-10)) stop("abs(sum(pop_proportions) - 1.0) < 1e-10 is not TRUE")
         ##
-        ## ---- Covariate setup (3-level categorical → intercept + 2 dummies):
+        ## ---- Covariate setup (3-level categorical -> intercept + 2 dummies):
         ##
         n_covariates <-  3L  ## intercept + dummy_pop2 + dummy_pop3
         ##
@@ -719,7 +719,7 @@ R_fn_simulate_mixed_binary_ordinal_LC_MVOP_data <-  function( study_type = "algo
 
 #' ## -| ------------------ R function to simulate a single dataset for (mixed binary+ordinal) LC_MVOP  ----------------------------
 #' ##
-#' ## Extended to include covariates for population (3-level categorical → 2 dummy variables).
+#' ## Extended to include covariates for population (3-level categorical -> 2 dummy variables).
 #' ## X matrix: [intercept, dummy_pop2, dummy_pop3] per observation.
 #' ## Observation-specific means: mu_i = X_i %*% beta[class, test]
 #' ##
@@ -776,7 +776,7 @@ R_fn_simulate_mixed_binary_ordinal_LC_MVOP_data <-  function( study_type = "algo
 #'         stopifnot(length(pop_proportions) == n_pops)
 #'         stopifnot(abs(sum(pop_proportions) - 1.0) < 1e-10)
 #'         ##
-#'         ## ---- Covariate setup (3-level categorical → intercept + 2 dummies):
+#'         ## ---- Covariate setup (3-level categorical -> intercept + 2 dummies):
 #'         ##
 #'         n_covariates <-  3L  ## intercept + dummy_pop2 + dummy_pop3
 #'         ##
@@ -1109,7 +1109,7 @@ R_fn_simulate_mixed_binary_ordinal_LC_MVOP_data <-  function( study_type = "algo
 #'           if (isTRUE(grouping)) {
 #'             
 #'                 ## PHQ-9 = ordinal test 1 = column (n_binary_tests + 1)
-#'                 ## Original 1-indexed cats 1-28 → grouped 1-10
+#'                 ## Original 1-indexed cats 1-28 -> grouped 1-10
 #'                 col_phq <-  n_binary_tests + 1
 #'                 old <-  y[, col_phq]
 #'                 y[, col_phq] <-  ifelse(old <= 6,  1,
@@ -1121,10 +1121,10 @@ R_fn_simulate_mixed_binary_ordinal_LC_MVOP_data <-  function( study_type = "algo
 #'                                                                           ifelse(old == 12,  7,
 #'                                                                                  ifelse(old == 13,  8,
 #'                                                                                         ifelse(old == 14,  9,
-#'                                                                                                10)))))))))  ## 15-28 → 10
+#'                                                                                                10)))))))))  ## 15-28 -> 10
 #'                 
 #'                 ## CES-D-10 = ordinal test 2 = column (n_binary_tests + 2)
-#'                 ## Original 1-indexed cats 1-31 → grouped 1-10
+#'                 ## Original 1-indexed cats 1-31 -> grouped 1-10
 #'                 col_cesd <-  n_binary_tests + 2
 #'                 old <-  y[, col_cesd]
 #'                 y[, col_cesd] <-  ifelse(old <= 8,  1,
@@ -1136,7 +1136,7 @@ R_fn_simulate_mixed_binary_ordinal_LC_MVOP_data <-  function( study_type = "algo
 #'                                                                            ifelse(old == 14,  7,
 #'                                                                                   ifelse(old == 15,  8,
 #'                                                                                          ifelse(old == 16,  9,
-#'                                                                                                 10)))))))))  ## 17-31 → 10
+#'                                                                                                 10)))))))))  ## 17-31 -> 10
 #'                 
 #'                 ## Update category/threshold counts
 #'                 n_cat_per_ord_test <-  c(10L, 10L)
@@ -1317,8 +1317,8 @@ R_fn_simulate_mixed_binary_ordinal_LC_MVOP_data <-  function( study_type = "algo
 #         ##
 #         ## ---- Ordinal test configuration:
 #         ##
-#         ## Test 2 (ordinal): e.g. 7 categories → 6 thresholds  (like GAD-7 w/ fewer cats, or PHQ-2 etc.)
-#         ## Test 3 (ordinal): e.g. 21 categories → 20 thresholds (like HADS-A or similar)
+#         ## Test 2 (ordinal): e.g. 7 categories -> 6 thresholds  (like GAD-7 w/ fewer cats, or PHQ-2 etc.)
+#         ## Test 3 (ordinal): e.g. 21 categories -> 20 thresholds (like HADS-A or similar)
 #         ## Adjust these to match the real data:
 #         n_cat_per_ord_test <-  c(28L, 31L)   ## number of categories for each ordinal test
 #         n_thr_per_ord_test <-  n_cat_per_ord_test - 1L  ## number of thresholds = categories - 1
@@ -1355,7 +1355,7 @@ R_fn_simulate_mixed_binary_ordinal_LC_MVOP_data <-  function( study_type = "algo
 #         ## ====================================================================================
 #         ## Define mean accuracy (location) for ordinal tests
 #         ## ====================================================================================
-#         ## beta[class, intercept, test]  — intercept-only model so just 1 covariate (intercept)
+#         ## beta[class, intercept, test]  - intercept-only model so just 1 covariate (intercept)
 #         ## Class 1 = non-diseased, Class 2 = diseased
 #         ## These are Phi^{-1}(Fp) and Phi^{-1}(Se) equivalents on probit scale
 #         ##
@@ -1447,7 +1447,7 @@ R_fn_simulate_mixed_binary_ordinal_LC_MVOP_data <-  function( study_type = "algo
 #         Omega_varied_half <-  cov2cor(Sigma_varied_half)
 #         Omega_varied_half <-  round(Omega_varied_half, 3)
 #         ##
-#         ## ---- "Highly varied" (heterogeneous) structure — only from LC-MVP model:
+#         ## ---- "Highly varied" (heterogeneous) structure - only from LC-MVP model:
 #         ##
 #         Sigma_highly_varied <-  matrix(c(1,     0.25,  0.25,
 #                                         0.25,  1,     0.55,
